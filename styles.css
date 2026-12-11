@@ -233,6 +233,25 @@ details.more .body { padding: 0 16px 16px 78px; }
 .marker.current { background: var(--honey); color: var(--text); width: 40px; height: 40px; z-index: 2; font-size: 1.05rem; }
 .marker.current::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 3px solid var(--honey); animation: pulse 1.6s ease-out infinite; }
 .marker.hive { width: 26px; height: 26px; border-radius: 7px; background: var(--leaf); font-size: .8rem; }
+.marker.stop { width: 36px; height: 36px; }
+.marker.stop .ic { width: 20px; height: 20px; }
+.marker.stop.done { background: var(--leaf); }
+.marker.stop.current { width: 44px; height: 44px; }
+.marker.stop.current .ic { width: 24px; height: 24px; }
+.badge-num {
+  position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+  background: #fff; color: var(--text); font: 800 .7rem/18px system-ui, sans-serif; box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.route-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.route-line polyline { fill: none; stroke: var(--text); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .85; }
+/* Only one layer visible at a time */
+.map-wrap.layer-route .marker.hive, .map-wrap.layer-hives .marker.stop, .map-wrap.layer-hives .route-line { display: none; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--line); border-radius: 14px; margin-bottom: 12px; }
+.seg button {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border: 0; border-radius: 11px;
+  background: transparent; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer;
+}
+.seg button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 .marker.hive.current { width: 36px; height: 36px; background: var(--honey); }
 @keyframes pulse { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
 .map-tools { position: absolute; right: 8px; bottom: 6px; display: flex; gap: 6px; z-index: 5; } /* over the road strip: covers nothing important */
@@ -240,10 +259,6 @@ details.more .body { padding: 0 16px 16px 78px; }
   width: 40px; height: 40px; border-radius: 10px; border: 0; cursor: pointer;
   background: var(--surface); color: var(--text); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.15);
 }
-.map-key { display: flex; gap: 16px; margin-top: 10px; color: var(--muted); font-size: .9rem; }
-.map-key span { display: inline-flex; align-items: center; gap: 6px; }
-.map-key i { width: 16px; height: 16px; border-radius: 50%; background: var(--text); display: inline-block; }
-.map-key i.h { border-radius: 4px; background: var(--leaf); }
 .legend a { text-decoration: none; }
 .legend .row.current { font-weight: 800; }
 .num-dot {

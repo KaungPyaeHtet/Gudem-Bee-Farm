@@ -368,24 +368,41 @@
   function viewMap(query) {
     var focusBee = query.bee && bee(query.bee) ? query.bee : "";
     var focus = focusBee ? 0 : (parseInt(query.stop, 10) || progressPos() || 0);
+    var reached = progressPos();
+    // One layer at a time, so the tour numbers and hive numbers never mix.
+    var layer = query.layer === "hives" || (focusBee && query.layer !== "route") ? "hives" : "route";
+
+    // Tour layer: a picture marker per place (stops at the same spot share one marker) + dotted route line.
     var groups = [];
     STOPS.forEach(function (s, i) {
       var g = groups.find(function (g) { return g.x === s.mapX && g.y === s.mapY; });
       if (!g) { g = { x: s.mapX, y: s.mapY, pos: [] }; groups.push(g); }
       g.pos.push(i + 1);
     });
-    var markers = groups.map(function (g) {
+    var stopMarkers = groups.map(function (g) {
       var cur = g.pos.indexOf(focus) !== -1;
-      var label = g.pos.map(function (p) { return t(STOPS[p - 1].title); }).join(" / ");
-      return '<button type="button" class="marker' + (cur ? " current" : "") + '" style="left:' + Number(g.x) + "%;top:" + Number(g.y) +
-        '%" data-href="#/stop/' + (cur ? focus : g.pos[0]) + '" aria-label="' + esc(g.pos.join(", ") + ": " + label) + '">' + (cur ? focus : g.pos.join("·")) + "</button>";
-    }).join("") + BEES.map(function (b) {
+      var main = cur ? focus : g.pos[0];
+      var state = cur ? " current" : (g.pos.every(function (p) { return reached && p < reached; }) ? " done" : "");
+      var label = g.pos.map(function (p) { return p + ". " + t(STOPS[p - 1].title); }).join(" / ");
+      return '<button type="button" class="marker stop' + state + '" style="left:' + Number(g.x) + "%;top:" + Number(g.y) +
+        '%" data-href="#/stop/' + main + '" aria-label="' + esc(label) + '">' + icon(STOPS[main - 1].icon) +
+        '<span class="badge-num">' + g.pos.join("·") + "</span></button>";
+    }).join("");
+    var pts = [];
+    STOPS.forEach(function (s) { var l = pts[pts.length - 1]; if (!l || l[0] !== s.mapX || l[1] !== s.mapY) pts.push([s.mapX, s.mapY]); });
+    var routeLine = '<svg class="route-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' +
+      pts.map(function (p) { return Number(p[0]) + "," + Number(p[1]); }).join(" ") + '"/></svg>';
+
+    // Hive layer: green markers placed on the numbers printed on the farm's own map.
+    var hiveMarkers = BEES.map(function (b) {
       return '<button type="button" class="marker hive' + (b.id === focusBee ? " current" : "") + '" style="left:' + Number(b.mapX) + "%;top:" + Number(b.mapY) +
         '%" data-href="#/bee/' + esc(b.id) + '" aria-label="' + esc(b.sign + ": " + t(b.name)) + '">' + esc(b.sign) + "</button>";
     }).join("");
-    var legend = STOPS.map(function (s, i) {
+
+    var stopRows = STOPS.map(function (s, i) {
       var n = i + 1;
-      return '<a class="row' + (n === focus ? " current" : "") + '" href="#/stop/' + n + '"><span class="num-dot">' + n + "</span><span>" + esc(t(s.title)) + "</span>" +
+      return '<a class="row' + (n === focus ? " current" : "") + '" href="#/stop/' + n + '"><span class="bubble' + (n === focus ? "" : reached && n < reached ? " green" : "") + '">' + icon(s.icon) +
+        '</span><span><span class="muted" style="font-weight:800;margin-right:6px">' + n + "</span>" + esc(t(s.title)) + "</span>" +
         (s.needsStaff ? '<span class="end">' + icon("person") + "</span>" : "") + "</a>";
     }).join("");
     var hiveRows = BEES.map(function (b) {
@@ -397,16 +414,29 @@
     }).join("");
 
     app.innerHTML =
-      '<div class="map-wrap" id="map-wrap">' +
-      '<div class="map-canvas" id="map-canvas"><img src="' + esc(C.farm.mapImage) + '" alt="' + ui("mapTitle") + '" id="map-img">' + markers + "</div>" +
+      '<div class="seg" role="tablist">' +
+      '<button type="button" role="tab" data-layer="route" aria-selected="' + (layer === "route") + '">' + icon("route") + ui("mapTour") + "</button>" +
+      '<button type="button" role="tab" data-layer="hives" aria-selected="' + (layer === "hives") + '">' + icon("bee") + ui("mapHives") + "</button></div>" +
+      '<div class="map-wrap layer-' + layer + '" id="map-wrap">' +
+      '<div class="map-canvas" id="map-canvas"><img src="' + esc(C.farm.mapImage) + '" alt="' + ui("mapTitle") + '" id="map-img">' +
+      routeLine + stopMarkers + hiveMarkers + "</div>" +
       '<div class="map-tools">' +
       '<button type="button" data-z="in" aria-label="' + ui("zoomIn") + '">' + icon("plus") + "</button>" +
       '<button type="button" data-z="out" aria-label="' + ui("zoomOut") + '">' + icon("minus") + "</button>" +
       '<button type="button" data-z="reset" aria-label="' + ui("zoomReset") + '">' + icon("reset") + "</button></div></div>" +
-      '<div class="map-key"><span><i></i>' + ui("navVisit") + '</span><span><i class="h"></i>' + ui("hiveSigns") + "</span></div>" +
-      '<section class="section"><h2>' + icon("route") + ui("navVisit") + '</h2><div class="panel legend">' + legend + "</div></section>" +
-      '<section class="section"><h2>' + icon("bee") + ui("hiveSigns") + '</h2><div class="panel legend">' + hiveRows + "</div></section>" +
+      '<section class="section" data-for="route"><div class="panel legend">' + stopRows + "</div></section>" +
+      '<section class="section" data-for="hives"><p class="muted" style="margin-bottom:10px">' + ui("mapHivesHint") + '</p><div class="panel legend">' + hiveRows + "</div></section>" +
       (placeRows ? '<section class="section"><h2>' + icon("pin") + ui("places") + '</h2><div class="panel legend">' + placeRows + "</div></section>" : "");
+
+    function showLayer(l) {
+      var wrap = document.getElementById("map-wrap");
+      wrap.className = "map-wrap layer-" + l;
+      app.querySelectorAll("[data-layer]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.layer === l)); });
+      app.querySelectorAll("[data-for]").forEach(function (sec) { sec.hidden = sec.dataset.for !== l; });
+      history.replaceState(null, "", "#/map?layer=" + l + (focusBee ? "&bee=" + focusBee : focus ? "&stop=" + focus : ""));
+    }
+    app.querySelectorAll("[data-layer]").forEach(function (b) { b.addEventListener("click", function () { showLayer(b.dataset.layer); }); });
+    showLayer(layer);
 
     var f = focusBee ? bee(focusBee) : STOPS[focus - 1];
     setupMapZoom(f ? { x: f.mapX, y: f.mapY } : null);
