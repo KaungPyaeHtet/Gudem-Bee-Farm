@@ -1,0 +1,12 @@
+{
+  "name": "Gudem Bee Farm Guide",
+  "short_name": "Gudem Bees",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF8EA",
+  "theme_color": "#3B2412",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

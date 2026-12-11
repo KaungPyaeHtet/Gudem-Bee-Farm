@@ -1,0 +1,1718 @@
+{
+  "_readme": "Edit this file to change text, prices or the order of stops. See README.md. Every text has en / id / zh. If id or zh is missing, English is shown.",
+  "languages": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "id",
+      "label": "Bahasa Indonesia"
+    },
+    {
+      "code": "zh",
+      "label": "中文"
+    }
+  ],
+  "farm": {
+    "name": {
+      "en": "Gudem Bee Farm",
+      "id": "Gudem Bee Farm",
+      "zh": "Gudem 蜜蜂农场"
+    },
+    "place": {
+      "en": "Sri Bintan, Bintan, Indonesia",
+      "id": "Sri Bintan, Bintan, Indonesia",
+      "zh": "印度尼西亚 民丹岛 Sri Bintan"
+    },
+    "instagram": "Taman_Gudem_Bee_Farm",
+    "mapImage": "assets/map.jpg",
+    "intro": {
+      "en": "Welcome! We keep stingless bees, called kelulut. They make a special sweet-sour honey. This guide shows you what to do, step by step.",
+      "id": "Selamat datang! Kami merawat lebah tanpa sengat, atau kelulut. Lebah ini membuat madu manis-asam yang istimewa. Panduan ini menunjukkan apa yang dilakukan, langkah demi langkah.",
+      "zh": "欢迎！我们饲养无刺蜂（kelulut）。它们酿造一种特别的酸甜蜂蜜。本指南会一步一步告诉您该做什么。"
+    },
+    "_mapNote": "Real map from the farm sign (Peta Wisata Gudem Bee Farm). mapX/mapY are % from left/top of this image."
+  },
+  "package": {
+    "name": {
+      "en": "Paket Education Gudem Bee Farm",
+      "id": "Paket Education Gudem Bee Farm",
+      "zh": "Gudem 蜜蜂农场教育套餐"
+    },
+    "price": "IDR 150K",
+    "items": [
+      {
+        "icon": "cup",
+        "text": {
+          "en": "Welcome drink",
+          "id": "Minuman selamat datang",
+          "zh": "迎宾饮品"
+        }
+      },
+      {
+        "icon": "bee",
+        "text": {
+          "en": "Learn about honey bees",
+          "id": "Edukasi lebah madu",
+          "zh": "蜜蜂知识讲解"
+        }
+      },
+      {
+        "icon": "jar",
+        "text": {
+          "en": "Harvest honey",
+          "id": "Panen madu",
+          "zh": "采收蜂蜜"
+        }
+      },
+      {
+        "icon": "straw",
+        "text": {
+          "en": "Drink honey from the hive",
+          "id": "Minum madu langsung dari sarang",
+          "zh": "从蜂巢直接品尝蜂蜜"
+        }
+      },
+      {
+        "icon": "tree",
+        "text": {
+          "en": "Tap a rubber tree",
+          "id": "Menyadap pohon karet",
+          "zh": "割橡胶树"
+        }
+      },
+      {
+        "icon": "gift",
+        "text": {
+          "en": "Free honey stick",
+          "id": "Gratis madu stik",
+          "zh": "免费蜂蜜棒"
+        }
+      },
+      {
+        "icon": "gift",
+        "text": {
+          "en": "Free honey bottle",
+          "id": "Gratis madu botol",
+          "zh": "免费瓶装蜂蜜"
+        }
+      }
+    ]
+  },
+  "stops": [
+    {
+      "id": "welcome-drink",
+      "order": 1,
+      "icon": "cup",
+      "image": "",
+      "needsStaff": true,
+      "durationMin": 10,
+      "mapX": 38,
+      "mapY": 22,
+      "_todo": "Confirm: is the reception at the Gerai (11)? Confirm order, time and staff need.",
+      "title": {
+        "en": "Welcome drink",
+        "id": "Minuman selamat datang",
+        "zh": "迎宾饮品"
+      },
+      "steps": [
+        {
+          "icon": "ticket",
+          "text": {
+            "en": "Show your ticket at the reception.",
+            "id": "Tunjukkan tiket Anda di resepsionis.",
+            "zh": "在接待处出示门票。"
+          }
+        },
+        {
+          "icon": "cup",
+          "text": {
+            "en": "Enjoy your welcome drink.",
+            "id": "Nikmati minuman selamat datang.",
+            "zh": "享用迎宾饮品。"
+          }
+        },
+        {
+          "icon": "info",
+          "text": {
+            "en": "Use the toilet now if you need to.",
+            "id": "Gunakan toilet sekarang jika perlu.",
+            "zh": "如需要，请现在使用洗手间。"
+          }
+        }
+      ],
+      "story": {
+        "en": "The welcome drink is made with honey from our own bees.",
+        "id": "Minuman ini dibuat dengan madu dari lebah kami sendiri.",
+        "zh": "迎宾饮品是用我们自家蜜蜂的蜂蜜做的。"
+      },
+      "safety": null,
+      "rainNote": {
+        "en": "If it rains, wait here. Rain usually stops soon.",
+        "id": "Jika hujan, tunggu di sini. Biasanya hujan cepat reda.",
+        "zh": "如果下雨，请在这里稍等。雨通常很快就停。"
+      },
+      "audio": ""
+    },
+    {
+      "id": "bee-education",
+      "order": 2,
+      "icon": "bee",
+      "image": "",
+      "needsStaff": false,
+      "durationMin": 20,
+      "mapX": 42,
+      "mapY": 52,
+      "title": {
+        "en": "Meet the stingless bees",
+        "id": "Kenali lebah tanpa sengat",
+        "zh": "认识无刺蜂"
+      },
+      "steps": [
+        {
+          "icon": "walk",
+          "text": {
+            "en": "Walk to the hive boxes.",
+            "id": "Berjalan ke kotak sarang lebah.",
+            "zh": "走到蜂箱旁。"
+          }
+        },
+        {
+          "icon": "qr",
+          "text": {
+            "en": "Find the hive signs 1 to 7. Scan the code, or tap a sign below.",
+            "id": "Cari papan sarang 1 sampai 7. Pindai kodenya, atau ketuk papan di bawah.",
+            "zh": "找到 1 到 7 号蜂箱牌。扫描二维码，或点击下方的牌子。"
+          }
+        },
+        {
+          "icon": "eye",
+          "text": {
+            "en": "Watch bees fly in with yellow pollen on their legs.",
+            "id": "Lihat lebah masuk membawa serbuk sari kuning di kakinya.",
+            "zh": "观察蜜蜂腿上带着黄色花粉飞进去。"
+          }
+        },
+        {
+          "icon": "book",
+          "text": {
+            "en": "Read the bee facts below.",
+            "id": "Baca fakta lebah di bawah.",
+            "zh": "阅读下面的蜜蜂小知识。"
+          }
+        }
+      ],
+      "story": {
+        "en": "This farm keeps 7 kinds of stingless bees. Each kind has its own size, hive door and honey taste.",
+        "id": "Kebun ini memelihara 7 jenis lebah tanpa sengat. Setiap jenis punya ukuran, pintu sarang dan rasa madu sendiri.",
+        "zh": "本农场饲养 7 种无刺蜂。每种蜂的体型、巢门和蜂蜜味道都不一样。"
+      },
+      "safety": [
+        {
+          "icon": "walk",
+          "text": {
+            "en": "Move slowly and calmly.",
+            "id": "Bergerak pelan dan tenang.",
+            "zh": "动作要慢，保持平静。"
+          }
+        },
+        {
+          "icon": "no-entry",
+          "text": {
+            "en": "Do not stand in front of the hive door.",
+            "id": "Jangan berdiri di depan pintu sarang.",
+            "zh": "不要站在蜂巢门口。"
+          }
+        },
+        {
+          "icon": "no-touch",
+          "text": {
+            "en": "Do not touch or knock the boxes.",
+            "id": "Jangan sentuh atau ketuk kotaknya.",
+            "zh": "不要触摸或敲打蜂箱。"
+          }
+        }
+      ],
+      "rainNote": {
+        "en": "In rain, bees stay inside. You will see fewer bees. This stop may be shorter.",
+        "id": "Saat hujan, lebah tetap di dalam sarang. Lebah yang terlihat lebih sedikit. Kunjungan ini bisa lebih singkat.",
+        "zh": "下雨时蜜蜂待在巢里，您会看到较少的蜜蜂，这一站可能会缩短。"
+      },
+      "audio": "",
+      "showBees": true
+    },
+    {
+      "id": "harvest",
+      "order": 3,
+      "icon": "jar",
+      "image": "",
+      "needsStaff": true,
+      "durationMin": 15,
+      "mapX": 24,
+      "mapY": 64,
+      "title": {
+        "en": "Harvest honey",
+        "id": "Panen madu",
+        "zh": "采收蜂蜜"
+      },
+      "steps": [
+        {
+          "icon": "clock",
+          "text": {
+            "en": "Wait for a staff member at the harvest table.",
+            "id": "Tunggu staf di meja panen.",
+            "zh": "在采蜜台等待工作人员。"
+          }
+        },
+        {
+          "icon": "eye",
+          "text": {
+            "en": "Watch the staff open a hive box.",
+            "id": "Lihat staf membuka kotak sarang.",
+            "zh": "观看工作人员打开蜂箱。"
+          }
+        },
+        {
+          "icon": "jar",
+          "text": {
+            "en": "See the honey pots inside. Help collect the honey.",
+            "id": "Lihat kantong madu di dalam. Bantu mengambil madu.",
+            "zh": "看看里面的蜜罐，帮忙收集蜂蜜。"
+          }
+        }
+      ],
+      "story": {
+        "en": "Stingless bee honey has more water than normal honey. That is why it is runny and a little sour.",
+        "id": "Madu kelulut mengandung lebih banyak air daripada madu biasa. Karena itu madunya encer dan sedikit asam.",
+        "zh": "无刺蜂蜜比普通蜂蜜含水更多，所以更稀，也带点酸味。"
+      },
+      "safety": [
+        {
+          "icon": "hand",
+          "text": {
+            "en": "Only touch the hive when staff say so.",
+            "id": "Sentuh sarang hanya jika staf mengizinkan.",
+            "zh": "只有在工作人员允许时才可触碰蜂箱。"
+          }
+        },
+        {
+          "icon": "bee",
+          "text": {
+            "en": "Bees may land on you. Stay calm. They do not sting.",
+            "id": "Lebah bisa hinggap di badan Anda. Tetap tenang. Mereka tidak menyengat.",
+            "zh": "蜜蜂可能会落在您身上。保持冷静，它们不会蜇人。"
+          }
+        }
+      ],
+      "rainNote": {
+        "en": "We do not open hives in heavy rain. Staff may swap this with the rubber tree stop.",
+        "id": "Kami tidak membuka sarang saat hujan deras. Staf mungkin menukar dengan kegiatan pohon karet.",
+        "zh": "大雨时我们不打开蜂箱，工作人员可能会先安排割橡胶树。"
+      },
+      "audio": ""
+    },
+    {
+      "id": "drink-hive",
+      "order": 4,
+      "icon": "straw",
+      "image": "",
+      "needsStaff": true,
+      "durationMin": 10,
+      "mapX": 51,
+      "mapY": 66,
+      "title": {
+        "en": "Drink honey from the hive",
+        "id": "Minum madu dari sarang",
+        "zh": "从蜂巢直接喝蜂蜜"
+      },
+      "steps": [
+        {
+          "icon": "straw",
+          "text": {
+            "en": "Staff will give you a straw.",
+            "id": "Staf akan memberi Anda sedotan.",
+            "zh": "工作人员会给您一根吸管。"
+          }
+        },
+        {
+          "icon": "drop",
+          "text": {
+            "en": "Sip honey straight from the honey pots.",
+            "id": "Hirup madu langsung dari kantong madu.",
+            "zh": "直接从蜜罐吸取蜂蜜。"
+          }
+        },
+        {
+          "icon": "smile",
+          "text": {
+            "en": "Taste it. Is it sweet, sour or both?",
+            "id": "Rasakan. Manis, asam, atau keduanya?",
+            "zh": "尝一尝：是甜、酸，还是酸甜？"
+          }
+        }
+      ],
+      "story": {
+        "en": "Fresh honey from the hive is the purest taste. It has not been heated or mixed.",
+        "id": "Madu segar dari sarang adalah rasa paling murni. Tidak dipanaskan dan tidak dicampur.",
+        "zh": "从蜂巢直接取出的新鲜蜂蜜味道最纯正，没有加热，也没有混合。"
+      },
+      "safety": [
+        {
+          "icon": "straw",
+          "text": {
+            "en": "Use your own straw only.",
+            "id": "Gunakan sedotan Anda sendiri saja.",
+            "zh": "只用自己的吸管。"
+          }
+        },
+        {
+          "icon": "alert",
+          "text": {
+            "en": "Allergic to honey or pollen? Skip this tasting.",
+            "id": "Alergi madu atau serbuk sari? Lewati bagian ini.",
+            "zh": "对蜂蜜或花粉过敏？请跳过品尝。"
+          }
+        }
+      ],
+      "rainNote": null,
+      "audio": ""
+    },
+    {
+      "id": "rubber-tree",
+      "order": 5,
+      "icon": "tree",
+      "image": "",
+      "needsStaff": true,
+      "durationMin": 15,
+      "mapX": 62,
+      "mapY": 12,
+      "_todo": "Confirm where the rubber trees are (placed at the top tree line for now) and whether staff are always needed.",
+      "title": {
+        "en": "Tap a rubber tree",
+        "id": "Menyadap pohon karet",
+        "zh": "割橡胶树"
+      },
+      "steps": [
+        {
+          "icon": "walk",
+          "text": {
+            "en": "Follow the path to the rubber trees.",
+            "id": "Ikuti jalan ke pohon karet.",
+            "zh": "沿小路走到橡胶树林。"
+          }
+        },
+        {
+          "icon": "knife",
+          "text": {
+            "en": "Staff will show how to cut a thin line in the bark.",
+            "id": "Staf akan menunjukkan cara menoreh kulit pohon.",
+            "zh": "工作人员会示范如何在树皮上割一道细线。"
+          }
+        },
+        {
+          "icon": "drop",
+          "text": {
+            "en": "Watch the white latex drip into the cup.",
+            "id": "Lihat getah putih menetes ke mangkuk.",
+            "zh": "观看白色乳胶滴进杯子里。"
+          }
+        }
+      ],
+      "story": {
+        "en": "Our bees also visit rubber trees. That can make the honey darker and less sweet.",
+        "id": "Lebah kami juga mengunjungi pohon karet. Itu bisa membuat madu lebih gelap dan kurang manis.",
+        "zh": "我们的蜜蜂也会采橡胶树。这会让蜂蜜颜色更深、甜味更淡。"
+      },
+      "safety": [
+        {
+          "icon": "knife",
+          "text": {
+            "en": "The tapping knife is sharp. Use it only with staff.",
+            "id": "Pisau sadap tajam. Gunakan hanya bersama staf.",
+            "zh": "割胶刀很锋利，只能在工作人员陪同下使用。"
+          }
+        },
+        {
+          "icon": "alert",
+          "text": {
+            "en": "Watch your step. The ground can be slippery.",
+            "id": "Hati-hati melangkah. Tanah bisa licin.",
+            "zh": "注意脚下，地面可能很滑。"
+          }
+        }
+      ],
+      "rainNote": {
+        "en": "Rubber is not tapped in rain. Staff will just show you the trees.",
+        "id": "Karet tidak disadap saat hujan. Staf hanya akan menunjukkan pohonnya.",
+        "zh": "下雨时不割胶，工作人员只会带您看看橡胶树。"
+      },
+      "audio": ""
+    },
+    {
+      "id": "reception-gifts",
+      "order": 6,
+      "icon": "gift",
+      "image": "",
+      "needsStaff": true,
+      "durationMin": 10,
+      "mapX": 38,
+      "mapY": 22,
+      "title": {
+        "en": "Back to reception",
+        "id": "Kembali ke resepsionis",
+        "zh": "回到接待处"
+      },
+      "steps": [
+        {
+          "icon": "home",
+          "text": {
+            "en": "Walk back to the reception.",
+            "id": "Berjalan kembali ke resepsionis.",
+            "zh": "走回接待处。"
+          }
+        },
+        {
+          "icon": "gift",
+          "text": {
+            "en": "Collect your free honey stick and honey bottle.",
+            "id": "Ambil madu stik dan madu botol gratis Anda.",
+            "zh": "领取免费蜂蜜棒和瓶装蜂蜜。"
+          }
+        },
+        {
+          "icon": "bag",
+          "text": {
+            "en": "Want more? Look at the honey shop.",
+            "id": "Mau lagi? Lihat toko madu.",
+            "zh": "还想要？看看蜂蜜商店。"
+          }
+        }
+      ],
+      "story": {
+        "en": "Keep stingless bee honey in the fridge. It stays fresh for longer.",
+        "id": "Simpan madu kelulut di kulkas agar tetap segar lebih lama.",
+        "zh": "无刺蜂蜜请放冰箱保存，可以保鲜更久。"
+      },
+      "safety": null,
+      "rainNote": null,
+      "audio": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "kelenceng",
+      "name": {
+        "en": "Gunung Demit Kelenceng Honey",
+        "id": "Madu Kelenceng Gunung Demit",
+        "zh": "Gunung Demit Kelenceng 蜂蜜"
+      },
+      "size": "300 g",
+      "price": "IDR 175,000",
+      "image": "",
+      "color": "#C98A1B",
+      "_todo": "Get real taste notes from the farm.",
+      "description": {
+        "en": "Our everyday honey. Sweet with a light sour finish.",
+        "id": "Madu sehari-hari kami. Manis dengan sedikit rasa asam.",
+        "zh": "我们的日常蜂蜜。甜中带一丝微酸。"
+      }
+    },
+    {
+      "id": "itama",
+      "name": {
+        "en": "Premium Trigona Itama Honey",
+        "id": "Madu Premium Trigona Itama",
+        "zh": "优质 Trigona Itama 蜂蜜"
+      },
+      "size": "435 g",
+      "price": "IDR 250,000",
+      "image": "",
+      "color": "#9A5B12",
+      "description": {
+        "en": "From the Itama bee. Rich, tangy and full of flavour.",
+        "id": "Dari lebah Itama. Kaya rasa, segar dan sedikit asam.",
+        "zh": "来自 Itama 蜂。味道浓郁，酸甜清爽。"
+      }
+    },
+    {
+      "id": "apicalis",
+      "name": {
+        "en": "Premium Apicalis Honey",
+        "id": "Madu Premium Apicalis",
+        "zh": "优质 Apicalis 蜂蜜"
+      },
+      "size": "375 g",
+      "price": "IDR 275,000",
+      "image": "",
+      "color": "#5E3A12",
+      "description": {
+        "en": "Our rarest honey. Darker, deep and less sweet.",
+        "id": "Madu paling langka kami. Lebih gelap, pekat dan kurang manis.",
+        "zh": "我们最稀有的蜂蜜。颜色更深，味道醇厚，甜度较低。"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "en": "Do stingless bees sting?",
+        "id": "Apakah lebah tanpa sengat menyengat?",
+        "zh": "无刺蜂会蜇人吗？"
+      },
+      "a": {
+        "en": "No. They have no sting. They may land on you or get into hair. Just stay calm.",
+        "id": "Tidak. Mereka tidak punya sengat. Mereka bisa hinggap atau masuk ke rambut. Tetap tenang saja.",
+        "zh": "不会，它们没有刺。它们可能会落在您身上或钻进头发里，保持冷静即可。"
+      }
+    },
+    {
+      "q": {
+        "en": "What if it rains?",
+        "id": "Bagaimana jika hujan?",
+        "zh": "下雨怎么办？"
+      },
+      "a": {
+        "en": "Wait at the reception. Bees stay inside in rain. Some stops may be shorter or swapped. Each stop has a rain note.",
+        "id": "Tunggu di resepsionis. Lebah tetap di sarang saat hujan. Beberapa kegiatan bisa lebih singkat atau ditukar. Setiap kegiatan punya catatan hujan.",
+        "zh": "请在接待处等待。下雨时蜜蜂不出巢，部分活动可能缩短或调换顺序。每一站都有雨天提示。"
+      }
+    },
+    {
+      "q": {
+        "en": "How long is the visit?",
+        "id": "Berapa lama kunjungannya?",
+        "zh": "参观需要多长时间？"
+      },
+      "a": {
+        "en": "About 80 minutes in total.",
+        "id": "Sekitar 80 menit.",
+        "zh": "总共约 80 分钟。"
+      },
+      "_todo": "Confirm total time with the farm."
+    },
+    {
+      "q": {
+        "en": "Where are the toilets?",
+        "id": "Di mana toiletnya?",
+        "zh": "洗手间在哪里？"
+      },
+      "a": {
+        "en": "Building 13 on the map, on the left (west) side.",
+        "id": "Bangunan 13 di peta, di sisi kiri (barat).",
+        "zh": "地图上 13 号建筑，在左侧（西边）。"
+      }
+    },
+    {
+      "q": {
+        "en": "Why does the honey taste different each time?",
+        "id": "Kenapa rasa madu bisa berbeda?",
+        "zh": "为什么蜂蜜每次味道都不一样？"
+      },
+      "a": {
+        "en": "Bees collect from the plants in season: mango, durian or rubber trees. Each plant gives a different taste and colour.",
+        "id": "Lebah mengambil dari tanaman yang sedang musim: mangga, durian atau pohon karet. Setiap tanaman memberi rasa dan warna berbeda.",
+        "zh": "蜜蜂采集当季植物：芒果、榴莲或橡胶树。不同植物带来不同的味道和颜色。"
+      }
+    },
+    {
+      "q": {
+        "en": "Can I buy honey here?",
+        "id": "Bisakah saya membeli madu di sini?",
+        "zh": "可以在这里买蜂蜜吗？"
+      },
+      "a": {
+        "en": "Yes. Buy at the reception. See the Honey Shop tab for prices.",
+        "id": "Ya. Beli di resepsionis. Lihat tab Toko Madu untuk harga.",
+        "zh": "可以，请在接待处购买。价格请看“蜂蜜商店”页面。"
+      }
+    }
+  ],
+  "ui": {
+    "chooseLanguage": {
+      "en": "Choose your language",
+      "id": "Pilih bahasa",
+      "zh": "选择语言"
+    },
+    "language": {
+      "en": "Language",
+      "id": "Bahasa",
+      "zh": "语言"
+    },
+    "packageIncludes": {
+      "en": "Your package includes",
+      "id": "Paket Anda termasuk",
+      "zh": "您的套餐包括"
+    },
+    "totalTime": {
+      "en": "About {min} minutes",
+      "id": "Sekitar {min} menit",
+      "zh": "约 {min} 分钟"
+    },
+    "stops": {
+      "en": "{n} stops",
+      "id": "{n} kegiatan",
+      "zh": "{n} 站"
+    },
+    "startVisit": {
+      "en": "Start your visit",
+      "id": "Mulai kunjungan",
+      "zh": "开始参观"
+    },
+    "continueVisit": {
+      "en": "Continue at stop {n}",
+      "id": "Lanjut ke kegiatan {n}",
+      "zh": "继续第 {n} 站"
+    },
+    "restartVisit": {
+      "en": "Start again",
+      "id": "Mulai lagi",
+      "zh": "重新开始"
+    },
+    "stopOf": {
+      "en": "Stop {n} of {total}",
+      "id": "Kegiatan {n} dari {total}",
+      "zh": "第 {n} 站，共 {total} 站"
+    },
+    "minutes": {
+      "en": "{min} min",
+      "id": "{min} menit",
+      "zh": "{min} 分钟"
+    },
+    "whatToDo": {
+      "en": "What to do here",
+      "id": "Apa yang dilakukan",
+      "zh": "在这里做什么"
+    },
+    "staffBadgeTitle": {
+      "en": "Staff will help you here",
+      "id": "Staf akan membantu di sini",
+      "zh": "工作人员会在这里协助您"
+    },
+    "staffBadgeText": {
+      "en": "No one around? Please ask at the reception.",
+      "id": "Tidak ada orang? Silakan tanya di resepsionis.",
+      "zh": "附近没有人？请到接待处询问。"
+    },
+    "didYouKnow": {
+      "en": "Did you know?",
+      "id": "Tahukah Anda?",
+      "zh": "你知道吗？"
+    },
+    "safety": {
+      "en": "Stay safe",
+      "id": "Tetap aman",
+      "zh": "安全提示"
+    },
+    "ifRaining": {
+      "en": "If it's raining",
+      "id": "Jika hujan",
+      "zh": "如果下雨"
+    },
+    "back": {
+      "en": "Back",
+      "id": "Kembali",
+      "zh": "返回"
+    },
+    "nextStop": {
+      "en": "Next stop",
+      "id": "Berikutnya",
+      "zh": "下一站"
+    },
+    "finishVisit": {
+      "en": "Finish",
+      "id": "Selesai",
+      "zh": "完成"
+    },
+    "showOnMap": {
+      "en": "Show on map",
+      "id": "Lihat di peta",
+      "zh": "在地图上查看"
+    },
+    "upNext": {
+      "en": "Up next: {name}",
+      "id": "Berikutnya: {name}",
+      "zh": "下一站：{name}"
+    },
+    "photoSoon": {
+      "en": "Photo coming soon",
+      "id": "Foto segera hadir",
+      "zh": "照片即将上线"
+    },
+    "navVisit": {
+      "en": "Guide",
+      "id": "Panduan",
+      "zh": "导览"
+    },
+    "navMap": {
+      "en": "Map",
+      "id": "Peta",
+      "zh": "地图"
+    },
+    "navShop": {
+      "en": "Shop",
+      "id": "Toko",
+      "zh": "商店"
+    },
+    "navFaq": {
+      "en": "FAQ",
+      "id": "Tanya Jawab",
+      "zh": "常见问题"
+    },
+    "navHelp": {
+      "en": "Help",
+      "id": "Bantuan",
+      "zh": "帮助"
+    },
+    "finishTitle": {
+      "en": "Thank you for visiting!",
+      "id": "Terima kasih atas kunjungan Anda!",
+      "zh": "感谢您的光临！"
+    },
+    "finishGifts": {
+      "en": "Collect your free honey stick and honey bottle at the reception.",
+      "id": "Ambil madu stik dan madu botol gratis di resepsionis.",
+      "zh": "请到接待处领取免费蜂蜜棒和瓶装蜂蜜。"
+    },
+    "finishShop": {
+      "en": "See the honey shop",
+      "id": "Lihat toko madu",
+      "zh": "看看蜂蜜商店"
+    },
+    "finishFollow": {
+      "en": "Follow us on Instagram",
+      "id": "Ikuti kami di Instagram",
+      "zh": "在 Instagram 关注我们"
+    },
+    "mapTitle": {
+      "en": "Farm map",
+      "id": "Peta kebun",
+      "zh": "农场地图"
+    },
+    "mapHint": {
+      "en": "Pinch or use + / − to zoom. Tap a number.",
+      "id": "Cubit atau pakai + / − untuk zoom. Ketuk nomor.",
+      "zh": "双指缩放或点 + / −，点击数字查看。"
+    },
+    "zoomIn": {
+      "en": "Zoom in",
+      "id": "Perbesar",
+      "zh": "放大"
+    },
+    "zoomOut": {
+      "en": "Zoom out",
+      "id": "Perkecil",
+      "zh": "缩小"
+    },
+    "zoomReset": {
+      "en": "Reset",
+      "id": "Atur ulang",
+      "zh": "重置"
+    },
+    "youAreHere": {
+      "en": "Current stop",
+      "id": "Kegiatan sekarang",
+      "zh": "当前站"
+    },
+    "goToStop": {
+      "en": "Go to this stop",
+      "id": "Buka kegiatan ini",
+      "zh": "前往此站"
+    },
+    "shopTitle": {
+      "en": "Honey shop",
+      "id": "Toko madu",
+      "zh": "蜂蜜商店"
+    },
+    "shopIncluded": {
+      "en": "Your free honey stick and bottle are included in your package.",
+      "id": "Madu stik dan botol gratis sudah termasuk dalam paket Anda.",
+      "zh": "免费蜂蜜棒和瓶装蜂蜜已包含在您的套餐中。"
+    },
+    "shopBuyAt": {
+      "en": "Buy at the reception. We do not sell online.",
+      "id": "Beli di resepsionis. Kami tidak menjual online.",
+      "zh": "请在接待处购买，我们不提供网上销售。"
+    },
+    "whyTasteTitle": {
+      "en": "Why does the honey taste different?",
+      "id": "Kenapa rasa madu berbeda?",
+      "zh": "为什么蜂蜜味道不一样？"
+    },
+    "whyTasteText": {
+      "en": "Stingless bee honey is naturally sweet and sour. The taste changes with the season. It depends on the plants the bees visit: mango, durian or rubber trees. Some months it is sweeter. Other months it is more sour or darker.",
+      "id": "Madu kelulut secara alami manis dan asam. Rasanya berubah sesuai musim, tergantung tanaman yang dikunjungi lebah: mangga, durian atau pohon karet. Kadang lebih manis, kadang lebih asam atau lebih gelap.",
+      "zh": "无刺蜂蜜天然酸甜。味道随季节变化，取决于蜜蜂采集的植物：芒果、榴莲或橡胶树。有的月份更甜，有的月份更酸或颜色更深。"
+    },
+    "faqTitle": {
+      "en": "Questions",
+      "id": "Pertanyaan",
+      "zh": "常见问题"
+    },
+    "helpTitle": {
+      "en": "Need help?",
+      "id": "Butuh bantuan?",
+      "zh": "需要帮助？"
+    },
+    "helpText": {
+      "en": "Go to the reception. Our staff are happy to help.",
+      "id": "Datang ke resepsionis. Staf kami siap membantu.",
+      "zh": "请到接待处，我们的工作人员很乐意帮忙。"
+    },
+    "helpMap": {
+      "en": "Show reception on map",
+      "id": "Lihat resepsionis di peta",
+      "zh": "在地图上查看接待处"
+    },
+    "offline": {
+      "en": "No signal. The guide still works.",
+      "id": "Tidak ada sinyal. Panduan tetap berfungsi.",
+      "zh": "没有信号，指南仍可使用。"
+    },
+    "loadError": {
+      "en": "Could not load the guide. Please ask at the reception.",
+      "id": "Panduan gagal dimuat. Silakan tanya di resepsionis.",
+      "zh": "指南加载失败，请到接待处询问。"
+    },
+    "selfGuided": {
+      "en": "No staff needed here",
+      "id": "Tanpa staf di sini",
+      "zh": "此处无需工作人员"
+    },
+    "listen": {
+      "en": "Listen",
+      "id": "Dengarkan",
+      "zh": "收听"
+    },
+    "stopListening": {
+      "en": "Stop",
+      "id": "Berhenti",
+      "zh": "停止"
+    },
+    "more": {
+      "en": "Learn more",
+      "id": "Selengkapnya",
+      "zh": "了解更多"
+    },
+    "hiveSigns": {
+      "en": "Hive signs",
+      "id": "Papan sarang",
+      "zh": "蜂箱牌"
+    },
+    "found": {
+      "en": "{n} of {total} found",
+      "id": "{n} dari {total} ditemukan",
+      "zh": "已找到 {n}/{total}"
+    },
+    "beeIntro": {
+      "en": "Meet the bee",
+      "id": "Kenali lebahnya",
+      "zh": "认识这种蜂"
+    },
+    "beeFacts": {
+      "en": "Facts",
+      "id": "Fakta",
+      "zh": "小知识"
+    },
+    "beeTaste": {
+      "en": "Honey taste",
+      "id": "Rasa madu",
+      "zh": "蜂蜜味道"
+    },
+    "sweet": {
+      "en": "Sweet",
+      "id": "Manis",
+      "zh": "甜"
+    },
+    "sour": {
+      "en": "Sour",
+      "id": "Asam",
+      "zh": "酸"
+    },
+    "bitter": {
+      "en": "Bitter",
+      "id": "Pahit",
+      "zh": "苦"
+    },
+    "whyHere": {
+      "en": "Why is this hive here?",
+      "id": "Kenapa sarang di sini?",
+      "zh": "为什么蜂箱放在这里？"
+    },
+    "buyThisHoney": {
+      "en": "This honey is sold at the reception",
+      "id": "Madu ini dijual di resepsionis",
+      "zh": "这款蜂蜜在接待处出售"
+    },
+    "backToGuide": {
+      "en": "Back to the guide",
+      "id": "Kembali ke panduan",
+      "zh": "返回导览"
+    },
+    "nextBee": {
+      "en": "Next sign",
+      "id": "Papan berikutnya",
+      "zh": "下一个牌子"
+    },
+    "sign": {
+      "en": "Sign {n}",
+      "id": "Papan {n}",
+      "zh": "{n} 号牌"
+    },
+    "signsTitle": {
+      "en": "Print hive signs",
+      "id": "Cetak papan sarang",
+      "zh": "打印蜂箱牌"
+    },
+    "signsHint": {
+      "en": "For staff. Print one sign per hive. Each code opens that bee's page.",
+      "id": "Untuk staf. Cetak satu papan per sarang. Setiap kode membuka halaman lebahnya.",
+      "zh": "供工作人员使用。每个蜂箱打印一张，每个二维码打开对应的蜂种页面。"
+    },
+    "print": {
+      "en": "Print",
+      "id": "Cetak",
+      "zh": "打印"
+    },
+    "scanMe": {
+      "en": "Scan to learn about this bee",
+      "id": "Pindai untuk mengenal lebah ini",
+      "zh": "扫码认识这种蜂"
+    },
+    "goReception": {
+      "en": "Go to the reception",
+      "id": "Pergi ke resepsionis",
+      "zh": "请到接待处"
+    },
+    "adminTitle": {
+      "en": "Visitor statistics",
+      "id": "Statistik pengunjung",
+      "zh": "访客统计"
+    },
+    "adminPin": {
+      "en": "Owner PIN",
+      "id": "PIN pemilik",
+      "zh": "管理员 PIN"
+    },
+    "adminEnter": {
+      "en": "Show statistics",
+      "id": "Lihat statistik",
+      "zh": "查看统计"
+    },
+    "adminWrongPin": {
+      "en": "Wrong PIN. Try again.",
+      "id": "PIN salah. Coba lagi.",
+      "zh": "PIN 错误，请重试。"
+    },
+    "adminNotReady": {
+      "en": "Statistics are not set up yet. See README.",
+      "id": "Statistik belum diatur. Lihat README.",
+      "zh": "统计功能尚未设置，请查看 README。"
+    },
+    "adminOffline": {
+      "en": "Needs internet to load statistics.",
+      "id": "Butuh internet untuk memuat statistik.",
+      "zh": "需要网络才能加载统计。"
+    },
+    "today": {
+      "en": "Today",
+      "id": "Hari ini",
+      "zh": "今天"
+    },
+    "visitors": {
+      "en": "Visitors",
+      "id": "Pengunjung",
+      "zh": "访客"
+    },
+    "finished": {
+      "en": "Finished the tour",
+      "id": "Selesai tur",
+      "zh": "完成参观"
+    },
+    "hivePages": {
+      "en": "Hive signs opened",
+      "id": "Papan sarang dibuka",
+      "zh": "蜂箱牌打开次数"
+    },
+    "languages": {
+      "en": "Languages",
+      "id": "Bahasa",
+      "zh": "语言"
+    },
+    "lastDays": {
+      "en": "Last {n} days",
+      "id": "{n} hari terakhir",
+      "zh": "最近 {n} 天"
+    },
+    "refresh": {
+      "en": "Refresh",
+      "id": "Muat ulang",
+      "zh": "刷新"
+    },
+    "logout": {
+      "en": "Lock",
+      "id": "Kunci",
+      "zh": "锁定"
+    },
+    "privacyNote": {
+      "en": "Counts only. No names, no tracking. One phone counts once per day.",
+      "id": "Hanya jumlah. Tanpa nama, tanpa pelacakan. Satu ponsel dihitung sekali per hari.",
+      "zh": "仅统计数量，不记录姓名、不跟踪。每部手机每天只计一次。"
+    },
+    "staffArea": {
+      "en": "Staff",
+      "id": "Staf",
+      "zh": "员工"
+    },
+    "places": {
+      "en": "Places",
+      "id": "Tempat",
+      "zh": "地点"
+    }
+  },
+  "bees": [
+    {
+      "id": "itama",
+      "sign": "1",
+      "mapX": 30,
+      "mapY": 36,
+      "product": "itama",
+      "look": {
+        "body": "#2A2420",
+        "thorax": "#2A2420",
+        "wings": "#C9D3D8",
+        "wingTips": false,
+        "sizeMm": 6
+      },
+      "_todo": "Draft text. Please check all facts, taste scores and reasons with the farm.",
+      "name": {
+        "en": "Itama bee",
+        "id": "Lebah Itama",
+        "zh": "Itama 蜂"
+      },
+      "scientific": "Heterotrigona itama",
+      "intro": {
+        "en": "Our main honey bee. It is black and calm. It is the most kept stingless bee in Southeast Asia. It builds a short tube at its hive door.",
+        "id": "Lebah madu utama kami. Warnanya hitam dan tenang. Ini lebah tanpa sengat yang paling banyak diternak di Asia Tenggara. Ia membuat tabung pendek di pintu sarang.",
+        "zh": "我们的主要产蜜蜂。全身黑色，性情温和，是东南亚饲养最多的无刺蜂，会在巢门筑一根短管。"
+      },
+      "facts": [
+        {
+          "icon": "ruler",
+          "value": "6 mm",
+          "label": {
+            "en": "Body size",
+            "id": "Ukuran tubuh",
+            "zh": "体长"
+          }
+        },
+        {
+          "icon": "route",
+          "value": "~1 km",
+          "label": {
+            "en": "Flies to find food",
+            "id": "Jarak terbang cari makan",
+            "zh": "觅食飞行距离"
+          }
+        },
+        {
+          "icon": "hex",
+          "value": "8",
+          "label": {
+            "en": "Hive spots on this farm",
+            "id": "Lokasi sarang di kebun",
+            "zh": "农场蜂箱位置数"
+          }
+        },
+        {
+          "icon": "home",
+          "value": {
+            "en": "Short tube",
+            "id": "Tabung pendek",
+            "zh": "短管"
+          },
+          "label": {
+            "en": "Hive door",
+            "id": "Pintu sarang",
+            "zh": "巢门"
+          }
+        }
+      ],
+      "taste": {
+        "sweet": 3,
+        "sour": 3,
+        "bitter": 1
+      },
+      "tasteNote": {
+        "en": "Sweet and sour, like fruit juice. Fresh and light.",
+        "id": "Manis dan asam, seperti jus buah. Segar dan ringan.",
+        "zh": "酸甜，像果汁一样，清爽轻盈。"
+      },
+      "whyHere": {
+        "en": "Look for number 1 all over the map. Itama hives are along the fence, by the gazebo and near the production house. Many hives means more honey, and the production house is close for harvest.",
+        "id": "Cari angka 1 di seluruh peta. Sarang Itama ada di sepanjang pagar, dekat gazebo dan dekat rumah produksi. Banyak sarang berarti banyak madu, dan rumah produksi dekat untuk panen.",
+        "zh": "在地图上到处都能看到数字 1。Itama 蜂箱分布在围栏边、凉亭旁和生产屋附近。蜂箱多，蜂蜜就多，而且离生产屋近，方便采收。"
+      }
+    },
+    {
+      "id": "canifrons",
+      "sign": "2",
+      "mapX": 63,
+      "mapY": 62,
+      "product": "",
+      "look": {
+        "body": "#1F1B18",
+        "thorax": "#2B2622",
+        "wings": "#8E857A",
+        "wingTips": false,
+        "sizeMm": 7
+      },
+      "name": {
+        "en": "Canifrons bee",
+        "id": "Lebah Canifrons",
+        "zh": "Canifrons 蜂"
+      },
+      "scientific": "Lophotrigona canifrons",
+      "intro": {
+        "en": "A larger black bee. Its name means \"grey forehead\". Look closely for pale hairs on its face.",
+        "id": "Lebah hitam yang lebih besar. Namanya berarti \"dahi abu-abu\". Lihat dari dekat rambut pucat di wajahnya.",
+        "zh": "一种体型较大的黑色蜂。它的名字意思是“灰色额头”，仔细看它脸上浅色的绒毛。"
+      },
+      "facts": [
+        {
+          "icon": "ruler",
+          "value": "7 mm",
+          "label": {
+            "en": "Body size",
+            "id": "Ukuran tubuh",
+            "zh": "体长"
+          }
+        },
+        {
+          "icon": "route",
+          "value": "~1 km",
+          "label": {
+            "en": "Flies to find food",
+            "id": "Jarak terbang cari makan",
+            "zh": "觅食飞行距离"
+          }
+        },
+        {
+          "icon": "hex",
+          "value": "1",
+          "label": {
+            "en": "Hive spots on this farm",
+            "id": "Lokasi sarang di kebun",
+            "zh": "农场蜂箱位置数"
+          }
+        },
+        {
+          "icon": "home",
+          "value": {
+            "en": "Wide tube",
+            "id": "Tabung lebar",
+            "zh": "宽管"
+          },
+          "label": {
+            "en": "Hive door",
+            "id": "Pintu sarang",
+            "zh": "巢门"
+          }
+        }
+      ],
+      "taste": {
+        "sweet": 3,
+        "sour": 2,
+        "bitter": 2
+      },
+      "tasteNote": {
+        "en": "Rich and less sour, with a deep taste.",
+        "id": "Kaya rasa dan kurang asam, rasanya dalam.",
+        "zh": "味道浓郁，酸味较淡，口感深厚。"
+      },
+      "whyHere": {
+        "en": "This hive sits by the path to the gazebo (9), under shady trees. Visitors can see it while walking, and the shade keeps the hive cool.",
+        "id": "Sarang ini di tepi jalan menuju gazebo (9), di bawah pohon yang teduh. Pengunjung bisa melihatnya sambil berjalan, dan teduhnya menjaga sarang tetap sejuk.",
+        "zh": "这个蜂箱位于通往凉亭（9）的小路旁，在树荫下。游客边走边能看到，树荫也让蜂箱保持凉爽。"
+      }
+    },
+    {
+      "id": "drescheri",
+      "sign": "3",
+      "mapX": 65,
+      "mapY": 45,
+      "product": "",
+      "look": {
+        "body": "#4A3A2A",
+        "thorax": "#3A2E22",
+        "wings": "#D4DADC",
+        "wingTips": false,
+        "sizeMm": 4
+      },
+      "name": {
+        "en": "Drescheri bee",
+        "id": "Lebah Drescheri",
+        "zh": "Drescheri 蜂"
+      },
+      "scientific": "Tetragonula drescheri",
+      "intro": {
+        "en": "A small brown bee. It lives in small hives and is easy to keep. It collects lots of resin to build its nest.",
+        "id": "Lebah kecil berwarna cokelat. Hidup di sarang kecil dan mudah dirawat. Ia mengumpulkan banyak getah untuk membangun sarang.",
+        "zh": "一种棕色的小蜂。它住在小蜂箱里，容易饲养，会采集大量树脂来筑巢。"
+      },
+      "facts": [
+        {
+          "icon": "ruler",
+          "value": "4 mm",
+          "label": {
+            "en": "Body size",
+            "id": "Ukuran tubuh",
+            "zh": "体长"
+          }
+        },
+        {
+          "icon": "route",
+          "value": "~500 m",
+          "label": {
+            "en": "Flies to find food",
+            "id": "Jarak terbang cari makan",
+            "zh": "觅食飞行距离"
+          }
+        },
+        {
+          "icon": "hex",
+          "value": "1",
+          "label": {
+            "en": "Hive spots on this farm",
+            "id": "Lokasi sarang di kebun",
+            "zh": "农场蜂箱位置数"
+          }
+        },
+        {
+          "icon": "home",
+          "value": {
+            "en": "Small tube",
+            "id": "Tabung kecil",
+            "zh": "小管"
+          },
+          "label": {
+            "en": "Hive door",
+            "id": "Pintu sarang",
+            "zh": "巢门"
+          }
+        }
+      ],
+      "taste": {
+        "sweet": 2,
+        "sour": 4,
+        "bitter": 1
+      },
+      "tasteNote": {
+        "en": "Sour and fresh. Only a little honey per hive.",
+        "id": "Asam dan segar. Madunya sedikit per sarang.",
+        "zh": "酸而清爽，每箱产蜜很少。"
+      },
+      "whyHere": {
+        "en": "Next to the picnic tables. Small bees do not fly far, so flowers must be close. Here they are easy to watch while you rest.",
+        "id": "Di samping meja piknik. Lebah kecil tidak terbang jauh, jadi bunga harus dekat. Di sini mudah dilihat sambil beristirahat.",
+        "zh": "在野餐桌旁边。小蜂飞不远，所以花必须在附近。您休息时也能轻松观察它们。"
+      }
+    },
+    {
+      "id": "apicalis",
+      "sign": "4",
+      "mapX": 70,
+      "mapY": 26,
+      "product": "apicalis",
+      "look": {
+        "body": "#1E1C1A",
+        "thorax": "#1E1C1A",
+        "wings": "#4A4440",
+        "wingTips": true,
+        "sizeMm": 7
+      },
+      "name": {
+        "en": "Apicalis bee",
+        "id": "Lebah Apicalis",
+        "zh": "Apicalis 蜂"
+      },
+      "scientific": "Tetrigona apicalis",
+      "intro": {
+        "en": "A black bee with dark wings and white wing tips. It is shy and comes from the forest. Its honey is rare.",
+        "id": "Lebah hitam dengan sayap gelap dan ujung sayap putih. Lebah ini pemalu dan berasal dari hutan. Madunya langka.",
+        "zh": "一种黑色的蜂，翅膀深色、翅尖发白。它很害羞，来自森林，蜂蜜很稀有。"
+      },
+      "facts": [
+        {
+          "icon": "ruler",
+          "value": "7 mm",
+          "label": {
+            "en": "Body size",
+            "id": "Ukuran tubuh",
+            "zh": "体长"
+          }
+        },
+        {
+          "icon": "route",
+          "value": "~1 km",
+          "label": {
+            "en": "Flies to find food",
+            "id": "Jarak terbang cari makan",
+            "zh": "觅食飞行距离"
+          }
+        },
+        {
+          "icon": "hex",
+          "value": "1",
+          "label": {
+            "en": "Hive spots on this farm",
+            "id": "Lokasi sarang di kebun",
+            "zh": "农场蜂箱位置数"
+          }
+        },
+        {
+          "icon": "home",
+          "value": {
+            "en": "Small tube",
+            "id": "Tabung kecil",
+            "zh": "小管"
+          },
+          "label": {
+            "en": "Hive door",
+            "id": "Pintu sarang",
+            "zh": "巢门"
+          }
+        }
+      ],
+      "taste": {
+        "sweet": 2,
+        "sour": 3,
+        "bitter": 3
+      },
+      "tasteNote": {
+        "en": "Dark and strong. Less sweet, a little bitter, like herbs.",
+        "id": "Gelap dan kuat. Kurang manis, sedikit pahit, seperti jamu.",
+        "zh": "颜色深、味道浓。甜度低，略带苦味，像草本。"
+      },
+      "whyHere": {
+        "en": "At the back of the farm, among the big trees and far from the road. Apicalis does not like noise. The quiet forest edge suits it best.",
+        "id": "Di bagian belakang kebun, di antara pohon besar dan jauh dari jalan. Apicalis tidak suka bising. Tepi hutan yang tenang paling cocok.",
+        "zh": "在农场后方的大树之间，远离马路。Apicalis 不喜欢噪音，安静的林边最适合它。"
+      }
+    },
+    {
+      "id": "biroi",
+      "sign": "5",
+      "mapX": 86,
+      "mapY": 50,
+      "product": "",
+      "look": {
+        "body": "#2E2620",
+        "thorax": "#2E2620",
+        "wings": "#D8DCDC",
+        "wingTips": false,
+        "sizeMm": 4
+      },
+      "name": {
+        "en": "Biroi bee",
+        "id": "Lebah Biroi",
+        "zh": "Biroi 蜂"
+      },
+      "scientific": "Tetragonula biroi",
+      "intro": {
+        "en": "A tiny dark bee found across Southeast Asia. In the Philippines it is the main bee kept for honey and propolis.",
+        "id": "Lebah kecil berwarna gelap yang ada di seluruh Asia Tenggara. Di Filipina, ini lebah utama untuk madu dan propolis.",
+        "zh": "一种深色的小蜂，分布于东南亚各地。在菲律宾，它是饲养最多、用来产蜜和蜂胶的蜂种。"
+      },
+      "facts": [
+        {
+          "icon": "ruler",
+          "value": "4 mm",
+          "label": {
+            "en": "Body size",
+            "id": "Ukuran tubuh",
+            "zh": "体长"
+          }
+        },
+        {
+          "icon": "route",
+          "value": "~500 m",
+          "label": {
+            "en": "Flies to find food",
+            "id": "Jarak terbang cari makan",
+            "zh": "觅食飞行距离"
+          }
+        },
+        {
+          "icon": "hex",
+          "value": "1",
+          "label": {
+            "en": "Hive spots on this farm",
+            "id": "Lokasi sarang di kebun",
+            "zh": "农场蜂箱位置数"
+          }
+        },
+        {
+          "icon": "drop",
+          "value": {
+            "en": "Propolis",
+            "id": "Propolis",
+            "zh": "蜂胶"
+          },
+          "label": {
+            "en": "Makes a lot of",
+            "id": "Banyak menghasilkan",
+            "zh": "大量产出"
+          }
+        }
+      ],
+      "taste": {
+        "sweet": 2,
+        "sour": 4,
+        "bitter": 1
+      },
+      "tasteNote": {
+        "en": "Very sour and tangy, like lime.",
+        "id": "Sangat asam dan segar, seperti jeruk nipis.",
+        "zh": "非常酸爽，像青柠。"
+      },
+      "whyHere": {
+        "en": "On the east side, next to the nursery (8) and big shady trees. Young colonies from the nursery can be checked easily.",
+        "id": "Di sisi timur, dekat pembibitan (8) dan pohon besar yang teduh. Koloni muda dari pembibitan mudah diperiksa.",
+        "zh": "位于东侧，靠近育苗区（8）和大树荫下。方便照看育苗区的新蜂群。"
+      }
+    },
+    {
+      "id": "laeviceps",
+      "sign": "6",
+      "mapX": 64,
+      "mapY": 70,
+      "product": "",
+      "look": {
+        "body": "#2E2824",
+        "thorax": "#2E2824",
+        "wings": "#D4DADC",
+        "wingTips": false,
+        "sizeMm": 4
+      },
+      "name": {
+        "en": "Laeviceps bee",
+        "id": "Lebah Laeviceps",
+        "zh": "Laeviceps 蜂"
+      },
+      "scientific": "Tetragonula laeviceps",
+      "intro": {
+        "en": "A tiny bee, smaller than a grain of rice. In the wild it lives in small holes in walls or bamboo. It makes sticky bee glue called propolis.",
+        "id": "Lebah sangat kecil, lebih kecil dari sebutir beras. Di alam ia hidup di lubang kecil di dinding atau bambu. Ia membuat lem lebah yang lengket, disebut propolis.",
+        "zh": "一种很小的蜂，比米粒还小。野外住在墙缝或竹子的小洞里，会产黏黏的蜂胶。"
+      },
+      "facts": [
+        {
+          "icon": "ruler",
+          "value": "4 mm",
+          "label": {
+            "en": "Body size",
+            "id": "Ukuran tubuh",
+            "zh": "体长"
+          }
+        },
+        {
+          "icon": "route",
+          "value": "~500 m",
+          "label": {
+            "en": "Flies to find food",
+            "id": "Jarak terbang cari makan",
+            "zh": "觅食飞行距离"
+          }
+        },
+        {
+          "icon": "hex",
+          "value": "1",
+          "label": {
+            "en": "Hive spots on this farm",
+            "id": "Lokasi sarang di kebun",
+            "zh": "农场蜂箱位置数"
+          }
+        },
+        {
+          "icon": "home",
+          "value": {
+            "en": "Tiny hole",
+            "id": "Lubang kecil",
+            "zh": "小洞"
+          },
+          "label": {
+            "en": "Hive door",
+            "id": "Pintu sarang",
+            "zh": "巢门"
+          }
+        }
+      ],
+      "taste": {
+        "sweet": 2,
+        "sour": 4,
+        "bitter": 1
+      },
+      "tasteNote": {
+        "en": "Very sour, like lime. Only a little honey per hive.",
+        "id": "Sangat asam, seperti jeruk nipis. Madunya sedikit per sarang.",
+        "zh": "非常酸，像青柠。每箱产蜜很少。"
+      },
+      "whyHere": {
+        "en": "Right beside the gazebo (9). Tiny bees cannot fly far, so the flowers here are close. You can sit in the gazebo and watch them.",
+        "id": "Tepat di samping gazebo (9). Lebah kecil tidak bisa terbang jauh, jadi bunga di sini dekat. Anda bisa duduk di gazebo dan melihatnya.",
+        "zh": "就在凉亭（9）旁边。小蜂飞不远，这里的花很近。您可以坐在凉亭里观察它们。"
+      }
+    },
+    {
+      "id": "fuscobalteata",
+      "sign": "7",
+      "mapX": 47,
+      "mapY": 44,
+      "product": "",
+      "look": {
+        "body": "#5A4026",
+        "thorax": "#2E241C",
+        "wings": "#DCDFDF",
+        "wingTips": false,
+        "sizeMm": 3.5
+      },
+      "name": {
+        "en": "Fuscobalteata bee",
+        "id": "Lebah Fuscobalteata",
+        "zh": "Fuscobalteata 蜂"
+      },
+      "scientific": "Tetragonula fuscobalteata",
+      "intro": {
+        "en": "One of the smallest bees on the farm. Its name means \"dark belt\", for the dark bands on its body.",
+        "id": "Salah satu lebah terkecil di kebun. Namanya berarti \"sabuk gelap\", karena garis gelap di tubuhnya.",
+        "zh": "农场里最小的蜂之一。它的名字意思是“深色腰带”，因为身上有深色条纹。"
+      },
+      "facts": [
+        {
+          "icon": "ruler",
+          "value": "3.5 mm",
+          "label": {
+            "en": "Body size",
+            "id": "Ukuran tubuh",
+            "zh": "体长"
+          }
+        },
+        {
+          "icon": "route",
+          "value": "~400 m",
+          "label": {
+            "en": "Flies to find food",
+            "id": "Jarak terbang cari makan",
+            "zh": "觅食飞行距离"
+          }
+        },
+        {
+          "icon": "hex",
+          "value": "1",
+          "label": {
+            "en": "Hive spots on this farm",
+            "id": "Lokasi sarang di kebun",
+            "zh": "农场蜂箱位置数"
+          }
+        },
+        {
+          "icon": "home",
+          "value": {
+            "en": "Tiny tube",
+            "id": "Tabung mini",
+            "zh": "小细管"
+          },
+          "label": {
+            "en": "Hive door",
+            "id": "Pintu sarang",
+            "zh": "巢门"
+          }
+        }
+      ],
+      "taste": {
+        "sweet": 2,
+        "sour": 4,
+        "bitter": 1
+      },
+      "tasteNote": {
+        "en": "Sour and light. A very small amount per hive.",
+        "id": "Asam dan ringan. Sangat sedikit per sarang.",
+        "zh": "酸而清淡，每箱产量极少。"
+      },
+      "whyHere": {
+        "en": "In the middle of the farm, by the main path. It is the first hive many visitors see, and the open garden around it has flowers close by.",
+        "id": "Di tengah kebun, di jalan utama. Ini sarang pertama yang dilihat banyak pengunjung, dan kebun terbuka di sekitarnya punya bunga yang dekat.",
+        "zh": "位于农场中央的主路旁。这是许多游客最先看到的蜂箱，周围开阔的花园里花很近。"
+      }
+    }
+  ],
+  "places": [
+    {
+      "num": 8,
+      "icon": "flower",
+      "mapX": 77,
+      "mapY": 52,
+      "name": {
+        "en": "Nursery",
+        "id": "Pembibitan",
+        "zh": "育苗区"
+      }
+    },
+    {
+      "num": 9,
+      "icon": "home",
+      "mapX": 55,
+      "mapY": 75,
+      "name": {
+        "en": "Gazebo",
+        "id": "Gazebo",
+        "zh": "凉亭"
+      }
+    },
+    {
+      "num": 10,
+      "icon": "jar",
+      "mapX": 30,
+      "mapY": 64,
+      "name": {
+        "en": "Production house",
+        "id": "Rumah produksi",
+        "zh": "生产屋"
+      }
+    },
+    {
+      "num": 11,
+      "icon": "bag",
+      "mapX": 38,
+      "mapY": 25,
+      "name": {
+        "en": "Shop and reception",
+        "id": "Gerai",
+        "zh": "商店和接待处"
+      }
+    },
+    {
+      "num": 12,
+      "icon": "home",
+      "mapX": 56,
+      "mapY": 28,
+      "name": {
+        "en": "Meeting gazebo",
+        "id": "Gazebo pertemuan",
+        "zh": "会议凉亭"
+      }
+    },
+    {
+      "num": 13,
+      "icon": "info",
+      "mapX": 19,
+      "mapY": 49,
+      "name": {
+        "en": "Toilet",
+        "id": "Toilet",
+        "zh": "洗手间"
+      }
+    }
+  ]
+}
