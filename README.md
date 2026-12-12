@@ -5,9 +5,15 @@ follow the visit stop by stop. It has no app to download, no login and no tracki
 working without signal once it has loaded.
 
 **Languages:** English, Bahasa Indonesia, 中文 (Simplified Chinese)
-**Screens:** Language → Welcome → Stops 1–6 → Finish. Bottom bar: Guide, Map, Shop, Help (with FAQ).
-**Hive pages:** each of the 5 bee hives has a QR sign. Scanning it opens that bee's story, facts, honey taste and
-why the hive is placed there. Staff print the signs from Help → Staff → Print hive signs (`#/signs`).
+**The Honey Passport (9 QR codes):** a local guide leads the group, and the QR signs fill in the details.
+| Sign | Opens | What happens |
+|---|---|---|
+| Start (entrance) | `#/start?from=qr` | Check-in (counted), farm welcome, how the passport works |
+| Hive 1–7 | `#/bee/<id>?from=qr` | A stamp is added, then the bee tells its own story in 6 short chapters |
+| Finish (exit) | `#/end?from=qr` | Wrap-up; with all 7 stamps the visitor gets the Honey Expert badge to show at reception and save |
+
+Only scanning a sign gives a stamp (stamps are saved on the phone). Staff print all 9 signs from Help → Staff (`#/signs`).
+**Top bar only:** logo with stamp count (opens the passport), Map, Help, Language (switches in place). No bottom bar.
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
 **Owner statistics:** Help → Staff → Visitor statistics (`#/admin`, PIN protected).
 
@@ -36,7 +42,7 @@ Then make a QR code for the URL and print it for the reception desk.
 3. Choose an owner PIN: `vercel env add ADMIN_PIN production`
 4. Deploy: `vercel --prod`, then open `<your-site>/#/admin`.
 
-What is counted: guide opened, tour finished, each hive page opened, and which language was used.
+What is counted: guide opened, Start sign check-ins, Finish sign scans, badges earned, each hive page opened, and which language was used.
 Each phone counts at most once per day for each of these. It stores no names, cookies, IP addresses or device IDs.
 Without steps 1–3 the guide still works normally. It just doesn't count.
 
@@ -91,7 +97,9 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 ### Bees and hive signs (`"bees"`)
 | Field | What it does |
 |---|---|
-| `sign` | Letter on the printed sign (A, B, C…) |
+| `sign` | Hive number on the printed sign (1–7, same as the farm's map board) |
+| `short`, `greeting` | Short name, and what the bee says first (in its own voice) |
+| `voice` | Optional recorded voices per chapter (see below) |
 | `name`, `scientific` | Bee name and Latin name |
 | `look` | Colours and size (mm) for the bee drawing |
 | `intro` | Background story |
@@ -103,6 +111,21 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 
 After adding or removing a bee, print the signs again. The QR code uses the bee's `id`, so don't change the
 `id` of a hive that already has a printed sign.
+
+### Bee voices (recorded by students)
+Each bee page has 6 chapters: `greet`, `look`, `behave`, `honey`, `story`, `why`. Listen plays a recording when there is
+one for that chapter, otherwise the phone reads the text aloud. Put MP3 files in `assets/audio/` and add to the bee:
+```json
+"voice": {
+  "greet": { "en": "assets/audio/itama-greet-en.mp3", "id": "assets/audio/itama-greet-id.mp3", "zh": "assets/audio/itama-greet-zh.mp3" },
+  "honey": { "en": "assets/audio/itama-honey-en.mp3" }
+}
+```
+Missing chapters or languages simply use the phone's voice. Keep each clip short (20–40 s, mono, 64 kbps MP3).
+The chapter text the bee "says" is `greeting` (first chapter), `intro` + `facts`, `behaviour`, `tasteNote`, `history`, `whyHere`.
+
+### Honey Passport text
+`"passport"` holds the "How it works" steps and "Good to know" tips. The badge reward line is `ui.badgeReward`.
 
 ### Add photos
 1. Make the photo about 1000 px wide and under 150 KB (use https://squoosh.app).

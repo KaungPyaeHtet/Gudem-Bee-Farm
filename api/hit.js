@@ -1,9 +1,9 @@
-// POST /api/hit  { type: "visit" | "finish" | "scan", bee?: "itama", lang?: "en" }
+// POST /api/hit  { type: "visit" | "checkin" | "finish" | "badge" | "scan", bee?: "itama", lang?: "en" }
 // Anonymous counter. Stores only daily totals: no cookies, no IP, no device ID.
 // The app sends each type at most once per device per day, so totals ≈ people.
 const { configured, pipeline, farmDate } = require("./_redis");
 
-const TYPES = new Set(["visit", "finish", "scan"]);
+const TYPES = new Set(["visit", "checkin", "finish", "badge", "scan"]);
 const LANGS = new Set(["en", "id", "zh"]);
 const ID = /^[a-z0-9-]{1,32}$/;
 const KEEP_SECONDS = String(400 * 86400);
@@ -23,8 +23,8 @@ module.exports = async function handler(req, res) {
   if (type === "visit") {
     keys.push(day + ":visits");
     if (LANGS.has(body.lang)) keys.push(day + ":lang:" + body.lang);
-  } else if (type === "finish") {
-    keys.push(day + ":finish");
+  } else if (type === "finish" || type === "checkin" || type === "badge") {
+    keys.push(day + ":" + type);
   } else {
     if (!ID.test(String(body.bee || ""))) return res.status(400).json({ error: "bad bee" });
     keys.push(day + ":scan:" + body.bee);

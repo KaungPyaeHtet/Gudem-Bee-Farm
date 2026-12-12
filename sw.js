@@ -1,6 +1,6 @@
 /* Service worker: keeps the guide working with no signal after the first visit.
  * Bump CACHE_VERSION whenever you change index.html, app.js, styles.css or files in APP_SHELL. */
-var CACHE_VERSION = "gudem-shell-v4";
+var CACHE_VERSION = "gudem-shell-v10";
 var MEDIA_CACHE = "gudem-media"; // filled by app.js with images named in content.json
 var APP_SHELL = [
   "./",

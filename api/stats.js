@@ -24,16 +24,17 @@ module.exports = async function handler(req, res) {
   const bees = String(req.query.bees || "").split(",").filter((b) => ID.test(b)).slice(0, 20);
 
   const dates = Array.from({ length: days }, (_, i) => farmDate(i));
-  const fields = ["visits", "finish", ...LANGS.map((l) => "lang:" + l), ...bees.map((b) => "scan:" + b)];
+  const COUNTS = ["visits", "checkin", "finish", "badge"];
+  const fields = [...COUNTS, ...LANGS.map((l) => "lang:" + l), ...bees.map((b) => "scan:" + b)];
   try {
     const keys = dates.flatMap((d) => fields.map((f) => "d:" + d + ":" + f));
     const values = await pipeline([["MGET", ...keys]]).then((r) => r[0] || []);
     let i = 0;
     const out = dates.map((date) => {
-      const row = { date, visits: 0, finish: 0, lang: {}, scans: {} };
+      const row = { date, visits: 0, checkin: 0, finish: 0, badge: 0, lang: {}, scans: {} };
       fields.forEach((f) => {
         const n = parseInt(values[i++], 10) || 0;
-        if (f === "visits" || f === "finish") row[f] = n;
+        if (COUNTS.includes(f)) row[f] = n;
         else if (f.startsWith("lang:")) row.lang[f.slice(5)] = n;
         else row.scans[f.slice(5)] = n;
       });

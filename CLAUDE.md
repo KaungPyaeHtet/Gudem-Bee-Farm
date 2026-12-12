@@ -31,17 +31,21 @@ Mobile web app that visitors open from a QR code at the reception of Gudem Bee F
 
 ## Layout
 - `index.html` – shell (header, `<main id="app">`, bottom nav).
-- `app.js` – hash router (`#/language`, `#/welcome`, `#/stop/<n>`, `#/bee/<id>`, `#/finish`, `#/map`, `#/shop`,
-  `#/help`, `#/signs` printable hive QR signs, `#/admin` owner stats), rendering, read-aloud, map pinch-zoom,
-  anonymous `track()` pings. Language, progress and seen hives are in `localStorage`.
+- `app.js` – hash router (`#/language`, `#/start`, `#/passport`, `#/bee/<id>`, `#/end`, `#/stop/<n>` (reached from the map),
+  `#/map`, `#/shop`, `#/help`, `#/signs` the 9 printable QR signs, `#/admin` owner stats), rendering, read-aloud, map pinch-zoom,
+  anonymous `track()` pings. Language, stamps (`gudem.seen`), check-in and badge date are in `localStorage`.
+- **Honey Passport:** 9 QR codes. Start `#/start?from=qr`, hives `#/bee/<id>?from=qr`, Finish `#/end?from=qr`.
+  Only `?from=qr` adds a stamp. Bee pages are 6 chapters told by the bee; per-chapter recorded voices in `bees[].voice`.
+  Animation is kept minimal on purpose (stamp thump, chapter fade); the owner wants storytelling first.
+- No bottom nav. Top bar: logo + stamp count, Map, Help, in-place language menu.
 - `api/` – stats functions; `_redis.js` is a fetch-based Upstash REST client. Env: `KV_REST_API_URL`,
   `KV_REST_API_TOKEN` (from the Marketplace integration), `ADMIN_PIN` (set by the owner).
 - `assets/vendor/qrcode.js` – qrcode-generator (MIT), loaded only on `#/signs`.
 - `styles.css` – all styling; colour tokens on `:root`.
 - `content.json` – the single editable content file (see README for the guide given to farm staff).
 - `sw.js` – service worker (network-first for HTML/`content.json`, cache-first for everything else).
-- `assets/` – `map.svg` (placeholder until the farm's real map arrives), `icon.svg`, photos.
-- Hive QR codes point to `<site>/#/bee/<id>`. If a visitor has no language yet, the language screen
+- `assets/` – `map.jpg` (the farm's real map board), `icon.svg`, `photos/`, `audio/` (student voice recordings, when ready).
+- QR codes carry `?from=qr`. If a visitor has no language yet, the language screen
   shows first and then returns them to that bee page.
 
 ## Conventions
