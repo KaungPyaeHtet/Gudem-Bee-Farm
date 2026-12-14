@@ -16,7 +16,7 @@ and collect stamps. No app to download, no login, no personal data, and it keeps
 Only scanning a sign gives a stamp (stamps are saved on the phone). The passport's "Save my badge" button appears only after the FINISH sign is scanned. Staff print all 9 signs from Help → Staff (`#/signs`).
 **Top bar only:** logo with stamp count (opens the passport), Map, Help, Language (switches in place). No bottom bar.
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
-**Owner statistics:** Help → Staff → Visitor statistics (`#/admin`, PIN protected).
+**Owner statistics:** Help → Staff → Visitor statistics (`#/admin`, PIN protected). Daily counts are kept forever (no automatic deletion).
 
 ---
 

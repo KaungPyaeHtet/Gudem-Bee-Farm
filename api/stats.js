@@ -40,6 +40,9 @@ module.exports = async function handler(req, res) {
   try {
     const keys = dates.flatMap((d) => fields.map((f) => "d:" + d + ":" + f));
     const values = await pipeline([["MGET", ...keys]]).then((r) => r[0] || []);
+    // Make sure days counted by older versions (which expired after 400 days) are kept forever too.
+    const old = keys.filter((k, n) => values[n] != null).map((k) => ["PERSIST", k]);
+    if (old.length) await pipeline(old).catch(() => {});
     let i = 0;
     const out = dates.map((date) => {
       const row = { date, visits: 0, checkin: 0, finish: 0, badge: 0, lang: {}, scans: {} };

@@ -6,7 +6,6 @@ const { configured, pipeline, farmDate } = require("./_redis");
 const TYPES = new Set(["visit", "checkin", "finish", "badge", "scan"]);
 const LANGS = new Set(["en", "id", "zh"]);
 const ID = /^[a-z0-9-]{1,32}$/;
-const KEEP_SECONDS = String(400 * 86400);
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -31,7 +30,9 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    await pipeline(keys.flatMap((k) => [["INCR", k], ["EXPIRE", k, KEEP_SECONDS]]));
+    // Kept forever (no expiry): the daily totals are a long-term record for the farm and Bintan tourism.
+    // PERSIST also removes the 400-day expiry that older versions put on keys.
+    await pipeline(keys.flatMap((k) => [["INCR", k], ["PERSIST", k]]));
     return res.status(204).end();
   } catch (e) {
     return res.status(502).json({ error: "store unavailable" });

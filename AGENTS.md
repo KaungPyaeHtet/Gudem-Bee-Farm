@@ -43,7 +43,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   from the farm booklet and the owner. It shows on the story header, passport (warning dot + legend) and QR posters.
   `careful`/`danger` bees also show the bee suit card (`assets/bee-suit.svg`, `App.suitCard()`). Never remove these labels.
 - **Only scanning gives a stamp.** `?from=qr` marks the hive as found; opening a page from a link does not.
-- **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis). Never store names,
+- **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis), kept forever
+  (no expiry: a long-term record for the farm and Bintan tourism; never add EXPIRE). Never store names,
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
 - **Farm contact** (`content.json` "contact"): only Gudem Bee Farm's own number, with a call button on Help (no
   emergency section, owner's choice). Number: +62 812-1348-3136.

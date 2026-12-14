@@ -5,7 +5,7 @@ const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TO
 
 function configured() { return Boolean(URL_ && TOKEN); }
 
-// commands: [["INCR","key"], ["EXPIRE","key","100"], ...] → array of results
+// commands: [["INCR","key"], ["PERSIST","key"], ...] → array of results
 async function pipeline(commands) {
   const r = await fetch(URL_.replace(/\/$/, "") + "/pipeline", {
     method: "POST",
