@@ -29,8 +29,9 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Stories: the bee talks about itself.** First person, 2–3 short sentences per page, simple words, same meaning in all
   three languages. Current stories are AI drafts made at the team's request from the farm booklet and
   https://lianimul.github.io/GudemBeeFarm/ (marked `_storyTodo`); the farm checks them. Only write or change story
-  text when asked. Never add health or medical claims (e.g. "cures diabetes", "8x benefits"): the farm's marketing
-  is not fact. Never invent GIFs or voices: those come from the team.
+  text when asked. Honey pages may say what the farm's notes say about the honey itself (texture, taste, antioxidants, enzymes,
+  vitamins, energy). Never add claims that it treats or prevents illness (e.g. "recovering from diabetes", "heals
+  wounds", "heart health", "4x/8x the benefits"): Indonesian food rules (BPOM) do not allow them and they can mislead. Never invent GIFs or voices: those come from the team.
 - **Bee pages are only the story.** No top bar, no farm info, no extra sections on `#/bee/<id>`. Keep the screen simple:
   bottom bar shows only Back (from page 2), Listen (only if a recording exists) and Next / "See my stamps". Say things once
   (e.g. the bee suit card appears on one page per bee, not every page). Real photos sit on the page they explain,

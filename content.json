@@ -916,9 +916,9 @@
             "link": "https://www.inaturalist.org/observations/268375240"
           },
           "text": {
-            "en": "My family builds a hard, tube-shaped door at the front of our home. We make soft propolis from tree sap, and lots of honey. It's sweet with a little sour twist!",
-            "id": "Keluargaku membangun pintu keras berbentuk tabung di depan rumah kami. Kami membuat propolis lembut dari getah pohon, dan banyak madu. Rasanya manis dengan sedikit asam!",
-            "zh": "我的家人会在家门口建一个硬硬的管子形大门。我们用树汁做软软的蜂胶，还酿很多蜂蜜，甜甜的，带一点点酸！"
+            "en": "My family builds a hard, tube-shaped door at the front of our home. We make soft propolis from tree sap.",
+            "id": "Keluargaku membangun pintu keras berbentuk tabung di depan rumah kami. Kami membuat propolis lembut dari getah pohon.",
+            "zh": "我的家人会在家门口建一个硬硬的管子形大门。我们用树汁做成软软的蜂胶。"
           }
         },
         {
@@ -931,6 +931,13 @@
             "en": "I don't like fighting. If you bother my nest, my sisters and I stick resin on you, in your hair or on your skin. It's our way of saying: \"Please don't touch!\"",
             "id": "Aku tidak suka bertengkar. Kalau sarangku diganggu, aku dan saudari-saudariku menempelkan getah padamu, di rambut atau di kulit. Itu cara kami bilang: \"Tolong jangan sentuh!\"",
             "zh": "我不喜欢打架。如果你打扰我的巢，我和姐妹们会把树脂粘在你的头发或皮肤上。这是我们在说：“请别碰！”"
+          }
+        },
+        {
+          "text": {
+            "en": "My honey is sweet with a slightly sour taste, and it's one of a kind. Beekeepers love us, because we make lots of it! A spoonful gives you a nice boost of energy.",
+            "id": "Maduku manis dengan sedikit rasa asam, rasanya khas sekali. Peternak lebah suka kami, karena madu kami banyak! Sesendok maduku bisa menambah tenaga.",
+            "zh": "我的蜂蜜甜中带一点酸，味道很独特。养蜂人很喜欢我们，因为我们能酿很多蜂蜜！一勺我的蜂蜜就能帮你补充体力。"
           }
         },
         {
@@ -1126,9 +1133,9 @@
         },
         {
           "text": {
-            "en": "We collect two kinds of resin: damar and other tree resin. That's why our propolis is called \"double propolis\". Our honey is thick, sweet and sour, and smells a little like damar.",
-            "id": "Kami mengumpulkan dua jenis getah: damar dan getah pohon lainnya. Karena itu propolis kami disebut \"propolis ganda\". Madu kami kental, manis-asam, dan sedikit beraroma damar.",
-            "zh": "我们收集两种树脂：达玛树脂和其他树脂，所以我们的蜂胶被叫做“双重蜂胶”。我们的蜂蜜浓稠，酸酸甜甜，还带一点达玛树脂的香味。"
+            "en": "We collect two kinds of resin: damar and other tree resin. That's why our propolis is called \"double propolis\". My honey is thick, sweet and sour, and smells like damar. It's rich in antioxidants, naturally antibacterial, and has natural enzymes from our two kinds of propolis.",
+            "id": "Kami mengumpulkan dua jenis getah: damar dan getah pohon lainnya. Karena itu propolis kami disebut \"propolis ganda\". Maduku kental, manis-asam, dan beraroma damar. Maduku kaya antioksidan, punya sifat antibakteri alami, dan mengandung enzim alami dari dua propolis kami.",
+            "zh": "我们收集两种树脂：达玛树脂和其他树脂，所以我们的蜂胶被叫做“双重蜂胶”。我的蜂蜜浓稠，酸酸甜甜，带着达玛树脂的香味。它富含抗氧化物，有天然的抗菌特性，还含有来自两种蜂胶的天然酶。"
           }
         },
         {
@@ -1427,9 +1434,9 @@
         },
         {
           "text": {
-            "en": "My family makes damar propolis. Our honey is very runny, sweet and quite sour.",
-            "id": "Keluargaku membuat propolis damar. Madu kami sangat encer, manis dan cukup asam.",
-            "zh": "我的家人会做达玛蜂胶。我们的蜂蜜很稀，甜甜的，也挺酸。"
+            "en": "My family makes damar propolis. My honey is very runny, sweet and quite sour. It's rich in natural fruit sugar, minerals, vitamins and antioxidants, so it gives you quick energy!",
+            "id": "Keluargaku membuat propolis damar. Maduku sangat encer, manis dan cukup asam. Maduku kaya gula buah alami (fruktosa), mineral, vitamin dan antioksidan, jadi bisa memberi energi dengan cepat!",
+            "zh": "我的家人会做达玛蜂胶。我的蜂蜜很稀，甜甜的，也挺酸。它富含天然果糖、矿物质、维生素和抗氧化物，能快速为你补充能量！"
           }
         },
         {
