@@ -221,7 +221,7 @@ var App = window.App = {
   }
   // Colourful illustrations in assets/illus/<name>.svg replace the line icon of the same name in these lists.
   // To add one: draw assets/illus/<name>.svg, add the name here and to APP_SHELL in sw.js.
-  var ILLUS = ["bee", "gift", "hex", "no-touch", "qr", "rain", "walk", "wifi-off"];
+  var ILLUS = ["alert", "bee", "drop", "eye", "gift", "hand", "help", "hex", "jar", "map", "no-entry", "no-touch", "person", "qr", "rain", "walk", "wifi-off"];
   function art(name) {
     return ILLUS.indexOf(name) !== -1 ? '<img class="illus" src="assets/illus/' + esc(name) + '.svg" alt="">' : '<span class="bubble">' + icon(name) + "</span>";
   }
@@ -229,6 +229,24 @@ var App = window.App = {
     return '<div class="panel">' + list.map(function (x, i) {
       return '<div class="row" data-say="' + i + '">' + art(x.icon) + "<span>" + esc(t(x.text)) + "</span></div>";
     }).join("") + "</div>";
+  }
+  // "Explore" links at the bottom of the main pages, so every page connects to every other page.
+  // The current page is left out. Shown by main.js on the pages listed in EXPLORE_ON.
+  var EXPLORE = [
+    { route: "start", href: "#/start", art: "walk", label: "linkWelcome" },
+    { route: "passport", href: "#/passport", art: "hex", label: "seeStamps" },
+    { route: "map", href: "#/map", art: "map", label: "mapLabel" },
+    { route: "shop", href: "#/shop", art: "jar", label: "shopShort" },
+    { route: "end", href: "#/end", art: "gift", label: "linkFinish" },
+    { route: "help", href: "#/help", art: "help", label: "navHelp" }
+  ];
+  var EXPLORE_ON = ["start", "passport", "map", "shop", "end", "help"];
+  function explore(route) {
+    if (EXPLORE_ON.indexOf(route) === -1) return "";
+    return '<section class="section explore"><h2>' + icon("route") + ui("exploreTitle") + '</h2><div class="panel">' +
+      EXPLORE.filter(function (x) { return x.route !== route; }).map(function (x) {
+        return '<a class="row" href="' + x.href + '">' + art(x.art) + "<strong>" + ui(x.label) + '</strong><span class="end">' + icon("chevron", "go") + "</span></a>";
+      }).join("") + "</div></section>";
   }
   // How the bee behaves towards people (content.json bees[].temper): gentle / careful / danger.
   function temperChip(b) {
@@ -297,6 +315,7 @@ var App = window.App = {
     stamp: stamp,
     art: art,
     rows: rows,
+    explore: explore,
     temperChip: temperChip,
     suitCard: suitCard,
     guideHero: guideHero,

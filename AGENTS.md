@@ -32,14 +32,22 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   bottom bar shows only Back (from page 2), Listen (only if a recording exists) and Next/My passport. Say things once
   (e.g. the bee suit card appears on one page per bee, not every page). Real photos sit on the page they explain,
   with the bee GIF small in the corner (`story[].photo`).
-- **Minimal animation.** Animation comes from the team's GIFs. Do not add CSS/JS animations unless asked.
+- **Animation:** the bee GIFs, Mr Meldi's video, and small looping animations inside the illustration icons
+  (`assets/illus/*.svg`, CSS inside each SVG, switched off for "reduce motion"). Keep animations gentle and looping;
+  no animation that blocks reading or delays buttons.
 - **Bee safety labels.** `bees[].temper` is `gentle` (does not bite), `careful` (may bite) or `danger` (bites hard),
   from the farm booklet and the owner. It shows on the story header, passport (warning dot + legend) and QR posters.
   `careful`/`danger` bees also show the bee suit card (`assets/bee-suit.svg`, `App.suitCard()`). Never remove these labels.
 - **Only scanning gives a stamp.** `?from=qr` marks the hive as found; opening a page from a link does not.
 - **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis). Never store names,
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
-- **Offline after the first visit.** New files the app needs go into `APP_SHELL` in `sw.js`; bump `CACHE_VERSION`
+- **Emergency help** (`content.json` "emergency"): phone numbers with call buttons, bee-bite first aid and safety
+  tips, shown first on Help. The farm number is a template (+62 812-0000-0000) until the owner gives the real one.
+- **Every main page links to every other** through the "Explore" list (`App.explore()`, added by main.js on
+  start, passport, map, shop, end, help). New main pages must be added to `EXPLORE` in `js/core.js`.
+- **Offline after the first visit.** The Start page shows "Ready to use without signal" when every file is saved.
+  `sw.js` falls back to the saved copy after 3.5 s on weak signal and serves audio/video byte ranges offline.
+  Test it for real: load once, set the browser offline, walk the whole visit (see the verify-guide skill). New files the app needs go into `APP_SHELL` in `sw.js`; bump `CACHE_VERSION`
   whenever `index.html`, `js/`, `styles.css` or shell files change. Media named in `content.json` is cached by `js/main.js`.
 - **Phones on weak signal.** Photos ≤ 200 KB (~1000 px), GIFs ≤ 1 MB, voice clips short mono MP3. Big GIFs → MP4
   (`ffmpeg`), played by `App.media()` like a GIF.
@@ -47,7 +55,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   `photo.credit`, `photo.license`, `photo.link`. Never copy from Pinterest/Google Images.
 - **Design:** follows the farm's black-and-gold logo: dark top bar and passport cover (`--ink`), gold accents (`--gold`),
   cream background with a faint honeycomb texture, white cards, honey yellow for the main action, leaf green for done.
-  Lists ("How it works", tips) use the colourful illustrations in `assets/illus/<icon>.svg` when one exists
+  Lists ("How it works", tips, Help, Explore links) use the colourful animated illustrations in `assets/illus/<icon>.svg` when one exists
   (`ILLUS` in `js/core.js`); otherwise the line icon. Same drawing style for new ones: thick dark outline #2A2420,
   honey/leaf/sky fills, round pastel background. Buttons say what they do ("See my stamps", not "My passport").
   Use the farm's real logo (`assets/logo*.`) only; never draw a substitute logo. No emojis anywhere: use the line icons in `index.html` via `App.icon("name")`. Tap targets ≥ 48 px, text ≥ 16 px.
@@ -77,6 +85,8 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
   before `js/main.js`, add it to `APP_SHELL` in `sw.js`, bump `CACHE_VERSION`. `tools/check.mjs` catches misses.
 - Escape all content with `App.esc()` before putting it in HTML. Read text with `App.t()` / `App.ui("key")`.
 - Bees are ordered by `sign` (1–7, the number on the farm's map board). `hiveRoute` = recommended walking order.
+- Owner stats: live at `<site>/#/admin` (PIN). Opened from localhost, the dashboard reads the live numbers from
+  `farm.siteUrl` (api/stats.js allows only localhost origins); local test visits are never counted.
 - Test on a phone-sized screen in all three languages: `python3 -m http.server 8080`, open `http://localhost:8080`.
   `/api/*` only runs on Vercel; locally stats calls fail quietly (that is fine).
 - Before finishing: `node tools/check.mjs` passes, no errors in the browser console, the 9 QR posters still print

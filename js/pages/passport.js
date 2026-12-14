@@ -21,6 +21,9 @@
         '<div class="pp-progress" role="img" aria-label="' + ui("stampsOf", { n: n, total: total }) + '"><span class="pips">' +
           beesBySign().map(function (b) { return '<i class="' + (s.indexOf(b.id) !== -1 ? "on" : "") + '"></i>'; }).join("") +
         "</span><strong>" + n + "<small>/" + total + "</small></strong></div></div>" +
+      // Mr Meldi's welcome stays one tap away for visitors who already checked in.
+      (App.C.farm.guide && App.C.farm.guide.poster ? '<a class="meldi-card" href="#/start"><img src="' + esc(App.C.farm.guide.poster) + '" alt="">' +
+        '<span><strong>' + ui("meldiCard") + "</strong><small>" + ui("meldiCardSub") + '</small></span><span class="play">' + icon("volume") + "</span></a>" : "") +
       '<div class="stamp-grid">' + cells + "</div>" +
       // Bee safety: what the labels mean, and the bee suit.
       '<section class="section"><h2>' + icon("alert") + ui("safetyTitle") + '</h2><div class="panel safety-legend">' +

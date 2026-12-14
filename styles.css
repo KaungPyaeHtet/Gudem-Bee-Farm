@@ -123,6 +123,33 @@ body.bare main { padding-bottom: 32px; }
 .row + .row { border-top: 1px solid var(--line); }
 .row .ic { color: var(--text); }
 .illus { flex: none; width: 56px; height: 56px; }
+.explore .row { text-decoration: none; }
+.explore .row .bubble { width: 56px; height: 56px; }
+.explore .go { transform: rotate(-90deg); color: var(--muted); }
+.sos-h { color: #B3261E !important; }
+.panel.sos { border: 2px solid #F3C4BF; }
+.sos-row { gap: 12px; }
+.sos-row .bubble { background: #FDE7E4; color: #B3261E; }
+.sos-row .bubble .ic { color: #B3261E; }
+.sos-label { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.sos-label small { color: var(--muted); }
+.sos-call { flex: none; width: auto; min-height: 48px; padding: 8px 14px; background: #B3261E; color: #fff; font-size: 1rem; }
+.sos-call .ic { color: #fff; width: 20px; height: 20px; }
+.sos-row.main .sos-call { background: var(--leaf); }
+.sos-row .sos-label small { display: none; }
+.sos-row.main { flex-wrap: wrap; }
+.sos-row.main .sos-call { flex: 1 1 100%; justify-content: center; font-size: 1.1rem; }
+.meldi-card {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 14px 10px 10px; text-decoration: none;
+  background: var(--ink); color: #FBF3DC; border-radius: 18px; box-shadow: var(--shadow);
+}
+.meldi-card img { width: 88px; height: 56px; object-fit: cover; border-radius: 12px; flex: none; }
+.meldi-card span:nth-child(2) { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.meldi-card small { color: #D9CDB4; }
+.meldi-card .play { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink); flex: none; }
+.offline-ready { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--honey-tint); font-size: .9rem; font-weight: 700; color: #6B4A00; }
+.offline-ready.ok { background: var(--leaf-tint); color: var(--leaf); }
+.offline-ready .ic { width: 18px; height: 18px; }
 .bubble {
   flex: none; width: 48px; height: 48px; border-radius: 50%;
   display: grid; place-items: center; background: var(--honey-tint);

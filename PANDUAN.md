@@ -133,7 +133,11 @@ Karena itu: periksa dulu (langkah 4), baru push. Jika ada yang rusak, kembalikan
 Jika mengubah `index.html`, file di `js/` atau `styles.css`: naikkan `CACHE_VERSION` di `sw.js`
 (misalnya `gudem-shell-v13` → `v14`) supaya HP pengunjung mendapat versi baru.
 
-## 7. Statistik pemilik
+## 7. Nomor darurat
+Bantuan (tanda tanya) → Darurat. Nomor kebun masih contoh (**+62 812-0000-0000**): ganti di `content.json` →
+`"emergency"` → `"phones"`. Nomor darurat Indonesia: 112 (semua), 119 (ambulans), 110 (polisi).
+
+## 8. Statistik pemilik
 
 Bantuan → Staf → Statistik pengunjung (`#/admin`), dengan PIN pemilik. Yang dihitung: pengunjung, check-in,
 pemindaian setiap sarang, selesai, lencana, dan bahasa. Tidak ada nama, IP atau data pribadi.

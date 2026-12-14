@@ -14,9 +14,22 @@
       guideHero() +
       "<h1>" + ui("startTitle") + '</h1><p class="lead" id="s-text">' + ui("startText") + "</p></div>" +
       listenButton(voice, voice ? ui("listenMeldi") : "") +
+      '<p class="offline-ready" id="offline-ready" hidden></p>' +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + App.suitCard() + rows(App.C.passport.tips) + "</section>";
     setActions('<a class="btn" href="#/passport">' + icon("hex") + ui("openPassport") + icon("arrow-right") + "</a>");
+    // "Saving for no-signal areas… 60%" → "Ready to use without signal". Staff can check this at reception.
+    function offlineStatus() {
+      var el = document.getElementById("offline-ready"), o = App.offline;
+      if (!el) return window.removeEventListener("gudem-offline", offlineStatus);
+      if (!o || !("serviceWorker" in navigator)) return;
+      var ready = o.done >= o.total && !o.failed;
+      el.hidden = false;
+      el.className = "offline-ready" + (ready ? " ok" : "");
+      el.innerHTML = icon(ready ? "check" : "wifi-off") + "<span>" + (ready ? ui("offlineReady") : ui("offlineSaving", { n: Math.round(o.done / Math.max(1, o.total) * 100) })) + "</span>";
+    }
+    window.addEventListener("gudem-offline", offlineStatus);
+    offlineStatus();
     var lb = document.getElementById("listen");
     if (lb) lb.addEventListener("click", function () {
       var items = [{ text: t(App.C.ui.startTitle) }, { text: t(App.C.ui.startText), el: document.getElementById("s-text") }];

@@ -26,6 +26,7 @@
       "zh": "印度尼西亚 民丹岛 Sri Bintan"
     },
     "instagram": "Taman_Gudem_Bee_Farm",
+    "siteUrl": "https://gudem-bee-farm.vercel.app",
     "mapImage": "assets/map.jpg",
     "intro": {
       "en": "Welcome! We keep stingless bees, called kelulut. They make a special sweet-sour honey. This guide shows you what to do, step by step.",
@@ -1005,6 +1006,61 @@
       "en": "See my stamps",
       "id": "Lihat cap saya",
       "zh": "查看我的印章"
+    },
+    "offlineSaving": {
+      "en": "Saving the guide for areas without signal… {n}%",
+      "id": "Menyimpan panduan untuk area tanpa sinyal… {n}%",
+      "zh": "正在保存指南，以便在没有信号的地方使用……{n}%"
+    },
+    "offlineReady": {
+      "en": "Ready to use without signal",
+      "id": "Siap dipakai tanpa sinyal",
+      "zh": "已可在无信号时使用"
+    },
+    "emergencyTitle": {
+      "en": "Emergency",
+      "id": "Darurat",
+      "zh": "紧急情况"
+    },
+    "callNow": {
+      "en": "Call",
+      "id": "Telepon",
+      "zh": "拨打"
+    },
+    "firstAidTitle": {
+      "en": "If a bee bites",
+      "id": "Jika digigit lebah",
+      "zh": "如果被蜜蜂咬了"
+    },
+    "protectTitle": {
+      "en": "Stay safe near the hives",
+      "id": "Tetap aman di dekat sarang",
+      "zh": "在蜂箱附近注意安全"
+    },
+    "meldiCard": {
+      "en": "Welcome from Mr Meldi",
+      "id": "Sambutan dari Pak Meldi",
+      "zh": "Meldi 先生的欢迎"
+    },
+    "meldiCardSub": {
+      "en": "Watch and listen again",
+      "id": "Tonton dan dengarkan lagi",
+      "zh": "再看一遍、再听一遍"
+    },
+    "exploreTitle": {
+      "en": "Explore",
+      "id": "Jelajahi",
+      "zh": "探索"
+    },
+    "linkWelcome": {
+      "en": "Welcome from Mr Meldi",
+      "id": "Sambutan Pak Meldi",
+      "zh": "Meldi 先生的欢迎"
+    },
+    "linkFinish": {
+      "en": "Finish and badge",
+      "id": "Selesai dan lencana",
+      "zh": "终点和徽章"
     }
   },
   "bees": [
@@ -2347,5 +2403,124 @@
     ]
   },
   "_storyFormat": "Each bee has \"gif\" and \"story\": pages shown one at a time with arrows. Page = { \"tag\": optional label {en,id,zh} (Fun fact / Visitor tip), \"photo\": optional real photo shown big with the bee GIF small in the corner (\"bee\" = the bee's main photo, or {src, credit, license, link, fit}), \"suit\": true shows the bee suit card on that page, \"gif\": optional, \"text\": {en,id,zh}, \"voice\": {en,id,zh} mp3 }. Empty list = 4 blank template pages.",
-  "_temperNote": "bees[].temper = how the bee behaves towards people, from the farm booklet: \"gentle\" (does not bite), \"careful\" (may bite if disturbed), \"danger\" (bites hard). Shown on posters, passport and story pages. Owner to confirm."
+  "_temperNote": "bees[].temper = how the bee behaves towards people, from the farm booklet: \"gentle\" (does not bite), \"careful\" (may bite if disturbed), \"danger\" (bites hard). Shown on posters, passport and story pages. Owner to confirm.",
+  "emergency": {
+    "_todo": "Farm phone and nearest clinic are TEMPLATES. Replace \"+62 812-0000-0000\" with the real farm/reception number and fill in the clinic. Indonesian emergency numbers: 112 (all emergencies), 119 (ambulance), 110 (police), 113 (fire).",
+    "phones": [
+      {
+        "icon": "phone",
+        "label": {
+          "en": "Farm reception (Gudem Bee Farm)",
+          "id": "Resepsionis kebun (Gudem Bee Farm)",
+          "zh": "农场接待处（Gudem 蜜蜂农场）"
+        },
+        "number": "+62 812-0000-0000",
+        "main": true
+      },
+      {
+        "icon": "alert",
+        "label": {
+          "en": "Emergency (all)",
+          "id": "Darurat (semua)",
+          "zh": "紧急求助（所有情况）"
+        },
+        "number": "112"
+      },
+      {
+        "icon": "plus",
+        "label": {
+          "en": "Ambulance",
+          "id": "Ambulans",
+          "zh": "救护车"
+        },
+        "number": "119"
+      },
+      {
+        "icon": "person",
+        "label": {
+          "en": "Police",
+          "id": "Polisi",
+          "zh": "警察"
+        },
+        "number": "110"
+      },
+      {
+        "icon": "home",
+        "label": {
+          "en": "Nearest clinic: ask staff (to be added)",
+          "id": "Klinik terdekat: tanya staf (akan ditambahkan)",
+          "zh": "最近的诊所：请问工作人员（待补充）"
+        },
+        "number": ""
+      }
+    ],
+    "firstAid": [
+      {
+        "icon": "walk",
+        "text": {
+          "en": "Walk away from the hive calmly. Do not swat or wave your arms.",
+          "id": "Menjauh dari sarang dengan tenang. Jangan memukul atau mengibaskan tangan.",
+          "zh": "冷静地离开蜂箱，不要拍打或挥手。"
+        }
+      },
+      {
+        "icon": "hand",
+        "text": {
+          "en": "Bees in your hair? Gently brush them out, or ask staff to help.",
+          "id": "Ada lebah di rambut? Sisir keluar pelan-pelan, atau minta bantuan staf.",
+          "zh": "头发里有蜜蜂？轻轻把它们拨出来，或请工作人员帮忙。"
+        }
+      },
+      {
+        "icon": "drop",
+        "text": {
+          "en": "Wash the bite with soap and clean water. Put a cold, wet cloth on it.",
+          "id": "Cuci bekas gigitan dengan sabun dan air bersih. Kompres dengan kain dingin.",
+          "zh": "用肥皂和清水清洗被咬处，再用冷湿毛巾敷一敷。"
+        }
+      },
+      {
+        "icon": "alert",
+        "text": {
+          "en": "Face or lips swelling, trouble breathing or feeling dizzy? Call 112 now and tell the staff.",
+          "id": "Wajah atau bibir bengkak, sesak napas atau pusing? Segera telepon 112 dan beri tahu staf.",
+          "zh": "如果脸或嘴唇肿起来、呼吸困难或头晕，请立即拨打 112 并告诉工作人员。"
+        }
+      }
+    ],
+    "protect": [
+      {
+        "icon": "person",
+        "text": {
+          "en": "Borrow a bee suit with a face net before going close to the hives.",
+          "id": "Pinjam baju lebah dengan jaring wajah sebelum mendekati sarang.",
+          "zh": "靠近蜂箱前，请借一套带面网的防蜂服。"
+        }
+      },
+      {
+        "icon": "no-entry",
+        "text": {
+          "en": "Stand beside the hive door, never in front of it.",
+          "id": "Berdirilah di samping pintu sarang, jangan di depannya.",
+          "zh": "请站在蜂箱门口的旁边，不要挡在正前方。"
+        }
+      },
+      {
+        "icon": "eye",
+        "text": {
+          "en": "Tie up long hair and wear closed shoes. Avoid strong perfume.",
+          "id": "Ikat rambut panjang dan pakai sepatu tertutup. Hindari parfum yang menyengat.",
+          "zh": "请把长发扎起来，穿包脚的鞋子，不要喷浓香水。"
+        }
+      },
+      {
+        "icon": "person",
+        "text": {
+          "en": "Keep children close and hold their hands near the hives.",
+          "id": "Jaga anak-anak tetap dekat dan gandeng tangan mereka di dekat sarang.",
+          "zh": "在蜂箱附近，请让孩子待在身边并牵好他们的手。"
+        }
+      }
+    ]
+  }
 }

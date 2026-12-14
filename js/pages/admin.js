@@ -4,6 +4,12 @@
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, setActions = App.setActions;
 
   // Owner dashboard. PIN is checked by the server (ADMIN_PIN env var); kept only for this browser tab.
+  // On a computer (localhost) there is no stats server, so read the live numbers from the site in content.json "farm.siteUrl".
+  function statsUrl() {
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    return local && App.C.farm.siteUrl ? App.C.farm.siteUrl.replace(/\/$/, "") + "/api/stats" : "api/stats";
+  }
+
   App.pages.admin = function () {
     var KEY_PIN = "gudem.adminPin", pin = null;
     try { pin = sessionStorage.getItem(KEY_PIN); } catch (e) {}
@@ -26,7 +32,7 @@
     function load() {
       if (navigator.onLine === false) return form(ui("adminOffline"));
       app.innerHTML = '<div class="loading"><img class="brand-logo" src="assets/logo-192.png" alt="" width="72" height="72"></div>';
-      fetch("api/stats?days=7&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { headers: { "x-admin-pin": pin }, cache: "no-store" })
+      fetch(statsUrl() + "?days=7&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { headers: { "x-admin-pin": pin }, cache: "no-store" })
         .then(function (r) {
           if (r.status === 401) { try { sessionStorage.removeItem(KEY_PIN); } catch (e) {} throw ui("adminWrongPin"); }
           if (!r.ok) throw ui("adminNotReady");

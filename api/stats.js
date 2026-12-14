@@ -14,8 +14,19 @@ function pinOk(given) {
   return crypto.timingSafeEqual(a, b);
 }
 
+// Lets the owner dashboard opened from a computer during testing (http://localhost:<port>/#/admin) read the
+// live numbers. Only localhost is allowed; the PIN is still required.
+const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  const origin = req.headers.origin || "";
+  if (LOCAL.test(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Headers", "x-admin-pin");
+    res.setHeader("Vary", "Origin");
+    if (req.method === "OPTIONS") return res.status(204).end();
+  }
   if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
   if (!pinOk(req.headers["x-admin-pin"])) return res.status(401).json({ error: "wrong PIN" });
   if (!configured()) return res.status(503).json({ error: "stats not configured" });
