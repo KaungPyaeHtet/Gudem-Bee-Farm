@@ -25,6 +25,7 @@ Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760).
 3. Open every hive `?from=qr` → passport shows 7/7 and the Honey Expert badge.
 4. `#/end` typed without scanning → goes to the passport (Finish is QR-only). `#/end?from=qr` → rank or badge,
    "Save my badge" makes a PNG (missing bees greyed out when not all 7).
+   The passport shows no "Save my badge" button before the Finish scan, and shows it after.
 5. Fresh profile, `#/end?from=qr` with no stamps → "Bee Explorer" rank, empty honey jar, faded bees linking to the map.
 6. `#/map`: drawn map shows the whole farm; tapping a bee, the toilet or the rubber tree zooms to it with a caption.
 6b. First visit: the 30-second tour appears after choosing a language (on Start or passport), once; Help can replay it.
