@@ -66,7 +66,6 @@
       learned(s) +
       '<section class="section"><div class="panel">' +
       '<div class="row"><span class="bubble">' + icon("gift") + "</span><span>" + ui("finishGifts") + "</span></div>" +
-      '<a class="row" href="#/shop" style="text-decoration:none"><span class="bubble">' + icon("jar") + "</span><strong>" + ui("shopShort") + '</strong><span class="end">' + icon("arrow-right") + "</span></a>" +
       '<a class="row" href="https://instagram.com/' + esc(App.C.farm.instagram) + '" target="_blank" rel="noopener" style="text-decoration:none"><span class="bubble">' + icon("instagram") + "</span><span>@" + esc(App.C.farm.instagram) + "</span></a>" +
       "</div></section>";
     // Everyone can save their badge picture; bees not found yet are greyed out on it.

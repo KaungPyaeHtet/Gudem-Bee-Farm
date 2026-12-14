@@ -228,18 +228,17 @@ var App = window.App = {
   // "Explore" links at the bottom of the main pages, so every page connects to every other page.
   // The current page is left out. Shown by main.js on the pages listed in EXPLORE_ON.
   // The passport comes first (with the stamp count) so visitors can check their progress at a glance.
+  // Map and Help are not here: they are always in the top bar.
   var EXPLORE = [
     { route: "passport", href: "#/passport", art: "hex", label: "viewPassport", count: true },
-    { route: "start", href: "#/start", art: "walk", label: "linkWelcome" },
-    { route: "map", href: "#/map", art: "map", label: "mapLabel" },
-    { route: "shop", href: "#/shop", art: "jar", label: "shopShort" },
-    { route: "help", href: "#/help", art: "help", label: "navHelp" }
+    { route: "start", href: "#/start", art: "walk", label: "linkWelcome", hideOn: ["passport"] }, // passport has its own Mr Meldi card
+    { route: "shop", href: "#/shop", art: "jar", label: "shopShort" }
   ];
   var EXPLORE_ON = ["start", "passport", "map", "shop", "end", "help"];
   function explore(route) {
     if (EXPLORE_ON.indexOf(route) === -1) return "";
     return '<section class="section explore"><h2>' + icon("route") + ui("exploreTitle") + '</h2><div class="panel">' +
-      EXPLORE.filter(function (x) { return x.route !== route; }).map(function (x) {
+      EXPLORE.filter(function (x) { return x.route !== route && (x.hideOn || []).indexOf(route) === -1; }).map(function (x) {
         return '<a class="row' + (x.count ? " explore-main" : "") + '" href="' + x.href + '">' + art(x.art) + "<strong>" + ui(x.label) + "</strong>" +
           (x.count ? '<span class="pill-count">' + stampCount() + "/" + App.BEES.length + "</span>" : "") +
           '<span class="end">' + icon("chevron", "go") + "</span></a>";

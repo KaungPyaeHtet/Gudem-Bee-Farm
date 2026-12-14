@@ -62,7 +62,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. After any
   change, print-preview: exactly 9 pages and nothing cut off at the bottom.
-- **Every main page links to every other** through the "Explore" list (`App.explore()`, added by main.js on
+- **Every main page links to every other**: Map and Help in the top bar, and the "Explore" list (passport, Mr Meldi, shop) (`App.explore()`, added by main.js on
   start, passport, map, shop, end, help). New main pages must be added to `EXPLORE` in `js/core.js`.
 - **Offline after the first visit.** The Start page shows "Ready to use without signal" when every file is saved.
   `sw.js` falls back to the saved copy after 3.5 s on weak signal and serves audio/video byte ranges offline.
