@@ -159,6 +159,5 @@ api/                  visitor statistics (Vercel Functions + Upstash Redis)
 tools/check.mjs       checker: node tools/check.mjs
 assets/               gif/, photos/, maps/ (distribution maps), audio/, illus/ (icons), logo, vendor/qrcode.js (MIT)
 AGENTS.md, CLAUDE.md  rules for AI tools          PANDUAN.md  student guide (Bahasa Indonesia)
-BUDGET.md             estimated costs for hosting, signs and equipment
 .claude/skills/       add-bee-story, verify-guide
 ```
