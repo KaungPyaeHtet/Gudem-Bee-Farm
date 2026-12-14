@@ -27,7 +27,7 @@
   // "Taste my honey!" card: on the last story page of the bees whose honey the farm sells (bees[].product).
   function honeyCard(p) {
     return '<a class="honey-card" href="#/shop">' + App.art("jar") + '<span><strong>' + ui("tasteMyHoney") + "</strong>" +
-      "<small>" + esc(t(p.name)) + " · " + esc(p.price) + "</small><small>" + ui("tasteAt") + "</small></span>" + icon("arrow-right") + "</a>";
+      "<small>" + esc(t(p.name)) + (p.price ? " · " + esc(p.price) : "") + "</small><small>" + ui("tasteAt") + "</small></span>" + icon("arrow-right") + "</a>";
   }
 
   App.pages.bee = function (query, id) {

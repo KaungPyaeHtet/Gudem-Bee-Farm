@@ -129,19 +129,10 @@ body.bare main { padding-bottom: 32px; }
 .explore .explore-main { background: var(--honey-tint); margin: 0 -16px; padding-left: 16px; padding-right: 16px; border-radius: var(--radius) var(--radius) 0 0; }
 .explore .explore-main .pill-count { margin-left: 4px; }
 .explore .go { transform: rotate(-90deg); color: var(--muted); }
-.sos-h { color: #B3261E !important; }
-.panel.sos { border: 2px solid #F3C4BF; }
-.sos-row { gap: 12px; }
-.sos-row .bubble { background: #FDE7E4; color: #B3261E; }
-.sos-row .bubble .ic { color: #B3261E; }
-.sos-label { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-.sos-label small { color: var(--muted); }
-.sos-call { flex: none; width: auto; min-height: 48px; padding: 8px 14px; background: #B3261E; color: #fff; font-size: 1rem; }
-.sos-call .ic { color: #fff; width: 20px; height: 20px; }
-.sos-row.main .sos-call { background: var(--leaf); }
-.sos-row .sos-label small { display: none; }
-.sos-row.main { flex-wrap: wrap; }
-.sos-row.main .sos-call { flex: 1 1 100%; justify-content: center; font-size: 1.1rem; }
+.contact-row { flex-wrap: wrap; gap: 12px; }
+.contact-label { flex: 1; min-width: 0; }
+.contact-call { flex: 1 1 100%; justify-content: center; min-height: 48px; background: var(--leaf); color: #fff; font-size: 1.1rem; }
+.contact-call .ic { color: #fff; width: 20px; height: 20px; }
 .meldi-card {
   display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 14px 10px 10px; text-decoration: none;
   background: var(--ink); color: #FBF3DC; border-radius: 18px; box-shadow: var(--shadow);

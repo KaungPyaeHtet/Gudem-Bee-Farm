@@ -11,7 +11,7 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
 ## Rules
 - GIFs and voices come only from the team. Story text: use the team's text; draft it yourself only when asked,
   from farm sources (farm booklet, https://lianimul.github.io/GudemBeeFarm/), and mark the bee `_storyTodo` for review.
-- The bee speaks in first person: "Hi, I'm Itama!". 3–4 pages, 2–3 short sentences each, all three languages.
+- The bee speaks in first person: "Hi, I'm Itama!". 5–6 pages, 2–3 short sentences each (easy to read aloud for the voice recording), all three languages.
   No health or medical claims.
 - Keep the bee `id` unchanged: it is printed inside the QR code on the hive sign.
 - Every language: `{ "en": "...", "id": "...", "zh": "..." }`. Missing languages fall back to English.
@@ -37,11 +37,14 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
    - `bees[].gif` shows on every page; a page's own `gif` overrides it.
    - Empty `story` = 4 blank template pages (used while the team is still writing).
    - `photo.fit: "contain"` shows the whole photo (use for museum-specimen pictures).
-   - Story pattern (keep it consistent for all bees, 4 pages):
-     1. `"title"` ("Meet Canifrons, the Forest Guardian") + who I am and what I look like, with `"photo": "bee"` (close-up)
-     2. my home / how I behave, with the nest or guard photo if there is one (`"tag"` Visitor tip + `"suit": true` for biting bees)
-     3. my honey (bee GIF alone)
-     4. where I live, with the distribution map `assets/maps/<id>.webp` (`fit: "contain"`, tag "Where I live")
+   - Story pattern (keep it consistent for all bees, 5–6 pages):
+     1. `"title"` ("Meet Canifrons, the Forest Guardian") + "Hi, I'm ... My full name is ... I'm about ... mm long", with `"photo": "bee"`
+     2. `"tag"` "Fun fact": one thing to spot (spoon legs, floury face, milky wing tips). The Finish page shows this page.
+     3. my home, with the nest photo if there is one
+     4. how I behave (`"tag"` Visitor tip + `"suit": true` for careful/danger bees, guard photo if there is one)
+     5. my honey (bee GIF alone; skip or merge if short)
+     6. where I live, with the distribution map `assets/maps/<id>.webp` (`fit: "contain"`, tag "Where I live")
+   - Write like you talk: short sentences, everyday words, numbers as "about 5 millimetres". No health claims.
    - A page can have `"title"` (bold heading in the bubble) and `"tag"` ("Visitor tip", "Where I live").
    - A page can show a real photo that explains it (close-up, nest entrance, guards at the door): `"photo": "bee"`
      (the bee's main photo) or `"photo": { "src", "credit", "license", "link" }`. The bee GIF then shrinks into the

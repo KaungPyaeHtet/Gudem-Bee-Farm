@@ -68,6 +68,8 @@ Find the product in `"products"` and edit `"price"`:
 ```json
 "price": "IDR 175,000",
 ```
+Leave `"price"` empty to show "Ask at reception". The fun facts under the products are in `"funFacts"`.
+The farm phone number on Help is in `"contact"` → `"number"` (still the template +62 812-0000-0000).
 
 ### Steps and safety tips
 Each item has a picture and a text: `{ "icon": "walk", "text": { "en": "...", "id": "...", "zh": "..." } }`
@@ -99,7 +101,7 @@ After adding or removing a bee, print the signs again. The QR code uses the bee'
 
 ### Bee stories (GIF + text + student voices)
 A hive QR code opens only the story: one page at a time, the visitor moves with the arrows (or a swipe).
-Each bee has `"story"`, a list of pages. While it is empty, 4 blank template pages are shown.
+Each bee has `"story"`, a list of pages. While it is empty, 4 blank template pages are shown. Stories now have 5–6 short pages each, written to be easy to read aloud.
 ```json
 "story": [
   { "gif": "assets/gif/itama-1.webp",

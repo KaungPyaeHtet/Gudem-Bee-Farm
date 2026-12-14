@@ -24,7 +24,7 @@ setelah dibuka sekali.
 ## 2. Isi folder
 
 ```
-content.json        SEMUA isi: lebah, cerita, teks 3 bahasa, harga, FAQ, tempat di peta
+content.json        SEMUA isi: lebah, cerita, teks 3 bahasa, harga, fakta seru, FAQ, kontak, tempat di peta
 index.html          kerangka halaman + kumpulan ikon
 styles.css          tampilan (warna, ukuran, tata letak)
 js/core.js          alat bersama yang dipakai semua halaman
@@ -156,9 +156,10 @@ Karena itu: periksa dulu (langkah 4), baru push. Jika ada yang rusak, kembalikan
 Jika mengubah `index.html`, file di `js/` atau `styles.css`: naikkan `CACHE_VERSION` di `sw.js`
 (misalnya `gudem-shell-v13` → `v14`) supaya HP pengunjung mendapat versi baru.
 
-## 7. Nomor darurat
-Bantuan (tanda tanya) → Darurat. Nomor kebun masih contoh (**+62 812-0000-0000**): ganti di `content.json` →
-`"emergency"` → `"phones"`. Nomor darurat Indonesia: 112 (semua), 119 (ambulans), 110 (polisi).
+## 7. Nomor kontak kebun
+Bantuan (tanda tanya) → "Hubungi Gudem Bee Farm". Nomornya masih contoh (**+62 812-0000-0000**): ganti di
+`content.json` → `"contact"` → `"number"`. Fakta seru di Toko Madu ada di `"funFacts"` (ikon + teks 3 bahasa).
+Cerita tiap lebah 5–6 halaman, kalimat pendek yang mudah dibacakan (lihat skill add-bee-story).
 
 ## 8. Statistik pemilik
 
