@@ -19,11 +19,16 @@
   }
 
   App.pages.help = function () {
+    setTimeout(function () {
+      var b = document.getElementById("tour-again");
+      if (b) b.addEventListener("click", function () { App.go("#/passport"); setTimeout(App.tour.start, 500); });
+    }, 0);
     var faq = App.C.faq.map(function (f) {
       return "<details><summary>" + esc(t(f.q)) + icon("chevron", "chev") + "</summary><p>" + esc(t(f.a)) + "</p></details>";
     }).join("");
     app.innerHTML =
       '<div class="center"><div class="big-mark honey">' + icon("home") + "</div><h1>" + ui("helpTitle") + '</h1><p class="lead">' + ui("helpText") + "</p></div>" +
+      '<section class="section"><button type="button" class="btn quiet tour-again" id="tour-again">' + App.art("bee") + "<span>" + ui("tourAgain") + "</span></button></section>" +
       emergency() +
       '<section class="section stack">' +
       '<a class="btn" href="#/map?place=13">' + icon("toilet") + ui("findToilet") + "</a>" +

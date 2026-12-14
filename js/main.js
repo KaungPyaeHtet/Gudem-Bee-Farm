@@ -76,6 +76,7 @@
     var page = App.pages[r.name] || App.pages.passport; // each page lives in js/pages/<name>.js
     page(r.query, r.arg);
     if (App.C) app.insertAdjacentHTML("beforeend", App.explore(r.name)); // links to every other main page
+    if (App.tour) App.tour.maybeStart(r.name); // first visit only: the 30-second tour
     if (App.C) document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length; // after a scan added a stamp
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
@@ -91,16 +92,23 @@
       add(b.gif);
       (b.story || []).forEach(function (pg) { add(pg.gif); add(pg.voice); if (pg.photo && pg.photo.src) add(pg.photo.src); }); // every GIF, photo and voice works offline
     });
-    if (App.C.farm.guide) { add(App.C.farm.guide.video); add(App.C.farm.guide.poster); add(App.C.farm.guide.voice); }
+    // Mr Meldi's voice is NOT saved in advance: it is played at reception (Wi-Fi) only when someone taps it.
+    if (App.C.farm.guide) { add(App.C.farm.guide.video); add(App.C.farm.guide.poster); }
     App.C.products.forEach(function (p) { add(p.image); });
     // Progress is shown on the Start page ("Ready to use without signal"), so staff at reception know when it is safe to walk on.
     urls = urls.filter(function (u, k) { return urls.indexOf(u) === k; });
     App.offline = { done: 0, total: urls.length, failed: 0 };
     function tick(ok) { App.offline.done++; if (!ok) App.offline.failed++; window.dispatchEvent(new Event("gudem-offline")); }
+    // Gentle on shared farm Wi-Fi: at most 2 downloads at a time, in the background.
     caches.open(App.MEDIA_CACHE).then(function (c) {
-      urls.forEach(function (u) {
-        c.match(u).then(function (hit) { if (hit) return tick(true); return c.add(u).then(function () { tick(true); }, function () { tick(false); }); });
-      });
+      var queue = urls.slice(), running = 0;
+      function save(u) {
+        running++;
+        c.match(u).then(function (hit) { return hit ? true : c.add(u).then(function () { return true; }, function () { return false; }); })
+          .then(function (ok) { running--; tick(ok); next(); });
+      }
+      function next() { while (running < 2 && queue.length) save(queue.shift()); }
+      next();
     }).catch(function () {});
   }
 

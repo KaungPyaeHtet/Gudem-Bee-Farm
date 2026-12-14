@@ -43,6 +43,11 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
 - **Emergency help** (`content.json` "emergency"): phone numbers with call buttons, bee-bite first aid and safety
   tips, shown first on Help. The farm number is a template (+62 812-0000-0000) until the owner gives the real one.
+- **First-visit tour** (`js/tour.js`, steps in `content.json` "tour"): ~30 s overlay on the real page, one lit
+  element + picture + short sentence per step, big Next, small Skip. Shown once (`gudem.tourDone`), replay from Help.
+  If you rename a button/selector a step points at, update that step's `target` (missing targets are skipped).
+- **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
+  that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. After any
   change, print-preview: exactly 9 pages and nothing cut off at the bottom.
@@ -52,8 +57,10 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   `sw.js` falls back to the saved copy after 3.5 s on weak signal and serves audio/video byte ranges offline.
   Test it for real: load once, set the browser offline, walk the whole visit (see the verify-guide skill). New files the app needs go into `APP_SHELL` in `sw.js`; bump `CACHE_VERSION`
   whenever `index.html`, `js/`, `styles.css` or shell files change. Media named in `content.json` is cached by `js/main.js`.
-- **Phones on weak signal.** Photos ≤ 200 KB (~1000 px), GIFs ≤ 1 MB, voice clips short mono MP3. Big GIFs → MP4
-  (`ffmpeg`), played by `App.media()` like a GIF.
+- **Small and quick download** (many visitors share one farm Wi-Fi). Budget: first screen < 100 KB, whole guide saved
+  for offline < 1.5 MB (now ~1.2 MB). Animations are animated WebP (~30 KB, 420 px), photos WebP (≤ 150 KB, 800 px),
+  audio mono 32 kbps MP3. Convert anything new with `sh tools/optimize.sh <file>`. Background saving runs 2 files at a
+  time. Mr Meldi's voice is not saved in advance (played at reception only when tapped).
 - **Photos must be free to use, with credit.** Use CC-licensed photos (iNaturalist, Wikimedia Commons) and fill
   `photo.credit`, `photo.license`, `photo.link`. Never copy from Pinterest/Google Images.
 - **Design:** follows the farm's black-and-gold logo: dark top bar and passport cover (`--ink`), gold accents (`--gold`),

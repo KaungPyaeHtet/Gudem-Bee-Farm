@@ -27,7 +27,7 @@
     },
     "instagram": "Taman_Gudem_Bee_Farm",
     "siteUrl": "https://gudem-bee-farm.vercel.app",
-    "mapImage": "assets/map.jpg",
+    "mapImage": "assets/map.webp",
     "intro": {
       "en": "Welcome! We keep stingless bees, called kelulut. They make a special sweet-sour honey. This guide shows you what to do, step by step.",
       "id": "Selamat datang! Kami merawat lebah tanpa sengat, atau kelulut. Lebah ini membuat madu manis-asam yang istimewa. Panduan ini menunjukkan apa yang dilakukan, langkah demi langkah.",
@@ -37,7 +37,7 @@
     "guide": {
       "name": "Mr Meldi",
       "video": "assets/gif/mr-meldi.mp4",
-      "poster": "assets/gif/mr-meldi.jpg",
+      "poster": "assets/gif/mr-meldi.webp",
       "voice": "assets/audio/mr-meldi-welcome.mp3",
       "_todo": "voice = Mr Meldi's full 4.5 min recording (14 Dec 2026). Trim it to a short welcome (under 1 min) when the transcript is ready."
     }
@@ -1061,6 +1061,41 @@
       "en": "Finish and badge",
       "id": "Selesai dan lencana",
       "zh": "终点和徽章"
+    },
+    "yourRank": {
+      "en": "Your rank",
+      "id": "Peringkatmu",
+      "zh": "你的等级"
+    },
+    "yourBees": {
+      "en": "Your bees",
+      "id": "Lebahmu",
+      "zh": "你的蜜蜂"
+    },
+    "tapMissing": {
+      "en": "Tap a faded bee to see where its hive is.",
+      "id": "Ketuk lebah yang pudar untuk melihat letak sarangnya.",
+      "zh": "点一下灰色的蜜蜂，看看它的蜂箱在哪里。"
+    },
+    "youLearned": {
+      "en": "What you learned",
+      "id": "Yang kamu pelajari",
+      "zh": "你学到了什么"
+    },
+    "tourSkip": {
+      "en": "Skip",
+      "id": "Lewati",
+      "zh": "跳过"
+    },
+    "tourDone": {
+      "en": "Let's go!",
+      "id": "Ayo mulai!",
+      "zh": "出发！"
+    },
+    "tourAgain": {
+      "en": "How to use this guide (30 seconds)",
+      "id": "Cara memakai panduan ini (30 detik)",
+      "zh": "如何使用本指南（30 秒）"
     }
   },
   "bees": [
@@ -1214,12 +1249,12 @@
         "zh": "东南亚人很早就从空心树干里的野生无刺蜂巢采蜜。近些年，马来西亚和印尼的农场开始用木箱饲养 Itama 蜂，如今它是本地区饲养最多的无刺蜂。"
       },
       "photo": {
-        "src": "assets/photos/bee-itama.jpg",
+        "src": "assets/photos/bee-itama.webp",
         "credit": "Angie Gan",
         "license": "CC BY 4.0",
         "link": "https://commons.wikimedia.org/wiki/File:Heterotrigona_itama.jpg"
       },
-      "gif": "assets/gif/itama.gif",
+      "gif": "assets/gif/itama.webp",
       "story": [
         {
           "text": {
@@ -1238,7 +1273,7 @@
         },
         {
           "photo": {
-            "src": "assets/photos/bee-itama-home.jpg",
+            "src": "assets/photos/bee-itama-home.webp",
             "credit": "Ashwin Viswanathan",
             "license": "CC BY 4.0",
             "link": "https://www.inaturalist.org/observations/268375240"
@@ -1392,13 +1427,13 @@
       },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
-        "src": "assets/photos/bee-canifrons.jpg",
+        "src": "assets/photos/bee-canifrons.webp",
         "credit": "Wood et al. 2025, museum specimen",
         "license": "CC BY 4.0",
         "link": "https://commons.wikimedia.org/wiki/File:Trigona_canifrons_(10.5852-ejt.2025.1028.3129)_Figure_25.png",
         "fit": "contain"
       },
-      "gif": "assets/gif/canifrons.gif",
+      "gif": "assets/gif/canifrons.webp",
       "story": [
         {
           "text": {
@@ -1473,12 +1508,12 @@
       "temper": "gentle",
       "_todo": "Replaces Tetragonula drescheri (hive 3). The farm booklet and the GIF set list Lepidotrigona terminata; confirm with the farm which hive is number 3.",
       "photo": {
-        "src": "assets/photos/bee-terminata.jpg",
+        "src": "assets/photos/bee-terminata.webp",
         "credit": "Nash Turley",
         "license": "CC BY 4.0",
         "link": "https://www.inaturalist.org/observations/48676952"
       },
-      "gif": "assets/gif/terminata.gif",
+      "gif": "assets/gif/terminata.webp",
       "story": [
         {
           "text": {
@@ -1497,7 +1532,7 @@
         },
         {
           "photo": {
-            "src": "assets/photos/bee-terminata-home.jpg",
+            "src": "assets/photos/bee-terminata-home.webp",
             "credit": "Sebastian Doak",
             "license": "CC BY 4.0",
             "link": "https://www.inaturalist.org/observations/32996328"
@@ -1651,12 +1686,12 @@
       },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
-        "src": "assets/photos/bee-apicalis.jpg",
+        "src": "assets/photos/bee-apicalis.webp",
         "credit": "Cheryl Stinchcomb",
         "license": "CC BY 4.0",
         "link": "https://www.inaturalist.org/observations/139629591"
       },
-      "gif": "assets/gif/apicalis.gif",
+      "gif": "assets/gif/apicalis.webp",
       "story": [
         {
           "text": {
@@ -1675,7 +1710,7 @@
         },
         {
           "photo": {
-            "src": "assets/photos/bee-apicalis-home.jpg",
+            "src": "assets/photos/bee-apicalis-home.webp",
             "credit": "Jonghyun Park",
             "license": "CC BY 4.0",
             "link": "https://www.inaturalist.org/observations/189462510"
@@ -1829,13 +1864,13 @@
       },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
-        "src": "assets/photos/bee-biroi.jpg",
+        "src": "assets/photos/bee-biroi.webp",
         "credit": "Obsidian Soul",
         "license": "CC0",
         "link": "https://commons.wikimedia.org/wiki/File:Stingless_bee,_Tetragonula_cf._biroi_(Bukidnon,_Mindanao,_Philippines)_02.jpg",
         "_note": "Photo identified as 'cf. biroi' (probably biroi). Replace with a farm photo when possible."
       },
-      "gif": "assets/gif/biroi.gif",
+      "gif": "assets/gif/biroi.webp",
       "story": [
         {
           "text": {
@@ -1866,7 +1901,7 @@
             "zh": "参观小贴士"
           },
           "photo": {
-            "src": "assets/photos/bee-biroi-guard.jpg",
+            "src": "assets/photos/bee-biroi-guard.webp",
             "credit": "Gijs Romijn",
             "license": "CC BY 4.0",
             "link": "https://www.inaturalist.org/observations/134375636"
@@ -2009,12 +2044,12 @@
       },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
-        "src": "assets/photos/bee-laeviceps.jpg",
+        "src": "assets/photos/bee-laeviceps.webp",
         "credit": "DianitaKartika",
         "license": "CC BY-SA 4.0",
         "link": "https://commons.wikimedia.org/wiki/File:Collecting_Food_From_Lotus_Petals.jpg"
       },
-      "gif": "assets/gif/laeviceps.gif",
+      "gif": "assets/gif/laeviceps.webp",
       "story": [
         {
           "text": {
@@ -2045,7 +2080,7 @@
             "zh": "参观小贴士"
           },
           "photo": {
-            "src": "assets/photos/bee-laeviceps-guard.jpg",
+            "src": "assets/photos/bee-laeviceps-guard.webp",
             "credit": "Fah Lertkulvanich",
             "license": "CC BY-SA 4.0",
             "link": "https://commons.wikimedia.org/wiki/File:Nest_Protector.jpg"
@@ -2188,12 +2223,12 @@
       },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
-        "src": "assets/photos/bee-fuscobalteata-home.jpg",
+        "src": "assets/photos/bee-fuscobalteata-home.webp",
         "credit": "Calistemon",
         "license": "CC BY-SA 4.0",
         "link": "https://commons.wikimedia.org/wiki/File:Tetragonula_fuscobalteata_at_Ranau,_Malaysia,_April_2025_05.jpg"
       },
-      "gif": "assets/gif/fuscobalteata.gif",
+      "gif": "assets/gif/fuscobalteata.webp",
       "story": [
         {
           "text": {
@@ -2211,7 +2246,7 @@
         },
         {
           "photo": {
-            "src": "assets/photos/bee-fuscobalteata-home.jpg",
+            "src": "assets/photos/bee-fuscobalteata-home.webp",
             "credit": "Calistemon",
             "license": "CC BY-SA 4.0",
             "link": "https://commons.wikimedia.org/wiki/File:Tetragonula_fuscobalteata_at_Ranau,_Malaysia,_April_2025_05.jpg"
@@ -2596,5 +2631,146 @@
         }
       }
     ]
-  }
+  },
+  "ranks": [
+    {
+      "min": 0,
+      "title": {
+        "en": "Bee Explorer",
+        "id": "Penjelajah Lebah",
+        "zh": "蜜蜂探险家"
+      },
+      "text": {
+        "en": "Your bee adventure is waiting! Scan a hive sign to meet your first bee.",
+        "id": "Petualangan lebahmu menunggu! Pindai papan sarang untuk bertemu lebah pertamamu.",
+        "zh": "你的蜜蜂探险正在等你！扫描蜂箱标牌，认识你的第一只蜜蜂。"
+      }
+    },
+    {
+      "min": 1,
+      "title": {
+        "en": "Bee Scout",
+        "id": "Pramuka Lebah",
+        "zh": "蜜蜂侦察员"
+      },
+      "text": {
+        "en": "Great start! You have met your first bees. Keep going!",
+        "id": "Awal yang hebat! Kamu sudah bertemu lebah pertama. Ayo lanjut!",
+        "zh": "好的开始！你已经认识了第一只蜜蜂，继续加油！"
+      }
+    },
+    {
+      "min": 3,
+      "title": {
+        "en": "Honey Hunter",
+        "id": "Pemburu Madu",
+        "zh": "蜂蜜猎人"
+      },
+      "text": {
+        "en": "You know a lot about stingless bees now. Only a few more to find!",
+        "id": "Kamu sudah tahu banyak tentang lebah tanpa sengat. Tinggal sedikit lagi!",
+        "zh": "你已经很了解无刺蜂了，只差几只了！"
+      }
+    },
+    {
+      "min": 6,
+      "title": {
+        "en": "Almost an Expert",
+        "id": "Hampir Ahli",
+        "zh": "快成为专家了"
+      },
+      "text": {
+        "en": "Just one bee left! Find it to earn your Honey Expert badge.",
+        "id": "Tinggal satu lebah lagi! Temukan untuk mendapat lencana Ahli Madu.",
+        "zh": "只剩一只蜜蜂了！找到它就能获得“蜂蜜达人”徽章。"
+      }
+    },
+    {
+      "min": 7,
+      "title": {
+        "en": "Honey Expert",
+        "id": "Ahli Madu",
+        "zh": "蜂蜜达人"
+      },
+      "text": {
+        "en": "You found all 7 stingless bees!",
+        "id": "Kamu menemukan ke-7 lebah tanpa sengat!",
+        "zh": "你找到了全部 7 种无刺蜂！"
+      }
+    }
+  ],
+  "tour": [
+    {
+      "target": "",
+      "art": "bee",
+      "text": {
+        "en": "Welcome! This short tour shows you how to use the guide. It takes 30 seconds.",
+        "id": "Selamat datang! Tur singkat ini menunjukkan cara memakai panduan. Hanya 30 detik.",
+        "zh": "欢迎！这个简短的导览会教你如何使用本指南，只需 30 秒。"
+      }
+    },
+    {
+      "target": "",
+      "art": "qr",
+      "text": {
+        "en": "At each hive there is a sign with a square code. Open your phone camera, point it at the code, and tap the link. The bee will tell you its story!",
+        "id": "Di setiap sarang ada papan dengan kode kotak. Buka kamera HP, arahkan ke kode itu, lalu ketuk tautannya. Lebah akan bercerita untukmu!",
+        "zh": "每个蜂箱旁都有一个印着方形二维码的标牌。打开手机相机，对准二维码，再点一下出现的链接，蜜蜂就会给你讲它的故事！"
+      }
+    },
+    {
+      "target": "#pp-chip",
+      "art": "hex",
+      "text": {
+        "en": "This number shows how many bees you have found. Tap here to see your stamps.",
+        "id": "Angka ini menunjukkan berapa lebah yang sudah kamu temukan. Ketuk di sini untuk melihat capmu.",
+        "zh": "这个数字显示你已经找到几只蜜蜂。点这里可以查看你的印章。"
+      }
+    },
+    {
+      "target": "[data-nav=\"map\"]",
+      "art": "map",
+      "text": {
+        "en": "Map: see where the hives, the toilet and the shop are.",
+        "id": "Peta: lihat letak sarang, toilet dan toko.",
+        "zh": "地图：查看蜂箱、厕所和商店的位置。"
+      }
+    },
+    {
+      "target": "[data-nav=\"help\"]",
+      "art": "help",
+      "text": {
+        "en": "Help: emergency phone numbers, the toilet and answers to questions.",
+        "id": "Bantuan: nomor darurat, toilet dan jawaban pertanyaan.",
+        "zh": "帮助：紧急电话、厕所位置和常见问题。"
+      }
+    },
+    {
+      "target": "#lang-btn",
+      "art": "walk",
+      "text": {
+        "en": "Change the language at any time here.",
+        "id": "Ganti bahasa kapan saja di sini.",
+        "zh": "随时可以在这里切换语言。"
+      }
+    },
+    {
+      "target": "#actionbar .btn:last-child",
+      "art": "gift",
+      "text": {
+        "en": "The big yellow button at the bottom always takes you to the next step.",
+        "id": "Tombol kuning besar di bawah selalu membawamu ke langkah berikutnya.",
+        "zh": "屏幕下方的黄色大按钮，会一直带你去下一步。"
+      }
+    },
+    {
+      "target": "",
+      "art": "hex",
+      "text": {
+        "en": "You are ready! Find all 7 bees and get your Honey Expert badge. Enjoy your visit!",
+        "id": "Kamu siap! Temukan ke-7 lebah dan dapatkan lencana Ahli Madu. Selamat berkunjung!",
+        "zh": "准备好了！找到全部 7 种蜜蜂，领取“蜂蜜达人”徽章。祝你参观愉快！"
+      }
+    }
+  ]
 }

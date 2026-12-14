@@ -81,6 +81,15 @@ Setiap lebah punya `"temper"`: `gentle` (jinak, tidak menggigit), `careful` (hat
 Rekaman ada di `assets/audio/mr-meldi-welcome.mp3` dan diputar dengan tombol "Dengarkan Pak Meldi" di halaman Mulai.
 Untuk menggantinya, simpan MP3 baru (mono, 48 kbps, sebaiknya di bawah 1 menit) dengan nama yang sama.
 
+### Ukuran file: tetap kecil!
+Banyak pengunjung memakai Wi-Fi kebun yang sama, jadi semua gambar harus kecil. Sebelum memakai GIF, foto atau
+rekaman baru, kecilkan dulu dengan satu perintah:
+```
+sh tools/optimize.sh ~/Downloads/lebah-baru.gif
+```
+Hasilnya file `.webp` (gambar) atau `.mp3` (suara) di folder `assets/`. Pakai nama file baru itu di `content.json`.
+Sekarang seluruh panduan hanya ±1,2 MB.
+
 ### Mengganti foto lebah
 Pakai foto berlisensi bebas saja (iNaturalist atau Wikimedia Commons, lisensi CC BY / CC BY-SA / CC0).
 **Jangan ambil dari Pinterest atau Google Images.** Tulis nama fotografer dan lisensinya:
@@ -88,6 +97,10 @@ Pakai foto berlisensi bebas saja (iNaturalist atau Wikimedia Commons, lisensi CC
 "photo": { "src": "assets/photos/bee-itama.jpg", "credit": "Angie Gan", "license": "CC BY 4.0", "link": "https://..." }
 ```
 Kecilkan foto ke lebar ±1000 px dan di bawah 200 KB (https://squoosh.app).
+
+### Tur singkat untuk pengunjung baru
+Saat pertama kali membuka panduan, pengunjung melihat tur 30 detik (layar digelapkan, satu tombol disorot).
+Teksnya ada di `content.json` → `"tour"`. Pengunjung bisa mengulanginya dari Bantuan → "Cara memakai panduan ini".
 
 ### Teks poster MULAI dan SELESAI
 Ada di `content.json` → `"posters"` (sapaan di gelembung, judul, dan 3 langkah bergambar).

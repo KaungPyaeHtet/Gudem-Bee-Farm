@@ -1,7 +1,52 @@
-/* Finish page: what the FINISH QR sign at the exit opens (#/end?from=qr). Badge card or missing hives. */
+/* Finish page: what the FINISH QR sign at the exit opens (#/end?from=qr).
+ * Rewarding at every stage: a rank that grows with the bees found, a honey jar that fills up, the 7 bees (found in
+ * colour, missing ones faded and linked to the map), "What you learned" (one fun fact per bee met), and the badge at 7/7. */
 (function () {
   "use strict";
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, track = App.track, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, niceDate = App.niceDate, cleanQr = App.cleanQr, stamp = App.stamp, badgeCard = App.badgeCard;
+
+  // Rank for the number of bees found (content.json "ranks": [{ min, title, text }], highest min that fits).
+  function rankFor(n) {
+    var r = null;
+    (App.C.ranks || []).forEach(function (x) { if (n >= x.min) r = x; });
+    return r;
+  }
+  // A honey jar that fills up with each bee found (drawn here so it can show any level).
+  function honeyJar(n, total) {
+    var level = total ? n / total : 0, top = 34, bottom = 128, y = bottom - (bottom - top) * level;
+    return '<svg class="honey-jar" viewBox="0 0 120 140" role="img" aria-label="' + n + "/" + total + '">' +
+      '<defs><clipPath id="jar-in"><path d="M30 34h60c6 0 10 4 10 10v74c0 7-6 12-12 12H32c-6 0-12-5-12-12V44c0-6 4-10 10-10z"/></clipPath></defs>' +
+      '<rect x="34" y="8" width="52" height="16" rx="5" fill="#7A4C20" stroke="#2A2420" stroke-width="3.5"/>' +
+      '<path d="M30 28h60c6 0 12 5 12 12v78c0 9-7 16-16 16H34c-9 0-16-7-16-16V40c0-7 6-12 12-12z" fill="#FFF8E1" stroke="#2A2420" stroke-width="3.5"/>' +
+      '<g clip-path="url(#jar-in)"><g class="honey-fill" style="--y:' + (bottom - y).toFixed(1) + 'px"><rect x="10" y="' + y.toFixed(1) + '" width="100" height="120" fill="#F2B705"/>' +
+      '<path d="M10 ' + y.toFixed(1) + ' q12 -6 25 0 t25 0 t25 0 t25 0 v6 h-100z" fill="#FFD95A"/></g></g>' +
+      '<path d="M32 44c-3 12-3 30 0 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>' +
+      '<text x="60" y="96" text-anchor="middle" font-size="30" font-weight="900" fill="#2A2420" font-family="system-ui,sans-serif">' + n + "/" + total + "</text></svg>";
+  }
+  function rankCard(n, total) {
+    var r = rankFor(n);
+    return '<div class="rank-card">' + honeyJar(n, total) +
+      '<div class="rank-text"><span class="rank-kicker">' + ui("yourRank") + "</span>" +
+      "<strong>" + esc(r ? t(r.title) : "") + "</strong><p>" + esc(r ? t(r.text) : "") + "</p>" +
+      '<p class="muted small">' + ui("endFound", { n: n, total: total }) + "</p></div></div>";
+  }
+  // The 7 bees: found ones in colour, missing ones faded with their hive number (tap = show on the map).
+  function beeLine(s) {
+    return '<section class="section"><h2>' + icon("bee") + ui("yourBees") + '</h2><div class="bee-line">' +
+      beesBySign().map(function (b) {
+        var on = s.indexOf(b.id) !== -1;
+        return '<a class="bee-dot' + (on ? " on" : "") + '" href="' + (on ? "#/bee/" : "#/map?bee=") + esc(b.id) + '">' +
+          App.beePic(b) + (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "<small>" + esc(t(b.short || b.name)) + "</small></a>";
+      }).join("") + '</div><p class="muted small center">' + ui("tapMissing") + "</p></section>";
+  }
+  // One fun fact from each bee the visitor met (the story page tagged "Fun fact"), so the visit feels like learning.
+  function learned(s) {
+    var facts = beesBySign().filter(function (b) { return s.indexOf(b.id) !== -1; }).map(function (b) {
+      var pg = (b.story || []).filter(function (p) { return p.tag && p.tag.en === "Fun fact"; })[0];
+      return pg ? '<div class="fact-row">' + '<span class="fact-pic">' + App.beePic(b) + "</span><div><strong>" + esc(t(b.short || b.name)) + "</strong><p>" + esc(t(pg.text)) + "</p></div></div>" : "";
+    }).join("");
+    return facts ? '<section class="section"><h2>' + icon("bulb") + ui("youLearned") + '</h2><div class="panel">' + facts + "</div></section>" : "";
+  }
 
   App.pages.end = function (query) {
     cleanQr(query, "#/end");
@@ -14,11 +59,9 @@
       (done
         ? badgeCard(badgeDate()) +
           '<div class="panel reward"><div class="row"><span class="bubble honey">' + icon("gift") + "</span><strong>" + ui("badgeReward") + "</strong></div></div>"
-        : '<div class="end-count"><span class="stamp on big-count"><b>' + n + "/" + total + "</b></span><p class=\"lead\">" + ui("endFound", { n: n, total: total }) + "</p></div>" +
-          '<section class="section"><h2>' + icon("hex") + ui("endMissing") + '</h2><div class="panel">' +
-          missing.map(function (b) {
-            return '<a class="row" href="#/map?bee=' + esc(b.id) + '" style="text-decoration:none">' + stamp(b, false, "sm") + "<span>" + esc(t(b.short || b.name)) + '</span><span class="end muted">' + icon("map") + "</span></a>";
-          }).join("") + "</div></section>") +
+        : rankCard(n, total)) +
+      beeLine(s) +
+      learned(s) +
       '<section class="section"><div class="panel">' +
       '<div class="row"><span class="bubble">' + icon("gift") + "</span><span>" + ui("finishGifts") + "</span></div>" +
       '<a class="row" href="#/shop" style="text-decoration:none"><span class="bubble">' + icon("jar") + "</span><strong>" + ui("shopShort") + '</strong><span class="end">' + icon("arrow-right") + "</span></a>" +

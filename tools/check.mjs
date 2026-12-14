@@ -54,25 +54,29 @@ const ids = new Set(), signs = new Set();
   if (!/^[a-z0-9-]+$/.test(b.id || "")) err(`${at}: id must be lowercase letters/numbers (it is in the QR code)`);
   if (ids.has(b.id)) err(`${at}: id used twice`); ids.add(b.id);
   if (signs.has(String(b.sign))) err(`${at}: sign number ${b.sign} used twice`); signs.add(String(b.sign));
-  checkFile(b.gif, `${at}.gif`, 1000);
+  checkFile(b.gif, `${at}.gif`, 150);
   if (b.photo) {
-    checkFile(b.photo.src, `${at}.photo`, 200);
+    checkFile(b.photo.src, `${at}.photo`, 150);
     if (!b.photo.credit || !b.photo.license) err(`${at}.photo: credit and license are required for every photo`);
   }
   (b.story || []).forEach((pg, k) => {
     const pAt = `${at}.story[${k}]`;
     if (!pg.text && !pg.gif) warn(`${pAt}: page has no text and no gif`);
-    checkFile(pg.gif, pAt + ".gif", 1000);
+    checkFile(pg.gif, pAt + ".gif", 150);
     checkFile(pg.voice, pAt + ".voice", 800);
     if (pg.photo === "bee" && !(b.photo && b.photo.src)) err(`${pAt}.photo: "bee" but this bee has no main photo`);
     if (pg.photo && typeof pg.photo === "object") {
-      checkFile(pg.photo.src, pAt + ".photo", 200);
+      checkFile(pg.photo.src, pAt + ".photo", 150);
       if (!pg.photo.credit || !pg.photo.license) err(`${pAt}.photo: credit and license are required for every photo`);
     }
   });
 });
 (C.hiveRoute || []).forEach((id) => { if (!ids.has(id)) err(`hiveRoute: unknown bee id "${id}"`); });
 (C.products || []).forEach((p, i) => checkFile(p.image, `products[${i}].image`, 200));
+
+// 4b. keep the download small for busy farm Wi-Fi: pictures should be WebP (run tools/optimize.sh)
+const heavy = JSON.stringify(C).match(/"assets\/[^"]+\.(gif|jpe?g|png)"/g) || [];
+heavy.filter((p) => !/logo/.test(p)).forEach((p) => warn(`${p}: convert to WebP with  sh tools/optimize.sh <file>  (much smaller)`));
 
 // 5. every page file is loaded by index.html and saved for offline use by sw.js
 const html = readFileSync("index.html", "utf8"), sw = readFileSync("sw.js", "utf8");
