@@ -80,6 +80,10 @@
     if (App.C) document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length; // after a scan added a stamp
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
+    // Start videos (Mr Meldi) a moment after the page shows: the first screen loads first.
+    setTimeout(function () {
+      document.querySelectorAll("video[data-later]").forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    }, 1000);
   }
 
   /* ---------- boot ---------- */
@@ -124,7 +128,7 @@
       window.addEventListener("offline", updateOffline);
       if (canSpeak()) speechSynthesis.getVoices(); // warm up voice list
       render();
-      precacheMedia();
+      setTimeout(precacheMedia, 3000); // save the rest for offline after the first screen has loaded
     })
     .catch(function () {
       app.innerHTML = '<div class="panel" style="padding:16px"><p>Could not load the guide. Please ask at the reception.</p>' +

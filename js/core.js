@@ -171,11 +171,13 @@ var App = window.App = {
       "</g></svg>";
   }
   // A picture or an animation: .gif/.jpg/.png as <img>, .mp4/.webm as a silent looping video (plays like a GIF).
+  // With a poster, the video is not downloaded until main.js starts it (~1 s after the page shows), so the
+  // first screen stays small on busy farm Wi-Fi; the poster picture shows meanwhile.
   function media(src, alt, poster) {
     if (!src) return "";
     if (/\.(mp4|webm)$/i.test(src)) {
-      return '<video src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : "") +
-        ' autoplay muted loop playsinline aria-label="' + esc(alt) + '"></video>';
+      return '<video src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '" preload="none" data-later' : " autoplay") +
+        ' muted loop playsinline aria-label="' + esc(alt) + '"></video>';
     }
     return '<img src="' + esc(src) + '" alt="' + esc(alt) + '">';
   }
