@@ -143,4 +143,5 @@
       }, "image/png");
     });
   }
+  App.saveBadge = saveBadge; // also used by the passport's "Save my badge" button
 })();

@@ -32,5 +32,8 @@
         }).join("") + "</div>" + App.suitCard() + "</section>" +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>";
+    // "Save my badge" (download / share the badge picture) is always here; bees not found yet are greyed out on it.
+    setActions('<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>");
+    document.getElementById("save-badge").addEventListener("click", function () { App.saveBadge(); });
   };
 })();

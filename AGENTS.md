@@ -55,7 +55,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   If you rename a button/selector a step points at, update that step's `target` (missing targets are skipped).
 - **Finish page only through the FINISH QR sign** (`gudem.finish` is set by `#/end?from=qr`; without it `#/end` goes to the
   passport). No link in the site points to it. Everyone can save a badge picture there; missing bees are greyed out.
-- **Passport has no bottom button.** At 7/7 it shows the badge and "scan the Finish sign at the exit".
+- **Passport bottom button = "Save my badge"** (`App.saveBadge`, also on the Finish page; works at any count, missing
+  bees greyed out). At 7/7 the passport also shows the badge and "scan the Finish sign at the exit".
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
