@@ -54,7 +54,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   not saved in advance.
 - **Places** may have a `note` (shown on the map card), e.g. place 14 "Rubber tree tapping" (an activity with staff).
 - **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
-  Itama, Apicalis, Canifrons (the farm harvests only these 3; the other 4 bees are kept for learning).
+  Itama, Apicalis, Canifrons (the farm harvests only these 3; the other 4 bees are kept for learning). If the product id
+  is not in `products` (Canifrons, not sold in the shop), the card only says "taste it fresh at the hive" (no shop link).
 - **"Our story"** on the Start page (`content.json` "about"): the farm's history, the MADU idea and GERTAKANLAH,
   from the farm's own text. Keep it short.
 - **First-visit tour** (`js/tour.js`, steps in `content.json` "tour"): ~30 s overlay on the real page, one lit

@@ -94,24 +94,6 @@
         "id": "Madu paling langka kami. Lebih gelap, pekat dan kurang manis.",
         "zh": "我们最稀有的蜂蜜。颜色更深，味道醇厚，甜度较低。"
       }
-    },
-    {
-      "id": "canifrons",
-      "name": {
-        "en": "Canifrons Honey",
-        "id": "Madu Canifrons",
-        "zh": "Canifrons 蜂蜜"
-      },
-      "size": "",
-      "price": "",
-      "image": "",
-      "color": "#7A4A14",
-      "_todo": "Size and price from the farm (empty price shows \"Ask at reception\").",
-      "description": {
-        "en": "From our star bee. Thick, sweet and sour, with a damar aroma.",
-        "id": "Dari lebah bintang kami. Kental, manis-asam, dengan aroma damar.",
-        "zh": "来自我们的明星蜜蜂。浓稠，酸甜，带有达玛树脂的香气。"
-      }
     }
   ],
   "funFacts": [

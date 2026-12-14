@@ -24,10 +24,14 @@
     document.body.appendChild(v);
   }
 
-  // "Taste my honey!" card: on the last story page of the bees whose honey the farm sells (bees[].product).
-  function honeyCard(p) {
-    return '<a class="honey-card" href="#/shop">' + App.art("jar") + '<span><strong>' + ui("tasteMyHoney") + "</strong>" +
-      "<small>" + esc(t(p.name)) + (p.price ? " · " + esc(p.price) : "") + "</small><small>" + ui("tasteAt") + "</small></span>" + icon("arrow-right") + "</a>";
+  // "Taste my honey!" card: on the last story page of the bees the farm harvests (bees[].product).
+  // If that honey is in the shop ("products"), the card shows its name and price and opens the shop;
+  // otherwise (e.g. Canifrons) it only invites visitors to taste it fresh at the hive.
+  function honeyCard(b) {
+    var p = App.C.products.filter(function (x) { return x.id === b.product; })[0];
+    var inner = App.art("jar") + "<span><strong>" + ui("tasteMyHoney") + "</strong>" +
+      (p ? "<small>" + esc(t(p.name)) + (p.price ? " · " + esc(p.price) : "") + "</small>" : "") + "<small>" + ui("tasteAt") + "</small></span>";
+    return p ? '<a class="honey-card" href="#/shop">' + inner + icon("arrow-right") + "</a>" : '<div class="honey-card">' + inner + "</div>";
   }
 
   App.pages.bee = function (query, id) {
@@ -71,8 +75,8 @@
         : '<span class="placeholder">' + icon("bee", "xl") + "<span>" + ui("storyGifHere", { n: i + 1 }) + "</span></span>";
       var zoom = document.getElementById("st-real");
       if (zoom) zoom.addEventListener("click", function () { photoViewer(b, photo); });
-      var prod = i === pages.length - 1 && b.product && App.C.products.filter(function (p) { return p.id === b.product; })[0];
-      document.getElementById("st-extra").innerHTML = (pg.suit ? App.suitCard() : "") + (prod ? honeyCard(prod) : "");
+      var honey = i === pages.length - 1 && b.product;
+      document.getElementById("st-extra").innerHTML = (pg.suit ? App.suitCard() : "") + (honey ? honeyCard(b) : "");
       var head = document.getElementById("st-h");
       head.hidden = !pg.title; head.textContent = pg.title ? t(pg.title) : "";
       var tag = document.getElementById("st-tag");
