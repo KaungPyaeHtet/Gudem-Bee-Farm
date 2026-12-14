@@ -96,6 +96,40 @@
       }
     }
   ],
+  "funFacts": [
+    {
+      "icon": "tree",
+      "text": {
+        "en": "The bark under every hive here is rubber tree bark. Our bees love rubber trees!",
+        "id": "Kulit kayu di bawah setiap sarang di sini adalah kulit pohon karet. Lebah kami suka pohon karet!",
+        "zh": "这里每个蜂箱下面垫的都是橡胶树皮。我们的蜜蜂很喜欢橡胶树！"
+      }
+    },
+    {
+      "icon": "jar",
+      "text": {
+        "en": "We harvest honey from 3 of our 7 bees: Itama, Apicalis and Canifrons. The other 4 live here so you can meet them.",
+        "id": "Kami memanen madu dari 3 dari 7 lebah kami: Itama, Apicalis dan Canifrons. 4 lainnya tinggal di sini agar kamu bisa mengenal mereka.",
+        "zh": "我们 7 种蜜蜂中，只从 3 种采蜜：Itama、Apicalis 和 Canifrons。另外 4 种住在这里，让你可以认识它们。"
+      }
+    },
+    {
+      "icon": "drop",
+      "text": {
+        "en": "Stingless bee honey is sweet and sour. Part of the sour taste comes from propolis, the bees' sticky tree resin.",
+        "id": "Madu kelulut rasanya manis dan asam. Sebagian rasa asamnya berasal dari propolis, getah pohon lengket yang dikumpulkan lebah.",
+        "zh": "无刺蜂蜜酸酸甜甜。一部分酸味来自蜂胶，也就是蜜蜂收集的黏黏的树脂。"
+      }
+    },
+    {
+      "icon": "flower",
+      "text": {
+        "en": "The taste changes with the season. It depends on the flowers the bees visit: mango, durian or rubber trees.",
+        "id": "Rasanya berubah sesuai musim, tergantung bunga yang dikunjungi lebah: mangga, durian atau pohon karet.",
+        "zh": "味道会随季节变化，取决于蜜蜂采的花：芒果、榴莲或橡胶树。"
+      }
+    }
+  ],
   "faq": [
     {
       "q": {
@@ -674,6 +708,11 @@
       "en": "Contact Gudem Bee Farm",
       "id": "Hubungi Gudem Bee Farm",
       "zh": "联系 Gudem 蜜蜂农场"
+    },
+    "funFactsTitle": {
+      "en": "About our honey",
+      "id": "Tentang madu kami",
+      "zh": "关于我们的蜂蜜"
     }
   },
   "bees": [

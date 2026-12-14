@@ -68,7 +68,7 @@ Find the product in `"products"` and edit `"price"`:
 ```json
 "price": "IDR 175,000",
 ```
-Leave `"price"` empty to show "Ask at reception".
+Leave `"price"` empty to show "Ask at reception". The "About our honey" facts under the products are in `"funFacts"`.
 The farm phone number on Help is in `"contact"` → `"number"` (+62 812-1348-3136).
 
 ### Steps and safety tips

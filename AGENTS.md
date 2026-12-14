@@ -48,8 +48,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
 - **Farm contact** (`content.json` "contact"): only Gudem Bee Farm's own number, with a call button on Help (no
   emergency section, owner's choice). Number: +62 812-1348-3136.
-- **Honey shop = only the 3 products** (`content.json` "products": name, size, price, short description). Nothing else
-  on that page (owner's choice). A product with an empty `price` shows "Ask at reception".
+- **Honey shop = the 3 products** (`content.json` "products": name, size, price, short description) and "About our
+  honey" facts (`content.json` "funFacts", icon + text). Nothing else on that page (owner's choice). A product with an empty `price` shows "Ask at reception".
 - **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Every bee
   is its character + hive number, places are picture markers (`assets/illus/<place icon>.svg`); tap = caption with Open.
   Positions are % (bees[].mapX/mapY/spots, places[].mapX/mapY). The sign photo is optional ("Sign photo" button) and
