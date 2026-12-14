@@ -893,18 +893,6 @@
         },
         {
           "tag": {
-            "en": "Honey benefits",
-            "id": "Manfaat madu",
-            "zh": "蜂蜜的好处"
-          },
-          "text": {
-            "en": "My honey helps boost your stamina. People have also long used honey like mine to help small wounds heal.",
-            "id": "Maduku membantu menambah stamina. Sejak dulu, madu seperti maduku juga dipakai untuk membantu luka kecil cepat sembuh.",
-            "zh": "我的蜂蜜能帮助增强体力。人们很早就用像我这样的蜂蜜，帮助小伤口愈合。"
-          }
-        },
-        {
-          "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
@@ -1099,18 +1087,6 @@
             "en": "We collect damar and other resins to make double propolis. Our honey has a thick texture and a distinctive damar aroma with a sweet-and-sour taste.",
             "id": "Kami mengumpulkan damar dan getah lainnya untuk membuat propolis ganda. Madu kami bertekstur kental dan beraroma damar yang khas, dengan rasa manis-asam.",
             "zh": "我们收集达玛树脂和其他树脂，做成双重蜂胶。我们的蜂蜜质地浓稠，带有独特的达玛树脂香气，味道酸酸甜甜。"
-          }
-        },
-        {
-          "tag": {
-            "en": "Honey benefits",
-            "id": "Manfaat madu",
-            "zh": "蜂蜜的好处"
-          },
-          "text": {
-            "en": "My honey is rich in antioxidants and naturally antibacterial. It also has natural enzymes, made when our two kinds of propolis ferment.",
-            "id": "Maduku kaya antioksidan dan punya sifat antibakteri alami. Maduku juga mengandung enzim alami dari fermentasi dua jenis propolis kami.",
-            "zh": "我的蜂蜜富含抗氧化物，具有天然的抗菌特性，还含有两种蜂胶发酵产生的天然酶。"
           }
         },
         {
@@ -1412,18 +1388,6 @@
             "en": "My family makes damar propolis. My honey is very runny, sweet and quite sour.",
             "id": "Keluargaku membuat propolis damar. Maduku sangat encer, manis dan cukup asam.",
             "zh": "我的家人会做达玛蜂胶。我的蜂蜜很稀，甜甜的，也挺酸。"
-          }
-        },
-        {
-          "tag": {
-            "en": "Honey benefits",
-            "id": "Manfaat madu",
-            "zh": "蜂蜜的好处"
-          },
-          "text": {
-            "en": "My honey is rich in natural fruit sugar, minerals, vitamins and antioxidants. It's great for energy and stamina, and gentle on your stomach, even though it tastes sour!",
-            "id": "Maduku kaya gula buah alami (fruktosa), mineral, vitamin dan antioksidan. Bagus untuk energi dan stamina, dan tetap baik untuk perut walaupun rasanya asam!",
-            "zh": "我的蜂蜜富含天然果糖、矿物质、维生素和抗氧化物。它很适合补充能量和体力，虽然味道偏酸，但对肠胃也很友好！"
           }
         },
         {

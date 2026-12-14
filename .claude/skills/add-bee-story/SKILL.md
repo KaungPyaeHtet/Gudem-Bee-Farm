@@ -43,7 +43,6 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
      3. my home, with the nest photo if there is one
      4. how I behave (`"tag"` Visitor tip + `"suit": true` for careful/danger bees, guard photo if there is one)
      5. my honey (bee GIF alone; skip or merge if short)
-     5b. (only bees whose honey the farm harvests) `"tag"` "Honey benefits": nutrition and wellness from the farm's notes
      6. where I live, with the distribution map `assets/maps/<id>.webp` (`fit: "contain"`, tag "Where I live")
    - Write like you talk: short sentences, everyday words, numbers as "about 5 millimetres". Nutrition facts from the farm are fine (antioxidants, energy); no claims that honey treats illness.
    - A page can have `"title"` (bold heading in the bubble) and `"tag"` ("Visitor tip", "Where I live").

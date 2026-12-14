@@ -25,7 +25,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   Every text is `{ "en": "...", "id": "...", "zh": "..." }`. English must exist; missing languages fall back to English.
 - **Stories follow the team's storytelling guide and bee notes** (Dec 2026): 5–6 pages per bee, written to be easy to
   read aloud: 1 hello + name + size (title, close-up photo), 2 "Fun fact" (what to spot), then home / behaviour /
-  "Visitor tip" / honey, then (honey bees only) a "Honey benefits" page, last "Where I live" with the distribution map (`assets/maps/<id>.webp`). See the add-bee-story skill.
+  "Visitor tip" / honey (taste and texture only, no benefits), last "Where I live" with the distribution map (`assets/maps/<id>.webp`). See the add-bee-story skill.
 - **Stories: the bee talks about itself.** First person, 2–3 short sentences per page, simple words, same meaning in all
   three languages. Current stories are AI drafts made at the team's request from the farm booklet and
   https://lianimul.github.io/GudemBeeFarm/ (marked `_storyTodo`); the farm checks them. Only write or change story
