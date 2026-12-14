@@ -37,7 +37,7 @@
         var on = s.indexOf(b.id) !== -1;
         return '<a class="bee-dot' + (on ? " on" : "") + '" href="' + (on ? "#/bee/" : "#/map?bee=") + esc(b.id) + '">' +
           App.beePic(b) + (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "<small>" + esc(t(b.short || b.name)) + "</small></a>";
-      }).join("") + '</div><p class="muted small center">' + ui("tapMissing") + "</p></section>";
+      }).join("") + "</div>" + (complete() ? "" : '<p class="muted small center">' + ui("tapMissing") + "</p>") + "</section>";
   }
   // One fun fact from each bee the visitor met (the story page tagged "Fun fact"), so the visit feels like learning.
   function learned(s) {
@@ -59,8 +59,7 @@
     app.innerHTML =
       '<h1 class="center" style="margin-top:4px">' + ui("endTitle") + "</h1>" +
       (done
-        ? badgeCard(badgeDate()) +
-          '<div class="panel reward"><div class="row"><span class="bubble honey">' + icon("gift") + "</span><strong>" + ui("badgeReward") + "</strong></div></div>"
+        ? badgeCard(badgeDate())
         : rankCard(n, total)) +
       beeLine(s) +
       learned(s) +

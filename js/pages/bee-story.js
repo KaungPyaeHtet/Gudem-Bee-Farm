@@ -1,6 +1,6 @@
 /* Bee story player: what each HIVE QR sign opens (#/bee/<id>?from=qr).
  * Only the story, one page at a time, at the visitor's own pace. Pages come from content.json bees[].story:
- *   { "tag": {en,id,zh}, "photo": "bee" | {src,credit,license,link,fit}, "suit": true, "gif": "...", "text": {en,id,zh}, "voice": {en,id,zh} }
+ *   { "title": {en,id,zh}, "tag": {en,id,zh}, "photo": "bee" | {src,credit,license,link,fit}, "suit": true, "gif": "...", "text": {en,id,zh}, "voice": {en,id,zh} }
  * - No photo: the bee's GIF fills the stage, speaking through the bubble.
  * - With a photo: the real photo fills the stage and the bee GIF sits small in the corner, "presenting" it.
  * - "suit": true adds the bee suit card (used once per careful/danger bee, on its visitor tip page).
@@ -46,11 +46,11 @@
       '<header class="story-head"><a class="top-btn" href="#/passport" aria-label="' + ui("myPassport") + '">' + icon("arrow-left") + "</a>" +
         '<span class="hive-hex">' + esc(b.sign) + "</span>" +
         '<span class="story-title"><strong>' + esc(name) + "</strong><em>" + esc(b.scientific) + "</em></span>" +
-        '<button type="button" class="lang-btn" id="st-lang" aria-label="' + ui("language") + '">' + icon("globe") + "<span>" + esc((App.lang || "en").toUpperCase()) + "</span></button></header>" +
+        '<button type="button" class="lang-btn" id="st-lang" aria-label="' + ui("language") + '"><img class="top-art" src="assets/illus/globe.svg" alt=""><span>' + esc((App.lang || "en").toUpperCase()) + "</span></button></header>" +
       '<div class="story-meta">' + App.temperChip(b) + "</div>" +
       '<div class="story-bar" id="st-bar">' + pages.map(function () { return "<i></i>"; }).join("") + "</div>" +
       // The bee "speaks": its words sit in a speech bubble pointing down at it.
-      '<div class="speech-bubble"><span class="story-tag" id="st-tag" hidden></span><p class="story-text" id="st-text" aria-live="polite"></p></div>' +
+      '<div class="speech-bubble"><span class="story-tag" id="st-tag" hidden></span><strong class="story-h" id="st-h" hidden></strong><p class="story-text" id="st-text" aria-live="polite"></p></div>' +
       '<div class="story-gif" id="st-gif"></div>' +
       '<div id="st-extra"></div>' +
       "</div>";
@@ -73,6 +73,8 @@
       if (zoom) zoom.addEventListener("click", function () { photoViewer(b, photo); });
       var prod = i === pages.length - 1 && b.product && App.C.products.filter(function (p) { return p.id === b.product; })[0];
       document.getElementById("st-extra").innerHTML = (pg.suit ? App.suitCard() : "") + (prod ? honeyCard(prod) : "");
+      var head = document.getElementById("st-h");
+      head.hidden = !pg.title; head.textContent = pg.title ? t(pg.title) : "";
       var tag = document.getElementById("st-tag");
       tag.hidden = !pg.tag; tag.textContent = pg.tag ? t(pg.tag) : "";
       var tx = document.getElementById("st-text");
@@ -92,7 +94,7 @@
       if (pv) pv.addEventListener("click", function () { show(i - 1); });
       var nx = document.getElementById("st-next");
       if (nx) nx.addEventListener("click", function () { show(i + 1); });
-      if (voice) document.getElementById("listen").addEventListener("click", function () { toggleSpeak([{ text: text }], voice); });
+      if (voice) document.getElementById("listen").addEventListener("click", function () { toggleSpeak([{ text: (pg.title ? t(pg.title) + ". " : "") + text }], voice); });
     }
     // One tap switches language (EN → ID → 中文), staying on the same page.
     document.getElementById("st-lang").addEventListener("click", function () {

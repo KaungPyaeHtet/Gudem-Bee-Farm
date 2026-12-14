@@ -23,6 +23,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   `function`). It must run from `python3 -m http.server` and any static host.
 - **All visitor text lives in `content.json`.** Never hard-code visitor-facing words in JS. Add a key to `ui` instead.
   Every text is `{ "en": "...", "id": "...", "zh": "..." }`. English must exist; missing languages fall back to English.
+- **Stories follow the team's storytelling guide** (Dec 2026): 4 pages per bee, title on page 1, close-up photo →
+  home/behaviour photo → honey → distribution map (`assets/maps/<id>.webp`). See the add-bee-story skill.
 - **Stories: the bee talks about itself.** First person, 2–3 short sentences per page, simple words, same meaning in all
   three languages. Current stories are AI drafts made at the team's request from the farm booklet and
   https://lianimul.github.io/GudemBeeFarm/ (marked `_storyTodo`); the farm checks them. Only write or change story
@@ -119,5 +121,4 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
 ## Open questions for the farm
 - Hive 3 is **Lepidotrigona terminata** (from the farm booklet and the GIF set). The older map board listed
   *Tetragonula drescheri*. Confirm which bee lives at hive 3. The booklet also lists *Tetragonula testaceitarsis*.
-- Badge reward ("free tasting shot") is a suggestion; owner to confirm.
 - Draft stories need the farm's fact check; student voices and per-page GIFs are still to come from the team.

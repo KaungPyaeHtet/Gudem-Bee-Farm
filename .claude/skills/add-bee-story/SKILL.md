@@ -37,7 +37,12 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
    - `bees[].gif` shows on every page; a page's own `gif` overrides it.
    - Empty `story` = 4 blank template pages (used while the team is still writing).
    - `photo.fit: "contain"` shows the whole photo (use for museum-specimen pictures).
-   - A page can have `"tag": { "en": "Fun fact", ... }` (or "Visitor tip") shown above its text.
+   - Story pattern (keep it consistent for all bees, 4 pages):
+     1. `"title"` ("Meet Canifrons, the Forest Guardian") + who I am and what I look like, with `"photo": "bee"` (close-up)
+     2. my home / how I behave, with the nest or guard photo if there is one (`"tag"` Visitor tip + `"suit": true` for biting bees)
+     3. my honey (bee GIF alone)
+     4. where I live, with the distribution map `assets/maps/<id>.webp` (`fit: "contain"`, tag "Where I live")
+   - A page can have `"title"` (bold heading in the bubble) and `"tag"` ("Visitor tip", "Where I live").
    - A page can show a real photo that explains it (close-up, nest entrance, guards at the door): `"photo": "bee"`
      (the bee's main photo) or `"photo": { "src", "credit", "license", "link" }`. The bee GIF then shrinks into the
      corner, presenting the photo; visitors tap it to see it full screen. Use it where a picture explains the text.

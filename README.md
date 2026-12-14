@@ -111,7 +111,7 @@ Voice plays only when the visitor taps it. Missing languages fall back to Englis
 Keep GIFs small (square, about 600 px, under 1 MB each) and voice clips short (mono, 64 kbps MP3).
 
 ### Honey Passport text
-`"passport"` holds the "How it works" steps and "Good to know" tips. The badge reward line is `ui.badgeReward`.
+`"passport"` holds the "How it works" steps and "Good to know" tips.
 
 ### Add photos
 1. Make the photo about 1000 px wide and under 150 KB (use https://squoosh.app).
@@ -143,7 +143,6 @@ Notes marked `"_todo"` in `content.json` show where these go.
   The booklet also lists *Tetragonula testaceitarsis*. Which 7 bees are at the 7 hives?
 - Draft bee stories (written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm): check every fact
 - Per-page GIFs and the students' voice recordings
-- Badge reward (free tasting shot?)
 - Draft bee facts, taste notes and "why here" reasons
 - Indonesian and Chinese text should be checked by a native speaker
 
@@ -158,7 +157,7 @@ content.json          <- all editable content
 sw.js                 offline support
 api/                  visitor statistics (Vercel Functions + Upstash Redis)
 tools/check.mjs       checker: node tools/check.mjs
-assets/               gif/, photos/, audio/ (coming), map.jpg, logo (farm logo), vendor/qrcode.js (MIT)
+assets/               gif/, photos/, maps/ (distribution maps), audio/, illus/ (icons), logo, vendor/qrcode.js (MIT)
 AGENTS.md, CLAUDE.md  rules for AI tools          PANDUAN.md  student guide (Bahasa Indonesia)
 .claude/skills/       add-bee-story, verify-guide
 ```

@@ -216,7 +216,7 @@ var App = window.App = {
   }
   // Colourful illustrations in assets/illus/<name>.svg replace the line icon of the same name in these lists.
   // To add one: draw assets/illus/<name>.svg, add the name here and to APP_SHELL in sw.js.
-  var ILLUS = ["alert", "bag", "bee", "drop", "eye", "flower", "gazebo", "gift", "hand", "help", "hex", "jar", "map", "no-entry", "no-touch", "person", "qr", "rain", "toilet", "tree", "walk", "wifi-off"];
+  var ILLUS = ["alert", "bag", "bee", "drop", "eye", "flower", "gazebo", "gift", "globe", "hand", "help", "hex", "jar", "map", "no-entry", "no-touch", "person", "qr", "rain", "toilet", "tree", "walk", "wifi-off"];
   function art(name) {
     return ILLUS.indexOf(name) !== -1 ? '<img class="illus" src="assets/illus/' + esc(name) + '.svg" alt="">' : '<span class="bubble">' + icon(name) + "</span>";
   }
