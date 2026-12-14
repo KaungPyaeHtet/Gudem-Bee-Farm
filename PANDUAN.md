@@ -78,7 +78,7 @@ Setiap lebah punya `"temper"`: `gentle` (jinak, tidak menggigit), `careful` (hat
 `danger`, pengunjung juga melihat saran memakai baju pelindung lebah. Ubah hanya jika pemilik kebun setuju.
 
 ### Suara sambutan Pak Meldi
-Rekaman ada di `assets/audio/mr-meldi-welcome.mp3` dan diputar dengan tombol "Dengarkan Pak Meldi" di halaman Mulai.
+Rekaman ada di `assets/audio/mr-meldi-welcome-2.mp3` (kalau diganti, pakai nama file BARU lalu ubah `farm.guide.voice` di `content.json`) dan diputar dengan tombol "Dengarkan Pak Meldi" di halaman Mulai.
 Untuk menggantinya, simpan MP3 baru (mono, 48 kbps, sebaiknya di bawah 1 menit) dengan nama yang sama.
 
 ### Ukuran file: tetap kecil!
