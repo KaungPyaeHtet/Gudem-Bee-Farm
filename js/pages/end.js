@@ -26,7 +26,7 @@
       "</div></section>";
     setActions(done
       ? '<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>"
-      : '<a class="btn" href="#/passport">' + icon("hex") + ui("myPassport") + "</a>");
+      : '<a class="btn" href="#/passport">' + icon("hex") + ui("seeStamps") + "</a>");
     var sv = document.getElementById("save-badge");
     if (sv) sv.addEventListener("click", saveBadge);
   };

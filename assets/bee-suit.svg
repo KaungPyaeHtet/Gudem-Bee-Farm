@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="A visitor wearing a bee suit with a veil hat">
+  <!-- Bee suit illustration drawn for the Gudem guide (original artwork, free to reuse in this project). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3C8"/>
+      <stop offset="1" stop-color="#F6DE8E"/>
+    </linearGradient>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#3A3530" fill-opacity=".18"/>
+      <path d="M0 0H6M0 0V6" stroke="#2A2420" stroke-opacity=".35" stroke-width=".8"/>
+    </pattern>
+    <clipPath id="frame"><rect width="240" height="300" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="240" height="300" fill="url(#sky)"/>
+    <!-- garden -->
+    <circle cx="30" cy="270" r="70" fill="#9CC26B"/>
+    <circle cx="215" cy="280" r="80" fill="#86B35A"/>
+    <rect y="262" width="240" height="40" fill="#7AA84E"/>
+    <!-- hive box -->
+    <rect x="178" y="200" width="46" height="40" rx="5" fill="#B7793A" stroke="#7A4C20" stroke-width="3"/>
+    <rect x="174" y="194" width="54" height="10" rx="3" fill="#8F5A28"/>
+    <circle cx="201" cy="224" r="5" fill="#3A2614"/>
+    <!-- suit body -->
+    <path d="M62 300 C62 236 82 206 120 206 C158 206 178 236 178 300 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M120 212 V300" stroke="#CFC6B6" stroke-width="3"/>
+    <path d="M110 214 L120 206 L130 214" fill="none" stroke="#2A2420" stroke-width="3" stroke-linejoin="round"/>
+    <!-- arms -->
+    <path d="M76 236 C58 250 52 268 58 282" fill="none" stroke="#2A2420" stroke-width="4" stroke-linecap="round"/>
+    <path d="M164 236 C182 248 190 262 186 276" fill="none" stroke="#2A2420" stroke-width="4" stroke-linecap="round"/>
+    <!-- gloves -->
+    <ellipse cx="60" cy="284" rx="13" ry="11" fill="#F2B705" stroke="#2A2420" stroke-width="4"/>
+    <ellipse cx="186" cy="278" rx="13" ry="11" fill="#F2B705" stroke="#2A2420" stroke-width="4"/>
+    <!-- veil -->
+    <path d="M64 134 C64 196 86 214 120 214 C154 214 176 196 176 134 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="4" stroke-linejoin="round"/>
+    <!-- face behind the mesh -->
+    <ellipse cx="120" cy="160" rx="34" ry="36" fill="#F1C7A1"/>
+    <path d="M86 150 C86 120 154 120 154 150 C146 138 94 138 86 150 Z" fill="#5A3A22"/>
+    <circle cx="107" cy="160" r="4.5" fill="#2A2420"/>
+    <circle cx="133" cy="160" r="4.5" fill="#2A2420"/>
+    <circle cx="108.5" cy="158.5" r="1.4" fill="#fff"/>
+    <circle cx="134.5" cy="158.5" r="1.4" fill="#fff"/>
+    <ellipse cx="99" cy="172" rx="6" ry="3.5" fill="#EE9A8A" opacity=".7"/>
+    <ellipse cx="141" cy="172" rx="6" ry="3.5" fill="#EE9A8A" opacity=".7"/>
+    <path d="M110 176 Q120 186 130 176" fill="none" stroke="#2A2420" stroke-width="3" stroke-linecap="round"/>
+    <!-- mesh window -->
+    <path d="M82 132 H158 V182 C158 196 144 204 120 204 C96 204 82 196 82 182 Z" fill="url(#mesh)" stroke="#2A2420" stroke-width="3"/>
+    <!-- hat -->
+    <ellipse cx="120" cy="132" rx="70" ry="16" fill="#FFFFFF" stroke="#2A2420" stroke-width="4"/>
+    <path d="M86 128 C86 96 154 96 154 128 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M88 120 H152" stroke="#F2B705" stroke-width="6"/>
+    <!-- friendly bees -->
+    <g transform="translate(46 70) rotate(-12)">
+      <ellipse cx="-6" cy="-8" rx="9" ry="6" fill="#fff" stroke="#2A2420" stroke-width="2" opacity=".95"/>
+      <ellipse cx="0" cy="0" rx="12" ry="8" fill="#F2B705" stroke="#2A2420" stroke-width="2.5"/>
+      <path d="M-3 -7 V7 M4 -7 V7" stroke="#2A2420" stroke-width="3"/>
+      <circle cx="12" cy="-1" r="5.5" fill="#2A2420"/>
+    </g>
+    <g transform="translate(196 92) rotate(10) scale(.85)">
+      <ellipse cx="-6" cy="-8" rx="9" ry="6" fill="#fff" stroke="#2A2420" stroke-width="2"/>
+      <ellipse cx="0" cy="0" rx="12" ry="8" fill="#F2B705" stroke="#2A2420" stroke-width="2.5"/>
+      <path d="M-3 -7 V7 M4 -7 V7" stroke="#2A2420" stroke-width="3"/>
+      <circle cx="12" cy="-1" r="5.5" fill="#2A2420"/>
+    </g>
+    <g transform="translate(206 176) rotate(-8) scale(.7)">
+      <ellipse cx="-6" cy="-8" rx="9" ry="6" fill="#fff" stroke="#2A2420" stroke-width="2"/>
+      <ellipse cx="0" cy="0" rx="12" ry="8" fill="#F2B705" stroke="#2A2420" stroke-width="2.5"/>
+      <path d="M-3 -7 V7 M4 -7 V7" stroke="#2A2420" stroke-width="3"/>
+      <circle cx="12" cy="-1" r="5.5" fill="#2A2420"/>
+    </g>
+    <path d="M58 70 q14 -18 30 -6 q14 10 26 -4" fill="none" stroke="#2A2420" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>

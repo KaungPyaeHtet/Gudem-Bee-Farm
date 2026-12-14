@@ -1,13 +1,29 @@
-/* Bee story player: what each HIVE QR sign opens (#/bee/<id>?from=qr). GIF + text + voice, page by page. */
+/* Bee story player: what each HIVE QR sign opens (#/bee/<id>?from=qr).
+ * Only the story, one page at a time, at the visitor's own pace. Pages come from content.json bees[].story:
+ *   { "tag": {en,id,zh}, "photo": "bee" | {src,credit,license,link,fit}, "suit": true, "gif": "...", "text": {en,id,zh}, "voice": {en,id,zh} }
+ * - No photo: the bee's GIF fills the stage, speaking through the bubble.
+ * - With a photo: the real photo fills the stage and the bee GIF sits small in the corner, "presenting" it.
+ * - "suit": true adds the bee suit card (used once per careful/danger bee, on its visitor tip page).
+ * Until the farm adds pages, empty template pages are shown. */
 (function () {
   "use strict";
   var app = App.app, store = App.store, esc = App.esc, t = App.t, fmt = App.fmt, ui = App.ui, icon = App.icon, markSeen = App.markSeen, bee = App.bee, setActions = App.setActions, track = App.track, stopSpeech = App.stopSpeech, toggleSpeak = App.toggleSpeak, complete = App.complete, badgeDate = App.badgeDate, cleanQr = App.cleanQr;
 
-  /* Bee story player (what a hive QR code opens). Only the story: a GIF, a few lines of text and a voice,
-   * page by page, at the visitor's own pace. Pages come from content.json bees[].story:
-   *   { "gif": "assets/gif/itama-1.gif", "text": {en,id,zh}, "voice": "file.mp3" or {en,id,zh} }
-   * Until the farm adds pages, empty template pages are shown. */
   var TEMPLATE_PAGES = 4;
+
+  // Full-screen view of a photo (tap anywhere to close), so visitors can see every detail.
+  function photoViewer(b, photo) {
+    var v = document.createElement("div");
+    v.className = "photo-viewer"; v.setAttribute("role", "dialog");
+    v.innerHTML = '<img src="' + esc(photo.src) + '" alt="' + esc(t(b.name)) + '">' +
+      "<p>" + esc(t(b.name)) + " · <em>" + esc(b.scientific) + "</em><br><small>" + ui("photoBy", { name: photo.credit }) + " · " + esc(photo.license) + "</small></p>" +
+      '<button type="button" class="btn quiet">' + icon("check") + ui("close") + "</button>";
+    function close() { v.remove(); window.removeEventListener("hashchange", close); }
+    v.addEventListener("click", close);
+    window.addEventListener("hashchange", close);
+    document.body.appendChild(v);
+  }
+
   App.pages.bee = function (query, id) {
     var b = bee(id);
     if (!b) return App.go("#/passport");
@@ -21,38 +37,52 @@
 
     app.innerHTML =
       '<div class="story">' +
-      '<div class="story-top"><a class="top-btn" href="#/passport" aria-label="' + ui("myPassport") + '">' + icon("arrow-left") + "</a>" +
-      '<span class="story-title">' + ui("hiveN", { n: esc(b.sign) }) + " · " + esc(name) + "</span>" +
-      '<span class="story-count" id="st-count"></span>' +
-      '<button type="button" class="lang-btn" id="st-lang" aria-label="' + ui("language") + '">' + icon("globe") + "<span>" + esc((App.lang || "en").toUpperCase()) + "</span></button></div>" +
+      '<header class="story-head"><a class="top-btn" href="#/passport" aria-label="' + ui("myPassport") + '">' + icon("arrow-left") + "</a>" +
+        '<span class="hive-hex">' + esc(b.sign) + "</span>" +
+        '<span class="story-title"><strong>' + esc(name) + "</strong><em>" + esc(b.scientific) + "</em></span>" +
+        '<button type="button" class="lang-btn" id="st-lang" aria-label="' + ui("language") + '">' + icon("globe") + "<span>" + esc((App.lang || "en").toUpperCase()) + "</span></button></header>" +
+      '<div class="story-meta">' + App.temperChip(b) + "</div>" +
       '<div class="story-bar" id="st-bar">' + pages.map(function () { return "<i></i>"; }).join("") + "</div>" +
       // The bee "speaks": its words sit in a speech bubble pointing down at it.
-      '<div class="speech-bubble"><p class="story-text" id="st-text" aria-live="polite"></p></div>' +
+      '<div class="speech-bubble"><span class="story-tag" id="st-tag" hidden></span><p class="story-text" id="st-text" aria-live="polite"></p></div>' +
       '<div class="story-gif" id="st-gif"></div>' +
+      '<div id="st-extra"></div>' +
       "</div>";
 
     function show(n) {
       stopSpeech();
       i = n;
       var pg = pages[i], gif = pg.gif || b.gif, text = t(pg.text);
-      document.getElementById("st-count").textContent = (i + 1) + "/" + pages.length;
-      document.getElementById("st-gif").classList.toggle("has-media", !!gif);
-      document.getElementById("st-gif").innerHTML = gif
-        ? App.media(gif, name)
+      var photo = pg.photo === "bee" ? b.photo : pg.photo;
+      var stage = document.getElementById("st-gif");
+      stage.classList.toggle("has-media", !!gif);
+      stage.classList.toggle("real", !!(photo && photo.src));
+      stage.innerHTML = photo && photo.src
+        ? '<button type="button" class="real-photo" id="st-real" aria-label="' + ui("realZoom") + '"><img class="' + (photo.fit === "contain" ? "contain" : "") + '" src="' + esc(photo.src) + '" alt="' + esc(t(b.name)) + '">' +
+            '<span class="credit">' + esc(photo.credit) + " · " + esc(photo.license) + '</span><span class="zoom">' + icon("plus") + "</span></button>" +
+            (b.gif ? '<span class="real-char">' + App.media(b.gif, "") + "</span>" : "")
+        : gif ? App.media(gif, name)
         : '<span class="placeholder">' + icon("bee", "xl") + "<span>" + ui("storyGifHere", { n: i + 1 }) + "</span></span>";
+      var zoom = document.getElementById("st-real");
+      if (zoom) zoom.addEventListener("click", function () { photoViewer(b, photo); });
+      document.getElementById("st-extra").innerHTML = pg.suit ? App.suitCard() : "";
+      var tag = document.getElementById("st-tag");
+      tag.hidden = !pg.tag; tag.textContent = pg.tag ? t(pg.tag) : "";
       var tx = document.getElementById("st-text");
       tx.textContent = text || fmt(t(App.C.ui.storyTextHere), { n: i + 1 });
       tx.classList.toggle("placeholder-text", !text);
       document.querySelectorAll("#st-bar i").forEach(function (el, k) { el.className = k <= i ? "on" : ""; });
       history.replaceState(null, "", "#/bee/" + b.id + (i ? "?p=" + (i + 1) : ""));
+
+      // Bottom bar: as few buttons as possible. Back (not on page 1), Listen (only when a recording exists), Next / Done.
       var voice = t(pg.voice), last = i === pages.length - 1;
       setActions(
-        '<button type="button" class="btn quiet icon-only" id="st-prev" aria-label="' + ui("back") + '"' + (i ? "" : " disabled") + ">" + icon("arrow-left") + "</button>" +
-        '<button type="button" class="btn listen" id="listen" aria-pressed="false"' + (voice ? "" : " disabled") + ">" + icon("volume") +
-          "<span>" + (voice ? ui("listen") : ui("noVoiceYet")) + "</span></button>" +
-        (last ? '<a class="btn icon-only" href="#/passport" aria-label="' + ui("myPassport") + '">' + icon("check") + "</a>"
-              : '<button type="button" class="btn icon-only" id="st-next" aria-label="' + ui("next") + '">' + icon("arrow-right") + "</button>"));
-      document.getElementById("st-prev").addEventListener("click", function () { if (i > 0) show(i - 1); });
+        (i ? '<button type="button" class="btn quiet icon-only" id="st-prev" aria-label="' + ui("back") + '">' + icon("arrow-left") + "</button>" : "") +
+        (voice ? '<button type="button" class="btn listen icon-only" id="listen" aria-pressed="false" aria-label="' + ui("listen") + '">' + icon("volume") + "</button>" : "") +
+        (last ? '<a class="btn" href="#/passport">' + icon("hex") + ui("seeStamps") + ' <span class="pill-count">' + App.stampCount() + "/" + App.BEES.length + "</span></a>"
+              : '<button type="button" class="btn" id="st-next">' + ui("next") + icon("arrow-right") + "</button>"));
+      var pv = document.getElementById("st-prev");
+      if (pv) pv.addEventListener("click", function () { show(i - 1); });
       var nx = document.getElementById("st-next");
       if (nx) nx.addEventListener("click", function () { show(i + 1); });
       if (voice) document.getElementById("listen").addEventListener("click", function () { toggleSpeak([{ text: text }], voice); });

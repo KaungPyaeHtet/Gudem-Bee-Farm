@@ -64,6 +64,11 @@ const ids = new Set(), signs = new Set();
     if (!pg.text && !pg.gif) warn(`${pAt}: page has no text and no gif`);
     checkFile(pg.gif, pAt + ".gif", 1000);
     checkFile(pg.voice, pAt + ".voice", 800);
+    if (pg.photo === "bee" && !(b.photo && b.photo.src)) err(`${pAt}.photo: "bee" but this bee has no main photo`);
+    if (pg.photo && typeof pg.photo === "object") {
+      checkFile(pg.photo.src, pAt + ".photo", 200);
+      if (!pg.photo.credit || !pg.photo.license) err(`${pAt}.photo: credit and license are required for every photo`);
+    }
   });
 });
 (C.hiveRoute || []).forEach((id) => { if (!ids.has(id)) err(`hiveRoute: unknown bee id "${id}"`); });

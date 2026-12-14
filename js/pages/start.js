@@ -15,7 +15,7 @@
       "<h1>" + ui("startTitle") + '</h1><p class="lead" id="s-text">' + ui("startText") + "</p></div>" +
       listenButton(voice, voice ? ui("listenMeldi") : "") +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
-      '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>";
+      '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + App.suitCard() + rows(App.C.passport.tips) + "</section>";
     setActions('<a class="btn" href="#/passport">' + icon("hex") + ui("openPassport") + icon("arrow-right") + "</a>");
     var lb = document.getElementById("listen");
     if (lb) lb.addEventListener("click", function () {

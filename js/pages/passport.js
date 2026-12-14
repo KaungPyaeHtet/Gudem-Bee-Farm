@@ -8,6 +8,7 @@
     var cells = beesBySign().map(function (b, i) {
       var on = s.indexOf(b.id) !== -1;
       return '<a class="stamp-cell' + (on ? " on" : "") + '" href="#/bee/' + esc(b.id) + '" style="--d:' + (i * 60) + 'ms">' +
+        (b.temper && b.temper !== "gentle" ? '<span class="cell-warn warn-' + esc(b.temper) + '" title="' + ui("temper_" + b.temper) + '">' + icon("alert") + "</span>" : "") +
         stamp(b, on) + '<span class="nm">' + esc(t(b.short || b.name)) + '</span><span class="hv">' + ui("hiveN", { n: esc(b.sign) }) + "</span></a>";
     }).join("");
     var next = beeRoute().find(function (b) { return s.indexOf(b.id) === -1; });
@@ -21,6 +22,12 @@
           beesBySign().map(function (b) { return '<i class="' + (s.indexOf(b.id) !== -1 ? "on" : "") + '"></i>'; }).join("") +
         "</span><strong>" + n + "<small>/" + total + "</small></strong></div></div>" +
       '<div class="stamp-grid">' + cells + "</div>" +
+      // Bee safety: what the labels mean, and the bee suit.
+      '<section class="section"><h2>' + icon("alert") + ui("safetyTitle") + '</h2><div class="panel safety-legend">' +
+        ["gentle", "careful", "danger"].map(function (k) {
+          var who = beesBySign().filter(function (b) { return (b.temper || "gentle") === k; }).map(function (b) { return esc(t(b.short || b.name)); }).join(", ");
+          return '<div class="row">' + App.temperChip({ temper: k }) + '<span class="muted small">' + who + "</span></div>";
+        }).join("") + "</div>" + App.suitCard() + "</section>" +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>";
     setActions(next

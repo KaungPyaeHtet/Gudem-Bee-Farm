@@ -37,6 +37,12 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
    - `bees[].gif` shows on every page; a page's own `gif` overrides it.
    - Empty `story` = 4 blank template pages (used while the team is still writing).
    - `photo.fit: "contain"` shows the whole photo (use for museum-specimen pictures).
+   - A page can have `"tag": { "en": "Fun fact", ... }` (or "Visitor tip") shown above its text.
+   - A page can show a real photo that explains it (close-up, nest entrance, guards at the door): `"photo": "bee"`
+     (the bee's main photo) or `"photo": { "src", "credit", "license", "link" }`. The bee GIF then shrinks into the
+     corner, presenting the photo; visitors tap it to see it full screen. Use it where a picture explains the text.
+   - `"suit": true` shows the bee suit card on that page. Use it once per careful/danger bee (its visitor tip page).
+   - Set `"temper"`: `gentle` / `careful` / `danger` (how it behaves towards people; owner confirms).
 3. **Replacing a species** (e.g. hive 3): edit that bee's `id`, `name`, `short`, `scientific`, `gif`, `photo`, and
    `hiveRoute`. A new `id` means the hive's QR sign must be reprinted (`#/signs`).
 4. Run `node tools/check.mjs`, then the `verify-guide` skill.

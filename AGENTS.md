@@ -28,8 +28,14 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   https://lianimul.github.io/GudemBeeFarm/ (marked `_storyTodo`); the farm checks them. Only write or change story
   text when asked. Never add health or medical claims (e.g. "cures diabetes", "8x benefits"): the farm's marketing
   is not fact. Never invent GIFs or voices: those come from the team.
-- **Bee pages are only the story.** No top bar, no farm info, no extra sections on `#/bee/<id>`.
+- **Bee pages are only the story.** No top bar, no farm info, no extra sections on `#/bee/<id>`. Keep the screen simple:
+  bottom bar shows only Back (from page 2), Listen (only if a recording exists) and Next/My passport. Say things once
+  (e.g. the bee suit card appears on one page per bee, not every page). Real photos sit on the page they explain,
+  with the bee GIF small in the corner (`story[].photo`).
 - **Minimal animation.** Animation comes from the team's GIFs. Do not add CSS/JS animations unless asked.
+- **Bee safety labels.** `bees[].temper` is `gentle` (does not bite), `careful` (may bite) or `danger` (bites hard),
+  from the farm booklet and the owner. It shows on the story header, passport (warning dot + legend) and QR posters.
+  `careful`/`danger` bees also show the bee suit card (`assets/bee-suit.svg`, `App.suitCard()`). Never remove these labels.
 - **Only scanning gives a stamp.** `?from=qr` marks the hive as found; opening a page from a link does not.
 - **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis). Never store names,
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
@@ -41,6 +47,9 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   `photo.credit`, `photo.license`, `photo.link`. Never copy from Pinterest/Google Images.
 - **Design:** follows the farm's black-and-gold logo: dark top bar and passport cover (`--ink`), gold accents (`--gold`),
   cream background with a faint honeycomb texture, white cards, honey yellow for the main action, leaf green for done.
+  Lists ("How it works", tips) use the colourful illustrations in `assets/illus/<icon>.svg` when one exists
+  (`ILLUS` in `js/core.js`); otherwise the line icon. Same drawing style for new ones: thick dark outline #2A2420,
+  honey/leaf/sky fills, round pastel background. Buttons say what they do ("See my stamps", not "My passport").
   Use the farm's real logo (`assets/logo*.`) only; never draw a substitute logo. No emojis anywhere: use the line icons in `index.html` via `App.icon("name")`. Tap targets ≥ 48 px, text ≥ 16 px.
 - **Low-literacy friendly:** icons with every instruction, the main action in the bottom bar (`App.setActions()`),
   numbers and pictures over words.

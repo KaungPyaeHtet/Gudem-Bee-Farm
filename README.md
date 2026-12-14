@@ -87,7 +87,8 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 | `name`, `short`, `scientific` | Full name (3 languages), short name, Latin name |
 | `gif` | The bee's character animation (`assets/gif/`), shown on its story and on the passport stamps |
 | `photo` | Real photo for the QR poster: `src`, `credit`, `license`, `link` (free licence only), optional `fit: "contain"` |
-| `story` | The story pages (see below) |
+| `temper` | `gentle`, `careful` or `danger`: how the bee behaves towards people. Shown on posters, passport and story, with the bee suit tip for careful/danger bees |
+| `story` | The story pages (see below). A page may have a `tag` ("Fun fact", "Visitor tip"), a real `photo` (`"bee"` or its own `{src, credit, license, link}`; the cartoon bee shrinks into the corner) and `suit: true` (bee suit card, once per careful/danger bee) |
 | `mapX`, `mapY`, `spots` | Position of the hive on the map (%; `spots` when one bee lives in several places) |
 | `look` | Colours for the simple drawing, used only when there is no GIF |
 | `intro`, `facts`, `taste`, `tasteNote`, `behaviour`, `history`, `whyHere` | Draft facts (to check with the farm), for writing the stories |

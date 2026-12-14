@@ -832,9 +832,9 @@
       "zh": "这里住着七种无刺蜂。您的蜂蜜护照已准备好，一起去找到它们吧！"
     },
     "openPassport": {
-      "en": "Open my passport",
-      "id": "Buka paspor saya",
-      "zh": "打开我的护照"
+      "en": "See the 7 bees",
+      "id": "Lihat 7 lebah",
+      "zh": "查看 7 种蜜蜂"
     },
     "tipsTitle": {
       "en": "Good to know",
@@ -960,6 +960,51 @@
       "en": "Listen to Mr Meldi",
       "id": "Dengarkan Pak Meldi",
       "zh": "听 Meldi 先生介绍"
+    },
+    "temper_gentle": {
+      "en": "Gentle: does not bite",
+      "id": "Jinak: tidak menggigit",
+      "zh": "温和：不咬人"
+    },
+    "temper_careful": {
+      "en": "Careful: may bite",
+      "id": "Hati-hati: bisa menggigit",
+      "zh": "小心：可能会咬人"
+    },
+    "temper_danger": {
+      "en": "Danger: bites hard",
+      "id": "Bahaya: gigitan kuat",
+      "zh": "危险：咬人很疼"
+    },
+    "suitTitle": {
+      "en": "Want to look closely?",
+      "id": "Ingin melihat dari dekat?",
+      "zh": "想近距离观看吗？"
+    },
+    "suitTip": {
+      "en": "Wear a bee suit with a face net. Ask the staff to borrow one.",
+      "id": "Pakai baju lebah dengan jaring wajah. Minta staf untuk meminjamkannya.",
+      "zh": "请穿上带面网的防蜂服，可以向工作人员借。"
+    },
+    "safetyTitle": {
+      "en": "Bee safety",
+      "id": "Keamanan lebah",
+      "zh": "蜜蜂安全"
+    },
+    "realZoom": {
+      "en": "See the photo bigger",
+      "id": "Lihat foto lebih besar",
+      "zh": "放大照片"
+    },
+    "close": {
+      "en": "Close",
+      "id": "Tutup",
+      "zh": "关闭"
+    },
+    "seeStamps": {
+      "en": "See my stamps",
+      "id": "Lihat cap saya",
+      "zh": "查看我的印章"
     }
   },
   "bees": [
@@ -984,6 +1029,7 @@
       },
       "short": "Itama",
       "scientific": "Heterotrigona itama",
+      "temper": "gentle",
       "intro": {
         "en": "Our main honey bee. It is black and calm. It is the most kept stingless bee in Southeast Asia. It builds a short tube at its hive door.",
         "id": "Lebah madu utama kami. Warnanya hitam dan tenang. Ini lebah tanpa sengat yang paling banyak diternak di Asia Tenggara. Ia membuat tabung pendek di pintu sarang.",
@@ -1121,34 +1167,58 @@
       "story": [
         {
           "text": {
-            "en": "Hi, I'm Itama! I live at hive 1. I am the main honey maker at Gudem Bee Farm.",
-            "id": "Hai, aku Itama! Aku tinggal di sarang 1. Aku pembuat madu utama di Gudem Bee Farm.",
-            "zh": "你好，我是 Itama！我住在 1 号蜂箱。我是 Gudem 蜜蜂农场最主要的产蜜蜂。"
+            "en": "Hi, I'm Itama! I am the clever, hard-working bee that beekeepers love most. I make lots of honey, so I am the most popular stingless bee to keep in Southeast Asia.",
+            "id": "Hai, aku Itama! Aku lebah yang cerdas dan rajin, dan paling disukai peternak lebah. Aku menghasilkan banyak madu, jadi aku lebah tanpa sengat yang paling populer dipelihara di Asia Tenggara.",
+            "zh": "你好，我是 Itama！我是聪明又勤劳的蜜蜂，养蜂人最喜欢我。我产的蜂蜜很多，所以我是东南亚最受欢迎的无刺蜂。"
           }
         },
         {
+          "photo": "bee",
           "text": {
-            "en": "I am a stingless bee. I cannot sting you! So I am calm and friendly. Come closer and look.",
-            "id": "Aku lebah tanpa sengat. Aku tidak bisa menyengatmu! Jadi aku tenang dan ramah. Ayo lihat lebih dekat.",
-            "zh": "我是无刺蜂，我不会蜇你！所以我很温和友好。靠近一点看看吧。"
+            "en": "I am 5 to 6.5 mm long, about as big as a grain of rice. Look at my back legs: they are very wide, like little spoons! I use them to carry pollen and sticky resin home.",
+            "id": "Panjang tubuhku 5 sampai 6,5 mm, kira-kira sebesar sebutir beras. Lihat kaki belakangku: lebar sekali, seperti sendok kecil! Aku memakainya untuk membawa serbuk sari dan getah lengket pulang.",
+            "zh": "我身长 5 到 6.5 毫米，差不多一粒米那么大。看看我的后腿：又宽又扁，像小勺子一样！我用它们把花粉和黏黏的树脂带回家。"
           }
         },
         {
+          "photo": {
+            "src": "assets/photos/bee-itama-home.jpg",
+            "credit": "Ashwin Viswanathan",
+            "license": "CC BY 4.0",
+            "link": "https://www.inaturalist.org/observations/268375240"
+          },
           "text": {
-            "en": "See the little tube at my door? I build it with soft, sticky resin from trees. It keeps my home safe.",
-            "id": "Lihat tabung kecil di pintuku? Aku membuatnya dari getah pohon yang lunak dan lengket. Itu menjaga rumahku tetap aman.",
-            "zh": "看到我家门口的小管子了吗？我用树上软软黏黏的树脂做成它，用来保护我的家。"
+            "en": "See the tube at my front door? I build it with hard resin, shaped like a little pipe. Inside, I keep my honey in round pots, not in hexagon combs like honeybees.",
+            "id": "Lihat tabung di pintu depanku? Aku membangunnya dari getah yang keras, bentuknya seperti pipa kecil. Di dalam, aku menyimpan madu di kantong bulat, bukan di sarang segi enam seperti lebah madu biasa.",
+            "zh": "看到我家门口的管子了吗？我用坚硬的树脂把它做成小管子的样子。在巢里，我把蜂蜜存在圆圆的蜜罐里，不像普通蜜蜂那样用六角形的蜂巢。"
           }
         },
         {
+          "tag": {
+            "en": "Visitor tip",
+            "id": "Tips pengunjung",
+            "zh": "参观小贴士"
+          },
           "text": {
-            "en": "I keep my honey in tiny pots, not in hexagons. It tastes sweet, with a little sour. Try it at the reception!",
-            "id": "Aku menyimpan madu di kantong kecil, bukan di sarang segi enam. Rasanya manis dengan sedikit asam. Cobalah di resepsionis!",
-            "zh": "我把蜂蜜存在小小的蜜罐里，不是六角形的蜂巢。味道甜甜的，带一点酸。去接待处尝一尝吧！"
+            "en": "I have no sting and I do not like to fight. If someone bothers my home, my friends and I fly around them and stick tiny bits of resin in their hair! Stand to the side of my door, never in front of it.",
+            "id": "Aku tidak punya sengat dan tidak suka berkelahi. Kalau ada yang mengganggu rumahku, aku dan teman-temanku terbang mengerumuninya dan menempelkan getah kecil di rambutnya! Berdirilah di samping pintuku, jangan di depannya.",
+            "zh": "我没有刺，也不喜欢打架。如果有人打扰我的家，我和伙伴们会围着他飞，还会把小小的树脂粘在他的头发上！请站在我家门口的旁边，不要挡在正前方。"
+          }
+        },
+        {
+          "tag": {
+            "en": "Fun fact",
+            "id": "Fakta seru",
+            "zh": "趣味知识"
+          },
+          "text": {
+            "en": "We bees are very clean. We never leave our droppings inside the nest: we always go outside. We also clean our bodies after work. My honey is sweet with a little sour. Taste it at the reception!",
+            "id": "Kami lebah sangat menjaga kebersihan. Kami tidak pernah membuang kotoran di dalam sarang, semuanya dilakukan di luar. Kami juga membersihkan tubuh setelah bekerja. Maduku manis dengan sedikit asam. Cicipi di resepsionis!",
+            "zh": "我们蜜蜂非常爱干净。我们从不在巢里排便，一定会飞到外面去。工作之后，我们还会清洁自己的身体。我的蜂蜜甜中带一点酸，去接待处尝一尝吧！"
           }
         }
       ],
-      "_storyTodo": "Story pages are a DRAFT written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm. The farm must check every fact before printing or recording voices."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
     },
     {
       "id": "canifrons",
@@ -1170,6 +1240,7 @@
       },
       "short": "Canifrons",
       "scientific": "Lophotrigona canifrons",
+      "temper": "danger",
       "intro": {
         "en": "A larger black bee. Its name means \"grey forehead\". Look closely for pale hairs on its face.",
         "id": "Lebah hitam yang lebih besar. Namanya berarti \"dahi abu-abu\". Lihat dari dekat rambut pucat di wajahnya.",
@@ -1275,34 +1346,53 @@
       "story": [
         {
           "text": {
-            "en": "Hello, I'm Canifrons from hive 2! I am rare, and I am the star bee of Gudem.",
-            "id": "Halo, aku Canifrons dari sarang 2! Aku langka, dan aku bintangnya Gudem.",
-            "zh": "你好，我是 2 号蜂箱的 Canifrons！我很稀有，是 Gudem 的明星蜜蜂。"
+            "en": "Hello, I'm Canifrons! I am the giant of the farm and the brave guard of the forest. I am rare, so the farm calls me its star bee.",
+            "id": "Halo, aku Canifrons! Aku raksasa di kebun ini dan penjaga hutan yang pemberani. Aku langka, jadi kebun menyebutku lebah bintang.",
+            "zh": "你好，我是 Canifrons！我是农场里的巨人，也是勇敢的森林守卫。我很稀有，所以农场叫我“明星蜜蜂”。"
+          }
+        },
+        {
+          "photo": "bee",
+          "text": {
+            "en": "I am 8.5 to 10.5 mm long, almost twice as big as Itama. My face is covered with thick grey-white hair. That is my name: canifrons means \"grey forehead\".",
+            "id": "Panjang tubuhku 8,5 sampai 10,5 mm, hampir dua kali Itama. Wajahku tertutup rambut putih keabu-abuan yang tebal. Itulah namaku: canifrons artinya \"dahi abu-abu\".",
+            "zh": "我身长 8.5 到 10.5 毫米，几乎是 Itama 的两倍大。我的脸上长满了浓密的灰白色毛。这就是我名字的由来：canifrons 的意思是“灰色的额头”。"
           }
         },
         {
           "text": {
-            "en": "I am bigger than my friends. Look at my face: see the pale grey hairs? My name means \"grey forehead\".",
-            "id": "Aku lebih besar dari teman-temanku. Lihat wajahku: ada bulu abu-abu pucat? Namaku artinya \"dahi abu-abu\".",
-            "zh": "我比我的朋友们大。看看我的脸，有浅灰色的毛吗？我的名字意思是“灰色的额头”。"
+            "en": "I build a strong front door from resin mixed with mud. In the wild I live high up in tall, old forest trees. My honey pots are big, and my honey is thick, sweet and sour, with a smell of forest resin.",
+            "id": "Aku membangun pintu yang kokoh dari campuran getah dan lumpur. Di alam, aku tinggal tinggi di pohon-pohon hutan tua yang besar. Kantong maduku besar, dan maduku kental, manis-asam, dengan aroma getah hutan.",
+            "zh": "我用树脂和泥巴混合，建造坚固的大门。在野外，我住在古老森林里高高的大树上。我的蜜罐很大，蜂蜜浓稠，酸酸甜甜，带着森林树脂的香味。"
           }
         },
         {
+          "tag": {
+            "en": "Visitor tip",
+            "id": "Tips pengunjung",
+            "zh": "参观小贴士"
+          },
           "text": {
-            "en": "I collect two kinds of resin, including dammar from forest trees. I use it to build and protect my nest.",
-            "id": "Aku mengumpulkan dua jenis getah, termasuk damar dari pohon hutan. Aku memakainya untuk membangun dan melindungi sarangku.",
-            "zh": "我会收集两种树脂，其中一种是森林树木的达玛树脂。我用它来建造和保护我的巢。"
-          }
+            "en": "I am the strongest defender of all my friends. My jaws are big and sharp, and I will bite to protect my family. Please watch me from a distance, and keep your hands away from my door.",
+            "id": "Aku pembela paling kuat di antara teman-temanku. Rahangku besar dan tajam, dan aku akan menggigit untuk melindungi keluargaku. Lihatlah aku dari jauh, dan jauhkan tanganmu dari pintuku.",
+            "zh": "我是所有伙伴中最强的守卫。我的上颚又大又锋利，为了保护家人，我会咬人。请在远处观看我，手不要靠近我的门口。"
+          },
+          "suit": true
         },
         {
+          "tag": {
+            "en": "Fun fact",
+            "id": "Fakta seru",
+            "zh": "趣味知识"
+          },
           "text": {
-            "en": "My honey is thick, sweet and sour, and smells a little of dammar. People call it a premium honey.",
-            "id": "Maduku kental, manis dan asam, dan sedikit beraroma damar. Orang menyebutnya madu premium.",
-            "zh": "我的蜂蜜很浓稠，酸酸甜甜，还带一点达玛树脂的香味。大家都说它是优质蜂蜜。"
+            "en": "Bees like me live in the forests of Sumatra, Borneo, the Malay Peninsula and Thailand. When you protect old forests, you protect my home too.",
+            "id": "Lebah seperti aku tinggal di hutan Sumatera, Kalimantan, Semenanjung Malaya dan Thailand. Kalau kamu menjaga hutan tua, kamu juga menjaga rumahku.",
+            "zh": "像我这样的蜜蜂生活在苏门答腊、加里曼丹、马来半岛和泰国的森林里。保护古老的森林，也就是保护我的家。"
           }
         }
       ],
-      "_storyTodo": "Story pages are a DRAFT written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm. The farm must check every fact before printing or recording voices."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
     },
     {
       "id": "terminata",
@@ -1324,6 +1414,7 @@
       },
       "short": "Terminata",
       "scientific": "Lepidotrigona terminata",
+      "temper": "gentle",
       "_todo": "Replaces Tetragonula drescheri (hive 3). The farm booklet and the GIF set list Lepidotrigona terminata; confirm with the farm which hive is number 3.",
       "photo": {
         "src": "assets/photos/bee-terminata.jpg",
@@ -1335,34 +1426,58 @@
       "story": [
         {
           "text": {
-            "en": "Oh! Hello... I'm Terminata, from hive 3. I am very shy, so please speak softly.",
-            "id": "Oh! Halo... aku Terminata, dari sarang 3. Aku sangat pemalu, jadi bicaralah pelan-pelan ya.",
-            "zh": "哦！你好……我是 3 号蜂箱的 Terminata。我很害羞，请小声说话哦。"
+            "en": "Hi, I'm Terminata. I am calm and relaxed. I don't like drama: I just want to fly out and find food for my family.",
+            "id": "Hai, aku Terminata. Aku kalem dan santai. Aku tidak suka keributan, aku hanya ingin terbang mencari makanan untuk keluargaku.",
+            "zh": "你好，我是 Terminata。我性格温和又悠闲。我不喜欢吵闹，只想飞出去为家人找食物。"
           }
         },
         {
+          "photo": "bee",
           "text": {
-            "en": "When I feel scared, I hide inside my nest. Wait quietly and I will come out again.",
-            "id": "Kalau aku takut, aku bersembunyi di dalam sarang. Tunggu dengan tenang, nanti aku keluar lagi.",
-            "zh": "我害怕的时候就会躲进巢里。安静地等一等，我就会再出来。"
+            "en": "I am 4.5 to 5.5 mm long. Around my back I have very short, thick hairs that look like tiny scales. That is where my family name comes from: Lepidotrigona, the \"scaly\" bee.",
+            "id": "Panjang tubuhku 4,5 sampai 5,5 mm. Di sekeliling punggungku ada rambut pendek yang sangat rapat, terlihat seperti sisik kecil. Dari situlah nama keluargaku: Lepidotrigona, lebah \"bersisik\".",
+            "zh": "我身长 4.5 到 5.5 毫米。我的背部周围长着又短又密的毛，看起来像小小的鳞片。我家族的名字就是这样来的：Lepidotrigona，意思是“有鳞片的蜜蜂”。"
           }
         },
         {
+          "photo": {
+            "src": "assets/photos/bee-terminata-home.jpg",
+            "credit": "Sebastian Doak",
+            "license": "CC BY 4.0",
+            "link": "https://www.inaturalist.org/observations/32996328"
+          },
           "text": {
-            "en": "I am black, with a golden back and yellow-brown stripes on my legs. Can you spot them?",
-            "id": "Tubuhku hitam, punggungku keemasan, dan kakiku bergaris kuning kecokelatan. Bisakah kamu melihatnya?",
-            "zh": "我身体是黑色的，背是金黄色的，腿上有黄褐色的条纹。你能找到吗？"
+            "en": "My front door is the most beautiful on the farm! It is a wide funnel made of thin bee wax, with a rough pattern like scales or lace. Look closely at my hive and you will see it.",
+            "id": "Pintu depanku paling indah di kebun ini! Bentuknya corong lebar dari lilin lebah yang tipis, dengan tekstur kasar seperti sisik atau renda. Lihat sarangku dengan teliti, kamu akan melihatnya.",
+            "zh": "我的大门是农场里最漂亮的！它是用薄薄的蜂蜡做成的宽漏斗，表面粗糙，花纹像鳞片又像蕾丝。仔细看看我的蜂箱，你就能看到。"
           }
         },
         {
+          "tag": {
+            "en": "Visitor tip",
+            "id": "Tips pengunjung",
+            "zh": "参观小贴士"
+          },
           "text": {
-            "en": "My door is a soft funnel made of resin, from trees like mango and jackfruit. In the wild I live in tree holes and bamboo.",
-            "id": "Pintuku berbentuk corong lunak dari getah pohon, seperti mangga dan nangka. Di alam, aku tinggal di lubang pohon dan bambu.",
-            "zh": "我的门是用树脂做的软软的漏斗，树脂来自芒果树和菠萝蜜树。在野外，我住在树洞和竹子里。"
+            "en": "I am not aggressive. I spend most of my day foraging: flying from flower to flower to collect nectar and pollen. Stand quietly and watch me come and go.",
+            "id": "Aku tidak agresif. Hampir sepanjang hari aku mencari makan: terbang dari bunga ke bunga untuk mengumpulkan nektar dan serbuk sari. Berdirilah dengan tenang dan lihat aku datang dan pergi.",
+            "zh": "我一点也不凶。我一天中大部分时间都在觅食，从一朵花飞到另一朵花，采集花蜜和花粉。安静地站着，看我飞进飞出吧。"
+          }
+        },
+        {
+          "tag": {
+            "en": "Fun fact",
+            "id": "Fakta seru",
+            "zh": "趣味知识"
+          },
+          "text": {
+            "en": "My family lives all across Southeast Asia, from Indochina to the islands of Indonesia. When we visit flowers, we help fruit trees like mango and rambutan make fruit.",
+            "id": "Keluargaku tinggal di seluruh Asia Tenggara, dari Indochina sampai kepulauan Indonesia. Saat kami mengunjungi bunga, kami membantu pohon buah seperti mangga dan rambutan berbuah.",
+            "zh": "我的家族遍布东南亚，从中南半岛一直到印度尼西亚的群岛。我们拜访花朵的时候，也在帮助芒果、红毛丹这些果树结出果实。"
           }
         }
       ],
-      "_storyTodo": "Story pages are a DRAFT written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm. The farm must check every fact before printing or recording voices."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
     },
     {
       "id": "apicalis",
@@ -1384,6 +1499,7 @@
       },
       "short": "Apicalis",
       "scientific": "Tetrigona apicalis",
+      "temper": "gentle",
       "intro": {
         "en": "A black bee with dark wings and white wing tips. It is shy and comes from the forest. Its honey is rare.",
         "id": "Lebah hitam dengan sayap gelap dan ujung sayap putih. Lebah ini pemalu dan berasal dari hutan. Madunya langka.",
@@ -1488,34 +1604,58 @@
       "story": [
         {
           "text": {
-            "en": "Hi, I'm Apicalis, from hive 4! People here call me the dammar bee.",
-            "id": "Hai, aku Apicalis, dari sarang 4! Orang di sini memanggilku lebah damar.",
-            "zh": "你好，我是 4 号蜂箱的 Apicalis！这里的人叫我“达玛蜂”。"
+            "en": "Hello, I'm Apicalis. I have a big body, but a gentle heart. I am shy and peaceful, and I would rather fly away than fight.",
+            "id": "Halo, aku Apicalis. Tubuhku besar, tapi hatiku lembut. Aku pemalu dan cinta damai, dan aku lebih suka menghindar daripada bertengkar.",
+            "zh": "你好，我是 Apicalis。我的身体很大，但心地很温柔。我害羞又爱好和平，宁愿飞走也不愿打架。"
           }
         },
         {
+          "photo": "bee",
           "text": {
-            "en": "Look at my wings. They are dark, with white tips, like I dipped them in paint!",
-            "id": "Lihat sayapku. Warnanya gelap dengan ujung putih, seperti dicelup cat!",
-            "zh": "看看我的翅膀，深色的，翅尖是白色的，好像蘸过油漆一样！"
+            "en": "I am 7 to 8 mm long. Look at my wings: they have two colours! Dark black near my body, and milky white at the tips. That is my name: apicalis means \"at the tip\".",
+            "id": "Panjang tubuhku 7 sampai 8 mm. Lihat sayapku: warnanya dua! Hitam gelap di dekat tubuh, dan putih susu di ujungnya. Itulah namaku: apicalis artinya \"di ujung\".",
+            "zh": "我身长 7 到 8 毫米。看看我的翅膀：它有两种颜色！靠近身体的部分是深黑色，翅尖是乳白色。这就是我的名字：apicalis 的意思是“在尖端”。"
           }
         },
         {
+          "photo": {
+            "src": "assets/photos/bee-apicalis-home.jpg",
+            "credit": "Jonghyun Park",
+            "license": "CC BY 4.0",
+            "link": "https://www.inaturalist.org/observations/189462510"
+          },
           "text": {
-            "en": "I come from the forest. I collect dammar resin from big forest trees to build my home.",
-            "id": "Aku berasal dari hutan. Aku mengumpulkan getah damar dari pohon besar di hutan untuk membangun rumahku.",
-            "zh": "我来自森林。我从森林大树上收集达玛树脂来建造我的家。"
+            "en": "My front door is just a simple hole, with no long tube. In the forest I nest inside big, hard trees. People here call me the dammar bee, because I collect dammar resin from forest trees.",
+            "id": "Pintu depanku hanya lubang sederhana, tanpa corong panjang. Di hutan, aku bersarang di dalam pohon besar yang keras. Orang di sini memanggilku lebah damar, karena aku mengumpulkan getah damar dari pohon hutan.",
+            "zh": "我的大门只是一个简单的小洞，没有长长的管子。在森林里，我把巢筑在又大又硬的树里。这里的人叫我“达玛蜂”，因为我会从森林树木上收集达玛树脂。"
           }
         },
         {
+          "tag": {
+            "en": "Visitor tip",
+            "id": "Tips pengunjung",
+            "zh": "参观小贴士"
+          },
           "text": {
-            "en": "My honey is very thin and more sour than sweet. It is a surprise for your tongue!",
-            "id": "Maduku sangat encer dan lebih asam daripada manis. Kejutan untuk lidahmu!",
-            "zh": "我的蜂蜜很稀，酸味比甜味多。会给你的舌头一个惊喜！"
+            "en": "Even though I am big, I do not bite. If my nest is in danger, I quietly move away. So you can watch me calmly: just don't block my little door.",
+            "id": "Walaupun besar, aku tidak menggigit. Kalau sarangku terancam, aku diam-diam menghindar. Jadi kamu bisa melihatku dengan tenang, asal jangan menutup pintu kecilku.",
+            "zh": "虽然我个子大，但我不咬人。如果我的巢有危险，我会悄悄地躲开。所以你可以安心地看我，只是不要挡住我的小门。"
+          }
+        },
+        {
+          "tag": {
+            "en": "Fun fact",
+            "id": "Fakta seru",
+            "zh": "趣味知识"
+          },
+          "text": {
+            "en": "My honey is very thin, and more sour than sweet. Many people are surprised by the taste! I live in Sumatra, Java, Borneo, Malaysia and Thailand.",
+            "id": "Maduku sangat encer, dan lebih asam daripada manis. Banyak orang terkejut dengan rasanya! Aku tinggal di Sumatera, Jawa, Kalimantan, Malaysia dan Thailand.",
+            "zh": "我的蜂蜜很稀，酸味比甜味多，很多人尝了都很惊讶！我生活在苏门答腊、爪哇、加里曼丹、马来西亚和泰国。"
           }
         }
       ],
-      "_storyTodo": "Story pages are a DRAFT written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm. The farm must check every fact before printing or recording voices."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
     },
     {
       "id": "biroi",
@@ -1537,6 +1677,7 @@
       },
       "short": "Biroi",
       "scientific": "Tetragonula biroi",
+      "temper": "careful",
       "intro": {
         "en": "A tiny dark bee found across Southeast Asia. In the Philippines it is the main bee kept for honey and propolis.",
         "id": "Lebah kecil berwarna gelap yang ada di seluruh Asia Tenggara. Di Filipina, ini lebah utama untuk madu dan propolis.",
@@ -1642,34 +1783,59 @@
       "story": [
         {
           "text": {
-            "en": "Hello, I'm Biroi, from hive 5! I am tiny, smaller than Itama.",
-            "id": "Halo, aku Biroi, dari sarang 5! Aku mungil, lebih kecil dari Itama.",
-            "zh": "你好，我是 5 号蜂箱的 Biroi！我很小，比 Itama 还小。"
+            "en": "Hi, I'm Biroi! I am small, super busy and always working with my team. My family comes from Sulawesi and eastern Indonesia, and the Philippines too.",
+            "id": "Hai, aku Biroi! Aku kecil, super sibuk, dan selalu bekerja bersama timku. Keluargaku berasal dari Sulawesi dan Indonesia Timur, juga Filipina.",
+            "zh": "你好，我是 Biroi！我个子小，超级忙碌，总是和我的团队一起工作。我的家族来自苏拉威西岛和印度尼西亚东部，也来自菲律宾。"
+          }
+        },
+        {
+          "photo": "bee",
+          "text": {
+            "en": "I am only 3.5 to 4.5 mm long, with a shiny, jet-black body. Under a magnifying glass you can see thin lines of white hair on the sides of my back.",
+            "id": "Panjang tubuhku hanya 3,5 sampai 4,5 mm, dengan tubuh hitam pekat yang mengilap. Dengan kaca pembesar, kamu bisa melihat garis rambut putih tipis di sisi punggungku.",
+            "zh": "我身长只有 3.5 到 4.5 毫米，全身乌黑发亮。用放大镜看，你能看到我背部两侧有细细的白色毛线。"
           }
         },
         {
           "text": {
-            "en": "My family came to Gudem from Sulawesi, far to the east. Now Bintan is my home too.",
-            "id": "Keluargaku datang ke Gudem dari Sulawesi, jauh di timur. Sekarang Bintan juga rumahku.",
-            "zh": "我的家族从遥远东边的苏拉威西来到 Gudem。现在民丹岛也是我的家了。"
+            "en": "Inside my hive, the cells for our babies grow in a spiral, round and round. I make soft propolis (bee glue) and collect lots of pollen. That is why farmers find me easy to keep.",
+            "id": "Di dalam sarangku, sel untuk bayi-bayi kami tersusun melingkar seperti spiral. Aku membuat propolis (lem lebah) yang lunak dan mengumpulkan banyak serbuk sari. Karena itu peternak mudah memeliharaku.",
+            "zh": "在我的巢里，宝宝们的巢房一圈一圈排成螺旋形。我会做软软的蜂胶，还会采集很多花粉。所以养蜂人觉得我很好养。"
           }
         },
         {
+          "tag": {
+            "en": "Visitor tip",
+            "id": "Tips pengunjung",
+            "zh": "参观小贴士"
+          },
+          "photo": {
+            "src": "assets/photos/bee-biroi-guard.jpg",
+            "credit": "Gijs Romijn",
+            "license": "CC BY 4.0",
+            "link": "https://www.inaturalist.org/observations/134375636"
+          },
           "text": {
-            "en": "Inside my hive, my baby cells grow in a spiral, round and round. I work hard and I protect my home well.",
-            "id": "Di dalam sarangku, sel anak-anakku tersusun melingkar seperti spiral. Aku rajin bekerja dan menjaga rumahku dengan baik.",
-            "zh": "在我的巢里，宝宝的巢房一圈一圈排成螺旋形。我工作很勤劳，也很会保护我的家。"
-          }
+            "en": "If someone disturbs my home, I call all my friends and we come out together! Our bites are small but can hurt a little. Please watch quietly, and do not tap the hive.",
+            "id": "Kalau ada yang mengganggu rumahku, aku memanggil semua temanku dan kami keluar ramai-ramai! Gigitan kami kecil tapi bisa sedikit sakit. Lihatlah dengan tenang, dan jangan mengetuk sarang.",
+            "zh": "如果有人打扰我的家，我会叫上所有伙伴一起冲出来！我们咬得不重，但会有点疼。请安静地看，不要敲蜂箱。"
+          },
+          "suit": true
         },
         {
+          "tag": {
+            "en": "Fun fact",
+            "id": "Fakta seru",
+            "zh": "趣味知识"
+          },
           "text": {
-            "en": "My honey is thin, sweet and sour. The farm presses it out of my small honey pots.",
-            "id": "Maduku encer, manis dan asam. Peternak memerasnya dari kantong madu kecilku.",
-            "zh": "我的蜂蜜很稀，酸酸甜甜。农场会从我的小蜜罐里把蜂蜜压出来。"
+            "en": "Stingless bees like me are called kelulut in Malay and Indonesian. My honey is thin, sweet and sour. The farm presses it out of my small honey pots by hand.",
+            "id": "Lebah tanpa sengat seperti aku disebut kelulut dalam bahasa Melayu dan Indonesia. Maduku encer, manis dan asam. Kebun memerasnya dari kantong madu kecilku dengan tangan.",
+            "zh": "像我这样的无刺蜂，在马来语和印尼语里叫做 kelulut。我的蜂蜜很稀，酸酸甜甜。农场会用手把蜂蜜从我的小蜜罐里压出来。"
           }
         }
       ],
-      "_storyTodo": "Story pages are a DRAFT written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm. The farm must check every fact before printing or recording voices."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
     },
     {
       "id": "laeviceps",
@@ -1691,6 +1857,7 @@
       },
       "short": "Laeviceps",
       "scientific": "Tetragonula laeviceps",
+      "temper": "careful",
       "intro": {
         "en": "A tiny bee, smaller than a grain of rice. In the wild it lives in small holes in walls or bamboo. It makes sticky bee glue called propolis.",
         "id": "Lebah sangat kecil, lebih kecil dari sebutir beras. Di alam ia hidup di lubang kecil di dinding atau bambu. Ia membuat lem lebah yang lengket, disebut propolis.",
@@ -1787,42 +1954,67 @@
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
         "src": "assets/photos/bee-laeviceps.jpg",
-        "credit": "Diego Delso, delso.photo",
-        "license": "CC BY-SA 3.0",
-        "link": "https://commons.wikimedia.org/wiki/File:Abejas_(Tetragonula_laeviceps)_en_un_Nymphaeaceae_sp,_Gran_Palacio,_Bangkok,_Tailandia,_2013-08-22,_DD_01.jpg"
+        "credit": "DianitaKartika",
+        "license": "CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Collecting_Food_From_Lotus_Petals.jpg"
       },
       "gif": "assets/gif/laeviceps.gif",
       "story": [
         {
           "text": {
-            "en": "Hi, I'm Laeviceps, from hive 6! I am smaller than a grain of rice.",
-            "id": "Hai, aku Laeviceps, dari sarang 6! Aku lebih kecil dari sebutir beras.",
-            "zh": "你好，我是 6 号蜂箱的 Laeviceps！我比一粒米还小。"
+            "en": "Hi, I'm Laeviceps! I look calm and gentle, but I am secretly brave. I am happy living near people.",
+            "id": "Hai, aku Laeviceps! Aku terlihat tenang dan jinak, tapi diam-diam aku pemberani. Aku senang tinggal di dekat manusia.",
+            "zh": "你好，我是 Laeviceps！我看起来安静又温顺，其实我很勇敢。我很喜欢住在人类附近。"
+          }
+        },
+        {
+          "photo": "bee",
+          "text": {
+            "en": "I am small, only 3 to 4 mm long. My head is very smooth and shiny, with no hair at all. That is my name: laeviceps means \"smooth head\".",
+            "id": "Aku kecil, panjangnya hanya 3 sampai 4 mm. Kepalaku sangat halus dan mengilap, sama sekali tidak berambut. Itulah namaku: laeviceps artinya \"kepala licin\".",
+            "zh": "我很小，身长只有 3 到 4 毫米。我的头非常光滑发亮，一根毛都没有。这就是我的名字：laeviceps 的意思是“光滑的头”。"
           }
         },
         {
           "text": {
-            "en": "I live on many islands, and in Java too. In the wild, I make my home in small holes in walls and bamboo.",
-            "id": "Aku tinggal di banyak pulau, juga di Jawa. Di alam, aku membuat rumah di lubang kecil di dinding dan bambu.",
-            "zh": "我住在很多岛屿上，爪哇也有。在野外，我把家安在墙上和竹子里的小洞里。"
+            "en": "I am the best at living near humans. I make my home in bamboo, in cracks in walls, and even in wooden boxes in villages. You might have a family like mine near your house!",
+            "id": "Aku paling pandai tinggal di sekitar manusia. Aku membuat rumah di bambu, celah tembok, bahkan kotak kayu di permukiman. Mungkin ada keluarga sepertiku di dekat rumahmu!",
+            "zh": "我最擅长在人类身边生活。我会把家安在竹子里、墙缝里，甚至村子里的木箱里。说不定你家附近就住着我的亲戚呢！"
           }
         },
         {
+          "tag": {
+            "en": "Visitor tip",
+            "id": "Tips pengunjung",
+            "zh": "参观小贴士"
+          },
+          "photo": {
+            "src": "assets/photos/bee-laeviceps-guard.jpg",
+            "credit": "Fah Lertkulvanich",
+            "license": "CC BY-SA 4.0",
+            "link": "https://commons.wikimedia.org/wiki/File:Nest_Protector.jpg"
+          },
           "text": {
-            "en": "My cousin Biroi builds baby cells in a neat spiral. Mine are all mixed up, and that is fine with me!",
-            "id": "Sepupuku Biroi menyusun sel anaknya rapi seperti spiral. Punyaku acak-acakan, dan aku tidak keberatan!",
-            "zh": "我的表亲 Biroi 把宝宝巢房排成整齐的螺旋形。我的就乱乱的，不过我觉得没关系！"
-          }
+            "en": "I am usually quiet and peaceful. But if you disturb my nest, I will come out to protect it. Watch me gently, and I will stay calm too.",
+            "id": "Biasanya aku pendiam dan damai. Tapi kalau kamu mengganggu sarangku, aku akan keluar untuk melindunginya. Lihatlah aku dengan lembut, aku juga akan tetap tenang.",
+            "zh": "我平时安静又平和。但如果你打扰我的巢，我会冲出来保护它。温柔地看着我，我也会保持冷静。"
+          },
+          "suit": true
         },
         {
+          "tag": {
+            "en": "Fun fact",
+            "id": "Fakta seru",
+            "zh": "趣味知识"
+          },
           "text": {
-            "en": "I make sticky bee glue called propolis. It gives my soft honey a little sour taste.",
-            "id": "Aku membuat lem lebah yang lengket, namanya propolis. Itu membuat maduku yang lembut terasa sedikit asam.",
-            "zh": "我会做黏黏的蜂胶。它让我柔和的蜂蜜带一点酸味。"
+            "en": "I live all over Indonesia, especially in Java and Sumatra, and across Southeast Asia. I make sticky propolis, which gives my soft honey a light sour taste.",
+            "id": "Aku tinggal di seluruh Indonesia, terutama di Jawa dan Sumatera, dan di seluruh Asia Tenggara. Aku membuat propolis yang lengket, yang membuat maduku yang lembut terasa sedikit asam.",
+            "zh": "我生活在印度尼西亚各地，特别是爪哇和苏门答腊，也遍布东南亚。我会做黏黏的蜂胶，让我柔和的蜂蜜带一点淡淡的酸味。"
           }
         }
       ],
-      "_storyTodo": "Story pages are a DRAFT written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm. The farm must check every fact before printing or recording voices."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
     },
     {
       "id": "fuscobalteata",
@@ -1844,6 +2036,7 @@
       },
       "short": "Fuscobalteata",
       "scientific": "Tetragonula fuscobalteata",
+      "temper": "gentle",
       "intro": {
         "en": "One of the smallest bees on the farm. Its name means \"dark belt\", for the dark bands on its body.",
         "id": "Salah satu lebah terkecil di kebun. Namanya berarti \"sabuk gelap\", karena garis gelap di tubuhnya.",
@@ -1939,43 +2132,61 @@
       },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
-        "src": "assets/photos/bee-fuscobalteata.jpg",
+        "src": "assets/photos/bee-fuscobalteata-home.jpg",
         "credit": "Calistemon",
         "license": "CC BY-SA 4.0",
-        "link": "https://commons.wikimedia.org/wiki/File:Tetragonula_fuscobalteata_at_Ranau,_Malaysia,_April_2025_01.jpg"
+        "link": "https://commons.wikimedia.org/wiki/File:Tetragonula_fuscobalteata_at_Ranau,_Malaysia,_April_2025_05.jpg"
       },
       "gif": "assets/gif/fuscobalteata.gif",
       "story": [
         {
           "text": {
-            "en": "Hey! I'm Fuscobalteata, from hive 7. I am one of the smallest bees in the world!",
-            "id": "Hei! Aku Fuscobalteata, dari sarang 7. Aku salah satu lebah terkecil di dunia!",
-            "zh": "嘿！我是 7 号蜂箱的 Fuscobalteata。我是世界上最小的蜜蜂之一！"
+            "en": "Hello, I'm Fuscobalteata. I am sweet and quiet. I am tiny, so I don't look for trouble: I just work hard without making noise.",
+            "id": "Halo, aku Fuscobalteata. Aku manis dan pendiam. Aku mungil, jadi aku tidak suka cari ribut, aku bekerja keras dengan diam-diam.",
+            "zh": "你好，我是 Fuscobalteata。我可爱又安静。我个子很小，所以从不惹麻烦，只是默默地努力工作。"
           }
         },
         {
           "text": {
-            "en": "My long name means \"dark belt\". Can you see the dark bands on my body?",
-            "id": "Namaku yang panjang artinya \"sabuk gelap\". Bisakah kamu melihat garis gelap di tubuhku?",
-            "zh": "我长长的名字意思是“深色腰带”。你能看到我身上的深色条纹吗？"
+            "en": "I am a micro bee, only 2.5 to 3.2 mm long. That is smaller than a grain of rice! My body is dark brown, and my belly is a little see-through. My name means \"dark belt\".",
+            "id": "Aku lebah mikro, panjangnya hanya 2,5 sampai 3,2 mm. Lebih kecil dari sebutir beras! Tubuhku cokelat gelap, dan perutku sedikit tembus pandang. Namaku artinya \"sabuk gelap\".",
+            "zh": "我是微型蜜蜂，身长只有 2.5 到 3.2 毫米，比一粒米还小！我的身体是深棕色的，肚子有点透明。我的名字意思是“深色腰带”。"
+          }
+        },
+        {
+          "photo": {
+            "src": "assets/photos/bee-fuscobalteata-home.jpg",
+            "credit": "Calistemon",
+            "license": "CC BY-SA 4.0",
+            "link": "https://commons.wikimedia.org/wiki/File:Tetragonula_fuscobalteata_at_Ranau,_Malaysia,_April_2025_05.jpg"
+          },
+          "text": {
+            "en": "My family is small. We build our home in narrow cracks in wood, where bigger bees cannot fit. Can you find my tiny door?",
+            "id": "Keluargaku kecil. Kami membangun rumah di celah kayu yang sempit, tempat lebah yang lebih besar tidak bisa masuk. Bisakah kamu menemukan pintu kecilku?",
+            "zh": "我的家族很小。我们把家建在窄窄的木头缝里，大一点的蜜蜂根本挤不进来。你能找到我的小门吗？"
+          }
+        },
+        {
+          "tag": {
+            "en": "Fun fact",
+            "id": "Fakta seru",
+            "zh": "趣味知识"
+          },
+          "text": {
+            "en": "Being tiny is my superpower! I can reach the nectar inside very narrow flowers that other bees cannot open. I am so small that you will hardly notice me defending my home.",
+            "id": "Tubuh mungil adalah kekuatan superku! Aku bisa mengambil nektar dari bunga yang sangat sempit yang tidak bisa dibuka lebah lain. Aku begitu kecil sampai kamu hampir tidak merasakan saat aku menjaga rumahku.",
+            "zh": "个子小就是我的超能力！别的蜜蜂打不开的窄小花朵，我也能钻进去采到花蜜。我小到连我在保卫家园时，你都几乎感觉不到。"
           }
         },
         {
           "text": {
-            "en": "I am a little naughty. I like to tease other bees, so the farmers keep my hive away from them.",
-            "id": "Aku agak nakal. Aku suka mengganggu lebah lain, jadi peternak menaruh sarangku jauh dari mereka.",
-            "zh": "我有一点调皮，喜欢捉弄别的蜜蜂，所以农场把我的蜂箱放得离它们远一点。"
-          }
-        },
-        {
-          "text": {
-            "en": "My honey is rare, because I am so small. You found all my friends? Scan the Finish sign for your badge!",
-            "id": "Maduku langka, karena aku sangat kecil. Sudah menemukan semua temanku? Pindai papan Selesai untuk lencanamu!",
-            "zh": "因为我太小了，所以我的蜂蜜很稀有。找到我所有的朋友了吗？去扫描终点标牌领取徽章吧！"
+            "en": "I live across Southeast Asia, including most of Indonesia. Did you meet all 7 of us? Scan the Finish sign at the exit to get your Honey Expert badge!",
+            "id": "Aku tinggal di seluruh Asia Tenggara, termasuk sebagian besar Indonesia. Sudah bertemu kami bertujuh? Pindai papan Selesai di pintu keluar untuk mendapatkan lencana Ahli Madu!",
+            "zh": "我生活在东南亚各地，包括印度尼西亚的大部分地区。你见到我们 7 个了吗？到出口扫描终点标牌，领取你的“蜂蜜达人”徽章吧！"
           }
         }
       ],
-      "_storyTodo": "Story pages are a DRAFT written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm. The farm must check every fact before printing or recording voices."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
     }
   ],
   "places": [
@@ -2110,14 +2321,6 @@
     ],
     "tips": [
       {
-        "icon": "person",
-        "text": {
-          "en": "Want to see the bees up close? Ask staff to borrow a bee suit.",
-          "id": "Ingin melihat lebah dari dekat? Minta staf untuk meminjam baju lebah.",
-          "zh": "想近距离看蜜蜂？可以向工作人员借防护服。"
-        }
-      },
-      {
         "icon": "no-touch",
         "text": {
           "en": "Do not touch or block the hive door.",
@@ -2143,5 +2346,6 @@
       }
     ]
   },
-  "_storyFormat": "Each bee has \"gif\" (shown on every story page) and \"story\": a list of pages shown one at a time with arrows. Page = { \"gif\": optional, overrides the bee gif, \"text\": {\"en\":\"\",\"id\":\"\",\"zh\":\"\"}, \"voice\": {\"en\":\"assets/audio/itama-1-en.mp3\"} }. Empty list = 4 blank template pages. Current stories are drafts (see each bee \"_storyTodo\"). GIF, MP4 or WebM all work."
+  "_storyFormat": "Each bee has \"gif\" and \"story\": pages shown one at a time with arrows. Page = { \"tag\": optional label {en,id,zh} (Fun fact / Visitor tip), \"photo\": optional real photo shown big with the bee GIF small in the corner (\"bee\" = the bee's main photo, or {src, credit, license, link, fit}), \"suit\": true shows the bee suit card on that page, \"gif\": optional, \"text\": {en,id,zh}, \"voice\": {en,id,zh} mp3 }. Empty list = 4 blank template pages.",
+  "_temperNote": "bees[].temper = how the bee behaves towards people, from the farm booklet: \"gentle\" (does not bite), \"careful\" (may bite if disturbed), \"danger\" (bites hard). Shown on posters, passport and story pages. Owner to confirm."
 }

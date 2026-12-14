@@ -30,6 +30,8 @@
             (g.picture ? '<div class="sign-pic">' + g.picture + "</div>" : "") + "</div>") +
       '<h2 class="sign-name">' + g.name + "</h2>" +
       (g.sci ? '<p class="sign-sci">' + esc(g.sci) + "</p>" : "") +
+      (g.temper ? '<p class="sign-temper temper-' + esc(g.temper) + '">' + icon(g.temper === "gentle" ? "smile" : "alert") +
+        "<span>" + App.C.languages.map(function (l) { var v = App.C.ui["temper_" + g.temper]; return esc(v[l.code] || v.en); }).join(" · ") + "</span></p>" : "") +
       '<div class="sign-qr-wrap"><div class="sign-qr" data-url="' + esc(g.url) + '"></div>' +
         '<div class="sign-cta">' + icon("qr") + '<div class="sign-say">' + all3(App.C.ui[g.say]) + "</div></div></div>" +
       '<footer class="sign-foot"><div class="hex-row">' + hexRow(g.number) + "</div>" +
@@ -45,7 +47,7 @@
     var allBees = '<div class="bee-row">' + beesBySign().map(App.beePic).join("") + "</div>"; // the 7 characters to collect
     var finish = { kind: "end", mark: icon("gift"), name: all3(App.C.ui.endLabel), picture: allBees, say: "signEnd", url: base + "#/end?from=qr", number: "" };
     var hives = beesBySign().map(function (b) {
-      return { kind: "hive", mark: '<b>' + esc(b.sign) + "</b>", number: b.sign, photo: b.photo && b.photo.src ? b.photo : null,
+      return { kind: "hive", mark: '<b>' + esc(b.sign) + "</b>", number: b.sign, temper: b.temper, photo: b.photo && b.photo.src ? b.photo : null,
         picture: App.beePic(b),
         name: esc(t(b.short || b.name)), sci: b.scientific, say: "signHive", url: base + "#/bee/" + b.id + "?from=qr" };
     });

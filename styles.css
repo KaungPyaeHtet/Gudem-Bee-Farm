@@ -103,6 +103,7 @@ body.bare main { padding-bottom: 32px; }
   background: var(--honey); color: var(--text);
 }
 .btn:active { filter: brightness(.95); }
+.pill-count { background: var(--ink); color: var(--gold); border-radius: 999px; padding: 1px 9px; font-size: .9rem; }
 .btn.quiet { background: var(--surface); border: 1.5px solid var(--line); }
 .btn.icon-only { flex: none; width: 60px; padding: 0; }
 .btn.listen { min-height: 52px; background: var(--text); color: var(--bg); }
@@ -121,6 +122,7 @@ body.bare main { padding-bottom: 32px; }
 .row { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 0; }
 .row + .row { border-top: 1px solid var(--line); }
 .row .ic { color: var(--text); }
+.illus { flex: none; width: 56px; height: 56px; }
 .bubble {
   flex: none; width: 48px; height: 48px; border-radius: 50%;
   display: grid; place-items: center; background: var(--honey-tint);
@@ -378,16 +380,86 @@ details.more .body { padding: 0 16px 16px 78px; }
 .row > .end { margin-left: auto; }
 
 /* ---------- Bee story player (hive QR codes) ---------- */
-.story-top { display: flex; align-items: center; gap: 8px; margin: -8px 0 10px; }
-.story-title { flex: 1; min-width: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.story-head {
+  display: flex; align-items: center; gap: 10px; margin: -6px 0 10px; padding: 8px 8px 8px 4px;
+  background: var(--ink); color: #FBF3DC; border-radius: 18px; box-shadow: var(--shadow);
+}
+.story-head .top-btn, .story-head .lang-btn { color: #FBF3DC; }
+.hive-hex {
+  flex: none; width: 40px; height: 44px; display: grid; place-items: center; font-weight: 900; font-size: 1.25rem;
+  background: var(--gold); color: var(--ink); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.story-title { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.story-title strong { font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.story-title em { font-size: .8rem; color: #D9CDB4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.story-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .story-count { font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* temper labels: gentle / careful / danger */
+.temper {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 999px;
+  font-size: .85rem; font-weight: 800; white-space: nowrap;
+}
+.temper .ic { width: 18px; height: 18px; }
+.temper-gentle { background: var(--leaf-tint); color: var(--leaf); }
+.temper-careful { background: #FCE7CF; color: #9A4A06; }
+.temper-danger { background: #B3261E; color: #fff; }
+.story-tag {
+  display: inline-block; margin-bottom: 6px; padding: 2px 10px; border-radius: 999px;
+  background: var(--gold); color: var(--ink); font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+}
+.speech-bubble { flex-direction: column; align-items: flex-start; justify-content: center; }
 .story-gif {
-  position: relative; height: min(46vh, 340px); margin-top: 18px; border-radius: 20px;
+  position: relative; height: min(42vh, 320px); margin-top: 16px; border-radius: 20px;
   display: grid; place-items: center; background: transparent;
 }
 /* the whole animation always fits inside the frame, on any screen size */
 .story-gif img, .story-gif video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .story-gif:not(.has-media) { background: var(--honey-tint); }
+.story-gif.has-media {
+  background: radial-gradient(closest-side, #FFE9A6 0%, rgba(255, 233, 166, .55) 55%, rgba(255, 233, 166, 0) 100%);
+}
+.story-gif.has-media::after { /* soft shadow under the flying bee */
+  content: ""; position: absolute; left: 50%; bottom: 4%; width: 38%; height: 7%; transform: translateX(-50%);
+  border-radius: 50%; background: rgba(27, 21, 16, .14); filter: blur(4px);
+}
+.story-gif img, .story-gif video { z-index: 1; }
+/* "Real me" page: the real close-up photo, with the cartoon bee in the corner */
+.story-gif.real { background: none; }
+.story-gif.real::after { display: none; }
+.real-photo { position: absolute; inset: 0 8px 0 0; padding: 0; border: 4px solid #fff; border-radius: 20px; overflow: hidden; cursor: zoom-in; background: #E4DFD8; box-shadow: var(--shadow); }
+.real-photo img { position: static; width: 100%; height: 100%; object-fit: cover; display: block; }
+.real-photo img.contain { object-fit: contain; }
+.real-photo .zoom { position: absolute; right: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(27,21,16,.55); color: #fff; }
+.real-photo .zoom .ic { width: 20px; height: 20px; }
+.real-photo .credit { position: absolute; left: 10px; bottom: 8px; font-size: .72rem; font-weight: 700; color: #fff; text-shadow: 0 0 4px rgba(0,0,0,.8); }
+.real-char { position: absolute; right: -14px; bottom: -18px; width: 34%; height: 40%; z-index: 2; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff); }
+.real-char img { position: static; width: 100%; height: 100%; object-fit: contain; }
+.photo-viewer {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 16px; background: rgba(27, 21, 16, .94); color: #FBF3DC; text-align: center; cursor: zoom-out;
+}
+.photo-viewer img { max-width: 100%; max-height: 70vh; border-radius: 14px; }
+.photo-viewer em { color: #D9CDB4; }
+.photo-viewer .btn { flex: none; width: auto; min-width: 160px; max-width: 240px; }
+/* bee suit card */
+.suit-card {
+  display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 10px 14px 10px 10px;
+  background: var(--surface); border: 2px solid var(--gold-soft); border-radius: 18px; box-shadow: var(--shadow);
+}
+.suit-card img { width: 72px; height: 92px; object-fit: cover; border-radius: 12px; flex: none; }
+.suit-card strong { display: block; }
+.suit-card p { font-size: .95rem; color: var(--muted); margin-top: 2px; }
+.safety-legend .row { gap: 10px; flex-wrap: wrap; min-height: 52px; }
+.cell-warn {
+  position: absolute; top: 8px; left: 8px; z-index: 2; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.cell-warn .ic { width: 15px; height: 15px; stroke-width: 2.6; }
+.warn-careful { background: #F0A24A; color: #fff; }
+.warn-danger { background: #B3261E; color: #fff; }
+/* posters: temper line */
+.sign-temper { display: inline-flex; align-items: center; gap: 1.2cqw; margin-top: 1.6cqw; padding: .8cqw 2.6cqw .8cqw 1.6cqw; border-radius: 99cqw; font-size: 2.6cqw; font-weight: 800; }
+.sign-temper .ic { width: 3.4cqw; height: 3.4cqw; }
 .guide-hero { border-radius: 20px; overflow: hidden; margin-bottom: 16px; background: #EFE6CF; aspect-ratio: 16 / 9; }
 .guide-hero video, .guide-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Speech bubble above the bee: the bee is talking */
@@ -407,7 +479,7 @@ details.more .body { padding: 0 16px 16px 78px; }
 .story-bar { display: flex; gap: 4px; margin: 4px 0 14px; }
 .story-bar i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
 .story-bar i.on { background: var(--honey); }
-.story-text { font-size: 1.2rem; line-height: 1.5; font-weight: 600; }
+.story-text { font-size: 1.1rem; line-height: 1.5; font-weight: 600; }
 .story-text.placeholder-text { color: var(--muted); font-style: italic; }
 .btn:disabled { opacity: .4; cursor: default; }
 .btn.listen:disabled { background: var(--line); color: var(--muted); opacity: 1; }

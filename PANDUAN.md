@@ -60,9 +60,22 @@ Jangan hapus koma, `{ }` atau `[ ]`. Satu koma hilang = website rusak.
 ]
 ```
 - Satu `{ ... }` = satu halaman cerita. Pengunjung pindah halaman dengan tombol panah.
+- `"photo": "bee"` (foto utama lebah) atau foto lain `{ "src", "credit", "license", "link" }` menampilkan foto asli
+  besar, dan GIF lebah mengecil di pojok seperti sedang menjelaskan foto itu.
+- `"tag"` (misalnya "Fakta seru") dan `"suit": true` (kartu baju pelindung, cukup sekali per lebah yang menggigit).
 - `gif` di halaman boleh dikosongkan: GIF karakter lebah akan dipakai.
 - Suara hanya diputar jika pengunjung menekan tombolnya.
 - Ukuran: GIF di bawah 1 MB, MP3 pendek (mono, 64 kbps).
+
+### Gambar ikon berwarna
+Gambar lucu di daftar "Cara kerjanya" dan tips ada di `assets/illus/` (misalnya `walk.svg`, `rain.svg`).
+Untuk mengganti, simpan gambar SVG baru dengan nama yang sama. Untuk menambah yang baru, minta AI menambahkannya
+ke daftar `ILLUS` di `js/core.js` dan ke `sw.js`.
+
+### Label keamanan lebah
+Setiap lebah punya `"temper"`: `gentle` (jinak, tidak menggigit), `careful` (hati-hati, bisa menggigit) atau
+`danger` (bahaya, gigitan kuat). Label ini muncul di papan QR, paspor dan halaman cerita. Untuk lebah `careful` dan
+`danger`, pengunjung juga melihat saran memakai baju pelindung lebah. Ubah hanya jika pemilik kebun setuju.
 
 ### Suara sambutan Pak Meldi
 Rekaman ada di `assets/audio/mr-meldi-welcome.mp3` dan diputar dengan tombol "Dengarkan Pak Meldi" di halaman Mulai.

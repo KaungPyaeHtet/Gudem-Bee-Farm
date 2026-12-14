@@ -106,6 +106,7 @@ var App = window.App = {
     var b = document.getElementById("listen");
     if (!b) return;
     b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (b.classList.contains("icon-only")) { b.innerHTML = icon(on ? "stop" : "volume"); return; }
     b.innerHTML = icon(on ? "stop" : "volume") + "<span>" + (on ? ui("stopListening") : (b.dataset.label || ui("listen"))) + "</span>";
   }
   function stopSpeech() {
@@ -218,10 +219,25 @@ var App = window.App = {
       (small && !on ? "" : beePic(b)) +
       (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "</span>";
   }
+  // Colourful illustrations in assets/illus/<name>.svg replace the line icon of the same name in these lists.
+  // To add one: draw assets/illus/<name>.svg, add the name here and to APP_SHELL in sw.js.
+  var ILLUS = ["bee", "gift", "hex", "no-touch", "qr", "rain", "walk", "wifi-off"];
+  function art(name) {
+    return ILLUS.indexOf(name) !== -1 ? '<img class="illus" src="assets/illus/' + esc(name) + '.svg" alt="">' : '<span class="bubble">' + icon(name) + "</span>";
+  }
   function rows(list) {
     return '<div class="panel">' + list.map(function (x, i) {
-      return '<div class="row" data-say="' + i + '"><span class="bubble">' + icon(x.icon) + "</span><span>" + esc(t(x.text)) + "</span></div>";
+      return '<div class="row" data-say="' + i + '">' + art(x.icon) + "<span>" + esc(t(x.text)) + "</span></div>";
     }).join("") + "</div>";
+  }
+  // How the bee behaves towards people (content.json bees[].temper): gentle / careful / danger.
+  function temperChip(b) {
+    var k = b.temper || "gentle";
+    return '<span class="temper temper-' + esc(k) + '">' + icon(k === "gentle" ? "smile" : "alert") + "<span>" + ui("temper_" + k) + "</span></span>";
+  }
+  // "Wear a bee suit" card with the farm's illustration.
+  function suitCard() {
+    return '<div class="suit-card"><img src="assets/bee-suit.svg" alt="" loading="lazy"><div><strong>' + ui("suitTitle") + "</strong><p>" + ui("suitTip") + "</p></div></div>";
   }
   // The farm's guide (Mr Meldi) welcoming visitors: the first screen (language) and the Start page, where check-in is counted.
   function guideHero() {
@@ -279,7 +295,10 @@ var App = window.App = {
     niceDate: niceDate,
     cleanQr: cleanQr,
     stamp: stamp,
+    art: art,
     rows: rows,
+    temperChip: temperChip,
+    suitCard: suitCard,
     guideHero: guideHero,
     badgeCard: badgeCard,
     loadScript: loadScript,
