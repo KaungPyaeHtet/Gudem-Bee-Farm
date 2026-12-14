@@ -24,6 +24,12 @@
     document.body.appendChild(v);
   }
 
+  // "Taste my honey!" card: on the last story page of the bees whose honey the farm sells (bees[].product).
+  function honeyCard(p) {
+    return '<a class="honey-card" href="#/shop">' + App.art("jar") + '<span><strong>' + ui("tasteMyHoney") + "</strong>" +
+      "<small>" + esc(t(p.name)) + " · " + esc(p.price) + "</small><small>" + ui("tasteAt") + "</small></span>" + icon("arrow-right") + "</a>";
+  }
+
   App.pages.bee = function (query, id) {
     var b = bee(id);
     if (!b) return App.go("#/passport");
@@ -65,7 +71,8 @@
         : '<span class="placeholder">' + icon("bee", "xl") + "<span>" + ui("storyGifHere", { n: i + 1 }) + "</span></span>";
       var zoom = document.getElementById("st-real");
       if (zoom) zoom.addEventListener("click", function () { photoViewer(b, photo); });
-      document.getElementById("st-extra").innerHTML = pg.suit ? App.suitCard() : "";
+      var prod = i === pages.length - 1 && b.product && App.C.products.filter(function (p) { return p.id === b.product; })[0];
+      document.getElementById("st-extra").innerHTML = (pg.suit ? App.suitCard() : "") + (prod ? honeyCard(prod) : "");
       var tag = document.getElementById("st-tag");
       tag.hidden = !pg.tag; tag.textContent = pg.tag ? t(pg.tag) : "";
       var tx = document.getElementById("st-text");

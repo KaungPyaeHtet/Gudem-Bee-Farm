@@ -69,9 +69,6 @@ Find the product in `"products"` and edit `"price"`:
 "price": "IDR 175,000",
 ```
 
-### Change the hive walking order
-`"hiveRoute"` lists the bee ids in the recommended walking order. The passport's "next hive" button follows it.
-
 ### Steps and safety tips
 Each item has a picture and a text: `{ "icon": "walk", "text": { "en": "...", "id": "...", "zh": "..." } }`
 
@@ -105,7 +102,7 @@ A hive QR code opens only the story: one page at a time, the visitor moves with 
 Each bee has `"story"`, a list of pages. While it is empty, 4 blank template pages are shown.
 ```json
 "story": [
-  { "gif": "assets/gif/itama-1.gif",
+  { "gif": "assets/gif/itama-1.webp",
     "text": { "en": "Hi, I'm Itama!", "id": "Hai, aku Itama!", "zh": "你好，我是 Itama！" },
     "voice": { "en": "assets/audio/itama-1-en.mp3", "id": "assets/audio/itama-1-id.mp3", "zh": "assets/audio/itama-1-zh.mp3" } }
 ]
@@ -123,8 +120,8 @@ Keep GIFs small (square, about 600 px, under 1 MB each) and voice clips short (m
 Use only photos with a free licence (iNaturalist or Wikimedia Commons: CC BY, CC BY-SA, CC0). Never Pinterest.
 
 ### Use the real farm map
-1. Save the map as `assets/map.jpg` (or .png or .svg).
-2. Set `"mapImage": "assets/map.jpg"` in `"farm"`.
+1. The map page draws its own clean map. The photo of the farm's sign is `assets/map.webp` ("Sign photo" button).
+2. To replace the sign photo: `sh tools/optimize.sh new-sign.jpg`, then set `"mapImage"` in `"farm"` to the new file.
 3. Move each bee's and place's `mapX` and `mapY` so the pins sit in the right places.
 
 ### Buttons and labels
@@ -146,7 +143,7 @@ Notes marked `"_todo"` in `content.json` show where these go.
   The booklet also lists *Tetragonula testaceitarsis*. Which 7 bees are at the 7 hives?
 - Draft bee stories (written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm): check every fact
 - Per-page GIFs and the students' voice recordings
-- Badge reward (free tasting shot?) and the hive walking order (`hiveRoute`)
+- Badge reward (free tasting shot?)
 - Draft bee facts, taste notes and "why here" reasons
 - Indonesian and Chinese text should be checked by a native speaker
 

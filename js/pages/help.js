@@ -27,7 +27,7 @@
       return "<details><summary>" + esc(t(f.q)) + icon("chevron", "chev") + "</summary><p>" + esc(t(f.a)) + "</p></details>";
     }).join("");
     app.innerHTML =
-      '<div class="center"><div class="big-mark honey">' + icon("home") + "</div><h1>" + ui("helpTitle") + '</h1><p class="lead">' + ui("helpText") + "</p></div>" +
+      '<div class="center"><img class="help-hero" src="assets/illus/help.svg" alt=""><h1>' + ui("helpTitle") + '</h1><p class="lead">' + ui("helpText") + "</p></div>" +
       '<section class="section"><button type="button" class="btn quiet tour-again" id="tour-again">' + App.art("bee") + "<span>" + ui("tourAgain") + "</span></button></section>" +
       emergency() +
       '<section class="section stack">' +

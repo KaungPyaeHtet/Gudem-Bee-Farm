@@ -4,6 +4,7 @@
 // files that do not exist, wrong bee ids, and new JS files missing from index.html or sw.js.
 // No packages needed (plain Node.js 18+).
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import vm from "node:vm";
 
 const errors = [], warnings = [];
 const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
@@ -71,7 +72,6 @@ const ids = new Set(), signs = new Set();
     }
   });
 });
-(C.hiveRoute || []).forEach((id) => { if (!ids.has(id)) err(`hiveRoute: unknown bee id "${id}"`); });
 (C.products || []).forEach((p, i) => checkFile(p.image, `products[${i}].image`, 200));
 
 // 4b. keep the download small for busy farm Wi-Fi: pictures should be WebP (run tools/optimize.sh)
@@ -84,6 +84,12 @@ const jsFiles = ["js/core.js", "js/main.js", ...readdirSync("js/pages").filter((
 jsFiles.forEach((f) => {
   if (!html.includes(`src="${f}"`)) err(`index.html does not load ${f}`);
   if (!sw.includes(`"${f}"`)) err(`sw.js APP_SHELL is missing ${f} (it will not work offline)`);
+});
+
+// 5b. every code file must be valid JavaScript (a missing quote or bracket breaks the whole guide)
+jsFiles.concat(["sw.js"]).forEach((f) => {
+  try { new vm.Script(readFileSync(f, "utf8"), { filename: f }); }
+  catch (e) { err(`${f}: JavaScript error: ${e.message}`); }
 });
 
 // 6. every ui text used in the code exists in content.json "ui"

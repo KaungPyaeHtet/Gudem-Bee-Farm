@@ -55,7 +55,7 @@ Jangan hapus koma, `{ }` atau `[ ]`. Satu koma hilang = website rusak.
 "story": [
   { "text": { "en": "Hi, I'm Itama!", "id": "Hai, aku Itama!", "zh": "你好，我是 Itama！" },
     "voice": { "id": "assets/audio/itama-1-id.mp3", "en": "assets/audio/itama-1-en.mp3" } },
-  { "gif": "assets/gif/itama-2.gif",
+  { "gif": "assets/gif/itama-2.webp",
     "text": { "en": "...", "id": "...", "zh": "..." } }
 ]
 ```
@@ -94,9 +94,13 @@ Sekarang seluruh panduan hanya ±1,2 MB.
 Pakai foto berlisensi bebas saja (iNaturalist atau Wikimedia Commons, lisensi CC BY / CC BY-SA / CC0).
 **Jangan ambil dari Pinterest atau Google Images.** Tulis nama fotografer dan lisensinya:
 ```json
-"photo": { "src": "assets/photos/bee-itama.jpg", "credit": "Angie Gan", "license": "CC BY 4.0", "link": "https://..." }
+"photo": { "src": "assets/photos/bee-itama.webp", "credit": "Angie Gan", "license": "CC BY 4.0", "link": "https://..." }
 ```
 Kecilkan foto ke lebar ±1000 px dan di bawah 200 KB (https://squoosh.app).
+
+### Peta
+Peta digambar sendiri oleh website (bukan foto). Untuk memindahkan lebah atau tempat, ubah `mapX` (persen dari kiri)
+dan `mapY` (persen dari atas) di `content.json`. Tombol "Foto papan" menampilkan foto papan peta asli.
 
 ### Tur singkat untuk pengunjung baru
 Saat pertama kali membuka panduan, pengunjung melihat tur 30 detik (layar digelapkan, satu tombol disorot).
@@ -126,7 +130,7 @@ Buka http://localhost:8080 dan tampilkan seperti HP (tekan F12 → ikon HP). Cob
 AI membaca `AGENTS.md` (aturan proyek) secara otomatis jika kamu memakai Claude Code, Cursor, Copilot atau Codex.
 Tulis permintaan yang jelas dan spesifik. Contoh:
 
-- *"Tambahkan cerita untuk lebah biroi. GIF ada di assets/gif/biroi-1.gif dan biroi-2.gif, teksnya: ... Jalankan node tools/check.mjs setelahnya."*
+- *"Tambahkan cerita untuk lebah biroi. GIF ada di ~/Downloads/biroi-1.gif dan biroi-2.gif (kecilkan dulu dengan tools/optimize.sh), teksnya: ... Jalankan node tools/check.mjs setelahnya."*
 - *"Ganti harga madu Itama menjadi IDR 260,000."*
 - *"Papan QR nomor 3 terpotong saat dicetak. Perbaiki tanpa mengubah papan lain."*
 - *"Tambahkan pertanyaan FAQ: jam buka 08.00–17.00, dalam 3 bahasa."*

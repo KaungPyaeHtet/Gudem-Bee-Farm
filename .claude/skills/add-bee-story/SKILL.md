@@ -18,20 +18,20 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
 
 ## Steps
 1. **Files**
-   - GIF → `assets/gif/<id>.gif` (bee character) or `assets/gif/<id>-<page>.gif` (one page).
-     Over 1 MB? Convert: `ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 27 -an out.mp4`
-     and use the `.mp4` (plays like a GIF).
+   - Every new file goes through `sh tools/optimize.sh <file>` (keeps the guide small for busy farm Wi-Fi):
+     GIF → `assets/gif/<name>.webp` (animated, ~30 KB), photo → `assets/photos/<name>.webp`, voice → `assets/audio/<name>.mp3`.
+     Name them `<id>.webp` (bee character) or `<id>-<page>.webp` (one page).
    - Voice → `assets/audio/<id>-<page>-<lang>.mp3`, mono, 64 kbps, short.
-   - Photo → `assets/photos/bee-<id>.jpg`, ~1000 px wide, ≤ 200 KB, CC-licensed only (iNaturalist / Wikimedia Commons;
+   - Photo → `assets/photos/bee-<id>.webp` (≤ 150 KB), CC-licensed only (iNaturalist / Wikimedia Commons;
      never Pinterest). Look at candidates before choosing: sharp, whole bee visible, correct species.
 2. **content.json**, inside the bee:
    ```json
-   "gif": "assets/gif/itama.gif",
-   "photo": { "src": "assets/photos/bee-itama.jpg", "credit": "Angie Gan", "license": "CC BY 4.0", "link": "https://..." },
+   "gif": "assets/gif/itama.webp",
+   "photo": { "src": "assets/photos/bee-itama.webp", "credit": "Angie Gan", "license": "CC BY 4.0", "link": "https://..." },
    "story": [
      { "text": { "en": "Hi, I'm Itama!", "id": "Hai, aku Itama!", "zh": "你好，我是 Itama！" },
        "voice": { "en": "assets/audio/itama-1-en.mp3", "id": "assets/audio/itama-1-id.mp3", "zh": "assets/audio/itama-1-zh.mp3" } },
-     { "gif": "assets/gif/itama-2.gif", "text": { "en": "..." } }
+     { "gif": "assets/gif/itama-2.webp", "text": { "en": "..." } }
    ]
    ```
    - `bees[].gif` shows on every page; a page's own `gif` overrides it.
@@ -44,6 +44,6 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
    - `"suit": true` shows the bee suit card on that page. Use it once per careful/danger bee (its visitor tip page).
    - Set `"temper"`: `gentle` / `careful` / `danger` (how it behaves towards people; owner confirms).
 3. **Replacing a species** (e.g. hive 3): edit that bee's `id`, `name`, `short`, `scientific`, `gif`, `photo`, and
-   `hiveRoute`. A new `id` means the hive's QR sign must be reprinted (`#/signs`).
+   (no other list to update). A new `id` means the hive's QR sign must be reprinted (`#/signs`).
 4. Run `node tools/check.mjs`, then the `verify-guide` skill.
 5. If you changed the data format, update `AGENTS.md`, `PANDUAN.md` and `README.md` in the same change.

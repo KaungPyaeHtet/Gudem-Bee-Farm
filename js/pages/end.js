@@ -3,7 +3,7 @@
  * colour, missing ones faded and linked to the map), "What you learned" (one fun fact per bee met), and the badge at 7/7. */
 (function () {
   "use strict";
-  var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, track = App.track, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, niceDate = App.niceDate, cleanQr = App.cleanQr, stamp = App.stamp, badgeCard = App.badgeCard;
+  var fmt = App.fmt, app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, track = App.track, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, niceDate = App.niceDate, cleanQr = App.cleanQr, stamp = App.stamp, badgeCard = App.badgeCard;
 
   // Rank for the number of bees found (content.json "ranks": [{ min, title, text }], highest min that fits).
   function rankFor(n) {
@@ -49,7 +49,9 @@
   }
 
   App.pages.end = function (query) {
-    cleanQr(query, "#/end");
+    // The Finish page opens only through the FINISH QR sign at the exit. Without that scan: back to the passport.
+    if (cleanQr(query, "#/end")) App.store("set", App.KEY.FINISH, App.farmDate());
+    if (!App.store("get", App.KEY.FINISH)) return App.go("#/passport");
     track("finish");
     var n = stampCount(), total = App.BEES.length, s = seen(), done = complete();
     if (done) track("badge");
@@ -67,45 +69,78 @@
       '<a class="row" href="#/shop" style="text-decoration:none"><span class="bubble">' + icon("jar") + "</span><strong>" + ui("shopShort") + '</strong><span class="end">' + icon("arrow-right") + "</span></a>" +
       '<a class="row" href="https://instagram.com/' + esc(App.C.farm.instagram) + '" target="_blank" rel="noopener" style="text-decoration:none"><span class="bubble">' + icon("instagram") + "</span><span>@" + esc(App.C.farm.instagram) + "</span></a>" +
       "</div></section>";
-    setActions(done
-      ? '<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>"
-      : '<a class="btn" href="#/passport">' + icon("hex") + ui("seeStamps") + "</a>");
+    // Everyone can save their badge picture; bees not found yet are greyed out on it.
+    setActions('<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>");
     var sv = document.getElementById("save-badge");
     if (sv) sv.addEventListener("click", saveBadge);
   };
 
-  // Draws the badge as a picture the visitor can keep (share sheet on phones, download elsewhere).
+  // Draws the badge as a picture the visitor can keep (share sheet on phones, download elsewhere):
+  // farm logo, medal, rank title, the 7 bee characters on honeycomb cells with their names, date.
+  // Not all 7 found: the medal and the missing bees are greyed out (not unlocked yet), the title is the visitor's rank.
+  function loadImg(src) {
+    return new Promise(function (ok) {
+      var im = new Image();
+      im.onload = function () { ok(im); }; im.onerror = function () { ok(null); };
+      im.src = src;
+    });
+  }
   function saveBadge() {
-    var W = 1080, H = 1350, cv = document.createElement("canvas"), x = cv.getContext("2d");
-    cv.width = W; cv.height = H;
-    var font = '"PingFang SC","Microsoft YaHei","Noto Sans",system-ui,sans-serif';
-    function hex(cx, cy, r, fill) {
-      x.beginPath();
-      for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i - Math.PI / 2; x[i ? "lineTo" : "moveTo"](cx + r * Math.cos(a), cy + r * Math.sin(a)); }
-      x.closePath(); x.fillStyle = fill; x.fill();
-    }
-    function text(s, y, size, weight, color) { x.font = weight + " " + size + "px " + font; x.fillStyle = color; x.textAlign = "center"; x.fillText(s, W / 2, y, W - 120); }
-    x.fillStyle = "#FAF7F0"; x.fillRect(0, 0, W, H);
-    x.fillStyle = "#FFFFFF"; x.fillRect(60, 60, W - 120, H - 120);
-    text(t(App.C.ui.passportTitle).toUpperCase(), 170, 40, "800", "#8A5A00");
-    hex(W / 2, 430, 210, "#F2B705");
-    x.strokeStyle = "#24190E"; x.lineWidth = 34; x.lineCap = "round"; x.lineJoin = "round";
-    x.beginPath(); x.moveTo(W / 2 - 90, 435); x.lineTo(W / 2 - 25, 500); x.lineTo(W / 2 + 100, 365); x.stroke();
-    text(t(App.C.ui.badgeTitle), 760, 96, "800", "#24190E");
-    text(t(App.C.ui.badgeText), 840, 44, "600", "#24190E");
-    beesBySign().forEach(function (b, i) { var cx = W / 2 + (i - 3) * 120; hex(cx, 990, 52, (b.look && b.look.body) || "#2A2420"); });
-    x.strokeStyle = "#F2B705"; x.lineWidth = 6;
-    text(niceDate(badgeDate()), 1140, 40, "600", "#6E6152");
-    text(t(App.C.farm.name) + " · Bintan", 1200, 40, "700", "#24190E");
-    cv.toBlob(function (blob) {
-      if (!blob) return;
-      var file = window.File ? new File([blob], "gudem-honey-badge.png", { type: "image/png" }) : null;
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: t(App.C.ui.badgeTitle) }).catch(function () {});
-      } else {
-        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "gudem-honey-badge.png";
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    var bees = beesBySign(), s = seen(), done = complete(), n = stampCount(), total = bees.length, rank = rankFor(n);
+    var srcs = ["assets/logo-192.png", "assets/illus/gift.svg"].concat(bees.map(function (b) { return b.gif || ""; }));
+    Promise.all(srcs.map(function (s) { return s ? loadImg(s) : Promise.resolve(null); })).then(function (im) {
+      var logo = im[0], medal = im[1], pics = im.slice(2);
+      var W = 1080, H = 1350, cv = document.createElement("canvas"), x = cv.getContext("2d");
+      cv.width = W; cv.height = H;
+      var font = '"PingFang SC","Microsoft YaHei","Noto Sans",system-ui,sans-serif';
+      function hexPath(cx, cy, r) {
+        x.beginPath();
+        for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i - Math.PI / 2; x[i ? "lineTo" : "moveTo"](cx + r * Math.cos(a), cy + r * Math.sin(a)); }
+        x.closePath();
       }
-    }, "image/png");
+      function text(s, cx, y, size, weight, color, maxW) { x.font = weight + " " + size + "px " + font; x.fillStyle = color; x.textAlign = "center"; x.fillText(s, cx, y, maxW || W - 160); }
+      function round(x0, y0, w, h, r) { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); }
+      // background: cream with a faint honeycomb, gold frame
+      x.fillStyle = "#FAF5E9"; x.fillRect(0, 0, W, H);
+      x.strokeStyle = "rgba(233,178,26,.16)"; x.lineWidth = 2;
+      for (var row = 0; row < 16; row++) for (var col = 0; col < 13; col++) { hexPath(col * 90 + (row % 2) * 45, row * 78, 50); x.stroke(); }
+      round(40, 40, W - 80, H - 80, 48); x.fillStyle = "#FFFFFF"; x.fill(); x.lineWidth = 14; x.strokeStyle = "#E9B21A"; x.stroke();
+      // header: logo + title
+      if (logo) { round(W / 2 - 60, 80, 120, 120, 24); x.save(); x.clip(); x.drawImage(logo, W / 2 - 60, 80, 120, 120); x.restore(); }
+      text(t(App.C.ui.passportTitle).toUpperCase(), W / 2, 250, 38, "800", "#8A5A00");
+      // medal
+      x.fillStyle = "#FFF1C2"; x.beginPath(); x.arc(W / 2, 420, 150, 0, Math.PI * 2); x.fill();
+      function dim(on) { x.globalAlpha = on ? 1 : .3; if ("filter" in x) x.filter = on ? "none" : "grayscale(1)"; }
+      if (!done) { x.fillStyle = "#EFEBE3"; x.beginPath(); x.arc(W / 2, 420, 150, 0, Math.PI * 2); x.fill(); }
+      dim(done);
+      if (medal) x.drawImage(medal, W / 2 - 150, 270, 300, 300);
+      else { hexPath(W / 2, 420, 140); x.fillStyle = "#F2B705"; x.fill(); }
+      dim(true);
+      text(done ? t(App.C.ui.badgeTitle) : (rank ? t(rank.title) : ""), W / 2, 660, 92, "800", "#24190E");
+      text(done ? t(App.C.ui.badgeText) : fmt(t(App.C.ui.endFound), { n: n, total: total }), W / 2, 722, 40, "600", "#4A3D2E");
+      // the 7 bees on honeycomb cells: 4 on the first row, 3 on the second
+      bees.forEach(function (b, i) {
+        var rowN = i < 4 ? 0 : 1, inRow = rowN ? 3 : 4, k = rowN ? i - 4 : i;
+        var cx = W / 2 + (k - (inRow - 1) / 2) * 220, cy = 850 + rowN * 185;
+        var on = s.indexOf(b.id) !== -1;
+        hexPath(cx, cy, 78); x.fillStyle = on ? "#FFE9A6" : "#EFEBE3"; x.fill(); x.lineWidth = 6; x.strokeStyle = on ? "#E9B21A" : "#CFC6B6"; x.stroke();
+        dim(on);
+        if (pics[i]) x.drawImage(pics[i], cx - 66, cy - 70, 132, 132);
+        dim(true);
+        text(t(b.short || b.name), cx, cy + 106, 26, "700", on ? "#24190E" : "#9A8F80", 200);
+      });
+      text(niceDate(badgeDate() || App.farmDate()), W / 2, 1222, 34, "600", "#6E6152");
+      text(t(App.C.farm.name) + " · Bintan", W / 2, 1272, 38, "800", "#24190E");
+      cv.toBlob(function (blob) {
+        if (!blob) return;
+        var file = window.File ? new File([blob], "gudem-honey-badge.png", { type: "image/png" }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: t(App.C.ui.badgeTitle) }).catch(function () {});
+        } else {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "gudem-honey-badge.png";
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        }
+      }, "image/png");
+    });
   }
 })();

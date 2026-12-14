@@ -16,20 +16,16 @@
     }).join("");
   }
 
-  // START and FINISH posters: more picture than text. A big hero, the 7 bee characters, 3 picture steps, the QR code.
+  // START and FINISH posters: picture first, little text. A big hero with a speech bubble,
+  // a short title, and a big QR code (the tour on the phone explains the rest).
   function bigSign(g) {
-    var steps = g.steps.map(function (s, k) {
-      return '<div class="pstep"><span class="pnum">' + (k + 1) + "</span>" + App.art(s.art) + "<span>" + esc(t(s.text)) + "</span></div>";
-    }).join("");
     return '<article class="sign big-sign sign-' + g.kind + '">' +
       '<header class="sign-head"><img src="assets/logo-192.png" alt=""><span><strong>' + esc(t(App.C.farm.name)) + "</strong>" +
         "<small>" + esc(App.C.ui.passportTitle.en) + " · " + esc(App.C.ui.passportTitle.id) + " · " + esc(App.C.ui.passportTitle.zh) + "</small></span></header>" +
       '<div class="big-hero">' + g.hero + '<div class="hero-bubble">' + all3(g.bubble) + "</div></div>" +
-      '<div class="bee-parade">' + beesBySign().map(App.beePic).join("") + "</div>" +
       '<h2 class="big-title">' + all3(g.title) + "</h2>" +
-      '<div class="psteps">' + steps + "</div>" +
       '<div class="sign-qr-wrap"><div class="sign-qr" data-url="' + esc(g.url) + '"></div>' +
-        '<div class="sign-cta">' + icon("qr") + '<div class="sign-say">' + all3(App.C.ui[g.say]) + "</div></div></div>" +
+        '<div class="sign-cta"><div class="sign-say">' + all3(App.C.ui[g.say]) + "</div></div></div>" +
       '<footer class="sign-foot slim"><p>@' + esc(App.C.farm.instagram) + "</p></footer>" +
       "</article>";
   }
@@ -52,7 +48,7 @@
       (g.temper ? '<p class="sign-temper temper-' + esc(g.temper) + '">' + icon(g.temper === "gentle" ? "smile" : "alert") +
         "<span>" + App.C.languages.map(function (l) { var v = App.C.ui["temper_" + g.temper]; return esc(v[l.code] || v.en); }).join(" · ") + "</span></p>" : "") +
       '<div class="sign-qr-wrap"><div class="sign-qr" data-url="' + esc(g.url) + '"></div>' +
-        '<div class="sign-cta">' + icon("qr") + '<div class="sign-say">' + all3(App.C.ui[g.say]) + "</div></div></div>" +
+        '<div class="sign-cta"><div class="sign-say">' + all3(App.C.ui[g.say]) + "</div></div></div>" +
       '<footer class="sign-foot"><div class="hex-row">' + hexRow(g.number) + "</div>" +
         '<p>' + esc(App.C.ui.passportSub.en) + " · @" + esc(App.C.farm.instagram) + "</p></footer>" +
       "</article>";
@@ -63,9 +59,9 @@
     var guide = App.C.farm.guide || {};
     var guidePic = guide.poster ? '<img src="' + esc(guide.poster) + '" alt="">' : "";
     var P = App.C.posters || {};
-    var start = { big: true, kind: "start", hero: guidePic, bubble: P.startBubble, title: P.startTitle, steps: P.startSteps,
+    var start = { big: true, kind: "start", hero: guidePic, bubble: P.startBubble, title: P.startTitle,
       say: "signStart", url: base + "#/start?from=qr" };
-    var finish = { big: true, kind: "end", hero: '<div class="badge-hero">' + App.art("gift") + "</div>", bubble: P.endBubble, title: P.endTitle, steps: P.endSteps,
+    var finish = { big: true, kind: "end", hero: '<div class="badge-hero">' + App.art("gift") + "</div>", bubble: P.endBubble, title: P.endTitle,
       say: "signEnd", url: base + "#/end?from=qr" };
     var hives = beesBySign().map(function (b) {
       return { kind: "hive", mark: '<b>' + esc(b.sign) + "</b>", number: b.sign, temper: b.temper, photo: b.photo && b.photo.src ? b.photo : null,

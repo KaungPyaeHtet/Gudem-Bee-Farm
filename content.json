@@ -33,7 +33,7 @@
       "id": "Selamat datang! Kami merawat lebah tanpa sengat, atau kelulut. Lebah ini membuat madu manis-asam yang istimewa. Panduan ini menunjukkan apa yang dilakukan, langkah demi langkah.",
       "zh": "欢迎！我们饲养无刺蜂（kelulut）。它们酿造一种特别的酸甜蜂蜜。本指南会一步一步告诉您该做什么。"
     },
-    "_mapNote": "Real map from the farm sign (Peta Wisata Gudem Bee Farm). mapX/mapY are % from left/top of this image.",
+    "_mapNote": "The map page draws its own clean map (js/pages/map.js) traced from the farm sign. mapX/mapY of bees and places are % from left/top of assets/map.webp (the sign photo, shown only when the visitor taps \"Sign photo\").",
     "guide": {
       "name": "Mr Meldi",
       "video": "assets/gif/mr-meldi.mp4",
@@ -42,81 +42,6 @@
       "_todo": "voice = Mr Meldi's full 4.5 min recording (14 Dec 2026). Trim it to a short welcome (under 1 min) when the transcript is ready."
     }
   },
-  "package": {
-    "name": {
-      "en": "Paket Education Gudem Bee Farm",
-      "id": "Paket Education Gudem Bee Farm",
-      "zh": "Gudem 蜜蜂农场教育套餐"
-    },
-    "price": "IDR 150K",
-    "items": [
-      {
-        "icon": "cup",
-        "text": {
-          "en": "Welcome drink",
-          "id": "Minuman selamat datang",
-          "zh": "迎宾饮品"
-        }
-      },
-      {
-        "icon": "bee",
-        "text": {
-          "en": "Learn about honey bees",
-          "id": "Edukasi lebah madu",
-          "zh": "蜜蜂知识讲解"
-        }
-      },
-      {
-        "icon": "jar",
-        "text": {
-          "en": "Harvest honey",
-          "id": "Panen madu",
-          "zh": "采收蜂蜜"
-        }
-      },
-      {
-        "icon": "straw",
-        "text": {
-          "en": "Drink honey from the hive",
-          "id": "Minum madu langsung dari sarang",
-          "zh": "从蜂巢直接品尝蜂蜜"
-        }
-      },
-      {
-        "icon": "tree",
-        "text": {
-          "en": "Tap a rubber tree",
-          "id": "Menyadap pohon karet",
-          "zh": "割橡胶树"
-        }
-      },
-      {
-        "icon": "gift",
-        "text": {
-          "en": "Free honey stick",
-          "id": "Gratis madu stik",
-          "zh": "免费蜂蜜棒"
-        }
-      },
-      {
-        "icon": "gift",
-        "text": {
-          "en": "Free honey bottle",
-          "id": "Gratis madu botol",
-          "zh": "免费瓶装蜂蜜"
-        }
-      }
-    ]
-  },
-  "hiveRoute": [
-    "apicalis",
-    "biroi",
-    "terminata",
-    "fuscobalteata",
-    "canifrons",
-    "laeviceps",
-    "itama"
-  ],
   "products": [
     {
       "id": "kelenceng",
@@ -257,160 +182,25 @@
       "id": "Bahasa",
       "zh": "语言"
     },
-    "packageIncludes": {
-      "en": "Your package includes",
-      "id": "Paket Anda termasuk",
-      "zh": "您的套餐包括"
-    },
-    "totalTime": {
-      "en": "About {min} minutes",
-      "id": "Sekitar {min} menit",
-      "zh": "约 {min} 分钟"
-    },
-    "stops": {
-      "en": "{n} stops",
-      "id": "{n} kegiatan",
-      "zh": "{n} 站"
-    },
-    "startVisit": {
-      "en": "Start your visit",
-      "id": "Mulai kunjungan",
-      "zh": "开始参观"
-    },
-    "continueVisit": {
-      "en": "Continue at stop {n}",
-      "id": "Lanjut ke kegiatan {n}",
-      "zh": "继续第 {n} 站"
-    },
-    "restartVisit": {
-      "en": "Start again",
-      "id": "Mulai lagi",
-      "zh": "重新开始"
-    },
-    "stopOf": {
-      "en": "Stop {n} of {total}",
-      "id": "Kegiatan {n} dari {total}",
-      "zh": "第 {n} 站，共 {total} 站"
-    },
-    "minutes": {
-      "en": "{min} min",
-      "id": "{min} menit",
-      "zh": "{min} 分钟"
-    },
-    "whatToDo": {
-      "en": "What to do here",
-      "id": "Apa yang dilakukan",
-      "zh": "在这里做什么"
-    },
-    "staffBadgeTitle": {
-      "en": "Staff will help you here",
-      "id": "Staf akan membantu di sini",
-      "zh": "工作人员会在这里协助您"
-    },
-    "staffBadgeText": {
-      "en": "No one around? Please ask at the reception.",
-      "id": "Tidak ada orang? Silakan tanya di resepsionis.",
-      "zh": "附近没有人？请到接待处询问。"
-    },
-    "didYouKnow": {
-      "en": "Did you know?",
-      "id": "Tahukah Anda?",
-      "zh": "你知道吗？"
-    },
-    "safety": {
-      "en": "Stay safe",
-      "id": "Tetap aman",
-      "zh": "安全提示"
-    },
-    "ifRaining": {
-      "en": "If it's raining",
-      "id": "Jika hujan",
-      "zh": "如果下雨"
-    },
     "back": {
       "en": "Back",
       "id": "Kembali",
       "zh": "返回"
-    },
-    "nextStop": {
-      "en": "Next stop",
-      "id": "Berikutnya",
-      "zh": "下一站"
-    },
-    "finishVisit": {
-      "en": "Finish",
-      "id": "Selesai",
-      "zh": "完成"
-    },
-    "showOnMap": {
-      "en": "Show on map",
-      "id": "Lihat di peta",
-      "zh": "在地图上查看"
-    },
-    "upNext": {
-      "en": "Up next: {name}",
-      "id": "Berikutnya: {name}",
-      "zh": "下一站：{name}"
-    },
-    "photoSoon": {
-      "en": "Photo coming soon",
-      "id": "Foto segera hadir",
-      "zh": "照片即将上线"
-    },
-    "navVisit": {
-      "en": "Guide",
-      "id": "Panduan",
-      "zh": "导览"
-    },
-    "navMap": {
-      "en": "Map",
-      "id": "Peta",
-      "zh": "地图"
-    },
-    "navShop": {
-      "en": "Shop",
-      "id": "Toko",
-      "zh": "商店"
-    },
-    "navFaq": {
-      "en": "FAQ",
-      "id": "Tanya Jawab",
-      "zh": "常见问题"
     },
     "navHelp": {
       "en": "Help",
       "id": "Bantuan",
       "zh": "帮助"
     },
-    "finishTitle": {
-      "en": "Thank you for visiting!",
-      "id": "Terima kasih atas kunjungan Anda!",
-      "zh": "感谢您的光临！"
-    },
     "finishGifts": {
       "en": "Collect your free honey stick and honey bottle at the reception.",
       "id": "Ambil madu stik dan madu botol gratis di resepsionis.",
       "zh": "请到接待处领取免费蜂蜜棒和瓶装蜂蜜。"
     },
-    "finishShop": {
-      "en": "See the honey shop",
-      "id": "Lihat toko madu",
-      "zh": "看看蜂蜜商店"
-    },
-    "finishFollow": {
-      "en": "Follow us on Instagram",
-      "id": "Ikuti kami di Instagram",
-      "zh": "在 Instagram 关注我们"
-    },
     "mapTitle": {
       "en": "Farm map",
       "id": "Peta kebun",
       "zh": "农场地图"
-    },
-    "mapHint": {
-      "en": "Pinch or use + / − to zoom. Tap a number.",
-      "id": "Cubit atau pakai + / − untuk zoom. Ketuk nomor.",
-      "zh": "双指缩放或点 + / −，点击数字查看。"
     },
     "zoomIn": {
       "en": "Zoom in",
@@ -421,21 +211,6 @@
       "en": "Zoom out",
       "id": "Perkecil",
       "zh": "缩小"
-    },
-    "zoomReset": {
-      "en": "Reset",
-      "id": "Atur ulang",
-      "zh": "重置"
-    },
-    "youAreHere": {
-      "en": "Current stop",
-      "id": "Kegiatan sekarang",
-      "zh": "当前站"
-    },
-    "goToStop": {
-      "en": "Go to this stop",
-      "id": "Buka kegiatan ini",
-      "zh": "前往此站"
     },
     "shopTitle": {
       "en": "Honey shop",
@@ -487,16 +262,6 @@
       "id": "Tidak ada sinyal. Panduan tetap berfungsi.",
       "zh": "没有信号，指南仍可使用。"
     },
-    "loadError": {
-      "en": "Could not load the guide. Please ask at the reception.",
-      "id": "Panduan gagal dimuat. Silakan tanya di resepsionis.",
-      "zh": "指南加载失败，请到接待处询问。"
-    },
-    "selfGuided": {
-      "en": "No staff needed here",
-      "id": "Tanpa staf di sini",
-      "zh": "此处无需工作人员"
-    },
     "listen": {
       "en": "Listen",
       "id": "Dengarkan",
@@ -512,66 +277,6 @@
       "id": "Selengkapnya",
       "zh": "了解更多"
     },
-    "hiveSigns": {
-      "en": "Hive signs",
-      "id": "Papan sarang",
-      "zh": "蜂箱牌"
-    },
-    "found": {
-      "en": "{n} of {total} visited",
-      "id": "{n} dari {total} dikunjungi",
-      "zh": "已参观 {n}/{total}"
-    },
-    "beeIntro": {
-      "en": "Meet the bee",
-      "id": "Kenali lebahnya",
-      "zh": "认识这种蜂"
-    },
-    "beeFacts": {
-      "en": "Facts",
-      "id": "Fakta",
-      "zh": "小知识"
-    },
-    "beeTaste": {
-      "en": "Honey taste",
-      "id": "Rasa madu",
-      "zh": "蜂蜜味道"
-    },
-    "sweet": {
-      "en": "Sweet",
-      "id": "Manis",
-      "zh": "甜"
-    },
-    "sour": {
-      "en": "Sour",
-      "id": "Asam",
-      "zh": "酸"
-    },
-    "bitter": {
-      "en": "Bitter",
-      "id": "Pahit",
-      "zh": "苦"
-    },
-    "whyHere": {
-      "en": "Why is this hive here?",
-      "id": "Kenapa sarang di sini?",
-      "zh": "为什么蜂箱放在这里？"
-    },
-    "buyThisHoney": {
-      "en": "This honey is sold at the reception",
-      "id": "Madu ini dijual di resepsionis",
-      "zh": "这款蜂蜜在接待处出售"
-    },
-    "backToGuide": {
-      "en": "Back to the guide",
-      "id": "Kembali ke panduan",
-      "zh": "返回导览"
-    },
-    "sign": {
-      "en": "Sign {n}",
-      "id": "Papan {n}",
-      "zh": "{n} 号牌"
-    },
     "signsTitle": {
       "en": "Print the 9 QR signs",
       "id": "Cetak 9 papan QR",
@@ -586,16 +291,6 @@
       "en": "Print",
       "id": "Cetak",
       "zh": "打印"
-    },
-    "scanMe": {
-      "en": "Scan to learn about this bee",
-      "id": "Pindai untuk mengenal lebah ini",
-      "zh": "扫码认识这种蜂"
-    },
-    "goReception": {
-      "en": "Go to the reception",
-      "id": "Pergi ke resepsionis",
-      "zh": "请到接待处"
     },
     "adminTitle": {
       "en": "Visitor statistics",
@@ -682,45 +377,10 @@
       "id": "Tempat",
       "zh": "地点"
     },
-    "mapTour": {
-      "en": "Your tour",
-      "id": "Tur Anda",
-      "zh": "您的路线"
-    },
     "mapHives": {
       "en": "Bee hives",
       "id": "Sarang lebah",
       "zh": "蜂箱"
-    },
-    "hiveWalk": {
-      "en": "Hive walk",
-      "id": "Jalan sarang",
-      "zh": "蜂箱漫步"
-    },
-    "startHiveWalk": {
-      "en": "Start the hive walk",
-      "id": "Mulai jalan sarang",
-      "zh": "开始蜂箱漫步"
-    },
-    "continueHiveWalk": {
-      "en": "Continue the hive walk",
-      "id": "Lanjutkan jalan sarang",
-      "zh": "继续蜂箱漫步"
-    },
-    "skipHiveWalk": {
-      "en": "Skip to the next stop",
-      "id": "Lewati ke kegiatan berikutnya",
-      "zh": "跳到下一站"
-    },
-    "hiveOf": {
-      "en": "Hive {n} of {total}",
-      "id": "Sarang {n} dari {total}",
-      "zh": "第 {n} 个蜂箱，共 {total} 个"
-    },
-    "nextHive": {
-      "en": "Next hive",
-      "id": "Sarang berikutnya",
-      "zh": "下一个蜂箱"
     },
     "findToilet": {
       "en": "Where is the toilet?",
@@ -732,50 +392,20 @@
       "id": "{n} lokasi",
       "zh": "{n} 处"
     },
-    "boardNumber": {
-      "en": "Number {n} on the farm map board",
-      "id": "Nomor {n} di papan peta kebun",
-      "zh": "农场地图牌上的 {n} 号"
-    },
     "mapPick": {
-      "en": "Tap anything below to see where it is.",
-      "id": "Ketuk apa saja di bawah untuk melihat lokasinya.",
-      "zh": "点击下方任意项目，查看位置。"
+      "en": "Tap a bee or a place on the map.",
+      "id": "Ketuk lebah atau tempat di peta.",
+      "zh": "点一下地图上的蜜蜂或地点。"
     },
     "open": {
       "en": "Open",
       "id": "Buka",
       "zh": "打开"
     },
-    "visited": {
-      "en": "Visited",
-      "id": "Dikunjungi",
-      "zh": "已参观"
-    },
-    "scanSign": {
-      "en": "Scan the sign",
-      "id": "Pindai papan",
-      "zh": "扫描牌子"
-    },
-    "beeBehaviour": {
-      "en": "How it behaves",
-      "id": "Perilakunya",
-      "zh": "习性"
-    },
-    "beeHistory": {
-      "en": "History",
-      "id": "Sejarah",
-      "zh": "历史"
-    },
     "photoBy": {
       "en": "Photo: {name}",
       "id": "Foto: {name}",
       "zh": "照片：{name}"
-    },
-    "drawingNote": {
-      "en": "Drawing. Farm photo coming soon.",
-      "id": "Gambar. Foto dari kebun segera hadir.",
-      "zh": "插图。农场实拍照片即将上线。"
     },
     "passportTitle": {
       "en": "Honey Passport",
@@ -801,21 +431,6 @@
       "en": "My passport",
       "id": "Paspor saya",
       "zh": "我的护照"
-    },
-    "notStamped": {
-      "en": "No stamp yet. Scan the sign at hive {n} to get it.",
-      "id": "Belum ada cap. Pindai papan di sarang {n} untuk mendapatkannya.",
-      "zh": "还没有印章。扫描 {n} 号蜂箱的标牌即可获得。"
-    },
-    "findOnMap": {
-      "en": "Find it on the map",
-      "id": "Cari di peta",
-      "zh": "在地图上找"
-    },
-    "readStory": {
-      "en": "Read its story",
-      "id": "Baca kisahnya",
-      "zh": "看它的故事"
     },
     "howItWorks": {
       "en": "How it works",
@@ -852,11 +467,6 @@
       "id": "Kamu menemukan {n} dari {total} lebah.",
       "zh": "您找到了 {n}/{total} 种蜜蜂。"
     },
-    "endMissing": {
-      "en": "Still to find",
-      "id": "Belum ditemukan",
-      "zh": "还没找到"
-    },
     "badgeTitle": {
       "en": "Honey Expert",
       "id": "Ahli Madu",
@@ -883,29 +493,19 @@
       "zh": "获得日期：{date}"
     },
     "signStart": {
-      "en": "Start here: scan to check in",
-      "id": "Mulai di sini: pindai untuk check-in",
-      "zh": "从这里开始：扫码签到"
+      "en": "Scan me to start your bee adventure!",
+      "id": "Pindai aku untuk mulai petualangan lebahmu!",
+      "zh": "扫我，开始你的蜜蜂探险！"
     },
     "signEnd": {
-      "en": "Finish: scan for your badge",
-      "id": "Selesai: pindai untuk lencanamu",
-      "zh": "终点：扫码领取徽章"
+      "en": "Scan me to get your shiny badge!",
+      "id": "Pindai aku untuk lencana berkilaumu!",
+      "zh": "扫我，领取闪亮的徽章！"
     },
     "signHive": {
-      "en": "Scan me: I will tell you my story",
-      "id": "Pindai aku: aku akan bercerita",
-      "zh": "扫我：听我讲故事"
-    },
-    "startLabel": {
-      "en": "Start",
-      "id": "Mulai",
-      "zh": "起点"
-    },
-    "endLabel": {
-      "en": "Finish",
-      "id": "Selesai",
-      "zh": "终点"
+      "en": "Bzzz… scan me! I'll tell you my story",
+      "id": "Bzzz… pindai aku! Aku mau bercerita",
+      "zh": "嗡嗡嗡～扫我一下！我来讲我的故事"
     },
     "endHint": {
       "en": "At the end of your visit, scan the Finish sign.",
@@ -941,11 +541,6 @@
       "en": "Story text for page {n} goes here.",
       "id": "Teks cerita halaman {n} ada di sini.",
       "zh": "第 {n} 页的故事文字放在这里。"
-    },
-    "noVoiceYet": {
-      "en": "Voice coming soon",
-      "id": "Suara segera hadir",
-      "zh": "语音即将推出"
     },
     "next": {
       "en": "Next",
@@ -1057,11 +652,6 @@
       "id": "Sambutan Pak Meldi",
       "zh": "Meldi 先生的欢迎"
     },
-    "linkFinish": {
-      "en": "Finish and badge",
-      "id": "Selesai dan lencana",
-      "zh": "终点和徽章"
-    },
     "yourRank": {
       "en": "Your rank",
       "id": "Peringkatmu",
@@ -1096,6 +686,36 @@
       "en": "How to use this guide (30 seconds)",
       "id": "Cara memakai panduan ini (30 detik)",
       "zh": "如何使用本指南（30 秒）"
+    },
+    "entrance": {
+      "en": "Entrance",
+      "id": "Pintu masuk",
+      "zh": "入口"
+    },
+    "signPhoto": {
+      "en": "Sign photo",
+      "id": "Foto papan",
+      "zh": "实景图"
+    },
+    "tasteMyHoney": {
+      "en": "Taste my honey!",
+      "id": "Cicipi maduku!",
+      "zh": "尝尝我的蜂蜜！"
+    },
+    "tasteAt": {
+      "en": "Taste it fresh from my hive, right here! Just ask our staff.",
+      "id": "Cicipi langsung dari sarangku, di sini! Tanya saja staf kami.",
+      "zh": "就在这里，直接从我的蜂箱尝鲜！问问工作人员就可以。"
+    },
+    "openBadge": {
+      "en": "Open my badge",
+      "id": "Buka lencanaku",
+      "zh": "打开我的徽章"
+    },
+    "viewPassport": {
+      "en": "View passport",
+      "id": "Lihat paspor",
+      "zh": "查看护照"
     }
   },
   "bees": [
@@ -1303,9 +923,9 @@
             "zh": "趣味知识"
           },
           "text": {
-            "en": "We bees are very clean. We never leave our droppings inside the nest: we always go outside. We also clean our bodies after work. My honey is sweet with a little sour. Taste it at the reception!",
-            "id": "Kami lebah sangat menjaga kebersihan. Kami tidak pernah membuang kotoran di dalam sarang, semuanya dilakukan di luar. Kami juga membersihkan tubuh setelah bekerja. Maduku manis dengan sedikit asam. Cicipi di resepsionis!",
-            "zh": "我们蜜蜂非常爱干净。我们从不在巢里排便，一定会飞到外面去。工作之后，我们还会清洁自己的身体。我的蜂蜜甜中带一点酸，去接待处尝一尝吧！"
+            "en": "We bees are very clean. We never leave our droppings inside the nest: we always go outside. We also clean our bodies after work. My honey is sweet with a little sour. Ask the staff to let you taste it right here, fresh from my hive!",
+            "id": "Kami lebah sangat menjaga kebersihan. Kami tidak pernah membuang kotoran di dalam sarang, semuanya dilakukan di luar. Kami juga membersihkan tubuh setelah bekerja. Maduku manis dengan sedikit asam. Minta staf agar kamu bisa mencicipinya di sini, langsung dari sarangku!",
+            "zh": "我们蜜蜂非常爱干净。我们从不在巢里排便，一定会飞到外面去。工作之后，我们还会清洁自己的身体。我的蜂蜜甜中带一点酸，请工作人员让你在这里直接从我的蜂箱尝一尝吧！"
           }
         }
       ],
@@ -1933,7 +1553,7 @@
       "sign": "6",
       "mapX": 64,
       "mapY": 70,
-      "product": "",
+      "product": "kelenceng",
       "look": {
         "body": "#2E2824",
         "thorax": "#2E2824",
@@ -2105,7 +1725,8 @@
           }
         }
       ],
-      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded."
+      "_storyTodo": "DRAFT written with AI from the farm booklet (\"Lebah Penghuni Gudem Bee\", \"Karakter Lebah\") and lianimul.github.io/GudemBeeFarm. The farm checks facts before voices are recorded.",
+      "_productTodo": "Kelenceng honey linked to Laeviceps (common Tetragonula). Confirm with the farm."
     },
     {
       "id": "fuscobalteata",
@@ -2364,6 +1985,23 @@
         "id": "Gazebo pertemuan",
         "zh": "会议凉亭"
       }
+    },
+    {
+      "num": 14,
+      "icon": "tree",
+      "name": {
+        "en": "Rubber tree tapping",
+        "id": "Menyadap pohon karet",
+        "zh": "割橡胶体验"
+      },
+      "note": {
+        "en": "Activity: try rubber tree tapping with our staff and see the white latex flow.",
+        "id": "Aktivitas: coba menyadap pohon karet bersama staf dan lihat getah putihnya mengalir.",
+        "zh": "体验活动：和工作人员一起割橡胶，看白色的乳胶流出来。"
+      },
+      "mapX": 35,
+      "mapY": 34,
+      "_todo": "Position from the owner's screenshot (near the bench between the toilet and reception). Confirm."
     }
   ],
   "passport": {
@@ -2411,6 +2049,14 @@
       }
     ],
     "tips": [
+      {
+        "icon": "tree",
+        "text": {
+          "en": "Try rubber tree tapping with our staff. Find the rubber tree on the map.",
+          "id": "Coba menyadap pohon karet bersama staf. Cari pohon karet di peta.",
+          "zh": "和工作人员一起体验割橡胶，可以在地图上找到橡胶树。"
+        }
+      },
       {
         "icon": "no-touch",
         "text": {
@@ -2569,32 +2215,6 @@
       "id": "Kenali 7 lebah tanpa sengat kami",
       "zh": "认识我们的 7 种无刺蜂"
     },
-    "startSteps": [
-      {
-        "art": "qr",
-        "text": {
-          "en": "Scan each hive",
-          "id": "Pindai setiap sarang",
-          "zh": "扫描每个蜂箱"
-        }
-      },
-      {
-        "art": "bee",
-        "text": {
-          "en": "The bee tells its story",
-          "id": "Lebah bercerita",
-          "zh": "听蜜蜂讲故事"
-        }
-      },
-      {
-        "art": "hex",
-        "text": {
-          "en": "Collect 7 stamps",
-          "id": "Kumpulkan 7 cap",
-          "zh": "集齐 7 个印章"
-        }
-      }
-    ],
     "endBubble": {
       "en": "You did it!",
       "id": "Kamu berhasil!",
@@ -2604,33 +2224,7 @@
       "en": "Get your Honey Expert badge",
       "id": "Dapatkan lencana Ahli Madu",
       "zh": "领取“蜂蜜达人”徽章"
-    },
-    "endSteps": [
-      {
-        "art": "qr",
-        "text": {
-          "en": "Scan this sign",
-          "id": "Pindai papan ini",
-          "zh": "扫描这个标牌"
-        }
-      },
-      {
-        "art": "gift",
-        "text": {
-          "en": "See your badge",
-          "id": "Lihat lencanamu",
-          "zh": "查看你的徽章"
-        }
-      },
-      {
-        "art": "jar",
-        "text": {
-          "en": "Show it at reception",
-          "id": "Tunjukkan di resepsionis",
-          "zh": "在接待处出示"
-        }
-      }
-    ]
+    }
   },
   "ranks": [
     {

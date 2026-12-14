@@ -16,6 +16,7 @@ var App = window.App = {
     AFTER_LANG: "gudem.afterLang",
     CHECKIN: "gudem.checkin",     // day the visitor scanned the Start sign
     BADGE: "gudem.badge",         // day all 7 stamps were collected
+    FINISH: "gudem.finish",       // day the visitor scanned the FINISH sign (the only way into the Finish page)
     QUEUE: "gudem.statsQueue"
   },
   MEDIA_CACHE: "gudem-media",
@@ -188,12 +189,6 @@ var App = window.App = {
       '<path d="M22 47h20M26 53h12" stroke="#24190E" stroke-width="2.5" stroke-linecap="round"/></svg>';
   }
 
-  // Recommended walking order of the 7 hives (content.json "hiveRoute"), used for "next hive" on the passport.
-  function beeRoute() {
-    var list = (App.C.hiveRoute || []).map(bee).filter(Boolean);
-    App.BEES.forEach(function (b) { if (list.indexOf(b) === -1) list.push(b); });
-    return list;
-  }
 
   /* ---------- Honey Passport: 9 QR codes ----------
    * Start sign  → #/start?from=qr   (check-in, farm intro)
@@ -221,7 +216,7 @@ var App = window.App = {
   }
   // Colourful illustrations in assets/illus/<name>.svg replace the line icon of the same name in these lists.
   // To add one: draw assets/illus/<name>.svg, add the name here and to APP_SHELL in sw.js.
-  var ILLUS = ["alert", "bee", "drop", "eye", "gift", "hand", "help", "hex", "jar", "map", "no-entry", "no-touch", "person", "qr", "rain", "walk", "wifi-off"];
+  var ILLUS = ["alert", "bag", "bee", "drop", "eye", "flower", "gazebo", "gift", "hand", "help", "hex", "jar", "map", "no-entry", "no-touch", "person", "qr", "rain", "toilet", "tree", "walk", "wifi-off"];
   function art(name) {
     return ILLUS.indexOf(name) !== -1 ? '<img class="illus" src="assets/illus/' + esc(name) + '.svg" alt="">' : '<span class="bubble">' + icon(name) + "</span>";
   }
@@ -232,12 +227,12 @@ var App = window.App = {
   }
   // "Explore" links at the bottom of the main pages, so every page connects to every other page.
   // The current page is left out. Shown by main.js on the pages listed in EXPLORE_ON.
+  // The passport comes first (with the stamp count) so visitors can check their progress at a glance.
   var EXPLORE = [
+    { route: "passport", href: "#/passport", art: "hex", label: "viewPassport", count: true },
     { route: "start", href: "#/start", art: "walk", label: "linkWelcome" },
-    { route: "passport", href: "#/passport", art: "hex", label: "seeStamps" },
     { route: "map", href: "#/map", art: "map", label: "mapLabel" },
     { route: "shop", href: "#/shop", art: "jar", label: "shopShort" },
-    { route: "end", href: "#/end", art: "gift", label: "linkFinish" },
     { route: "help", href: "#/help", art: "help", label: "navHelp" }
   ];
   var EXPLORE_ON = ["start", "passport", "map", "shop", "end", "help"];
@@ -245,7 +240,9 @@ var App = window.App = {
     if (EXPLORE_ON.indexOf(route) === -1) return "";
     return '<section class="section explore"><h2>' + icon("route") + ui("exploreTitle") + '</h2><div class="panel">' +
       EXPLORE.filter(function (x) { return x.route !== route; }).map(function (x) {
-        return '<a class="row" href="' + x.href + '">' + art(x.art) + "<strong>" + ui(x.label) + '</strong><span class="end">' + icon("chevron", "go") + "</span></a>";
+        return '<a class="row' + (x.count ? " explore-main" : "") + '" href="' + x.href + '">' + art(x.art) + "<strong>" + ui(x.label) + "</strong>" +
+          (x.count ? '<span class="pill-count">' + stampCount() + "/" + App.BEES.length + "</span>" : "") +
+          '<span class="end">' + icon("chevron", "go") + "</span></a>";
       }).join("") + "</div></section>";
   }
   // How the bee behaves towards people (content.json bees[].temper): gentle / careful / danger.
@@ -262,12 +259,15 @@ var App = window.App = {
     var g = App.C.farm.guide;
     return g && g.video ? '<div class="guide-hero">' + media(g.video, g.name, g.poster) + "</div>" : "";
   }
-  function badgeCard(date) {
-    return '<div class="badge-card">' +
+  // The Honey Expert badge. href: makes the whole card a big button (used on the passport to open the badge page).
+  function badgeCard(date, href) {
+    var tag = href ? "a" : "div";
+    return "<" + tag + ' class="badge-card' + (href ? " tap" : "") + '"' + (href ? ' href="' + esc(href) + '"' : "") + ">" +
       '<div class="badge-hex">' + icon("check") + "</div>" +
       "<h2>" + ui("badgeTitle") + "</h2><p>" + ui("badgeText") + "</p>" +
       '<div class="mini-stamps">' + beesBySign().map(function (b) { return stamp(b, true, "mini"); }).join("") + "</div>" +
-      '<p class="muted small">' + ui("badgeEarned", { date: niceDate(date) }) + " · " + esc(t(App.C.farm.name)) + "</p></div>";
+      '<p class="muted small">' + ui("badgeEarned", { date: niceDate(date) }) + " · " + esc(t(App.C.farm.name)) + "</p>" +
+      (href ? '<span class="btn badge-open">' + icon("gift") + ui("openBadge") + icon("arrow-right") + "</span>" : "") + "</" + tag + ">";
   }
 
   function loadScript(src, cb) {
@@ -305,7 +305,6 @@ var App = window.App = {
     media: media,
     beePic: beePic,
     jarSvg: jarSvg,
-    beeRoute: beeRoute,
     beesBySign: beesBySign,
     stampCount: stampCount,
     complete: complete,

@@ -85,7 +85,7 @@
   /* ---------- boot ---------- */
   function precacheMedia() {
     if (!("caches" in window)) return;
-    var urls = [App.C.farm.mapImage];
+    var urls = []; // the sign photo (farm.mapImage) is not saved in advance: the map is drawn, the photo is optional
     function add(v) { if (!v) return; if (typeof v === "string") urls.push(v); else Object.keys(v).forEach(function (k) { if (v[k]) urls.push(v[k]); }); }
     App.BEES.forEach(function (b) {
       if (b.photo) add(b.photo.src);

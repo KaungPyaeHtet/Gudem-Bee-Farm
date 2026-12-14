@@ -13,8 +13,8 @@
       "<h1>" + ui("shopTitle") + "</h1>" +
       '<section class="section"><div class="panel">' + cards + "</div></section>" +
       '<section class="section"><div class="panel">' +
-      '<div class="row"><span class="bubble">' + icon("gift") + "</span><span>" + ui("shopIncluded") + "</span></div>" +
-      '<div class="row"><span class="bubble dark">' + icon("home") + "</span><strong>" + ui("shopBuyAt") + "</strong></div></div></section>" +
+      '<div class="row">' + App.art("gift") + "<span>" + ui("shopIncluded") + "</span></div>" +
+      '<div class="row">' + App.art("bag") + "<strong>" + ui("shopBuyAt") + "</strong></div></div></section>" +
       '<section class="section"><details class="more"><summary><span class="bubble">' + icon("bulb") + "</span>" + ui("whyTasteTitle") + icon("chevron", "chev") +
       '</summary><div class="body"><p>' + ui("whyTasteText") + "</p></div></details></section>";
   };

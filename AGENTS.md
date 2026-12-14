@@ -29,7 +29,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   text when asked. Never add health or medical claims (e.g. "cures diabetes", "8x benefits"): the farm's marketing
   is not fact. Never invent GIFs or voices: those come from the team.
 - **Bee pages are only the story.** No top bar, no farm info, no extra sections on `#/bee/<id>`. Keep the screen simple:
-  bottom bar shows only Back (from page 2), Listen (only if a recording exists) and Next/My passport. Say things once
+  bottom bar shows only Back (from page 2), Listen (only if a recording exists) and Next / "See my stamps". Say things once
   (e.g. the bee suit card appears on one page per bee, not every page). Real photos sit on the page they explain,
   with the bee GIF small in the corner (`story[].photo`).
 - **Animation:** the bee GIFs, Mr Meldi's video, and small looping animations inside the illustration icons
@@ -43,9 +43,19 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
 - **Emergency help** (`content.json` "emergency"): phone numbers with call buttons, bee-bite first aid and safety
   tips, shown first on Help. The farm number is a template (+62 812-0000-0000) until the owner gives the real one.
+- **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Every bee
+  is its character + hive number, places are picture markers (`assets/illus/<place icon>.svg`); tap = caption with Open.
+  Positions are % (bees[].mapX/mapY/spots, places[].mapX/mapY). The sign photo is optional ("Sign photo" button) and
+  not saved in advance.
+- **Places** may have a `note` (shown on the map card), e.g. place 14 "Rubber tree tapping" (an activity with staff).
+- **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
+  Itama, Apicalis, Laeviceps (Kelenceng honey; to confirm).
 - **First-visit tour** (`js/tour.js`, steps in `content.json` "tour"): ~30 s overlay on the real page, one lit
   element + picture + short sentence per step, big Next, small Skip. Shown once (`gudem.tourDone`), replay from Help.
   If you rename a button/selector a step points at, update that step's `target` (missing targets are skipped).
+- **Finish page only through the FINISH QR sign** (`gudem.finish` is set by `#/end?from=qr`; without it `#/end` goes to the
+  passport). No link in the site points to it. Everyone can save a badge picture there; missing bees are greyed out.
+- **Passport has no bottom button.** At 7/7 it shows the badge and "scan the Finish sign at the exit".
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
@@ -94,7 +104,7 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
 - To add a page: create `js/pages/<name>.js` (copy a small one like `shop.js`), add its `<script>` to `index.html`
   before `js/main.js`, add it to `APP_SHELL` in `sw.js`, bump `CACHE_VERSION`. `tools/check.mjs` catches misses.
 - Escape all content with `App.esc()` before putting it in HTML. Read text with `App.t()` / `App.ui("key")`.
-- Bees are ordered by `sign` (1–7, the number on the farm's map board). `hiveRoute` = recommended walking order.
+- Bees are ordered by `sign` (1–7, the number on the farm's map board). "Next hive" = lowest number not found yet.
 - Owner stats: live at `<site>/#/admin` (PIN). Opened from localhost, the dashboard reads the live numbers from
   `farm.siteUrl` (api/stats.js allows only localhost origins); local test visits are never counted.
 - Test on a phone-sized screen in all three languages: `python3 -m http.server 8080`, open `http://localhost:8080`.
