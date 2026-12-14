@@ -25,7 +25,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   Every text is `{ "en": "...", "id": "...", "zh": "..." }`. English must exist; missing languages fall back to English.
 - **Stories follow the team's storytelling guide and bee notes** (Dec 2026): 5–6 pages per bee, written to be easy to
   read aloud: 1 hello + name + size (title, close-up photo), 2 "Fun fact" (what to spot), then home / behaviour /
-  "Visitor tip" / honey, last "Where I live" with the distribution map (`assets/maps/<id>.webp`). See the add-bee-story skill.
+  "Visitor tip" / honey, then (honey bees only) a "Honey benefits" page, last "Where I live" with the distribution map (`assets/maps/<id>.webp`). See the add-bee-story skill.
 - **Stories: the bee talks about itself.** First person, 2–3 short sentences per page, simple words, same meaning in all
   three languages. Current stories are AI drafts made at the team's request from the farm booklet and
   https://lianimul.github.io/GudemBeeFarm/ (marked `_storyTodo`); the farm checks them. Only write or change story
@@ -48,8 +48,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
 - **Farm contact** (`content.json` "contact"): only Gudem Bee Farm's own number, with a call button on Help (no
   emergency section, owner's choice). Number: +62 812-1348-3136.
-- **Shop fun facts** (`content.json` "funFacts", icon + text) under the products, e.g. rubber tree bark under every hive.
-  A product with an empty `price` shows "Ask at reception".
+- **Honey shop = only the 3 products** (`content.json` "products": name, size, price, short description). Nothing else
+  on that page (owner's choice). A product with an empty `price` shows "Ask at reception".
 - **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Every bee
   is its character + hive number, places are picture markers (`assets/illus/<place icon>.svg`); tap = caption with Open.
   Positions are % (bees[].mapX/mapY/spots, places[].mapX/mapY). The sign photo is optional ("Sign photo" button) and
@@ -98,7 +98,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 ```
 index.html          page shell, icon set (<symbol id="i-...">), loads the scripts in order
 styles.css          all styling; colour tokens on :root; sections per page
-content.json        ALL content: bees, stories, texts, prices, fun facts, FAQ, contact, map places, UI labels
+content.json        ALL content: bees, stories, texts, prices, FAQ, contact, map places, UI labels
 js/core.js          shared tools, available as App.* (esc, t, ui, icon, track, media, beePic, stamps...)
 js/pages/<name>.js  one page each; adds App.pages.<name> = function (query, arg) { ... }
 js/main.js          loads content.json, top bar, language menu, router (#/<name> → App.pages.<name>)

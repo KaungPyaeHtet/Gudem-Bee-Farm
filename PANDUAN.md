@@ -24,7 +24,7 @@ setelah dibuka sekali.
 ## 2. Isi folder
 
 ```
-content.json        SEMUA isi: lebah, cerita, teks 3 bahasa, harga, fakta seru, FAQ, kontak, tempat di peta
+content.json        SEMUA isi: lebah, cerita, teks 3 bahasa, harga, FAQ, kontak, tempat di peta
 index.html          kerangka halaman + kumpulan ikon
 styles.css          tampilan (warna, ukuran, tata letak)
 js/core.js          alat bersama yang dipakai semua halaman
@@ -158,7 +158,7 @@ Jika mengubah `index.html`, file di `js/` atau `styles.css`: naikkan `CACHE_VERS
 
 ## 7. Nomor kontak kebun
 Bantuan (tanda tanya) → "Hubungi Gudem Bee Farm". Nomornya **+62 812-1348-3136** (0812-1348-3136); untuk mengganti, ubah di
-`content.json` → `"contact"` → `"number"`. Fakta seru di Toko Madu ada di `"funFacts"` (ikon + teks 3 bahasa).
+`content.json` → `"contact"` → `"number"`.
 Tombol "Simpan lencana" di paspor baru muncul setelah pengunjung memindai QR FINISH.
 Cerita tiap lebah 5–6 halaman, kalimat pendek yang mudah dibacakan (lihat skill add-bee-story).
 

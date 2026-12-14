@@ -1,5 +1,5 @@
-/* Shop: honey products and prices from content.json "products", then honey fun facts ("funFacts").
- * A product with an empty price shows "Ask at reception". */
+/* Shop: only the honey products and prices from content.json "products" (the owner wants it simple: 3 products,
+ * nothing else). A product with an empty price shows "Ask at reception". */
 (function () {
   "use strict";
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, jarSvg = App.jarSvg;
@@ -13,10 +13,6 @@
     }).join("");
     app.innerHTML =
       "<h1>" + ui("shopTitle") + "</h1>" +
-      '<section class="section"><div class="panel">' + cards + "</div></section>" +
-      '<section class="section"><div class="panel">' +
-      '<div class="row">' + App.art("gift") + "<span>" + ui("shopIncluded") + "</span></div>" +
-      '<div class="row">' + App.art("bag") + "<strong>" + ui("shopBuyAt") + "</strong></div></div></section>" +
-      '<section class="section"><h2>' + icon("bulb") + ui("funFactsTitle") + "</h2>" + App.rows(App.C.funFacts || []) + "</section>";
+      '<section class="section"><div class="panel">' + cards + "</div></section>";
   };
 })();

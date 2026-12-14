@@ -96,40 +96,6 @@
       }
     }
   ],
-  "funFacts": [
-    {
-      "icon": "tree",
-      "text": {
-        "en": "The bark under every hive here is rubber tree bark. Our bees love rubber trees!",
-        "id": "Kulit kayu di bawah setiap sarang di sini adalah kulit pohon karet. Lebah kami suka pohon karet!",
-        "zh": "这里每个蜂箱下面垫的都是橡胶树皮。我们的蜜蜂很喜欢橡胶树！"
-      }
-    },
-    {
-      "icon": "jar",
-      "text": {
-        "en": "We harvest honey from 3 of our 7 bees: Itama, Apicalis and Canifrons. The other 4 live here so you can meet them.",
-        "id": "Kami memanen madu dari 3 dari 7 lebah kami: Itama, Apicalis dan Canifrons. 4 lainnya tinggal di sini agar kamu bisa mengenal mereka.",
-        "zh": "我们 7 种蜜蜂中，只从 3 种采蜜：Itama、Apicalis 和 Canifrons。另外 4 种住在这里，让你可以认识它们。"
-      }
-    },
-    {
-      "icon": "drop",
-      "text": {
-        "en": "Stingless bee honey is sweet and sour. Part of the sour taste comes from propolis, the bees' sticky tree resin.",
-        "id": "Madu kelulut rasanya manis dan asam. Sebagian rasa asamnya berasal dari propolis, getah pohon lengket yang dikumpulkan lebah.",
-        "zh": "无刺蜂蜜酸酸甜甜。一部分酸味来自蜂胶，也就是蜜蜂收集的黏黏的树脂。"
-      }
-    },
-    {
-      "icon": "flower",
-      "text": {
-        "en": "The taste changes with the season. It depends on the flowers the bees visit: mango, durian or rubber trees.",
-        "id": "Rasanya berubah sesuai musim, tergantung bunga yang dikunjungi lebah: mangga, durian atau pohon karet.",
-        "zh": "味道会随季节变化，取决于蜜蜂采的花：芒果、榴莲或橡胶树。"
-      }
-    }
-  ],
   "faq": [
     {
       "q": {
@@ -238,16 +204,6 @@
       "en": "Honey shop",
       "id": "Toko madu",
       "zh": "蜂蜜商店"
-    },
-    "shopIncluded": {
-      "en": "Your free honey stick and bottle are included in your package.",
-      "id": "Madu stik dan botol gratis sudah termasuk dalam paket Anda.",
-      "zh": "免费蜂蜜棒和瓶装蜂蜜已包含在您的套餐中。"
-    },
-    "shopBuyAt": {
-      "en": "Buy at the reception. We do not sell online.",
-      "id": "Beli di resepsionis. Kami tidak menjual online.",
-      "zh": "请在接待处购买，我们不提供网上销售。"
     },
     "faqTitle": {
       "en": "Questions",
@@ -709,11 +665,6 @@
       "id": "Lihat paspor",
       "zh": "查看护照"
     },
-    "funFactsTitle": {
-      "en": "Honey fun facts",
-      "id": "Fakta seru madu",
-      "zh": "蜂蜜趣味小知识"
-    },
     "askPrice": {
       "en": "Ask at reception",
       "id": "Tanya di resepsionis",
@@ -935,9 +886,21 @@
         },
         {
           "text": {
-            "en": "My honey is sweet with a slightly sour taste, and it's one of a kind. Beekeepers love us, because we make lots of it! A spoonful gives you a nice boost of energy.",
-            "id": "Maduku manis dengan sedikit rasa asam, rasanya khas sekali. Peternak lebah suka kami, karena madu kami banyak! Sesendok maduku bisa menambah tenaga.",
-            "zh": "我的蜂蜜甜中带一点酸，味道很独特。养蜂人很喜欢我们，因为我们能酿很多蜂蜜！一勺我的蜂蜜就能帮你补充体力。"
+            "en": "My honey is sweet with a slightly sour taste, and it's one of a kind. Beekeepers love us, because we make lots of it!",
+            "id": "Maduku manis dengan sedikit rasa asam, rasanya khas sekali. Peternak lebah suka kami, karena madu kami banyak!",
+            "zh": "我的蜂蜜甜中带一点酸，味道很独特。养蜂人很喜欢我们，因为我们能酿很多蜂蜜！"
+          }
+        },
+        {
+          "tag": {
+            "en": "Honey benefits",
+            "id": "Manfaat madu",
+            "zh": "蜂蜜的好处"
+          },
+          "text": {
+            "en": "My honey helps boost your stamina. People have also long used honey like mine to help small wounds heal.",
+            "id": "Maduku membantu menambah stamina. Sejak dulu, madu seperti maduku juga dipakai untuk membantu luka kecil cepat sembuh.",
+            "zh": "我的蜂蜜能帮助增强体力。人们很早就用像我这样的蜂蜜，帮助小伤口愈合。"
           }
         },
         {
@@ -1136,6 +1099,18 @@
             "en": "We collect damar and other resins to make double propolis. Our honey has a thick texture and a distinctive damar aroma with a sweet-and-sour taste.",
             "id": "Kami mengumpulkan damar dan getah lainnya untuk membuat propolis ganda. Madu kami bertekstur kental dan beraroma damar yang khas, dengan rasa manis-asam.",
             "zh": "我们收集达玛树脂和其他树脂，做成双重蜂胶。我们的蜂蜜质地浓稠，带有独特的达玛树脂香气，味道酸酸甜甜。"
+          }
+        },
+        {
+          "tag": {
+            "en": "Honey benefits",
+            "id": "Manfaat madu",
+            "zh": "蜂蜜的好处"
+          },
+          "text": {
+            "en": "My honey is rich in antioxidants and naturally antibacterial. It also has natural enzymes, made when our two kinds of propolis ferment.",
+            "id": "Maduku kaya antioksidan dan punya sifat antibakteri alami. Maduku juga mengandung enzim alami dari fermentasi dua jenis propolis kami.",
+            "zh": "我的蜂蜜富含抗氧化物，具有天然的抗菌特性，还含有两种蜂胶发酵产生的天然酶。"
           }
         },
         {
@@ -1434,9 +1409,21 @@
         },
         {
           "text": {
-            "en": "My family makes damar propolis. My honey is very runny, sweet and quite sour. It's rich in natural fruit sugar, minerals, vitamins and antioxidants, so it gives you quick energy!",
-            "id": "Keluargaku membuat propolis damar. Maduku sangat encer, manis dan cukup asam. Maduku kaya gula buah alami (fruktosa), mineral, vitamin dan antioksidan, jadi bisa memberi energi dengan cepat!",
-            "zh": "我的家人会做达玛蜂胶。我的蜂蜜很稀，甜甜的，也挺酸。它富含天然果糖、矿物质、维生素和抗氧化物，能快速为你补充能量！"
+            "en": "My family makes damar propolis. My honey is very runny, sweet and quite sour.",
+            "id": "Keluargaku membuat propolis damar. Maduku sangat encer, manis dan cukup asam.",
+            "zh": "我的家人会做达玛蜂胶。我的蜂蜜很稀，甜甜的，也挺酸。"
+          }
+        },
+        {
+          "tag": {
+            "en": "Honey benefits",
+            "id": "Manfaat madu",
+            "zh": "蜂蜜的好处"
+          },
+          "text": {
+            "en": "My honey is rich in natural fruit sugar, minerals, vitamins and antioxidants. It's great for energy and stamina, and gentle on your stomach, even though it tastes sour!",
+            "id": "Maduku kaya gula buah alami (fruktosa), mineral, vitamin dan antioksidan. Bagus untuk energi dan stamina, dan tetap baik untuk perut walaupun rasanya asam!",
+            "zh": "我的蜂蜜富含天然果糖、矿物质、维生素和抗氧化物。它很适合补充能量和体力，虽然味道偏酸，但对肠胃也很友好！"
           }
         },
         {
