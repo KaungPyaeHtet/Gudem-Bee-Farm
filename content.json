@@ -2243,13 +2243,12 @@
   "_storyFormat": "Each bee has \"gif\" and \"story\": pages shown one at a time with arrows. Page = { \"title\": optional heading {en,id,zh}, \"tag\": optional label (Fun fact / Visitor tip), \"photo\": optional picture shown big with the bee GIF small in the corner (\"bee\" = the bee's main photo, or {src, credit, license, link, fit}; distribution maps use fit \"contain\"), \"suit\": true = bee suit card, \"text\": {en,id,zh}, \"voice\": {en,id,zh} mp3 }.",
   "_temperNote": "bees[].temper = how the bee behaves towards people, from the farm booklet: \"gentle\" (does not bite), \"careful\" (may bite if disturbed), \"danger\" (bites hard). Shown on posters, passport and story pages. Owner to confirm.",
   "contact": {
-    "_todo": "Template number. Replace with the real farm/reception number.",
     "label": {
       "en": "Farm reception",
       "id": "Resepsionis kebun",
       "zh": "农场接待处"
     },
-    "number": "+62 812-0000-0000"
+    "number": "+62 812-1348-3136"
   },
   "posters": {
     "startBubble": {

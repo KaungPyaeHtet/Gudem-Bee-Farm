@@ -69,7 +69,7 @@ Find the product in `"products"` and edit `"price"`:
 "price": "IDR 175,000",
 ```
 Leave `"price"` empty to show "Ask at reception". The fun facts under the products are in `"funFacts"`.
-The farm phone number on Help is in `"contact"` → `"number"` (still the template +62 812-0000-0000).
+The farm phone number on Help is in `"contact"` → `"number"` (+62 812-1348-3136).
 
 ### Steps and safety tips
 Each item has a picture and a text: `{ "icon": "walk", "text": { "en": "...", "id": "...", "zh": "..." } }`

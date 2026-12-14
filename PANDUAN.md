@@ -157,7 +157,7 @@ Jika mengubah `index.html`, file di `js/` atau `styles.css`: naikkan `CACHE_VERS
 (misalnya `gudem-shell-v13` → `v14`) supaya HP pengunjung mendapat versi baru.
 
 ## 7. Nomor kontak kebun
-Bantuan (tanda tanya) → "Hubungi Gudem Bee Farm". Nomornya masih contoh (**+62 812-0000-0000**): ganti di
+Bantuan (tanda tanya) → "Hubungi Gudem Bee Farm". Nomornya **+62 812-1348-3136** (0812-1348-3136); untuk mengganti, ubah di
 `content.json` → `"contact"` → `"number"`. Fakta seru di Toko Madu ada di `"funFacts"` (ikon + teks 3 bahasa).
 Tombol "Simpan lencana" di paspor baru muncul setelah pengunjung memindai QR FINISH.
 Cerita tiap lebah 5–6 halaman, kalimat pendek yang mudah dibacakan (lihat skill add-bee-story).

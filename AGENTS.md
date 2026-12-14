@@ -45,7 +45,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis). Never store names,
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
 - **Farm contact** (`content.json` "contact"): only Gudem Bee Farm's own number, with a call button on Help (no
-  emergency section, owner's choice). The number is a template (+62 812-0000-0000) until the owner gives the real one.
+  emergency section, owner's choice). Number: +62 812-1348-3136.
 - **Shop fun facts** (`content.json` "funFacts", icon + text) under the products, e.g. rubber tree bark under every hive.
   A product with an empty `price` shows "Ask at reception".
 - **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Every bee
