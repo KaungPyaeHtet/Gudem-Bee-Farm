@@ -2,7 +2,15 @@
  * Mr Meldi welcomes them: his looping video (farm.guide.video) and his recorded voice (farm.guide.voice). */
 (function () {
   "use strict";
-  var guideHero = App.guideHero, app = App.app, store = App.store, t = App.t, ui = App.ui, icon = App.icon, bee = App.bee, setActions = App.setActions, farmDate = App.farmDate, track = App.track, toggleSpeak = App.toggleSpeak, listenButton = App.listenButton, beeArt = App.beeArt, cleanQr = App.cleanQr, rows = App.rows;
+  var esc = App.esc, guideHero = App.guideHero, app = App.app, store = App.store, t = App.t, ui = App.ui, icon = App.icon, bee = App.bee, setActions = App.setActions, farmDate = App.farmDate, track = App.track, toggleSpeak = App.toggleSpeak, listenButton = App.listenButton, beeArt = App.beeArt, cleanQr = App.cleanQr, rows = App.rows;
+
+  // "Our story": a short history of the farm (content.json "about"), right under Mr Meldi's welcome.
+  function ourStory() {
+    var A = App.C.about;
+    if (!A) return "";
+    return '<section class="section about"><h2>' + icon("book") + esc(t(A.title)) + "</h2>" +
+      '<blockquote class="about-quote">' + esc(t(A.quote)) + "</blockquote>" + rows(A.points) + "</section>";
+  }
 
   App.pages.start = function (query) {
     cleanQr(query, "#/start");
@@ -15,6 +23,7 @@
       "<h1>" + ui("startTitle") + '</h1><p class="lead" id="s-text">' + ui("startText") + "</p></div>" +
       listenButton(voice, voice ? ui("listenMeldi") : "") +
       '<p class="offline-ready" id="offline-ready" hidden></p>' +
+      ourStory() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + App.suitCard() + rows(App.C.passport.tips) + "</section>";
     setActions('<a class="btn" href="#/passport">' + icon("hex") + ui("openPassport") + icon("arrow-right") + "</a>");

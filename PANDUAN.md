@@ -98,6 +98,9 @@ Pakai foto berlisensi bebas saja (iNaturalist atau Wikimedia Commons, lisensi CC
 ```
 Kecilkan foto ke lebar ±1000 px dan di bawah 200 KB (https://squoosh.app).
 
+### Kisah kebun
+Bagian "Kisah kami" di halaman Mulai ada di `content.json` → `"about"` (kutipan dan 3 poin singkat).
+
 ### Peta
 Peta digambar sendiri oleh website (bukan foto). Untuk memindahkan lebah atau tempat, ubah `mapX` (persen dari kiri)
 dan `mapY` (persen dari atas) di `content.json`. Tombol "Foto papan" menampilkan foto papan peta asli.

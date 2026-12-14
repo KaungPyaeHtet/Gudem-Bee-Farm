@@ -52,6 +52,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Places** may have a `note` (shown on the map card), e.g. place 14 "Rubber tree tapping" (an activity with staff).
 - **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
   Itama, Apicalis, Laeviceps (Kelenceng honey; to confirm).
+- **"Our story"** on the Start page (`content.json` "about"): the farm's history, the MADU idea and GERTAKANLAH,
+  from the farm's own text. Keep it short.
 - **First-visit tour** (`js/tour.js`, steps in `content.json` "tour"): ~30 s overlay on the real page, one lit
   element + picture + short sentence per step, big Next, small Skip. Shown once (`gudem.tourDone`), replay from Help.
   If you rename a button/selector a step points at, update that step's `target` (missing targets are skipped).

@@ -2385,5 +2385,44 @@
         "zh": "准备好了！找到全部 7 种蜜蜂，领取“蜂蜜达人”徽章。祝你参观愉快！"
       }
     }
-  ]
+  ],
+  "about": {
+    "_source": "From the farm's own text \"Mengenal Awal Mula Gudem Bee Farm Bintan\" (Dec 2026).",
+    "title": {
+      "en": "Our story",
+      "id": "Kisah kami",
+      "zh": "我们的故事"
+    },
+    "quote": {
+      "en": "Behind every drop of kelulut honey is a story about nature, teamwork, and keeping life in balance.",
+      "id": "Di balik setetes madu kelulut, tersimpan cerita tentang alam, kerja sama, dan upaya menjaga kehidupan tetap seimbang.",
+      "zh": "每一滴无刺蜂蜜的背后，都有一个关于大自然、团结合作和守护生命平衡的故事。"
+    },
+    "points": [
+      {
+        "icon": "person",
+        "text": {
+          "en": "Founded on 24 October 2020 by Sertu Meldi Wahyuda, together with the young people of Kampung Pasiran, Sri Bintan. It started with just a few colonies of stingless bees.",
+          "id": "Didirikan pada 24 Oktober 2020 oleh Sertu Meldi Wahyuda bersama para pemuda Kampung Pasiran, Desa Sri Bintan. Berawal dari beberapa koloni lebah tanpa sengat.",
+          "zh": "2020 年 10 月 24 日，由 Sertu Meldi Wahyuda 和 Sri Bintan 村 Kampung Pasiran 的年轻人一起创建，最初只有几群无刺蜂。"
+        }
+      },
+      {
+        "icon": "flower",
+        "text": {
+          "en": "Our idea is \"MADU\": Melestarikan Alam Dapat Untung (protect nature, and everyone benefits). With \"GERTAKANLAH\" we invite everyone to plant flowers and trees that feed the bees.",
+          "id": "Kami mengusung konsep \"MADU\": Melestarikan Alam Dapat Untung, serta gerakan \"GERTAKANLAH\" (Gerakan Tanam Pakan Lebah) yang mengajak semua orang menanam tanaman pakan lebah.",
+          "zh": "我们的理念是“MADU”：Melestarikan Alam Dapat Untung（保护自然，人人受益）。通过“GERTAKANLAH”运动，我们邀请大家种植能喂养蜜蜂的花草树木。"
+        }
+      },
+      {
+        "icon": "jar",
+        "text": {
+          "en": "Today we make pure honey from stingless bees and welcome visitors to learn how bees live, how honey is made, and why bee plants matter.",
+          "id": "Kini kami menghasilkan madu murni dari lebah tanpa sengat dan membuka wisata edukasi tentang kehidupan lebah, proses terbentuknya madu, dan pentingnya tanaman pakan lebah.",
+          "zh": "如今，我们生产纯正的无刺蜂蜜，并欢迎游客来了解蜜蜂的生活、蜂蜜的形成，以及蜜源植物的重要性。"
+        }
+      }
+    ]
+  }
 }
