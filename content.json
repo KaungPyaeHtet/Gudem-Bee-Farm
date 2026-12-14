@@ -2522,5 +2522,79 @@
         }
       }
     ]
+  },
+  "posters": {
+    "startBubble": {
+      "en": "Welcome to Gudem!",
+      "id": "Selamat datang di Gudem!",
+      "zh": "欢迎来到 Gudem！"
+    },
+    "startTitle": {
+      "en": "Meet our 7 stingless bees",
+      "id": "Kenali 7 lebah tanpa sengat kami",
+      "zh": "认识我们的 7 种无刺蜂"
+    },
+    "startSteps": [
+      {
+        "art": "qr",
+        "text": {
+          "en": "Scan each hive",
+          "id": "Pindai setiap sarang",
+          "zh": "扫描每个蜂箱"
+        }
+      },
+      {
+        "art": "bee",
+        "text": {
+          "en": "The bee tells its story",
+          "id": "Lebah bercerita",
+          "zh": "听蜜蜂讲故事"
+        }
+      },
+      {
+        "art": "hex",
+        "text": {
+          "en": "Collect 7 stamps",
+          "id": "Kumpulkan 7 cap",
+          "zh": "集齐 7 个印章"
+        }
+      }
+    ],
+    "endBubble": {
+      "en": "You did it!",
+      "id": "Kamu berhasil!",
+      "zh": "你做到了！"
+    },
+    "endTitle": {
+      "en": "Get your Honey Expert badge",
+      "id": "Dapatkan lencana Ahli Madu",
+      "zh": "领取“蜂蜜达人”徽章"
+    },
+    "endSteps": [
+      {
+        "art": "qr",
+        "text": {
+          "en": "Scan this sign",
+          "id": "Pindai papan ini",
+          "zh": "扫描这个标牌"
+        }
+      },
+      {
+        "art": "gift",
+        "text": {
+          "en": "See your badge",
+          "id": "Lihat lencanamu",
+          "zh": "查看你的徽章"
+        }
+      },
+      {
+        "art": "jar",
+        "text": {
+          "en": "Show it at reception",
+          "id": "Tunjukkan di resepsionis",
+          "zh": "在接待处出示"
+        }
+      }
+    ]
   }
 }

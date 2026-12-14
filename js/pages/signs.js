@@ -16,7 +16,26 @@
     }).join("");
   }
 
+  // START and FINISH posters: more picture than text. A big hero, the 7 bee characters, 3 picture steps, the QR code.
+  function bigSign(g) {
+    var steps = g.steps.map(function (s, k) {
+      return '<div class="pstep"><span class="pnum">' + (k + 1) + "</span>" + App.art(s.art) + "<span>" + esc(t(s.text)) + "</span></div>";
+    }).join("");
+    return '<article class="sign big-sign sign-' + g.kind + '">' +
+      '<header class="sign-head"><img src="assets/logo-192.png" alt=""><span><strong>' + esc(t(App.C.farm.name)) + "</strong>" +
+        "<small>" + esc(App.C.ui.passportTitle.en) + " · " + esc(App.C.ui.passportTitle.id) + " · " + esc(App.C.ui.passportTitle.zh) + "</small></span></header>" +
+      '<div class="big-hero">' + g.hero + '<div class="hero-bubble">' + all3(g.bubble) + "</div></div>" +
+      '<div class="bee-parade">' + beesBySign().map(App.beePic).join("") + "</div>" +
+      '<h2 class="big-title">' + all3(g.title) + "</h2>" +
+      '<div class="psteps">' + steps + "</div>" +
+      '<div class="sign-qr-wrap"><div class="sign-qr" data-url="' + esc(g.url) + '"></div>' +
+        '<div class="sign-cta">' + icon("qr") + '<div class="sign-say">' + all3(App.C.ui[g.say]) + "</div></div></div>" +
+      '<footer class="sign-foot slim"><p>@' + esc(App.C.farm.instagram) + "</p></footer>" +
+      "</article>";
+  }
+
   function sign(g) {
+    if (g.big) return bigSign(g);
     return '<article class="sign sign-' + g.kind + '">' +
       '<header class="sign-head"><img src="assets/logo-192.png" alt=""><span><strong>' + esc(t(App.C.farm.name)) + "</strong>" +
         "<small>" + esc(App.C.ui.passportTitle.en) + " · " + esc(App.C.ui.passportTitle.id) + " · " + esc(App.C.ui.passportTitle.zh) + "</small></span></header>" +
@@ -43,9 +62,11 @@
     var base = location.href.split("#")[0];
     var guide = App.C.farm.guide || {};
     var guidePic = guide.poster ? '<img src="' + esc(guide.poster) + '" alt="">' : "";
-    var start = { kind: "start", mark: icon("walk"), name: all3(App.C.ui.startLabel), picture: guidePic, say: "signStart", url: base + "#/start?from=qr", number: "" };
-    var allBees = '<div class="bee-row">' + beesBySign().map(App.beePic).join("") + "</div>"; // the 7 characters to collect
-    var finish = { kind: "end", mark: icon("gift"), name: all3(App.C.ui.endLabel), picture: allBees, say: "signEnd", url: base + "#/end?from=qr", number: "" };
+    var P = App.C.posters || {};
+    var start = { big: true, kind: "start", hero: guidePic, bubble: P.startBubble, title: P.startTitle, steps: P.startSteps,
+      say: "signStart", url: base + "#/start?from=qr" };
+    var finish = { big: true, kind: "end", hero: '<div class="badge-hero">' + App.art("gift") + "</div>", bubble: P.endBubble, title: P.endTitle, steps: P.endSteps,
+      say: "signEnd", url: base + "#/end?from=qr" };
     var hives = beesBySign().map(function (b) {
       return { kind: "hive", mark: '<b>' + esc(b.sign) + "</b>", number: b.sign, temper: b.temper, photo: b.photo && b.photo.src ? b.photo : null,
         picture: App.beePic(b),

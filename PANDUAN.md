@@ -89,6 +89,9 @@ Pakai foto berlisensi bebas saja (iNaturalist atau Wikimedia Commons, lisensi CC
 ```
 Kecilkan foto ke lebar ±1000 px dan di bawah 200 KB (https://squoosh.app).
 
+### Teks poster MULAI dan SELESAI
+Ada di `content.json` → `"posters"` (sapaan di gelembung, judul, dan 3 langkah bergambar).
+
 ### Mencetak 9 papan QR
 Buka website → Bantuan (tanda tanya) → Staf → **Cetak 9 papan QR** (`#/signs`) → Cetak.
 Ukuran A5 (atau A4 diperbesar), cetak berwarna, lalu **laminasi** supaya tahan hujan.

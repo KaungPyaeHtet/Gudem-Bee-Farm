@@ -43,6 +43,9 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
 - **Emergency help** (`content.json` "emergency"): phone numbers with call buttons, bee-bite first aid and safety
   tips, shown first on Help. The farm number is a template (+62 812-0000-0000) until the owner gives the real one.
+- **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
+  steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. After any
+  change, print-preview: exactly 9 pages and nothing cut off at the bottom.
 - **Every main page links to every other** through the "Explore" list (`App.explore()`, added by main.js on
   start, passport, map, shop, end, help). New main pages must be added to `EXPLORE` in `js/core.js`.
 - **Offline after the first visit.** The Start page shows "Ready to use without signal" when every file is saved.
