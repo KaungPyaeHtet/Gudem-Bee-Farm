@@ -612,10 +612,16 @@ details.more .body { padding: 0 16px 16px 78px; }
 .sign-char { position: absolute; right: -6cqw; bottom: -7cqw; width: 27cqw; height: 27cqw; }
 .sign-char img, .sign-char svg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 .7cqw #fff) drop-shadow(0 0 .7cqw #fff); }
 .sign-photo .real.contain { object-fit: contain; background: #E4DFD8; }
-.sign-hive .sign-name { margin-top: 3.5cqw; font-size: 7.5cqw; }
+.sign-hive .sign-name { font-size: 7.5cqw; }
 .sign-hive .sign-sci { font-size: 3.2cqw; }
-.sign-hive .sign-qr-wrap { margin-top: 2.5cqw; padding: 3cqw; }
-.sign-hive .sign-qr { width: 30cqw; height: 30cqw; }
+.sign-hive .sign-qr-wrap { margin-top: 1.6cqw; padding: 2.6cqw; }
+.sign-hive .sign-qr { width: 28cqw; height: 28cqw; } /* 28cqw = 41 mm on A5: scans easily */
+/* Hive posters: tighter so the hive-number row and the footer line fit on the A5 sheet,
+ * keeping everything at least ~5 mm (3.4cqw) from the paper edge (most printers cannot print closer). */
+.sign-hive .sign-photo { height: 30cqw; margin-top: 5.5cqw; }
+.sign-hive .sign-name { margin-top: 2.6cqw; }
+.sign-hive .sign-temper { margin-top: 1.2cqw; }
+.sign-hive .sign-foot { padding: 2cqw 6cqw 4.2cqw; }
 .sign-pic { width: 31cqw; height: 31cqw; display: grid; place-items: center; }
 .sign-pic img, .sign-pic svg { width: 100%; height: 100%; object-fit: contain; }
 .sign-end .sign-pic { width: 52cqw; height: 30cqw; }
@@ -645,7 +651,7 @@ details.more .body { padding: 0 16px 16px 78px; }
 .hex-row .hx.on { background: #F2B705; color: #24190E; }
 .sign-foot p { margin-top: 1.6cqw; font-size: 2.8cqw; font-weight: 700; color: #6E6152; }
 /* START / FINISH posters: picture-first */
-.big-hero { position: relative; width: 82cqw; height: 46cqw; margin-top: 6cqw; border-radius: 4cqw; overflow: visible; flex: none; }
+.big-hero { position: relative; width: 82cqw; height: 46cqw; margin-top: 5cqw; border-radius: 4cqw; overflow: visible; flex: none; }
 .big-hero > img { width: 100%; height: 100%; object-fit: cover; border-radius: 4cqw; display: block; box-shadow: 0 0 0 1cqw #fff, 0 0 0 1.6cqw var(--gold); }
 .hero-bubble {
   position: absolute; right: -3cqw; top: -3cqw; display: flex; flex-direction: column; gap: .4cqw; padding: 2cqw 3cqw;
@@ -659,7 +665,7 @@ details.more .body { padding: 0 16px 16px 78px; }
 .badge-hero { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 4cqw; background: radial-gradient(closest-side, #FFE9A6, #FDF3D3 70%, #FFF8E1); box-shadow: 0 0 0 1cqw #fff, 0 0 0 1.6cqw var(--gold); }
 .badge-hero .illus { width: 38cqw; height: 38cqw; }
 
-.big-title { display: flex; flex-direction: column; align-items: center; margin-top: 5cqw; text-align: center; line-height: 1.15; }
+.big-title { display: flex; flex-direction: column; align-items: center; margin-top: 4cqw; text-align: center; line-height: 1.15; }
 .big-title span:first-child { font-size: 5.6cqw; font-weight: 900; }
 .big-title span + span { font-size: 3cqw; font-weight: 700; color: #6E6152; }
 

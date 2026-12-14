@@ -70,8 +70,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
-  steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. After any
-  change, print-preview: exactly 9 pages and nothing cut off at the bottom.
+  steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. QR codes always use `farm.siteUrl` (never
+  the address the page was opened at). After any change, print-preview: exactly 9 pages and nothing cut off at the bottom.
 - **Every main page links to every other**: Map and Help in the top bar, and the "Explore" list (passport, Mr Meldi, shop) (`App.explore()`, added by main.js on
   start, passport, map, shop, end, help). New main pages must be added to `EXPLORE` in `js/core.js`.
 - **Offline after the first visit.** The Start page shows "Ready to use without signal" when every file is saved.

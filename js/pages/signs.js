@@ -55,7 +55,8 @@
   }
 
   App.pages.signs = function () {
-    var base = location.href.split("#")[0];
+    // QR codes always point to the live site (content.json farm.siteUrl), even when printed from a laptop (localhost).
+    var base = (App.C.farm.siteUrl || location.href.split("#")[0]).replace(/\/?$/, "/");
     var guide = App.C.farm.guide || {};
     var guidePic = guide.poster ? '<img src="' + esc(guide.poster) + '" alt="">' : "";
     var P = App.C.posters || {};
