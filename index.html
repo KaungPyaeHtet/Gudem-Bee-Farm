@@ -7,8 +7,8 @@
   <meta name="description" content="Self-guided visitor guide for Gudem Bee Farm, Bintan.">
   <title>Gudem Honey Passport</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="icon" href="assets/logo-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -70,7 +70,7 @@
 
   <header class="topbar" id="topbar" hidden>
     <a class="brand" href="#/passport">
-      <img src="assets/icon.svg" alt="" width="28" height="28">
+      <img class="brand-logo" src="assets/logo-192.png" alt="" width="36" height="36">
       <span id="brand-name">Gudem Bee Farm</span>
       <span class="pp-chip" id="pp-chip"></span>
     </a>
@@ -88,12 +88,24 @@
   <div class="offline-bar" id="offline-bar" hidden></div>
 
   <main id="app" tabindex="-1">
-    <div class="loading" aria-live="polite"><img src="assets/icon.svg" alt="" width="56" height="56"></div>
+    <div class="loading" aria-live="polite"><img class="brand-logo" src="assets/logo-192.png" alt="" width="72" height="72"></div>
   </main>
 
   <div class="actionbar" id="actionbar" hidden></div>
 
 
-  <script src="app.js"></script>
+  <!-- Scripts: shared tools first, then one file per page, then the starter. No build step. -->
+  <script src="js/core.js"></script>
+  <script src="js/pages/admin.js"></script>
+  <script src="js/pages/bee-story.js"></script>
+  <script src="js/pages/end.js"></script>
+  <script src="js/pages/help.js"></script>
+  <script src="js/pages/language.js"></script>
+  <script src="js/pages/map.js"></script>
+  <script src="js/pages/passport.js"></script>
+  <script src="js/pages/shop.js"></script>
+  <script src="js/pages/signs.js"></script>
+  <script src="js/pages/start.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,126 @@
+# Panduan Perawatan: Paspor Madu Gudem Bee Farm
+
+Panduan ini untuk mahasiswa Politeknik di Bintan dan staf kebun yang akan merawat website ini.
+Kamu **tidak perlu menjadi programmer**. Sebagian besar perubahan cukup di satu file (`content.json`),
+dan untuk perubahan yang lebih besar kamu bisa minta bantuan AI (Claude, ChatGPT, Copilot, Cursor).
+
+Website: https://gudem-bee-farm.vercel.app
+
+---
+
+## 1. Cara kerjanya
+
+Pemandu lokal memimpin rombongan. Di kebun ada **9 papan QR**:
+
+| Papan | Letak | Saat dipindai |
+|---|---|---|
+| MULAI | Pintu masuk | Check-in pengunjung (dihitung), video sambutan Pak Meldi, cara bermain |
+| 1 sampai 7 | Di setiap sarang | Cerita lebah itu: animasi GIF + teks + suara, halaman demi halaman. Pengunjung dapat 1 cap |
+| SELESAI | Pintu keluar | Jika 7 cap lengkap: lencana "Ahli Madu" (bisa disimpan sebagai gambar) |
+
+Cap disimpan di HP pengunjung. Tidak ada login, tidak ada aplikasi yang perlu diunduh, dan tetap jalan tanpa sinyal
+setelah dibuka sekali.
+
+## 2. Isi folder
+
+```
+content.json        SEMUA isi: lebah, cerita, teks 3 bahasa, harga, FAQ, tempat di peta
+index.html          kerangka halaman + kumpulan ikon
+styles.css          tampilan (warna, ukuran, tata letak)
+js/core.js          alat bersama yang dipakai semua halaman
+js/pages/*.js       satu file = satu halaman (start, passport, bee-story, end, map, shop, help, signs, admin, language)
+js/main.js          memuat content.json dan memilih halaman sesuai alamat (#/...)
+sw.js               supaya bisa dipakai tanpa sinyal
+api/                hitungan pengunjung untuk pemilik (anonim)
+assets/gif/         animasi karakter lebah + video Pak Meldi
+assets/photos/      foto asli lebah (berlisensi bebas, dengan nama fotografer)
+assets/audio/       rekaman suara mahasiswa (nanti)
+tools/check.mjs     pemeriksa otomatis
+AGENTS.md           aturan proyek untuk AI (bahasa Inggris)
+```
+
+## 3. Perubahan yang paling sering
+
+### Mengubah teks atau harga
+Buka `content.json`, ubah teks **di dalam tanda kutip** saja. Setiap teks punya 3 bahasa:
+```json
+"title": { "en": "Harvest honey", "id": "Panen madu", "zh": "采收蜂蜜" }
+```
+Jangan hapus koma, `{ }` atau `[ ]`. Satu koma hilang = website rusak.
+
+### Menambah cerita lebah (GIF + teks + suara)
+1. Simpan GIF di `assets/gif/`, suara MP3 di `assets/audio/` (contoh nama: `itama-1-id.mp3`).
+2. Di `content.json`, cari lebahnya (misalnya `"id": "itama"`) lalu isi `"story"`:
+```json
+"story": [
+  { "text": { "en": "Hi, I'm Itama!", "id": "Hai, aku Itama!", "zh": "你好，我是 Itama！" },
+    "voice": { "id": "assets/audio/itama-1-id.mp3", "en": "assets/audio/itama-1-en.mp3" } },
+  { "gif": "assets/gif/itama-2.gif",
+    "text": { "en": "...", "id": "...", "zh": "..." } }
+]
+```
+- Satu `{ ... }` = satu halaman cerita. Pengunjung pindah halaman dengan tombol panah.
+- `gif` di halaman boleh dikosongkan: GIF karakter lebah akan dipakai.
+- Suara hanya diputar jika pengunjung menekan tombolnya.
+- Ukuran: GIF di bawah 1 MB, MP3 pendek (mono, 64 kbps).
+
+### Suara sambutan Pak Meldi
+Rekaman ada di `assets/audio/mr-meldi-welcome.mp3` dan diputar dengan tombol "Dengarkan Pak Meldi" di halaman Mulai.
+Untuk menggantinya, simpan MP3 baru (mono, 48 kbps, sebaiknya di bawah 1 menit) dengan nama yang sama.
+
+### Mengganti foto lebah
+Pakai foto berlisensi bebas saja (iNaturalist atau Wikimedia Commons, lisensi CC BY / CC BY-SA / CC0).
+**Jangan ambil dari Pinterest atau Google Images.** Tulis nama fotografer dan lisensinya:
+```json
+"photo": { "src": "assets/photos/bee-itama.jpg", "credit": "Angie Gan", "license": "CC BY 4.0", "link": "https://..." }
+```
+Kecilkan foto ke lebar ±1000 px dan di bawah 200 KB (https://squoosh.app).
+
+### Mencetak 9 papan QR
+Buka website → Bantuan (tanda tanya) → Staf → **Cetak 9 papan QR** (`#/signs`) → Cetak.
+Ukuran A5 (atau A4 diperbesar), cetak berwarna, lalu **laminasi** supaya tahan hujan.
+
+## 4. Memeriksa sebelum menyimpan
+
+Di folder proyek, jalankan:
+```
+node tools/check.mjs
+```
+Jika muncul `ERROR`, perbaiki dulu. Lalu coba di komputer:
+```
+python3 -m http.server 8080
+```
+Buka http://localhost:8080 dan tampilkan seperti HP (tekan F12 → ikon HP). Coba ketiga bahasa.
+
+## 5. Memakai AI untuk perubahan
+
+AI membaca `AGENTS.md` (aturan proyek) secara otomatis jika kamu memakai Claude Code, Cursor, Copilot atau Codex.
+Tulis permintaan yang jelas dan spesifik. Contoh:
+
+- *"Tambahkan cerita untuk lebah biroi. GIF ada di assets/gif/biroi-1.gif dan biroi-2.gif, teksnya: ... Jalankan node tools/check.mjs setelahnya."*
+- *"Ganti harga madu Itama menjadi IDR 260,000."*
+- *"Papan QR nomor 3 terpotong saat dicetak. Perbaiki tanpa mengubah papan lain."*
+- *"Tambahkan pertanyaan FAQ: jam buka 08.00–17.00, dalam 3 bahasa."*
+
+Aturan saat memakai AI:
+- Minta AI **menjelaskan apa yang diubah**, lalu periksa sendiri di browser.
+- Cerita sekarang adalah **draf** buatan AI dari buklet kebun dan situs https://lianimul.github.io/GudemBeeFarm/.
+  Periksa faktanya bersama kebun. Jangan biarkan AI menambah klaim kesehatan (misalnya "menyembuhkan diabetes").
+- Suara dan GIF selalu dari tim, bukan buatan AI.
+- Jangan biarkan AI menambah framework, npm, atau "build step". Website ini sengaja dibuat sederhana.
+- Untuk perubahan besar (fitur baru), minta AI membuat rencana dulu (OpenSpec: "openspec propose ...").
+- Jika aturan proyek berubah, minta AI memperbarui `AGENTS.md`, `PANDUAN.md` dan `README.md` juga.
+
+## 6. Menerbitkan (publish)
+
+Website terhubung ke GitHub (repo `KaungPyaeHtet/Gudem-Bee-Farm`, cabang `main`) dan Vercel.
+Setiap kali perubahan dikirim (push) ke `main`, website langsung berubah dalam ±1 menit.
+Karena itu: periksa dulu (langkah 4), baru push. Jika ada yang rusak, kembalikan perubahan terakhir di GitHub.
+
+Jika mengubah `index.html`, file di `js/` atau `styles.css`: naikkan `CACHE_VERSION` di `sw.js`
+(misalnya `gudem-shell-v13` → `v14`) supaya HP pengunjung mendapat versi baru.
+
+## 7. Statistik pemilik
+
+Bantuan → Staf → Statistik pengunjung (`#/admin`), dengan PIN pemilik. Yang dihitung: pengunjung, check-in,
+pemindaian setiap sarang, selesai, lencana, dan bahasa. Tidak ada nama, IP atau data pribadi.

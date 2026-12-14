@@ -1,0 +1,43 @@
+---
+name: add-bee-story
+description: Add or change a bee's story in the Gudem Bee Farm guide - story pages, GIF animations, student voice recordings, real photos, or replacing a species. Use when the team sends new GIFs, MP3 voices, story text or bee photos.
+---
+
+# Add a bee story
+
+A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page at a time
+(`js/pages/bee-story.js`). All story content is data in `content.json` → `bees[]`. Do not change code for this.
+
+## Rules
+- GIFs and voices come only from the team. Story text: use the team's text; draft it yourself only when asked,
+  from farm sources (farm booklet, https://lianimul.github.io/GudemBeeFarm/), and mark the bee `_storyTodo` for review.
+- The bee speaks in first person: "Hi, I'm Itama!". 3–4 pages, 2–3 short sentences each, all three languages.
+  No health or medical claims.
+- Keep the bee `id` unchanged: it is printed inside the QR code on the hive sign.
+- Every language: `{ "en": "...", "id": "...", "zh": "..." }`. Missing languages fall back to English.
+
+## Steps
+1. **Files**
+   - GIF → `assets/gif/<id>.gif` (bee character) or `assets/gif/<id>-<page>.gif` (one page).
+     Over 1 MB? Convert: `ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 27 -an out.mp4`
+     and use the `.mp4` (plays like a GIF).
+   - Voice → `assets/audio/<id>-<page>-<lang>.mp3`, mono, 64 kbps, short.
+   - Photo → `assets/photos/bee-<id>.jpg`, ~1000 px wide, ≤ 200 KB, CC-licensed only (iNaturalist / Wikimedia Commons;
+     never Pinterest). Look at candidates before choosing: sharp, whole bee visible, correct species.
+2. **content.json**, inside the bee:
+   ```json
+   "gif": "assets/gif/itama.gif",
+   "photo": { "src": "assets/photos/bee-itama.jpg", "credit": "Angie Gan", "license": "CC BY 4.0", "link": "https://..." },
+   "story": [
+     { "text": { "en": "Hi, I'm Itama!", "id": "Hai, aku Itama!", "zh": "你好，我是 Itama！" },
+       "voice": { "en": "assets/audio/itama-1-en.mp3", "id": "assets/audio/itama-1-id.mp3", "zh": "assets/audio/itama-1-zh.mp3" } },
+     { "gif": "assets/gif/itama-2.gif", "text": { "en": "..." } }
+   ]
+   ```
+   - `bees[].gif` shows on every page; a page's own `gif` overrides it.
+   - Empty `story` = 4 blank template pages (used while the team is still writing).
+   - `photo.fit: "contain"` shows the whole photo (use for museum-specimen pictures).
+3. **Replacing a species** (e.g. hive 3): edit that bee's `id`, `name`, `short`, `scientific`, `gif`, `photo`, and
+   `hiveRoute`. A new `id` means the hive's QR sign must be reprinted (`#/signs`).
+4. Run `node tools/check.mjs`, then the `verify-guide` skill.
+5. If you changed the data format, update `AGENTS.md`, `PANDUAN.md` and `README.md` in the same change.

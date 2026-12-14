@@ -1,0 +1,124 @@
+/* Starts the guide: loads content.json, draws the top bar, and shows the right page for the address.
+ * Address → page:  #/start  #/passport  #/bee/<id>  #/end  #/map  #/shop  #/help  #/signs  #/admin  #/language */
+(function () {
+  "use strict";
+  var store = App.store, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, setActions = App.setActions, track = App.track, flushStats = App.flushStats, canSpeak = App.canSpeak, stopSpeech = App.stopSpeech, stampCount = App.stampCount;
+  var app = App.app;
+
+  /* ---------- chrome ---------- */
+  function updateChrome(route) {
+    var bare = route === "language" || route === "signs";
+    document.getElementById("topbar").hidden = route === "language" || route === "bee"; // story pages: nothing but the story
+    document.body.classList.toggle("bare", bare);
+    closeLangMenu();
+    document.documentElement.lang = App.lang === "zh" ? "zh-Hans" : (App.lang || "en");
+    document.getElementById("brand-name").textContent = t(App.C.farm.name);
+    document.getElementById("lang-label").textContent = (App.lang || "en").toUpperCase();
+    document.getElementById("lang-btn").setAttribute("aria-label", t(App.C.ui.language));
+    document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length;
+    document.querySelectorAll("[data-ui-label]").forEach(function (el) { el.setAttribute("aria-label", t(App.C.ui[el.dataset.uiLabel])); });
+    document.querySelectorAll("[data-ui]").forEach(function (el) { el.textContent = t(App.C.ui[el.dataset.ui]); });
+    var navKey = route;
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    updateOffline();
+  }
+  // Language switch in place (one tap, any page): a small menu under the globe button.
+  function closeLangMenu() { var m = document.getElementById("lang-menu"); if (m) m.hidden = true; document.getElementById("lang-btn").setAttribute("aria-expanded", "false"); }
+  function setupLangMenu() {
+    var btn = document.getElementById("lang-btn"), menu = document.getElementById("lang-menu");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!menu.hidden) return closeLangMenu();
+      menu.innerHTML = App.C.languages.map(function (l) {
+        return '<button type="button" data-lang="' + esc(l.code) + '" aria-pressed="' + (l.code === App.lang) + '">' + esc(l.label) + "</button>";
+      }).join("");
+      menu.hidden = false; btn.setAttribute("aria-expanded", "true");
+    });
+    menu.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lang]"); if (!b) return;
+      App.lang = b.dataset.lang; store("set", App.KEY.LANG, App.lang); closeLangMenu(); App.render();
+    });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) closeLangMenu(); });
+  }
+  function updateOffline() {
+    var bar = document.getElementById("offline-bar");
+    var off = navigator.onLine === false && !!C;
+    bar.hidden = !off;
+    if (off) bar.innerHTML = icon("wifi-off") + "<span>" + ui("offline") + "</span>";
+  }
+
+  /* ---------- router ---------- */
+  function parseHash() {
+    var h = location.hash.replace(/^#\/?/, ""), qi = h.indexOf("?");
+    var path = qi === -1 ? h : h.slice(0, qi), query = {};
+    if (qi !== -1) h.slice(qi + 1).split("&").forEach(function (kv) { var p = kv.split("="); query[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ""); });
+    var parts = path.split("/").filter(Boolean);
+    return { name: parts[0] || "", arg: parts[1], query: query };
+  }
+  function render() {
+    stopSpeech();
+    setActions("");
+    var r = parseHash();
+    if (!App.lang && r.name !== "language" && r.name !== "signs" && r.name !== "admin") {
+      // Arrived from a hive QR code before choosing a language: ask first, then continue there.
+      if (r.name) store("set", App.KEY.AFTER_LANG, location.hash);
+      r.name = "language";
+    }
+    if (r.name === "") r.name = store("get", App.KEY.CHECKIN) ? "passport" : "start";
+    if (r.name === "faq") r.name = "help";
+    if (r.name === "welcome") r.name = "start";
+    if (r.name === "finish") r.name = "end";
+    if (App.lang && r.name !== "admin" && r.name !== "signs" && r.name !== "language") track("visit");
+    if (r.name === "visit" || r.name === "stop") r.name = "passport";
+    updateChrome(r.name);
+    var page = App.pages[r.name] || App.pages.passport; // each page lives in js/pages/<name>.js
+    page(r.query, r.arg);
+    if (App.C) document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length; // after a scan added a stamp
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+  }
+
+  /* ---------- boot ---------- */
+  function precacheMedia() {
+    if (!("caches" in window)) return;
+    var urls = [App.C.farm.mapImage];
+    function add(v) { if (!v) return; if (typeof v === "string") urls.push(v); else Object.keys(v).forEach(function (k) { if (v[k]) urls.push(v[k]); }); }
+    App.BEES.forEach(function (b) {
+      if (b.photo) add(b.photo.src);
+      add(b.gif);
+      (b.story || []).forEach(function (pg) { add(pg.gif); add(pg.voice); }); // every GIF and voice works offline
+    });
+    if (App.C.farm.guide) { add(App.C.farm.guide.video); add(App.C.farm.guide.poster); add(App.C.farm.guide.voice); }
+    App.C.products.forEach(function (p) { add(p.image); });
+    caches.open(App.MEDIA_CACHE).then(function (c) {
+      urls.forEach(function (u) { c.match(u).then(function (hit) { if (!hit) c.add(u).catch(function () {}); }); });
+    }).catch(function () {});
+  }
+
+  fetch("content.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      App.C = data;
+      App.BEES = (App.C.bees || []).slice();
+      if (App.lang && !App.C.languages.some(function (l) { return l.code === App.lang; })) App.lang = null;
+      window.addEventListener("hashchange", render);
+      setupLangMenu();
+      window.addEventListener("online", function () { updateOffline(); flushStats(); });
+      window.addEventListener("offline", updateOffline);
+      if (canSpeak()) speechSynthesis.getVoices(); // warm up voice list
+      render();
+      precacheMedia();
+    })
+    .catch(function () {
+      app.innerHTML = '<div class="panel" style="padding:16px"><p>Could not load the guide. Please ask at the reception.</p>' +
+        "<p>Panduan gagal dimuat. Silakan tanya di resepsionis.</p><p>指南加载失败，请到接待处询问。</p></div>";
+    });
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+
+  App.render = render; // pages call App.render() / App.go() to redraw
+})();

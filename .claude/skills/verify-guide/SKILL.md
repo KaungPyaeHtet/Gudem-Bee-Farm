@@ -1,0 +1,34 @@
+---
+name: verify-guide
+description: Check the Gudem Bee Farm guide works before committing or publishing - runs the content checker and walks the visitor flow (Start QR, hive QR stories, passport, Finish badge, QR posters) on a phone-sized screen in all three languages.
+---
+
+# Verify the guide
+
+## 1. Content and wiring
+```
+node tools/check.mjs
+```
+Fix every `ERROR`. Warnings are allowed but read them (missing translation, file too big).
+
+## 2. Run it
+```
+python3 -m http.server 8080
+```
+Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760). `/api/*` returns 404 locally: expected.
+
+## 3. Walk the visit (fresh browser profile, so storage is empty)
+1. `#/start?from=qr` → language screen → Start page with the guide video. Address bar becomes `#/start`.
+2. `#/bee/itama?from=qr` → story page only (no top bar). Arrows and swipe move pages; voice button works when a file
+   exists; language button cycles EN → ID → 中文 and stays on the same page. Back to passport: stamp 1/7 shows.
+3. Open every hive `?from=qr` → passport shows 7/7 and the Honey Expert badge.
+4. `#/end?from=qr` → badge, reward line, "Save my badge" makes a PNG.
+5. Fresh profile, `#/end` with no stamps → lists the missing hives with map links.
+6. `#/map`: toilet and reception quick buttons zoom to one pin; a hive shows its pin; nothing overlaps.
+7. `#/signs` → print preview: exactly 9 A5 pages (START, 1–7, FINISH), nothing cut off at the bottom,
+   QR codes scan with a phone camera.
+8. Repeat 1–2 in Bahasa Indonesia and 中文: no text overflow, no English left where a translation exists.
+9. Offline: load once, DevTools → Network → Offline, reload → still works, GIFs and photos show.
+
+## 4. Report
+Say what was checked, what failed (with the error text), and what was not checked. No push or deploy unless the owner asked.

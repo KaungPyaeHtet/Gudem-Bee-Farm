@@ -1,63 +1,83 @@
-# Gudem Bee Farm Visitor Guide
+# Gudem Bee Farm Honey Passport
 
-Mobile web app that visitors open from a QR code at the reception of Gudem Bee Farm
-(stingless bee / kelulut farm, Sri Bintan, Indonesia). It guides them through the
-"Paket Education" visit stop by stop, in English, Bahasa Indonesia or Simplified Chinese.
+Mobile web guide for visitors to Gudem Bee Farm (stingless bee / kelulut farm, Sri Bintan, Indonesia).
+A local guide leads the group; **9 QR signs** fill in the details in English, Bahasa Indonesia and Simplified Chinese:
 
-## Hard constraints (from the PRD, iteration 1, plus owner requests since)
-- **Static site + one tiny stats API.** No login, payments, bookings or GPS. The only server code is
-  `api/hit.js` / `api/stats.js` (Vercel Functions, CommonJS, no dependencies) storing anonymous daily
-  counts in Upstash Redis. Never store personal data, IPs, cookies or device IDs. The guide must work
-  fully if the API is missing or offline (stats calls fail silently and queue).
-- **No build step.** Plain HTML/CSS/vanilla JS (ES modules not required). Must run from any static host
-  (Vercel / GitHub Pages) and from `python3 -m http.server`.
-- **All farm content lives in `content.json`.** Text, prices, stop order, translations, FAQ and UI labels.
-  Never hard-code visitor-facing text in `app.js`; add a key to `content.json` (`ui` section) instead.
-- **Every translatable value** is an object `{ "en": "...", "id": "...", "zh": "..." }`.
-  Missing languages fall back to English (`t()` in `app.js`). English must always exist.
-- **Offline after first load.** Any new file the app needs must be added to `APP_SHELL` in `sw.js`,
-  and `CACHE_VERSION` bumped whenever shell files change. Images referenced in `content.json`
-  are precached automatically by `app.js`.
-- **Lightweight:** total download under 3 MB. Prefer SVG; compress photos (≤ 150 KB each, ~1000 px wide).
-- **Mobile-first & outdoor-readable:** tap targets ≥ 48 px, body text ≥ 16 px (18 px default),
-  high contrast, very short sentences.
-- **Design:** minimal. Off-white background, white panels, honey yellow for the main action, dark brown text,
-  leaf green for "done". No gradients, patterns or decorative shadows.
-- **No emojis anywhere.** Use the line icons in the `<symbol>` sprite in `index.html` via `icon("name")`.
-  Content refers to icons by name (`"icon": "bee"`). Add new icons to the sprite, same 24×24 stroke style.
-- **Low-literacy friendly:** every instruction has an icon; every stop and bee page has a Listen button
-  (speech synthesis, or a recorded `audio` file if provided); the main "next" action is always in the
-  fixed bottom action bar (`setActions()`); numbers and pictures over words wherever possible.
+| QR sign | Opens | Page file |
+|---|---|---|
+| START (entrance) | `#/start?from=qr` | `js/pages/start.js` (Mr Meldi's welcome video, check-in counted, how it works) |
+| Hive 1–7 | `#/bee/<id>?from=qr` | `js/pages/bee-story.js` (the bee's story: GIF + text + voice, page by page) |
+| FINISH (exit) | `#/end?from=qr` | `js/pages/end.js` (badge when all 7 stamps are collected) |
 
-## Layout
-- `index.html` – shell (header, `<main id="app">`, bottom nav).
-- `app.js` – hash router (`#/language`, `#/start`, `#/passport`, `#/bee/<id>`, `#/end`, `#/stop/<n>` (reached from the map),
-  `#/map`, `#/shop`, `#/help`, `#/signs` the 9 printable QR signs, `#/admin` owner stats), rendering, read-aloud, map pinch-zoom,
-  anonymous `track()` pings. Language, stamps (`gudem.seen`), check-in and badge date are in `localStorage`.
-- **Honey Passport:** 9 QR codes. Start `#/start?from=qr`, hives `#/bee/<id>?from=qr`, Finish `#/end?from=qr`.
-  Only `?from=qr` adds a stamp. Bee pages are 6 chapters told by the bee; per-chapter recorded voices in `bees[].voice`.
-  Animation is kept minimal on purpose (stamp thump, chapter fade); the owner wants storytelling first.
-- No bottom nav. Top bar: logo + stamp count, Map, Help, in-place language menu.
-- `api/` – stats functions; `_redis.js` is a fetch-based Upstash REST client. Env: `KV_REST_API_URL`,
-  `KV_REST_API_TOKEN` (from the Marketplace integration), `ADMIN_PIN` (set by the owner).
-- `assets/vendor/qrcode.js` – qrcode-generator (MIT), loaded only on `#/signs`.
-- `styles.css` – all styling; colour tokens on `:root`.
-- `content.json` – the single editable content file (see README for the guide given to farm staff).
-- `sw.js` – service worker (network-first for HTML/`content.json`, cache-first for everything else).
-- `assets/` – `map.jpg` (the farm's real map board), `icon.svg`, `photos/`, `audio/` (student voice recordings, when ready).
-- QR codes carry `?from=qr`. If a visitor has no language yet, the language screen
-  shows first and then returns them to that bee page.
+Mr Meldi (`farm.guide`: looping `video` + recorded `voice`) welcomes visitors only at the first stage: the language
+screen (video) and the Start page (video + "Listen to Mr Meldi" button, where check-in is counted).
+Stamps ("seen" hives) are stored only on the visitor's phone in `localStorage` key `gudem.seen`.
+Other pages: `passport` (7 stamps), `map`, `shop`, `help`, `language`, `signs` (print the 9 posters, staff),
+`admin` (owner statistics, PIN). Live: https://gudem-bee-farm.vercel.app (GitHub `main` auto-deploys to Vercel).
 
-## Conventions
-- Stops are rendered in `order`, not array position. `mapX`/`mapY` are percentages (0–100) on the map image.
-- Strings in `ui` may contain `{n}`, `{total}`, `{min}` placeholders, filled by `fmt()`.
-- Escape all content through `esc()` before inserting into HTML.
-- Items marked `TO CONFIRM` in the PRD (stop order, durations, staff needs, taste notes, toilets, total time)
-  are sample data — keep them easy to find in `content.json` (`"_todo"` notes).
+People who maintain this: the farm owner, NUS students, and students from Politeknik in Bintan, mostly with AI help.
+Keep everything simple enough for them: plain words, small files, no new tools.
 
-## Run / test
+## Hard rules
+- **No build step, no frameworks, no npm packages in the app.** Plain HTML, CSS and JavaScript (ES5 style, `var`,
+  `function`). It must run from `python3 -m http.server` and any static host.
+- **All visitor text lives in `content.json`.** Never hard-code visitor-facing words in JS. Add a key to `ui` instead.
+  Every text is `{ "en": "...", "id": "...", "zh": "..." }`. English must exist; missing languages fall back to English.
+- **Stories: the bee talks about itself.** First person, 2–3 short sentences per page, simple words, same meaning in all
+  three languages. Current stories are AI drafts made at the team's request from the farm booklet and
+  https://lianimul.github.io/GudemBeeFarm/ (marked `_storyTodo`); the farm checks them. Only write or change story
+  text when asked. Never add health or medical claims (e.g. "cures diabetes", "8x benefits"): the farm's marketing
+  is not fact. Never invent GIFs or voices: those come from the team.
+- **Bee pages are only the story.** No top bar, no farm info, no extra sections on `#/bee/<id>`.
+- **Minimal animation.** Animation comes from the team's GIFs. Do not add CSS/JS animations unless asked.
+- **Only scanning gives a stamp.** `?from=qr` marks the hive as found; opening a page from a link does not.
+- **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis). Never store names,
+  IPs, cookies or device IDs. The guide must work fully if the stats API is missing or offline.
+- **Offline after the first visit.** New files the app needs go into `APP_SHELL` in `sw.js`; bump `CACHE_VERSION`
+  whenever `index.html`, `js/`, `styles.css` or shell files change. Media named in `content.json` is cached by `js/main.js`.
+- **Phones on weak signal.** Photos ≤ 200 KB (~1000 px), GIFs ≤ 1 MB, voice clips short mono MP3. Big GIFs → MP4
+  (`ffmpeg`), played by `App.media()` like a GIF.
+- **Photos must be free to use, with credit.** Use CC-licensed photos (iNaturalist, Wikimedia Commons) and fill
+  `photo.credit`, `photo.license`, `photo.link`. Never copy from Pinterest/Google Images.
+- **Design:** follows the farm's black-and-gold logo: dark top bar and passport cover (`--ink`), gold accents (`--gold`),
+  cream background with a faint honeycomb texture, white cards, honey yellow for the main action, leaf green for done.
+  Use the farm's real logo (`assets/logo*.`) only; never draw a substitute logo. No emojis anywhere: use the line icons in `index.html` via `App.icon("name")`. Tap targets ≥ 48 px, text ≥ 16 px.
+- **Low-literacy friendly:** icons with every instruction, the main action in the bottom bar (`App.setActions()`),
+  numbers and pictures over words.
+
+## Files
 ```
-python3 -m http.server 8080   # then open http://localhost:8080
+index.html          page shell, icon set (<symbol id="i-...">), loads the scripts in order
+styles.css          all styling; colour tokens on :root; sections per page
+content.json        ALL content: bees, stories, texts, prices, FAQ, map places, UI labels
+js/core.js          shared tools, available as App.* (esc, t, ui, icon, track, media, beePic, stamps...)
+js/pages/<name>.js  one page each; adds App.pages.<name> = function (query, arg) { ... }
+js/main.js          loads content.json, top bar, language menu, router (#/<name> → App.pages.<name>)
+sw.js               offline cache
+api/                Vercel Functions for anonymous stats (CommonJS, no dependencies)
+assets/             gif/ (bee characters + guide video), photos/, map.jpg, logo.jpg + logo-192/512.png (the farm's real logo), vendor/qrcode.js
+tools/check.mjs     content + wiring checker: run `node tools/check.mjs` before every commit
+PANDUAN.md          maintenance guide in Bahasa Indonesia for students (keep it in sync)
+README.md           guide for the farm team (English)
+openspec/           OpenSpec workflow for planning bigger changes (proposal → specs → tasks)
+.claude/skills/     project skills: add-bee-story, verify-guide
 ```
-Test in a phone-sized viewport, all three languages, and offline (DevTools → Network → Offline) after one load.
-`/api/*` only runs on Vercel (or `vercel dev`); with the plain Python server the stats calls 404 and are dropped.
+
+## How to work here
+- To add a page: create `js/pages/<name>.js` (copy a small one like `shop.js`), add its `<script>` to `index.html`
+  before `js/main.js`, add it to `APP_SHELL` in `sw.js`, bump `CACHE_VERSION`. `tools/check.mjs` catches misses.
+- Escape all content with `App.esc()` before putting it in HTML. Read text with `App.t()` / `App.ui("key")`.
+- Bees are ordered by `sign` (1–7, the number on the farm's map board). `hiveRoute` = recommended walking order.
+- Test on a phone-sized screen in all three languages: `python3 -m http.server 8080`, open `http://localhost:8080`.
+  `/api/*` only runs on Vercel; locally stats calls fail quietly (that is fine).
+- Before finishing: `node tools/check.mjs` passes, no errors in the browser console, the 9 QR posters still print
+  on 9 pages (`#/signs`, print preview A5).
+- **Keep the docs in sync.** When you change structure, rules, content fields or workflows, update this file,
+  `PANDUAN.md`, `README.md` and the skills in `.claude/skills/` in the same change.
+- Do not push to GitHub or deploy unless the owner asks: pushing `main` publishes the live site.
+
+## Open questions for the farm
+- Hive 3 is **Lepidotrigona terminata** (from the farm booklet and the GIF set). The older map board listed
+  *Tetragonula drescheri*. Confirm which bee lives at hive 3. The booklet also lists *Tetragonula testaceitarsis*.
+- Badge reward ("free tasting shot") is a suggestion; owner to confirm.
+- Draft stories need the farm's fact check; student voices and per-page GIFs are still to come from the team.

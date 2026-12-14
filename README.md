@@ -1,15 +1,16 @@
-# Gudem Bee Farm Visitor Guide (iteration 1 prototype)
+# Gudem Bee Farm Honey Passport
 
-A mobile web guide for visitors. They scan a QR code at the reception, choose a language and
-follow the visit stop by stop. It has no app to download, no login and no tracking, and it keeps
-working without signal once it has loaded.
+A mobile web guide for visitors. A local guide leads the tour; visitors scan QR signs to hear each bee's story
+and collect stamps. No app to download, no login, no personal data, and it keeps working without signal once loaded.
+
+> Students in Bintan: read **PANDUAN.md** (Bahasa Indonesia). AI tools: read **AGENTS.md**.
 
 **Languages:** English, Bahasa Indonesia, 中文 (Simplified Chinese)
 **The Honey Passport (9 QR codes):** a local guide leads the group, and the QR signs fill in the details.
 | Sign | Opens | What happens |
 |---|---|---|
-| Start (entrance) | `#/start?from=qr` | Check-in (counted), farm welcome, how the passport works |
-| Hive 1–7 | `#/bee/<id>?from=qr` | A stamp is added, then the bee tells its own story in 6 short chapters |
+| Start (entrance) | `#/start?from=qr` | Mr Meldi's welcome video, check-in (counted), how the passport works |
+| Hive 1–7 | `#/bee/<id>?from=qr` | A stamp is added and the bee's story opens: GIF + text + voice, one page at a time with arrows |
 | Finish (exit) | `#/end?from=qr` | Wrap-up; with all 7 stamps the visitor gets the Honey Expert badge to show at reception and save |
 
 Only scanning a sign gives a stamp (stamps are saved on the phone). Staff print all 9 signs from Help → Staff (`#/signs`).
@@ -50,7 +51,7 @@ Without steps 1–3 the guide still works normally. It just doesn't count.
 
 ## How to edit the content (for the farm team)
 
-**All text, prices and stops are in one file: `content.json`.** You do not need to touch any other file.
+**All text, prices and stories are in one file: `content.json`.** You do not need to touch any other file.
 
 ### Golden rules
 1. Change only the text **inside the quotes** `"like this"`.
@@ -68,24 +69,8 @@ Find the product in `"products"` and edit `"price"`:
 "price": "IDR 175,000",
 ```
 
-### Change the order of stops
-Each stop has an `"order"` number. The guide sorts the stops by this number, so to swap two
-stops just swap their numbers. You do not need to move the blocks.
-
-### Change a stop
-| Field | What it does |
-|---|---|
-| `title` | Name of the stop |
-| `steps` | "What to do here" list (2–4 short lines) |
-| `durationMin` | Minutes the stop takes. The welcome screen adds them up for the total time. |
-| `needsStaff` | `true` shows the "Staff will help you here" badge, `false` shows "Self-guided" |
-| `story` | "Did you know?" box. Use `null` to hide it. |
-| `safety` | List of safety tips. Use `null` to hide it. |
-| `rainNote` | "If it's raining" box. Use `null` to hide it. |
-| `icon` | Icon name shown when there is no photo (see list below) |
-| `audio` | Optional recorded voice file, e.g. `"assets/audio/harvest-en.mp3"`, or one per language `{ "en": "...", "id": "..." }`. Played by Listen instead of the phone's voice. |
-| `image` | Photo path, e.g. `"assets/photos/harvest.jpg"`. Leave as `""` for the placeholder. |
-| `mapX`, `mapY` | Where the number sits on the map, in % from the left and from the top (0–100) |
+### Change the hive walking order
+`"hiveRoute"` lists the bee ids in the recommended walking order. The passport's "next hive" button follows it.
 
 ### Steps and safety tips
 Each item has a picture and a text: `{ "icon": "walk", "text": { "en": "...", "id": "...", "zh": "..." } }`
@@ -97,32 +82,35 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 ### Bees and hive signs (`"bees"`)
 | Field | What it does |
 |---|---|
+| `id` | Short name inside the QR code (`#/bee/<id>`). Never change it after the sign is printed. |
 | `sign` | Hive number on the printed sign (1–7, same as the farm's map board) |
-| `short`, `greeting` | Short name, and what the bee says first (in its own voice) |
-| `voice` | Optional recorded voices per chapter (see below) |
-| `name`, `scientific` | Bee name and Latin name |
-| `look` | Colours and size (mm) for the bee drawing |
-| `intro` | Background story |
-| `facts` | 4 tiles: `icon`, `value` (short, numbers are best), `label` |
-| `taste` | `sweet`, `sour`, `bitter` from 0 to 5, shown as bars |
-| `tasteNote`, `whyHere` | Taste in words, and why the hive is placed there |
-| `product` | id of a honey in `"products"` to link to, or `""` |
-| `mapX`, `mapY` | Position of the hive on the map |
+| `name`, `short`, `scientific` | Full name (3 languages), short name, Latin name |
+| `gif` | The bee's character animation (`assets/gif/`), shown on its story and on the passport stamps |
+| `photo` | Real photo for the QR poster: `src`, `credit`, `license`, `link` (free licence only), optional `fit: "contain"` |
+| `story` | The story pages (see below) |
+| `mapX`, `mapY`, `spots` | Position of the hive on the map (%; `spots` when one bee lives in several places) |
+| `look` | Colours for the simple drawing, used only when there is no GIF |
+| `intro`, `facts`, `taste`, `tasteNote`, `behaviour`, `history`, `whyHere` | Draft facts (to check with the farm), for writing the stories |
+
+The farm's guide is in `"farm"` → `"guide"` (`video`, `poster`, `voice`): Mr Meldi welcomes visitors on the first
+screen and the Start page; the Start page's "Listen to Mr Meldi" button plays his recording
+(`assets/audio/mr-meldi-welcome.mp3`). To replace it: export a short MP3 (mono, 48 kbps) with the same name.
 
 After adding or removing a bee, print the signs again. The QR code uses the bee's `id`, so don't change the
 `id` of a hive that already has a printed sign.
 
-### Bee voices (recorded by students)
-Each bee page has 6 chapters: `greet`, `look`, `behave`, `honey`, `story`, `why`. Listen plays a recording when there is
-one for that chapter, otherwise the phone reads the text aloud. Put MP3 files in `assets/audio/` and add to the bee:
+### Bee stories (GIF + text + student voices)
+A hive QR code opens only the story: one page at a time, the visitor moves with the arrows (or a swipe).
+Each bee has `"story"`, a list of pages. While it is empty, 4 blank template pages are shown.
 ```json
-"voice": {
-  "greet": { "en": "assets/audio/itama-greet-en.mp3", "id": "assets/audio/itama-greet-id.mp3", "zh": "assets/audio/itama-greet-zh.mp3" },
-  "honey": { "en": "assets/audio/itama-honey-en.mp3" }
-}
+"story": [
+  { "gif": "assets/gif/itama-1.gif",
+    "text": { "en": "Hi, I'm Itama!", "id": "Hai, aku Itama!", "zh": "你好，我是 Itama！" },
+    "voice": { "en": "assets/audio/itama-1-en.mp3", "id": "assets/audio/itama-1-id.mp3", "zh": "assets/audio/itama-1-zh.mp3" } }
+]
 ```
-Missing chapters or languages simply use the phone's voice. Keep each clip short (20–40 s, mono, 64 kbps MP3).
-The chapter text the bee "says" is `greeting` (first chapter), `intro` + `facts`, `behaviour`, `tasteNote`, `history`, `whyHere`.
+Voice plays only when the visitor taps it. Missing languages fall back to English. GIFs and voices are saved for offline use.
+Keep GIFs small (square, about 600 px, under 1 MB each) and voice clips short (mono, 64 kbps MP3).
 
 ### Honey Passport text
 `"passport"` holds the "How it works" steps and "Good to know" tips. The badge reward line is `ui.badgeReward`.
@@ -130,12 +118,13 @@ The chapter text the bee "says" is `greeting` (first chapter), `intro` + `facts`
 ### Add photos
 1. Make the photo about 1000 px wide and under 150 KB (use https://squoosh.app).
 2. Put it in `assets/photos/`.
-3. Set `"image": "assets/photos/your-photo.jpg"` on the stop or product.
+3. Set it on the bee (`"photo"`, with credit and licence) or product (`"image"`).
+Use only photos with a free licence (iNaturalist or Wikimedia Commons: CC BY, CC BY-SA, CC0). Never Pinterest.
 
 ### Use the real farm map
 1. Save the map as `assets/map.jpg` (or .png or .svg).
 2. Set `"mapImage": "assets/map.jpg"` in `"farm"`.
-3. Move each stop's `mapX` and `mapY` so the numbers sit in the right places.
+3. Move each bee's and place's `mapX` and `mapY` so the pins sit in the right places.
 
 ### Buttons and labels
 All button text and headings are in the `"ui"` section. Words in curly brackets, such as `{n}`, `{total}`,
@@ -143,29 +132,35 @@ All button text and headings are in the `"ui"` section. Words in curly brackets,
 
 ### After editing
 Visitors get the new content the next time they open the guide with signal.
-If you change `index.html`, `app.js` or `styles.css`, also change `CACHE_VERSION` in `sw.js`
-(e.g. `v1` → `v2`).
+If you change `index.html`, anything in `js/` or `styles.css`, also change `CACHE_VERSION` in `sw.js`
+(e.g. `v13` → `v14`). Before publishing, run `node tools/check.mjs`: it lists broken JSON, missing files and
+missing translations.
 
 ---
 
-## Still to confirm with the farm (sample data for now)
+## Still to confirm with the farm
 
 Notes marked `"_todo"` in `content.json` show where these go.
-- Order of stops, minutes per stop, and which stops always need staff (the rubber tree stop especially)
-- Taste notes for the three honeys
-- Total visit time (currently 80 min) and where the toilets are
-- **All bee facts, taste scores and "why here" reasons**: which 5 species the farm really keeps, and where
-- The real map and photos of each stop
+- **Hive 3:** now *Lepidotrigona terminata* (farm booklet and GIFs). The map board said *Tetragonula drescheri*.
+  The booklet also lists *Tetragonula testaceitarsis*. Which 7 bees are at the 7 hives?
+- Draft bee stories (written with AI from the farm booklet and lianimul.github.io/GudemBeeFarm): check every fact
+- Per-page GIFs and the students' voice recordings
+- Badge reward (free tasting shot?) and the hive walking order (`hiveRoute`)
+- Draft bee facts, taste notes and "why here" reasons
 - Indonesian and Chinese text should be checked by a native speaker
 
 ## Files
 ```
-index.html            app shell
+index.html            page shell and icons
 styles.css            design (honey, brown, leaf green, cream)
-app.js                screens and navigation (no frameworks)
-content.json          ← all editable content
+js/core.js            shared tools (App.*)
+js/pages/*.js         one file per page: start, passport, bee-story, end, map, shop, help, signs, admin, language
+js/main.js            loads content.json, top bar, chooses the page
+content.json          <- all editable content
 sw.js                 offline support
 api/                  visitor statistics (Vercel Functions + Upstash Redis)
-manifest.webmanifest  "Add to home screen" info
-assets/               icon, map placeholder, photos/, vendor/qrcode.js (MIT)
+tools/check.mjs       checker: node tools/check.mjs
+assets/               gif/, photos/, audio/ (coming), map.jpg, logo (farm logo), vendor/qrcode.js (MIT)
+AGENTS.md, CLAUDE.md  rules for AI tools          PANDUAN.md  student guide (Bahasa Indonesia)
+.claude/skills/       add-bee-story, verify-guide
 ```

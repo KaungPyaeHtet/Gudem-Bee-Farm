@@ -1,0 +1,289 @@
+/* Gudem Bee Farm guide: shared tools used by every page.
+ * Load order (index.html): core.js → pages/*.js → main.js. No build step, no frameworks.
+ *
+ * Every page can use these through the global App object, e.g. App.ui("listen") or App.icon("bee").
+ * State:  App.C (all of content.json), App.BEES (the 7 bees), App.lang ("en" | "id" | "zh").
+ * Pages:  each file in js/pages/ adds one function: App.pages.<name> = function (query, arg) { ... }  */
+var App = window.App = {
+  C: null,          // content.json, loaded by main.js
+  BEES: [],         // content.json "bees"
+  lang: null,       // current language code
+  pages: {},        // filled by js/pages/*.js
+  app: document.getElementById("app"),             // <main>: pages draw into this
+  KEY: {            // names used in the phone's storage (localStorage)
+    LANG: "gudem.lang",
+    SEEN: "gudem.seen",           // bee ids whose hive sign was scanned = stamps
+    AFTER_LANG: "gudem.afterLang",
+    CHECKIN: "gudem.checkin",     // day the visitor scanned the Start sign
+    BADGE: "gudem.badge",         // day all 7 stamps were collected
+    QUEUE: "gudem.statsQueue"
+  },
+  MEDIA_CACHE: "gudem-media",
+  LANG_TAG: { en: "en-US", id: "id-ID", zh: "zh-CN" }
+};
+
+(function () {
+  "use strict";
+  var actionbar = document.getElementById("actionbar");
+
+  /* ---------- helpers ---------- */
+  function store(op, k, v) {
+    try {
+      if (op === "get") return localStorage.getItem(k);
+      if (op === "set") localStorage.setItem(k, v);
+      if (op === "del") localStorage.removeItem(k);
+    } catch (e) { /* private mode */ }
+    return null;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function t(v) { // {en,id,zh} → current language, falling back to English
+    if (v == null) return "";
+    if (typeof v === "string" || typeof v === "number") return String(v);
+    return v[App.lang] || v.en || "";
+  }
+  function fmt(s, vars) {
+    return String(s).replace(/\{(\w+)\}/g, function (_, k) { return vars && k in vars ? vars[k] : "{" + k + "}"; });
+  }
+  function ui(key, vars) { var v = App.C.ui[key]; return esc(fmt(v ? t(v) : key, vars)); }
+  function icon(name, cls) {
+    if (!name || !document.getElementById("i-" + name)) name = "dot";
+    return '<svg class="ic' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="#i-' + esc(name) + '"/></svg>';
+  }
+  function seen() { try { return JSON.parse(store("get", App.KEY.SEEN) || "[]"); } catch (e) { return []; } }
+  function markSeen(id) { var s = seen(); if (s.indexOf(id) === -1) { s.push(id); store("set", App.KEY.SEEN, JSON.stringify(s)); } }
+  function bee(id) { return App.BEES.find(function (b) { return b.id === id; }); }
+  function setActions(html) { actionbar.innerHTML = html || ""; actionbar.hidden = !html; document.body.classList.toggle("has-actions", !!html); }
+
+  /* ---------- anonymous daily counts for the owner (#/admin) ----------
+   * Each event is sent at most once per phone per day. No IDs, cookies or personal data.
+   * While offline, events wait in localStorage and are sent when signal returns. */
+  function farmDate() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); } // Bintan time (UTC+7)
+  function track(type, extra) {
+    var key = "gudem.sent." + farmDate() + "." + type + (extra && extra.bee ? "." + extra.bee : "");
+    if (store("get", key)) return;
+    store("set", key, "1");
+    var q; try { q = JSON.parse(store("get", App.KEY.QUEUE) || "[]"); } catch (e) { q = []; }
+    var ev = { type: type, lang: App.lang, day: farmDate() };
+    if (extra && extra.bee) ev.bee = extra.bee;
+    q.push(ev);
+    store("set", App.KEY.QUEUE, JSON.stringify(q.slice(-50)));
+    flushStats();
+  }
+  function flushStats() {
+    if (navigator.onLine === false || !window.fetch) return;
+    var q; try { q = JSON.parse(store("get", App.KEY.QUEUE) || "[]"); } catch (e) { q = []; }
+    if (!q.length) return;
+    store("set", App.KEY.QUEUE, "[]");
+    q.forEach(function (ev) {
+      if (ev.day !== farmDate()) return; // counts belong to the day they happened; drop stale ones
+      fetch("api/hit", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(ev) })
+        .then(function (r) {
+          // Network/server trouble: put it back for later. 4xx/404 (e.g. local preview without the API): drop.
+          if (r.status >= 500 && r.status !== 503) requeue(ev);
+        })
+        .catch(function () { requeue(ev); });
+    });
+  }
+  function requeue(ev) {
+    var q; try { q = JSON.parse(store("get", App.KEY.QUEUE) || "[]"); } catch (e) { q = []; }
+    q.push(ev); store("set", App.KEY.QUEUE, JSON.stringify(q.slice(-50)));
+  }
+
+  /* ---------- read aloud (for visitors who prefer listening) ---------- */
+  var speechId = 0, audioEl = null;
+  function canSpeak() { return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window; }
+  function pickVoice() {
+    var pre = (App.lang || "en").toLowerCase();
+    var vs = speechSynthesis.getVoices() || [];
+    return vs.find(function (v) { return v.lang.toLowerCase().replace("_", "-").indexOf(pre + "-") === 0; }) ||
+           vs.find(function (v) { return v.lang.toLowerCase().indexOf(pre) === 0; }) || null;
+  }
+  function setListenState(on) {
+    var b = document.getElementById("listen");
+    if (!b) return;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = icon(on ? "stop" : "volume") + "<span>" + (on ? ui("stopListening") : (b.dataset.label || ui("listen"))) + "</span>";
+  }
+  function stopSpeech() {
+    speechId++;
+    if (canSpeak()) speechSynthesis.cancel();
+    if (audioEl) { audioEl.pause(); audioEl = null; }
+    document.querySelectorAll(".speaking").forEach(function (e) { e.classList.remove("speaking"); });
+    setListenState(false);
+  }
+  function speakTTS(items, id) {
+    if (!canSpeak()) return stopSpeech();
+    var voice = pickVoice();
+    items.forEach(function (it, i) {
+      var u = new SpeechSynthesisUtterance(it.text);
+      u.lang = App.LANG_TAG[App.lang] || "en-US";
+      if (voice) u.voice = voice;
+      u.rate = 0.9;
+      u.onstart = function () {
+        if (id !== speechId) return;
+        document.querySelectorAll(".speaking").forEach(function (e) { e.classList.remove("speaking"); });
+        if (it.el) { it.el.classList.add("speaking"); it.el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      };
+      if (i === items.length - 1) u.onend = function () { if (id === speechId) stopSpeech(); };
+      speechSynthesis.speak(u);
+    });
+  }
+  // items: [{text, el?}]. audioSrc: optional recorded file (preferred when the farm provides one).
+  function toggleSpeak(items, audioSrc) {
+    var btn = document.getElementById("listen");
+    if (btn && btn.getAttribute("aria-pressed") === "true") return stopSpeech();
+    stopSpeech();
+    var id = speechId;
+    setListenState(true);
+    if (audioSrc) {
+      audioEl = new Audio(audioSrc);
+      audioEl.onended = function () { if (id === speechId) stopSpeech(); };
+      audioEl.play().catch(function () { audioEl = null; speakTTS(items, id); });
+    } else speakTTS(items, id);
+  }
+  // label (optional, already escaped): e.g. ui("listenMeldi") for a recorded voice instead of "Listen".
+  function listenButton(audioSrc, label) {
+    if (!canSpeak() && !audioSrc) return "";
+    return '<div class="listen-wrap"><button type="button" class="btn listen" id="listen" aria-pressed="false"' +
+      (label ? ' data-label="' + label + '"' : "") + ">" + icon("volume") + "<span>" + (label || ui("listen")) + "</span></button></div>";
+  }
+
+  /* ---------- bee illustration (drawn from content.json "look") ---------- */
+  function beeArt(look, label) {
+    look = look || {};
+    var k = 0.6 + (Number(look.sizeMm) || 6) / 30; // bigger bees draw bigger
+    var wing = look.wings || "#C9D3D8";
+    return '<svg class="bee-art" viewBox="-90 -75 180 150"' + (label ? ' role="img" aria-label="' + esc(label) + '"' : ' aria-hidden="true"') + '>' +
+      '<g transform="scale(' + k.toFixed(2) + ')">' +
+      '<g class="wing wl"><ellipse cx="-36" cy="-20" rx="34" ry="17" fill="' + esc(wing) + '" opacity=".85" transform="rotate(-28 -36 -20)"/>' + (look.wingTips ? '<ellipse cx="-58" cy="-30" rx="14" ry="9" fill="#F7F5F0" transform="rotate(-28 -58 -30)"/>' : "") + "</g>" +
+      '<g class="wing wr"><ellipse cx="36" cy="-20" rx="34" ry="17" fill="' + esc(wing) + '" opacity=".85" transform="rotate(28 36 -20)"/>' + (look.wingTips ? '<ellipse cx="58" cy="-30" rx="14" ry="9" fill="#F7F5F0" transform="rotate(28 58 -30)"/>' : "") + "</g>" +
+      '<ellipse cx="0" cy="28" rx="20" ry="28" fill="' + esc(look.body || "#2A2420") + '"/>' +
+      '<path d="M-18 20h36M-16 34h32" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="0" cy="-8" r="16" fill="' + esc(look.thorax || look.body || "#2A2420") + '"/>' +
+      '<circle cx="0" cy="-30" r="11" fill="' + esc(look.body || "#2A2420") + '"/>' +
+      '<path d="M-5 -39q-6 -14 -14 -16M5 -39q6 -14 14 -16" stroke="' + esc(look.body || "#2A2420") + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      "</g></svg>";
+  }
+  // A picture or an animation: .gif/.jpg/.png as <img>, .mp4/.webm as a silent looping video (plays like a GIF).
+  function media(src, alt, poster) {
+    if (!src) return "";
+    if (/\.(mp4|webm)$/i.test(src)) {
+      return '<video src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : "") +
+        ' autoplay muted loop playsinline aria-label="' + esc(alt) + '"></video>';
+    }
+    return '<img src="' + esc(src) + '" alt="' + esc(alt) + '">';
+  }
+  // The bee's character art (its GIF from content.json); the simple drawing only if there is no GIF yet.
+  function beePic(b) { return b.gif ? '<img class="bee-pic" src="' + esc(b.gif) + '" alt="' + esc(t(b.name)) + '">' : beeArt(b.look, t(b.name)); }
+  function jarSvg(color, label) {
+    return '<svg viewBox="0 0 64 84" width="60" height="78" role="img" aria-label="' + esc(label) + '">' +
+      '<rect x="16" y="2" width="32" height="11" rx="3" fill="#24190E"/>' +
+      '<path d="M12 17h40c3 0 6 3 6 6v51c0 4-3 8-8 8H14c-5 0-8-4-8-8V23c0-3 3-6 6-6Z" fill="' + esc(color || "#C98A1B") + '"/>' +
+      '<rect x="14" y="40" width="36" height="20" rx="3" fill="#FAF7F0"/>' +
+      '<path d="M22 47h20M26 53h12" stroke="#24190E" stroke-width="2.5" stroke-linecap="round"/></svg>';
+  }
+
+  // Recommended walking order of the 7 hives (content.json "hiveRoute"), used for "next hive" on the passport.
+  function beeRoute() {
+    var list = (App.C.hiveRoute || []).map(bee).filter(Boolean);
+    App.BEES.forEach(function (b) { if (list.indexOf(b) === -1) list.push(b); });
+    return list;
+  }
+
+  /* ---------- Honey Passport: 9 QR codes ----------
+   * Start sign  → #/start?from=qr   (check-in, farm intro)
+   * Hive 1–7    → #/bee/<id>?from=qr (the bee tells its story; a stamp is added)
+   * Finish sign → #/end?from=qr     (wrap-up; badge card when all 7 stamps are collected) */
+  function beesBySign() { return App.BEES.slice().sort(function (a, b) { return Number(a.sign) - Number(b.sign); }); }
+  function stampCount() { var s = seen(); return App.BEES.filter(function (b) { return s.indexOf(b.id) !== -1; }).length; }
+  function complete() { return App.BEES.length > 0 && stampCount() >= App.BEES.length; }
+  function badgeDate() {
+    var d = store("get", App.KEY.BADGE);
+    if (!d && complete()) { d = farmDate(); store("set", App.KEY.BADGE, d); }
+    return d;
+  }
+  function niceDate(iso) {
+    try { return new Date(iso + "T12:00:00").toLocaleDateString(App.LANG_TAG[App.lang] || "en-US", { day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return iso; }
+  }
+  function cleanQr(query, hash) { if (query && query.from === "qr") { history.replaceState(null, "", hash); return true; } return false; }
+  // Passport stamp: the whole bee on a hexagon. Not found yet = faded grey bee with its hive number.
+  function stamp(b, on, extra) {
+    var small = extra === "sm" || extra === "mini";
+    return '<span class="stamp' + (on ? " on" : "") + (extra ? " " + extra : "") + '">' +
+      (small && !on ? "" : beePic(b)) +
+      (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "</span>";
+  }
+  function rows(list) {
+    return '<div class="panel">' + list.map(function (x, i) {
+      return '<div class="row" data-say="' + i + '"><span class="bubble">' + icon(x.icon) + "</span><span>" + esc(t(x.text)) + "</span></div>";
+    }).join("") + "</div>";
+  }
+  // The farm's guide (Mr Meldi) welcoming visitors: the first screen (language) and the Start page, where check-in is counted.
+  function guideHero() {
+    var g = App.C.farm.guide;
+    return g && g.video ? '<div class="guide-hero">' + media(g.video, g.name, g.poster) + "</div>" : "";
+  }
+  function badgeCard(date) {
+    return '<div class="badge-card">' +
+      '<div class="badge-hex">' + icon("check") + "</div>" +
+      "<h2>" + ui("badgeTitle") + "</h2><p>" + ui("badgeText") + "</p>" +
+      '<div class="mini-stamps">' + beesBySign().map(function (b) { return stamp(b, true, "mini"); }).join("") + "</div>" +
+      '<p class="muted small">' + ui("badgeEarned", { date: niceDate(date) }) + " · " + esc(t(App.C.farm.name)) + "</p></div>";
+  }
+
+  function loadScript(src, cb) {
+    if (window.qrcode) return cb();
+    var s = document.createElement("script"); s.src = src; s.onload = cb; document.head.appendChild(s);
+  }
+
+  // Go to another page, e.g. App.go("#/passport"). App.render is set in main.js.
+  function go(hash) { if (location.hash === hash) App.render(); else location.hash = hash; }
+
+  // Make every tool above available as App.<name>.
+  Object.assign(App, {
+    store: store,
+    esc: esc,
+    t: t,
+    fmt: fmt,
+    ui: ui,
+    icon: icon,
+    seen: seen,
+    markSeen: markSeen,
+    bee: bee,
+    setActions: setActions,
+    farmDate: farmDate,
+    track: track,
+    flushStats: flushStats,
+    requeue: requeue,
+    canSpeak: canSpeak,
+    pickVoice: pickVoice,
+    setListenState: setListenState,
+    stopSpeech: stopSpeech,
+    speakTTS: speakTTS,
+    toggleSpeak: toggleSpeak,
+    listenButton: listenButton,
+    beeArt: beeArt,
+    media: media,
+    beePic: beePic,
+    jarSvg: jarSvg,
+    beeRoute: beeRoute,
+    beesBySign: beesBySign,
+    stampCount: stampCount,
+    complete: complete,
+    badgeDate: badgeDate,
+    niceDate: niceDate,
+    cleanQr: cleanQr,
+    stamp: stamp,
+    rows: rows,
+    guideHero: guideHero,
+    badgeCard: badgeCard,
+    loadScript: loadScript,
+    go: go
+  });
+  App.lang = store("get", App.KEY.LANG) || null;
+})();

@@ -1,0 +1,30 @@
+/* Honey Passport: the 7 stamps, the badge when all are found, how it works, tips. */
+(function () {
+  "use strict";
+  var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, beeRoute = App.beeRoute, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, stamp = App.stamp, rows = App.rows, badgeCard = App.badgeCard;
+
+  App.pages.passport = function () {
+    var s = seen(), n = stampCount(), total = App.BEES.length;
+    var cells = beesBySign().map(function (b, i) {
+      var on = s.indexOf(b.id) !== -1;
+      return '<a class="stamp-cell' + (on ? " on" : "") + '" href="#/bee/' + esc(b.id) + '" style="--d:' + (i * 60) + 'ms">' +
+        stamp(b, on) + '<span class="nm">' + esc(t(b.short || b.name)) + '</span><span class="hv">' + ui("hiveN", { n: esc(b.sign) }) + "</span></a>";
+    }).join("");
+    var next = beeRoute().find(function (b) { return s.indexOf(b.id) === -1; });
+    app.innerHTML =
+      (complete() ? badgeCard(badgeDate()) : "") +
+      // Passport "cover": the farm's black-and-gold look, with one honeycomb cell per bee found.
+      '<div class="pp-cover"><div class="pp-cover-top"><img src="assets/logo-192.png" alt="" width="56" height="56">' +
+        '<div><p class="pp-kicker">' + esc(t(App.C.farm.name)) + " · Bintan</p><h1>" + ui("passportTitle") + "</h1>" +
+        '<p class="pp-sub">' + ui("passportSub") + "</p></div></div>" +
+        '<div class="pp-progress" role="img" aria-label="' + ui("stampsOf", { n: n, total: total }) + '"><span class="pips">' +
+          beesBySign().map(function (b) { return '<i class="' + (s.indexOf(b.id) !== -1 ? "on" : "") + '"></i>'; }).join("") +
+        "</span><strong>" + n + "<small>/" + total + "</small></strong></div></div>" +
+      '<div class="stamp-grid">' + cells + "</div>" +
+      '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
+      '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>";
+    setActions(next
+      ? '<a class="btn" href="#/map?bee=' + esc(next.id) + '">' + icon("map") + ui("hiveN", { n: esc(next.sign) }) + " · " + ui("findOnMap") + "</a>"
+      : '<a class="btn" href="#/end">' + icon("gift") + ui("endLabel") + icon("arrow-right") + "</a>");
+  };
+})();
