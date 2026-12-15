@@ -740,9 +740,9 @@ details.more .body { padding: 0 16px 16px 78px; }
 .hero-bubble span:first-child { font-size: 4cqw; }
 .sign-start .big-hero > img { width: 56cqw; object-position: 50% 25%; }
 /* START poster: a round comic speech bubble with a tail pointing at Mr Meldi's mouth */
-.sign-start .hero-bubble { right: -5cqw; top: 1cqw; width: 42cqw; padding: 4.5cqw 4cqw 5cqw; border-radius: 50%; text-align: center;
+.sign-start .hero-bubble { right: -5cqw; top: 0; width: 47cqw; padding: 6cqw 8.5cqw 6.5cqw; border-radius: 50%; font-size: 2.8cqw; text-align: center;
   align-items: center; justify-content: center; transform: none; border-width: .8cqw; box-shadow: .8cqw .8cqw 0 rgba(42,36,32,.18); }
-.sign-start .hero-bubble span:first-child { font-size: 3.8cqw; }
+.sign-start .hero-bubble span:first-child { font-size: 3.4cqw; }
 .sign-start .hero-bubble::before, .sign-start .hero-bubble::after {
   content: ""; position: absolute; top: 40%; width: 0; height: 0; border-style: solid; transform: rotate(-12deg); }
 .sign-start .hero-bubble::before { left: -5.2cqw; border-width: 2.6cqw 6cqw 2.6cqw 0; border-color: transparent #2A2420 transparent transparent; }
