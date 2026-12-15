@@ -98,7 +98,6 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 | `story` | The story pages (see below). A page may have a `tag` ("Fun fact", "Visitor tip"), a real `photo` (`"bee"` or its own `{src, credit, license, link}`; the cartoon bee shrinks into the corner) and `suit: true` (bee suit card, once per careful/danger bee) |
 | `mapX`, `mapY`, `spots` | Position of the hive on the map (%; `spots` when one bee lives in several places) |
 | `look` | Colours for the simple drawing, used only when there is no GIF |
-| `intro`, `facts`, `taste`, `tasteNote`, `behaviour`, `history`, `whyHere` | Draft facts (to check with the farm), for writing the stories |
 
 The farm's guide is in `"farm"` → `"guide"` (`video`, `poster`, `voice`): Mr Meldi welcomes visitors on the first
 screen and the Start page; the Start page's "Listen to Mr Meldi" button plays his recording

@@ -28,11 +28,6 @@
     "instagram": "Taman_Gudem_Bee_Farm",
     "siteUrl": "https://gudem-bee-farm.vercel.app",
     "mapImage": "assets/map.webp",
-    "intro": {
-      "en": "Welcome! We keep stingless bees, called kelulut. They make a special sweet-sour honey. This guide shows you what to do, step by step.",
-      "id": "Selamat datang! Kami merawat lebah tanpa sengat, atau kelulut. Lebah ini membuat madu manis-asam yang istimewa. Panduan ini menunjukkan apa yang dilakukan, langkah demi langkah.",
-      "zh": "欢迎！我们饲养无刺蜂（kelulut）。它们酿造一种特别的酸甜蜂蜜。本指南会一步一步告诉您该做什么。"
-    },
     "_mapNote": "The map page draws its own clean map (js/pages/map.js) traced from the farm sign. mapX/mapY of bees and places are % from left/top of assets/map.webp (the sign photo, shown only when the visitor taps \"Sign photo\").",
     "guide": {
       "name": "Mr Meldi",
@@ -274,11 +269,6 @@
       "id": "Berhenti",
       "zh": "停止"
     },
-    "more": {
-      "en": "Learn more",
-      "id": "Selengkapnya",
-      "zh": "了解更多"
-    },
     "signsTitle": {
       "en": "Print the 9 QR signs",
       "id": "Cetak 9 papan QR",
@@ -474,11 +464,6 @@
       "id": "Bzzz… pindai aku! Aku mau bercerita",
       "zh": "嗡嗡嗡～扫我一下！我来讲我的故事"
     },
-    "endHint": {
-      "en": "At the end of your visit, scan the Finish sign.",
-      "id": "Di akhir kunjungan, pindai papan Selesai.",
-      "zh": "参观结束时，请扫描终点标牌。"
-    },
     "checkins": {
       "en": "Checked in",
       "id": "Check-in",
@@ -493,11 +478,6 @@
       "en": "Map",
       "id": "Peta",
       "zh": "地图"
-    },
-    "shopShort": {
-      "en": "Honey to take home",
-      "id": "Madu untuk dibawa pulang",
-      "zh": "带回家的蜂蜜"
     },
     "storyGifHere": {
       "en": "GIF animation · page {n}",
@@ -583,11 +563,6 @@
       "en": "Call",
       "id": "Telepon",
       "zh": "拨打"
-    },
-    "linkWelcome": {
-      "en": "Welcome from Mr Meldi",
-      "id": "Sambutan Pak Meldi",
-      "zh": "Meldi 先生的欢迎"
     },
     "yourRank": {
       "en": "Your rank",
@@ -803,68 +778,6 @@
       "short": "Itama",
       "scientific": "Heterotrigona itama",
       "temper": "gentle",
-      "intro": {
-        "en": "Our main honey bee. It is black and calm. It is the most kept stingless bee in Southeast Asia. It builds a short tube at its hive door.",
-        "id": "Lebah madu utama kami. Warnanya hitam dan tenang. Ini lebah tanpa sengat yang paling banyak diternak di Asia Tenggara. Ia membuat tabung pendek di pintu sarang.",
-        "zh": "我们的主要产蜜蜂。全身黑色，性情温和，是东南亚饲养最多的无刺蜂，会在巢门筑一根短管。"
-      },
-      "facts": [
-        {
-          "icon": "ruler",
-          "value": "6 mm",
-          "label": {
-            "en": "Body size",
-            "id": "Ukuran tubuh",
-            "zh": "体长"
-          }
-        },
-        {
-          "icon": "route",
-          "value": "~1 km",
-          "label": {
-            "en": "Flies to find food",
-            "id": "Jarak terbang cari makan",
-            "zh": "觅食飞行距离"
-          }
-        },
-        {
-          "icon": "hex",
-          "value": "8",
-          "label": {
-            "en": "Hive spots on this farm",
-            "id": "Lokasi sarang di kebun",
-            "zh": "农场蜂箱位置数"
-          }
-        },
-        {
-          "icon": "home",
-          "value": {
-            "en": "Short tube",
-            "id": "Tabung pendek",
-            "zh": "短管"
-          },
-          "label": {
-            "en": "Hive door",
-            "id": "Pintu sarang",
-            "zh": "巢门"
-          }
-        }
-      ],
-      "taste": {
-        "sweet": 3,
-        "sour": 3,
-        "bitter": 1
-      },
-      "tasteNote": {
-        "en": "Sweet and sour, like fruit juice. Fresh and light.",
-        "id": "Manis dan asam, seperti jus buah. Segar dan ringan.",
-        "zh": "酸甜，像果汁一样，清爽轻盈。"
-      },
-      "whyHere": {
-        "en": "Look for number 1 all over the map. Itama hives are along the fence, by the gazebo and near the production house. Many hives means more honey, and the production house is close for harvest.",
-        "id": "Cari angka 1 di seluruh peta. Sarang Itama ada di sepanjang pagar, dekat gazebo dan dekat rumah produksi. Banyak sarang berarti banyak madu, dan rumah produksi dekat untuk panen.",
-        "zh": "在地图上到处都能看到数字 1。Itama 蜂箱分布在围栏边、凉亭旁和生产屋附近。蜂箱多，蜂蜜就多，而且离生产屋近，方便采收。"
-      },
       "spots": [
         [
           30,
@@ -899,37 +812,6 @@
           78
         ]
       ],
-      "behaviour": [
-        {
-          "icon": "eye",
-          "text": {
-            "en": "Guard bees wait at the tube door. They check every bee that comes home.",
-            "id": "Lebah penjaga menunggu di pintu tabung. Mereka memeriksa setiap lebah yang pulang.",
-            "zh": "守卫蜂守在管状巢门口，检查每一只回巢的蜜蜂。"
-          }
-        },
-        {
-          "icon": "hex",
-          "text": {
-            "en": "It keeps honey in little round pots made of wax and plant resin.",
-            "id": "Ia menyimpan madu di kantong bulat kecil dari lilin dan getah tanaman.",
-            "zh": "它把蜂蜜存放在由蜂蜡和植物树脂做成的小圆罐里。"
-          }
-        },
-        {
-          "icon": "hand",
-          "text": {
-            "en": "It cannot sting. If you disturb it, it may bite softly or crawl into hair.",
-            "id": "Tidak bisa menyengat. Jika diganggu, ia bisa menggigit pelan atau masuk ke rambut.",
-            "zh": "它不会蜇人。被打扰时可能轻轻咬人，或钻进头发里。"
-          }
-        }
-      ],
-      "history": {
-        "en": "People in Southeast Asia have long taken honey from wild kelulut nests in hollow trees. In recent years, farms in Malaysia and Indonesia began keeping Itama in wooden boxes. Now it is the most farmed stingless bee in the region.",
-        "id": "Sejak lama orang di Asia Tenggara mengambil madu dari sarang kelulut liar di batang pohon berlubang. Beberapa tahun terakhir, peternak di Malaysia dan Indonesia mulai memelihara Itama di kotak kayu. Kini ini lebah tanpa sengat yang paling banyak diternak di kawasan ini.",
-        "zh": "东南亚人很早就从空心树干里的野生无刺蜂巢采蜜。近些年，马来西亚和印尼的农场开始用木箱饲养 Itama 蜂，如今它是本地区饲养最多的无刺蜂。"
-      },
       "photo": {
         "src": "assets/photos/bee-itama.webp",
         "credit": "Angie Gan",
@@ -1069,99 +951,6 @@
       "short": "Canifrons",
       "scientific": "Lophotrigona canifrons",
       "temper": "danger",
-      "intro": {
-        "en": "A larger black bee. Its name means \"grey forehead\". Look closely for pale hairs on its face.",
-        "id": "Lebah hitam yang lebih besar. Namanya berarti \"dahi abu-abu\". Lihat dari dekat rambut pucat di wajahnya.",
-        "zh": "一种体型较大的黑色蜂。它的名字意思是“灰色额头”，仔细看它脸上浅色的绒毛。"
-      },
-      "facts": [
-        {
-          "icon": "ruler",
-          "value": "7 mm",
-          "label": {
-            "en": "Body size",
-            "id": "Ukuran tubuh",
-            "zh": "体长"
-          }
-        },
-        {
-          "icon": "route",
-          "value": "~1 km",
-          "label": {
-            "en": "Flies to find food",
-            "id": "Jarak terbang cari makan",
-            "zh": "觅食飞行距离"
-          }
-        },
-        {
-          "icon": "hex",
-          "value": "1",
-          "label": {
-            "en": "Hive spots on this farm",
-            "id": "Lokasi sarang di kebun",
-            "zh": "农场蜂箱位置数"
-          }
-        },
-        {
-          "icon": "home",
-          "value": {
-            "en": "Wide tube",
-            "id": "Tabung lebar",
-            "zh": "宽管"
-          },
-          "label": {
-            "en": "Hive door",
-            "id": "Pintu sarang",
-            "zh": "巢门"
-          }
-        }
-      ],
-      "taste": {
-        "sweet": 3,
-        "sour": 2,
-        "bitter": 2
-      },
-      "tasteNote": {
-        "en": "Rich and less sour, with a deep taste.",
-        "id": "Kaya rasa dan kurang asam, rasanya dalam.",
-        "zh": "味道浓郁，酸味较淡，口感深厚。"
-      },
-      "whyHere": {
-        "en": "This hive sits by the path to the gazebo (9), under shady trees. Visitors can see it while walking, and the shade keeps the hive cool.",
-        "id": "Sarang ini di tepi jalan menuju gazebo (9), di bawah pohon yang teduh. Pengunjung bisa melihatnya sambil berjalan, dan teduhnya menjaga sarang tetap sejuk.",
-        "zh": "这个蜂箱位于通往凉亭（9）的小路旁，在树荫下。游客边走边能看到，树荫也让蜂箱保持凉爽。"
-      },
-      "behaviour": [
-        {
-          "icon": "tree",
-          "text": {
-            "en": "In the wild it lives inside big, old tree trunks.",
-            "id": "Di alam liar ia hidup di dalam batang pohon besar yang tua.",
-            "zh": "在野外，它住在又大又老的树干里。"
-          }
-        },
-        {
-          "icon": "eye",
-          "text": {
-            "en": "Look at its face: pale hairs make it look grey.",
-            "id": "Lihat wajahnya: rambut pucat membuatnya tampak abu-abu.",
-            "zh": "看它的脸：浅色绒毛让它看起来是灰色的。"
-          }
-        },
-        {
-          "icon": "hand",
-          "text": {
-            "en": "It cannot sting. If you disturb it, it may bite softly or crawl into hair.",
-            "id": "Tidak bisa menyengat. Jika diganggu, ia bisa menggigit pelan atau masuk ke rambut.",
-            "zh": "它不会蜇人。被打扰时可能轻轻咬人，或钻进头发里。"
-          }
-        }
-      ],
-      "history": {
-        "en": "It was named by scientists in the 1800s. The name comes from Latin: \"canus\" means grey and \"frons\" means forehead.",
-        "id": "Nama ilmiahnya diberikan pada tahun 1800-an. Namanya dari bahasa Latin: \"canus\" artinya abu-abu dan \"frons\" artinya dahi.",
-        "zh": "它的学名在 19 世纪定下。名字来自拉丁语：“canus”是灰色，“frons”是额头。"
-      },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
         "src": "assets/photos/bee-canifrons.webp",
@@ -1433,99 +1222,6 @@
       "short": "Apicalis",
       "scientific": "Tetrigona apicalis",
       "temper": "gentle",
-      "intro": {
-        "en": "A black bee with dark wings and white wing tips. It is shy and comes from the forest. Its honey is rare.",
-        "id": "Lebah hitam dengan sayap gelap dan ujung sayap putih. Lebah ini pemalu dan berasal dari hutan. Madunya langka.",
-        "zh": "一种黑色的蜂，翅膀深色、翅尖发白。它很害羞，来自森林，蜂蜜很稀有。"
-      },
-      "facts": [
-        {
-          "icon": "ruler",
-          "value": "7 mm",
-          "label": {
-            "en": "Body size",
-            "id": "Ukuran tubuh",
-            "zh": "体长"
-          }
-        },
-        {
-          "icon": "route",
-          "value": "~1 km",
-          "label": {
-            "en": "Flies to find food",
-            "id": "Jarak terbang cari makan",
-            "zh": "觅食飞行距离"
-          }
-        },
-        {
-          "icon": "hex",
-          "value": "1",
-          "label": {
-            "en": "Hive spots on this farm",
-            "id": "Lokasi sarang di kebun",
-            "zh": "农场蜂箱位置数"
-          }
-        },
-        {
-          "icon": "home",
-          "value": {
-            "en": "Small tube",
-            "id": "Tabung kecil",
-            "zh": "小管"
-          },
-          "label": {
-            "en": "Hive door",
-            "id": "Pintu sarang",
-            "zh": "巢门"
-          }
-        }
-      ],
-      "taste": {
-        "sweet": 2,
-        "sour": 3,
-        "bitter": 3
-      },
-      "tasteNote": {
-        "en": "Dark and strong. Less sweet, a little bitter, like herbs.",
-        "id": "Gelap dan kuat. Kurang manis, sedikit pahit, seperti jamu.",
-        "zh": "颜色深、味道浓。甜度低，略带苦味，像草本。"
-      },
-      "whyHere": {
-        "en": "At the back of the farm, among the big trees and far from the road. Apicalis does not like noise. The quiet forest edge suits it best.",
-        "id": "Di bagian belakang kebun, di antara pohon besar dan jauh dari jalan. Apicalis tidak suka bising. Tepi hutan yang tenang paling cocok.",
-        "zh": "在农场后方的大树之间，远离马路。Apicalis 不喜欢噪音，安静的林边最适合它。"
-      },
-      "behaviour": [
-        {
-          "icon": "tree",
-          "text": {
-            "en": "In the wild it nests high in big forest trees.",
-            "id": "Di alam liar ia bersarang tinggi di pohon hutan yang besar.",
-            "zh": "在野外，它把巢筑在高大的森林树木上。"
-          }
-        },
-        {
-          "icon": "no-entry",
-          "text": {
-            "en": "It is shy. Noise and crowds make it stay inside.",
-            "id": "Ia pemalu. Suara bising dan keramaian membuatnya tetap di dalam.",
-            "zh": "它很害羞，噪音和人群会让它躲在巢里。"
-          }
-        },
-        {
-          "icon": "hex",
-          "text": {
-            "en": "It keeps honey in little round pots made of wax and plant resin.",
-            "id": "Ia menyimpan madu di kantong bulat kecil dari lilin dan getah tanaman.",
-            "zh": "它把蜂蜜存放在由蜂蜡和植物树脂做成的小圆罐里。"
-          }
-        }
-      ],
-      "history": {
-        "en": "Its name was given in the 1800s. \"Apicalis\" means \"at the tip\", for the pale tips of its dark wings.",
-        "id": "Namanya diberikan pada tahun 1800-an. \"Apicalis\" artinya \"di ujung\", karena ujung sayapnya yang pucat.",
-        "zh": "它的名字起于 19 世纪。“Apicalis”意思是“在尖端”，指它深色翅膀上浅色的翅尖。"
-      },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
         "src": "assets/photos/bee-apicalis.webp",
@@ -1661,99 +1357,6 @@
       "short": "Biroi",
       "scientific": "Tetragonula biroi",
       "temper": "careful",
-      "intro": {
-        "en": "A tiny dark bee found across Southeast Asia. In the Philippines it is the main bee kept for honey and propolis.",
-        "id": "Lebah kecil berwarna gelap yang ada di seluruh Asia Tenggara. Di Filipina, ini lebah utama untuk madu dan propolis.",
-        "zh": "一种深色的小蜂，分布于东南亚各地。在菲律宾，它是饲养最多、用来产蜜和蜂胶的蜂种。"
-      },
-      "facts": [
-        {
-          "icon": "ruler",
-          "value": "4 mm",
-          "label": {
-            "en": "Body size",
-            "id": "Ukuran tubuh",
-            "zh": "体长"
-          }
-        },
-        {
-          "icon": "route",
-          "value": "~500 m",
-          "label": {
-            "en": "Flies to find food",
-            "id": "Jarak terbang cari makan",
-            "zh": "觅食飞行距离"
-          }
-        },
-        {
-          "icon": "hex",
-          "value": "1",
-          "label": {
-            "en": "Hive spots on this farm",
-            "id": "Lokasi sarang di kebun",
-            "zh": "农场蜂箱位置数"
-          }
-        },
-        {
-          "icon": "drop",
-          "value": {
-            "en": "Propolis",
-            "id": "Propolis",
-            "zh": "蜂胶"
-          },
-          "label": {
-            "en": "Makes a lot of",
-            "id": "Banyak menghasilkan",
-            "zh": "大量产出"
-          }
-        }
-      ],
-      "taste": {
-        "sweet": 2,
-        "sour": 4,
-        "bitter": 1
-      },
-      "tasteNote": {
-        "en": "Very sour and tangy, like lime.",
-        "id": "Sangat asam dan segar, seperti jeruk nipis.",
-        "zh": "非常酸爽，像青柠。"
-      },
-      "whyHere": {
-        "en": "On the east side, next to the nursery (8) and big shady trees. Young colonies from the nursery can be checked easily.",
-        "id": "Di sisi timur, dekat pembibitan (8) dan pohon besar yang teduh. Koloni muda dari pembibitan mudah diperiksa.",
-        "zh": "位于东侧，靠近育苗区（8）和大树荫下。方便照看育苗区的新蜂群。"
-      },
-      "behaviour": [
-        {
-          "icon": "drop",
-          "text": {
-            "en": "It makes a lot of propolis, a sticky bee glue that people use as medicine.",
-            "id": "Ia membuat banyak propolis, lem lebah lengket yang dipakai orang sebagai obat.",
-            "zh": "它会产大量蜂胶，人们把这种黏黏的“蜂胶水”用作药物。"
-          }
-        },
-        {
-          "icon": "route",
-          "text": {
-            "en": "It finds food close to home, within a few hundred metres.",
-            "id": "Ia mencari makan dekat sarang, dalam beberapa ratus meter.",
-            "zh": "它在离巢几百米的范围内觅食。"
-          }
-        },
-        {
-          "icon": "hand",
-          "text": {
-            "en": "It cannot sting. If you disturb it, it may bite softly or crawl into hair.",
-            "id": "Tidak bisa menyengat. Jika diganggu, ia bisa menggigit pelan atau masuk ke rambut.",
-            "zh": "它不会蜇人。被打扰时可能轻轻咬人，或钻进头发里。"
-          }
-        }
-      ],
-      "history": {
-        "en": "Its name honours Lajos Bíró, a Hungarian naturalist who collected insects in New Guinea around 1900. In the Philippines, farmers keep it in boxes for honey and propolis.",
-        "id": "Namanya untuk menghormati Lajos Bíró, naturalis Hungaria yang mengumpulkan serangga di Papua sekitar tahun 1900. Di Filipina, petani memeliharanya di kotak untuk madu dan propolis.",
-        "zh": "它的名字是为了纪念匈牙利博物学家 Lajos Bíró，他约在 1900 年于新几内亚采集昆虫。在菲律宾，农民用箱子饲养它来生产蜂蜜和蜂胶。"
-      },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
         "src": "assets/photos/bee-biroi.webp",
@@ -1896,99 +1499,6 @@
       "short": "Laeviceps",
       "scientific": "Tetragonula laeviceps",
       "temper": "careful",
-      "intro": {
-        "en": "A tiny bee, smaller than a grain of rice. In the wild it lives in small holes in walls or bamboo. It makes sticky bee glue called propolis.",
-        "id": "Lebah sangat kecil, lebih kecil dari sebutir beras. Di alam ia hidup di lubang kecil di dinding atau bambu. Ia membuat lem lebah yang lengket, disebut propolis.",
-        "zh": "一种很小的蜂，比米粒还小。野外住在墙缝或竹子的小洞里，会产黏黏的蜂胶。"
-      },
-      "facts": [
-        {
-          "icon": "ruler",
-          "value": "4 mm",
-          "label": {
-            "en": "Body size",
-            "id": "Ukuran tubuh",
-            "zh": "体长"
-          }
-        },
-        {
-          "icon": "route",
-          "value": "~500 m",
-          "label": {
-            "en": "Flies to find food",
-            "id": "Jarak terbang cari makan",
-            "zh": "觅食飞行距离"
-          }
-        },
-        {
-          "icon": "hex",
-          "value": "1",
-          "label": {
-            "en": "Hive spots on this farm",
-            "id": "Lokasi sarang di kebun",
-            "zh": "农场蜂箱位置数"
-          }
-        },
-        {
-          "icon": "home",
-          "value": {
-            "en": "Tiny hole",
-            "id": "Lubang kecil",
-            "zh": "小洞"
-          },
-          "label": {
-            "en": "Hive door",
-            "id": "Pintu sarang",
-            "zh": "巢门"
-          }
-        }
-      ],
-      "taste": {
-        "sweet": 2,
-        "sour": 4,
-        "bitter": 1
-      },
-      "tasteNote": {
-        "en": "Very sour, like lime. Only a little honey per hive.",
-        "id": "Sangat asam, seperti jeruk nipis. Madunya sedikit per sarang.",
-        "zh": "非常酸，像青柠。每箱产蜜很少。"
-      },
-      "whyHere": {
-        "en": "Right beside the gazebo (9). Tiny bees cannot fly far, so the flowers here are close. You can sit in the gazebo and watch them.",
-        "id": "Tepat di samping gazebo (9). Lebah kecil tidak bisa terbang jauh, jadi bunga di sini dekat. Anda bisa duduk di gazebo dan melihatnya.",
-        "zh": "就在凉亭（9）旁边。小蜂飞不远，这里的花很近。您可以坐在凉亭里观察它们。"
-      },
-      "behaviour": [
-        {
-          "icon": "home",
-          "text": {
-            "en": "It can live in tiny spaces: wall cracks, bamboo, even old pipes.",
-            "id": "Ia bisa hidup di ruang sangat kecil: celah dinding, bambu, bahkan pipa bekas.",
-            "zh": "它能住在很小的空间里：墙缝、竹子，甚至旧管子。"
-          }
-        },
-        {
-          "icon": "flower",
-          "text": {
-            "en": "Many of them visit the same flower together.",
-            "id": "Banyak lebah mengunjungi satu bunga bersama-sama.",
-            "zh": "常常有很多只一起停在同一朵花上。"
-          }
-        },
-        {
-          "icon": "hand",
-          "text": {
-            "en": "It cannot sting. If you disturb it, it may bite softly or crawl into hair.",
-            "id": "Tidak bisa menyengat. Jika diganggu, ia bisa menggigit pelan atau masuk ke rambut.",
-            "zh": "它不会蜇人。被打扰时可能轻轻咬人，或钻进头发里。"
-          }
-        }
-      ],
-      "history": {
-        "en": "It was named in the 1800s. \"Laeviceps\" means \"smooth head\" in Latin. It is one of the most common stingless bees in towns and gardens of Southeast Asia.",
-        "id": "Nama ilmiahnya diberikan pada tahun 1800-an. \"Laeviceps\" artinya \"kepala halus\" dalam bahasa Latin. Ini salah satu lebah tanpa sengat paling umum di kota dan kebun Asia Tenggara.",
-        "zh": "它的学名起于 19 世纪，“Laeviceps”在拉丁语中意思是“光滑的头”。它是东南亚城镇和花园里最常见的无刺蜂之一。"
-      },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
         "src": "assets/photos/bee-laeviceps.webp",
@@ -2131,99 +1641,6 @@
       "short": "Fuscobalteata",
       "scientific": "Tetragonula fuscobalteata",
       "temper": "gentle",
-      "intro": {
-        "en": "One of the smallest bees on the farm. Its name means \"dark belt\", for the dark bands on its body.",
-        "id": "Salah satu lebah terkecil di kebun. Namanya berarti \"sabuk gelap\", karena garis gelap di tubuhnya.",
-        "zh": "农场里最小的蜂之一。它的名字意思是“深色腰带”，因为身上有深色条纹。"
-      },
-      "facts": [
-        {
-          "icon": "ruler",
-          "value": "3.5 mm",
-          "label": {
-            "en": "Body size",
-            "id": "Ukuran tubuh",
-            "zh": "体长"
-          }
-        },
-        {
-          "icon": "route",
-          "value": "~400 m",
-          "label": {
-            "en": "Flies to find food",
-            "id": "Jarak terbang cari makan",
-            "zh": "觅食飞行距离"
-          }
-        },
-        {
-          "icon": "hex",
-          "value": "1",
-          "label": {
-            "en": "Hive spots on this farm",
-            "id": "Lokasi sarang di kebun",
-            "zh": "农场蜂箱位置数"
-          }
-        },
-        {
-          "icon": "home",
-          "value": {
-            "en": "Tiny tube",
-            "id": "Tabung mini",
-            "zh": "小细管"
-          },
-          "label": {
-            "en": "Hive door",
-            "id": "Pintu sarang",
-            "zh": "巢门"
-          }
-        }
-      ],
-      "taste": {
-        "sweet": 2,
-        "sour": 4,
-        "bitter": 1
-      },
-      "tasteNote": {
-        "en": "Sour and light. A very small amount per hive.",
-        "id": "Asam dan ringan. Sangat sedikit per sarang.",
-        "zh": "酸而清淡，每箱产量极少。"
-      },
-      "whyHere": {
-        "en": "In the middle of the farm, by the main path. It is the first hive many visitors see, and the open garden around it has flowers close by.",
-        "id": "Di tengah kebun, di jalan utama. Ini sarang pertama yang dilihat banyak pengunjung, dan kebun terbuka di sekitarnya punya bunga yang dekat.",
-        "zh": "位于农场中央的主路旁。这是许多游客最先看到的蜂箱，周围开阔的花园里花很近。"
-      },
-      "behaviour": [
-        {
-          "icon": "home",
-          "text": {
-            "en": "It builds a thin tube door out of resin. Look for it on the hive.",
-            "id": "Ia membuat pintu tabung tipis dari getah. Cari di sarangnya.",
-            "zh": "它用树脂筑起细细的管状巢门，可以在蜂箱上找找看。"
-          }
-        },
-        {
-          "icon": "ruler",
-          "text": {
-            "en": "It is so small that it can visit tiny flowers other bees cannot.",
-            "id": "Ia sangat kecil sehingga bisa mengunjungi bunga mungil yang tidak bisa dimasuki lebah lain.",
-            "zh": "它非常小，能采到其他蜂进不去的小花。"
-          }
-        },
-        {
-          "icon": "hand",
-          "text": {
-            "en": "It cannot sting. If you disturb it, it may bite softly or crawl into hair.",
-            "id": "Tidak bisa menyengat. Jika diganggu, ia bisa menggigit pelan atau masuk ke rambut.",
-            "zh": "它不会蜇人。被打扰时可能轻轻咬人，或钻进头发里。"
-          }
-        }
-      ],
-      "history": {
-        "en": "Its name means \"dark belt\" in Latin, for the dark bands on its body. It lives across Southeast Asia, from Thailand to Indonesia.",
-        "id": "Namanya berarti \"sabuk gelap\" dalam bahasa Latin, karena garis gelap di tubuhnya. Ia hidup di seluruh Asia Tenggara, dari Thailand sampai Indonesia.",
-        "zh": "它的名字在拉丁语中意思是“深色腰带”，因为身上有深色条纹。它分布于东南亚，从泰国到印度尼西亚。"
-      },
       "_todo": "Draft text: please check facts, behaviour, history, taste scores and reasons with the farm.",
       "photo": {
         "src": "assets/photos/bee-fuscobalteata-home.webp",

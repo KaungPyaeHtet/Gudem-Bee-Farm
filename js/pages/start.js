@@ -16,10 +16,9 @@
   // Not saved in advance (it is played at reception, on Wi-Fi), so only its length is fetched until someone taps play.
   function fmtTime(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
   function meldiPlayer(src) {
-    var g = App.C.farm.guide || {};
     return '<div class="meldi-player" id="meldi-player"><audio id="meldi-audio" preload="metadata" src="' + esc(src) + '"></audio>' +
       '<button type="button" class="mp-play" id="mp-play" aria-pressed="false" aria-label="' + ui("listenMeldi") + '">' + icon("play") + "</button>" +
-      '<div class="mp-body"><p class="mp-title">' + (g.poster ? '<img src="' + esc(g.poster) + '" alt="">' : "") + "<span>" + ui("listenMeldi") + "</span></p>" +
+      '<div class="mp-body"><p class="mp-title">' + ui("listenMeldi") + "</p>" +
         '<div class="mp-row"><button type="button" class="mp-skip" id="mp-back" aria-label="' + ui("back10") + '">−10</button>' +
         '<input type="range" id="mp-seek" min="0" max="0" step="1" value="0" aria-label="' + ui("listenMeldi") + '">' +
         '<button type="button" class="mp-skip" id="mp-fwd" aria-label="' + ui("fwd10") + '">+10</button></div>' +
