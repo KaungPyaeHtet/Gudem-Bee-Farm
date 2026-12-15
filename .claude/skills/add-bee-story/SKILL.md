@@ -23,8 +23,13 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
      Name them `<id>.webp` (bee character) or `<id>-<page>.webp` (one page).
    - Voice → `assets/audio/<id>-<page>-<lang>.mp3`, made by `tools/optimize.sh` (mono, 16 kHz, 20 kbps: about 15 KB per page).
      Recording tip: wait one second after the last word before stopping, or the last word gets cut off.
-     Background noise (children, wind)? Clean it first with an AI speech cleaner, e.g. DeepFilterNet
-     (`deep-filter -D --pf file.wav`, free, runs on a laptop) or Adobe Podcast Enhance (free, in the browser).
+     Background noise (children, wind)? Clean it first. The Dec 2026 voices were made this way:
+     1. DeepFilterNet AI noise removal: `deep-filter -D --pf file.wav` (free program, 48 kHz mono WAV in), or
+        Adobe Podcast Enhance (free, in the browser).
+     2. ffmpeg: `highpass=f=80,lowpass=f=7000,afftdn=nr=12:nf=-50`, then two-pass `loudnorm` with `linear=true`
+        (levels the whole file once, so quiet gaps are not boosted), then a gentle gate
+        `agate=threshold=0.006:ratio=3:range=0.12:attack=5:release=250` (quiets silence only, keeps soft word endings).
+     3. Mono, 16 kHz, 20 kbps MP3.
    - Photo → `assets/photos/bee-<id>.webp` (≤ 150 KB), CC-licensed only (iNaturalist / Wikimedia Commons;
      never Pinterest). Look at candidates before choosing: sharp, whole bee visible, correct species.
 2. **content.json**, inside the bee:
