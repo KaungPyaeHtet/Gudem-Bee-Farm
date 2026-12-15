@@ -9,7 +9,7 @@ A local guide leads the group; **9 QR signs** fill in the details in English, Ba
 | Hive 1–7 | `#/bee/<id>?from=qr` | `js/pages/bee-story.js` (the bee's story: GIF + text + voice, page by page) |
 | FINISH (exit) | `#/end?from=qr` | `js/pages/end.js` (badge when all 7 stamps are collected) |
 
-Mr Meldi (`farm.guide`: looping `video` + recorded `voice`) welcomes visitors only at the first stage: the language
+Mr Meldi (`farm.guide`: looping `video` + `voice` per language: id = his own recording, en/zh = AI voice made by the team) welcomes visitors only at the first stage: the language
 screen (video) and the Start page (video + a player card: play/pause, draggable progress bar, time; check-in is
 counted there). Seeking needs a server with byte ranges (Vercel yes; `python3 -m http.server` no, so locally it restarts).
 Stamps ("seen" hives) are stored only on the visitor's phone in `localStorage` key `gudem.seen`.

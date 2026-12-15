@@ -101,7 +101,8 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 
 The farm's guide is in `"farm"` → `"guide"` (`video`, `poster`, `voice`): Mr Meldi welcomes visitors on the first
 screen and the Start page; the Start page's "Listen to Mr Meldi" button plays his recording
-(`assets/audio/mr-meldi-welcome-3.mp3`). To replace it: run `sh tools/optimize.sh <file>`, give it a NEW file name and
+in the visitor's language: `mr-meldi-welcome-3.mp3` (Indonesian, his own voice), `mr-meldi-welcome-en.mp3` and
+`mr-meldi-welcome-zh.mp3` (English and Chinese, AI voice made by the team), all in `assets/audio/`. To replace one: run `sh tools/optimize.sh <file>`, give it a NEW file name and
 update `farm.guide.voice` in `content.json` (phones keep a saved copy of the old file, so the same name would not update).
 
 After adding or removing a bee, print the signs again. The QR code uses the bee's `id`, so don't change the

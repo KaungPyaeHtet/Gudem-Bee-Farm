@@ -33,8 +33,12 @@
       "name": "Mr Meldi",
       "video": "assets/gif/mr-meldi.mp4",
       "poster": "assets/gif/mr-meldi.webp",
-      "voice": "assets/audio/mr-meldi-welcome-3.mp3",
-      "_todo": "voice = Mr Meldi's welcome (2:33, recorded 14 Dec 2026). When replacing it, use a new file name (phones keep a saved copy of the old one)."
+      "voice": {
+        "en": "assets/audio/mr-meldi-welcome-en.mp3",
+        "id": "assets/audio/mr-meldi-welcome-3.mp3",
+        "zh": "assets/audio/mr-meldi-welcome-zh.mp3"
+      },
+      "_todo": "voice = Mr Meldi's welcome per language: id = his own recording (2:33, 14 Dec 2026); en (1:34) and zh (1:41) = AI voice made by the team (15 Dec 2026). When replacing one, use a new file name (phones keep a saved copy of the old one)."
     }
   },
   "products": [
@@ -1033,7 +1037,7 @@
           "voice": {
             "en": "assets/audio/canifrons-4-en.mp3?v=4",
             "id": "assets/audio/canifrons-4-id.mp3?v=4",
-            "zh": ""
+            "zh": "assets/audio/canifrons-4-zh.mp3?v=5"
           }
         },
         {
@@ -1069,7 +1073,7 @@
           "voice": {
             "en": "assets/audio/canifrons-6-en.mp3?v=4",
             "id": "assets/audio/canifrons-6-id.mp3?v=4",
-            "zh": ""
+            "zh": "assets/audio/canifrons-6-zh.mp3?v=5"
           }
         }
       ],
@@ -1121,7 +1125,7 @@
           "voice": {
             "en": "assets/audio/terminata-1-en.mp3?v=4",
             "id": "assets/audio/terminata-1-id.mp3?v=4",
-            "zh": ""
+            "zh": "assets/audio/terminata-1-zh.mp3?v=5"
           }
         },
         {
@@ -1138,7 +1142,7 @@
           "voice": {
             "en": "assets/audio/terminata-2-en.mp3?v=4",
             "id": "assets/audio/terminata-2-id.mp3?v=4",
-            "zh": ""
+            "zh": "assets/audio/terminata-2-zh.mp3?v=5"
           }
         },
         {
@@ -1156,7 +1160,7 @@
           "voice": {
             "en": "assets/audio/terminata-3-en.mp3?v=4",
             "id": "assets/audio/terminata-3-id.mp3?v=4",
-            "zh": ""
+            "zh": "assets/audio/terminata-3-zh.mp3?v=5"
           }
         },
         {
@@ -1256,7 +1260,7 @@
           "voice": {
             "en": "assets/audio/apicalis-1-en.mp3?v=4",
             "id": "assets/audio/apicalis-1-id.mp3?v=4",
-            "zh": ""
+            "zh": "assets/audio/apicalis-1-zh.mp3?v=5"
           }
         },
         {
@@ -1291,7 +1295,7 @@
           "voice": {
             "en": "assets/audio/apicalis-3-en.mp3?v=4",
             "id": "assets/audio/apicalis-3-id.mp3?v=4",
-            "zh": ""
+            "zh": "assets/audio/apicalis-3-zh.mp3?v=5"
           }
         },
         {
