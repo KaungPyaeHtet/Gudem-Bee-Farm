@@ -195,6 +195,18 @@ var App = window.App = {
     return '<img src="' + esc(src) + '" alt="' + esc(alt) + '">';
   }
   // The bee's character art (its GIF from content.json); the simple drawing only if there is no GIF yet.
+  // Bee names are Latin: phone translators turn "Terminata" into "Termination". Mark them "do not translate".
+  function nm(s) { return '<span translate="no" class="notranslate">' + esc(s) + "</span>"; }
+  // Escape a text and mark every bee name / scientific name in it as "do not translate".
+  function withNames(s) {
+    var out = esc(s);
+    (App.BEES || []).forEach(function (b) {
+      [b.scientific, t(b.short || b.name), b.short].filter(Boolean).forEach(function (n) {
+        out = out.split(esc(n)).join('<span translate="no" class="notranslate">' + esc(n) + "</span>");
+      });
+    });
+    return out;
+  }
   function beePic(b) { return b.gif ? '<img class="bee-pic" src="' + esc(b.gif) + '" alt="' + esc(t(b.name)) + '">' : beeArt(b.look, t(b.name)); }
   function jarSvg(color, label) {
     return '<svg viewBox="0 0 64 84" width="60" height="78" role="img" aria-label="' + esc(label) + '">' +
@@ -339,7 +351,7 @@ var App = window.App = {
     rows: rows,
     explore: explore,
     temperChip: temperChip,
-    suitCard: suitCard, credits: credits,
+    suitCard: suitCard, credits: credits, nm: nm, withNames: withNames,
     guideHero: guideHero,
     badgeCard: badgeCard,
     loadScript: loadScript,

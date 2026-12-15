@@ -20,7 +20,7 @@
       var L = S.levels[k] || {}, bees = beesBySign().filter(function (b) { return (b.temper || "gentle") === k; });
       if (!bees.length) return "";
       var names = bees.map(function (b) {
-        return '<a class="lvl-bee" href="#/bee/' + esc(b.id) + '">' + App.beePic(b) + '<i class="hx">' + esc(b.sign) + "</i><b>" + esc(t(b.short || b.name)) + "</b></a>";
+        return '<a class="lvl-bee" href="#/bee/' + esc(b.id) + '">' + App.beePic(b) + '<i class="hx">' + esc(b.sign) + "</i><b>" + App.nm(t(b.short || b.name)) + "</b></a>";
       }).join("");
       // The team's drawn animations when there are some (several take turns), else our small drawn scene.
       var scene = L.anim && L.anim.length
@@ -39,7 +39,7 @@
       var on = s.indexOf(b.id) !== -1;
       return '<a class="stamp-cell' + (on ? " on" : "") + '" href="#/bee/' + esc(b.id) + '" style="--d:' + (i * 60) + 'ms">' +
         (b.temper && b.temper !== "gentle" ? '<span class="cell-warn warn-' + esc(b.temper) + '" title="' + ui("temper_" + b.temper) + '">' + icon("alert") + "</span>" : "") +
-        stamp(b, on) + '<span class="nm">' + esc(t(b.short || b.name)) + '</span><span class="hv">' + ui("hiveN", { n: esc(b.sign) }) + "</span></a>";
+        stamp(b, on) + '<span class="nm">' + App.nm(t(b.short || b.name)) + '</span><span class="hv">' + ui("hiveN", { n: esc(b.sign) }) + "</span></a>";
     }).join("");
     app.innerHTML =
       (complete() ? badgeCard(badgeDate()) + '<p class="finish-hint">' + App.art("qr") + "<span>" + ui("endHint") + "</span></p>" : "") + // badge page: only via the FINISH QR sign

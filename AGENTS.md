@@ -132,6 +132,8 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
 - To add a page: create `js/pages/<name>.js` (copy a small one like `shop.js`), add its `<script>` to `index.html`
   before `js/main.js`, add it to `APP_SHELL` in `sw.js`, bump `CACHE_VERSION`. `tools/check.mjs` catches misses.
 - Escape all content with `App.esc()` before putting it in HTML. Read text with `App.t()` / `App.ui("key")`.
+- Bee names and scientific names are "do not translate": show them with `App.nm()` (or `App.withNames()` for text
+  that contains them), or phone translators turn "Terminata" into "Termination".
 - Bees are ordered by `sign` (1–7, the number on the farm's map board). "Next hive" = lowest number not found yet.
 - Owner stats: live at `<site>/#/admin` (PIN). Opened from localhost, the dashboard reads the live numbers from
   `farm.siteUrl` (api/stats.js allows only localhost origins); local test visits are never counted.

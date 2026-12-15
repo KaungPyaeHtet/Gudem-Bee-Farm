@@ -36,14 +36,14 @@
       beesBySign().map(function (b) {
         var on = s.indexOf(b.id) !== -1;
         return '<a class="bee-dot' + (on ? " on" : "") + '" href="' + (on ? "#/bee/" : "#/map?bee=") + esc(b.id) + '">' +
-          App.beePic(b) + (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "<small>" + esc(t(b.short || b.name)) + "</small></a>";
+          App.beePic(b) + (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "<small>" + App.nm(t(b.short || b.name)) + "</small></a>";
       }).join("") + "</div>" + (complete() ? "" : '<p class="muted small center">' + ui("tapMissing") + "</p>") + "</section>";
   }
   // One fun fact from each bee the visitor met (the story page tagged "Fun fact"), so the visit feels like learning.
   function learned(s) {
     var facts = beesBySign().filter(function (b) { return s.indexOf(b.id) !== -1; }).map(function (b) {
       var pg = (b.story || []).filter(function (p) { return p.tag && p.tag.en === "Fun fact"; })[0];
-      return pg ? '<div class="fact-row">' + '<span class="fact-pic">' + App.beePic(b) + "</span><div><strong>" + esc(t(b.short || b.name)) + "</strong><p>" + esc(t(pg.text)) + "</p></div></div>" : "";
+      return pg ? '<div class="fact-row">' + '<span class="fact-pic">' + App.beePic(b) + "</span><div><strong>" + App.nm(t(b.short || b.name)) + "</strong><p>" + esc(t(pg.text)) + "</p></div></div>" : "";
     }).join("");
     return facts ? '<section class="section"><h2>' + icon("bulb") + ui("youLearned") + '</h2><div class="panel">' + facts + "</div></section>" : "";
   }

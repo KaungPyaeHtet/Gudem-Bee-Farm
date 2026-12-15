@@ -11,7 +11,7 @@
   function items() {
     var list = [];
     App.beesBySign().forEach(function (b) {
-      list.push({ key: "bee:" + b.id, kind: "bee", b: b, x: b.mapX, y: b.mapY, title: t(b.short || b.name), sub: App.ui("hiveN", { n: esc(b.sign) }) + " · " + esc(b.scientific),
+      list.push({ key: "bee:" + b.id, kind: "bee", b: b, x: b.mapX, y: b.mapY, title: t(b.short || b.name), sub: App.ui("hiveN", { n: esc(b.sign) }) + " · " + App.nm(b.scientific),
         spots: b.spots && b.spots.length > 1 ? b.spots : null, href: "#/bee/" + b.id });
     });
     (App.C.places || []).forEach(function (pl) {
@@ -65,7 +65,7 @@
       return '<button type="button" class="quick" data-key="' + esc(it.key) + '">' + App.art(it.art) + "<span>" + esc(it.quickLabel) + "</span></button>";
     }).join("");
     var beeGrid = list.filter(function (it) { return it.kind === "bee"; }).map(function (it) {
-      return '<button type="button" class="pick-cell" data-key="' + esc(it.key) + '">' + App.beePic(it.b) + '<b class="mk-no">' + esc(it.b.sign) + "</b><span>" + esc(it.title) + "</span></button>";
+      return '<button type="button" class="pick-cell" data-key="' + esc(it.key) + '">' + App.beePic(it.b) + '<b class="mk-no">' + esc(it.b.sign) + "</b><span>" + (it.kind === "bee" ? App.nm(it.title) : esc(it.title)) + "</span></button>";
     }).join("");
     var placeGrid = list.filter(function (it) { return it.kind === "place"; }).map(function (it) {
       return '<button type="button" class="pick-cell" data-key="' + esc(it.key) + '">' + App.art(it.art) + "<span>" + esc(it.title) + "</span></button>";
@@ -101,7 +101,7 @@
         zoom.overview(); history.replaceState(null, "", "#/map");
         return;
       }
-      cap.innerHTML = '<span class="cap-pic">' + (it.kind === "bee" ? App.beePic(it.b) : App.art(it.art)) + '</span><span class="cap-text"><strong>' + esc(it.title) + "</strong>" +
+      cap.innerHTML = '<span class="cap-pic">' + (it.kind === "bee" ? App.beePic(it.b) : App.art(it.art)) + '</span><span class="cap-text"><strong>' + (it.kind === "bee" ? App.nm(it.title) : esc(it.title)) + "</strong>" +
         (it.sub ? '<span class="muted">' + it.sub + "</span>" : "") + (it.spots ? '<span class="muted">' + ui("spots", { n: it.spots.length }) + "</span>" : "") + "</span>" +
         (it.href ? '<a class="btn cap-go" href="' + esc(it.href) + '">' + ui("open") + icon("arrow-right") + "</a>" : "");
       zoom.fit(it.spots || [[it.x, it.y]]);

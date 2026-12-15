@@ -18,7 +18,7 @@
     var v = document.createElement("div");
     v.className = "photo-viewer"; v.setAttribute("role", "dialog");
     v.innerHTML = '<img src="' + esc(photo.src) + '" alt="' + esc(t(b.name)) + '">' +
-      "<p>" + esc(t(b.name)) + " · <em>" + esc(b.scientific) + "</em><br><small>" + ui("photoBy", { name: photo.credit }) + " · " + esc(photo.license) + "</small></p>" +
+      "<p>" + App.withNames(t(b.name)) + " · <em>" + App.nm(b.scientific) + "</em><br><small>" + ui("photoBy", { name: photo.credit }) + " · " + esc(photo.license) + "</small></p>" +
       '<button type="button" class="btn quiet">' + icon("check") + ui("close") + "</button>";
     function close() { v.remove(); window.removeEventListener("hashchange", close); }
     v.addEventListener("click", close);
@@ -51,7 +51,7 @@
       '<div class="story">' +
       '<header class="story-head"><a class="top-btn" href="#/passport" aria-label="' + ui("myPassport") + '">' + icon("arrow-left") + "</a>" +
         '<span class="hive-hex">' + esc(b.sign) + "</span>" +
-        '<span class="story-title"><strong>' + esc(name) + "</strong><em>" + esc(b.scientific) + "</em></span>" +
+        '<span class="story-title"><strong>' + App.nm(name) + "</strong><em>" + App.nm(b.scientific) + "</em></span>" +
         '<button type="button" class="lang-btn" id="st-lang" aria-label="' + ui("language") + '"><img class="top-art" src="assets/illus/globe.svg" alt=""><span>' + esc((App.lang || "en").toUpperCase()) + "</span></button></header>" +
       '<div class="story-meta">' + App.temperChip(b) + "</div>" +
       '<div class="story-bar" id="st-bar">' + pages.map(function () { return "<i></i>"; }).join("") + "</div>" +
@@ -81,11 +81,11 @@
       var honey = i === pages.length - 1 && b.product;
       document.getElementById("st-extra").innerHTML = (pg.suit ? App.suitCard() : "") + (honey ? honeyCard(b) : "");
       var head = document.getElementById("st-h");
-      head.hidden = !pg.title; head.textContent = pg.title ? t(pg.title) : "";
+      head.hidden = !pg.title; head.innerHTML = pg.title ? App.withNames(t(pg.title)) : "";
       var tag = document.getElementById("st-tag");
       tag.hidden = !pg.tag; tag.textContent = pg.tag ? t(pg.tag) : "";
       var tx = document.getElementById("st-text");
-      tx.textContent = text || fmt(t(App.C.ui.storyTextHere), { n: i + 1 });
+      tx.innerHTML = text ? App.withNames(text) : esc(fmt(t(App.C.ui.storyTextHere), { n: i + 1 }));
       tx.classList.toggle("placeholder-text", !text);
       document.querySelectorAll("#st-bar i").forEach(function (el, k) { el.className = k <= i ? "on" : ""; });
       history.replaceState(null, "", "#/bee/" + b.id + (i ? "?p=" + (i + 1) : ""));
