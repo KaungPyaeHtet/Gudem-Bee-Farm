@@ -938,7 +938,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/itama-1-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/itama-1-zh.mp3"
           }
         },
         {
@@ -955,7 +955,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/itama-2-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/itama-2-zh.mp3"
           }
         },
         {
@@ -973,7 +973,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/itama-3-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/itama-3-zh.mp3"
           }
         },
         {
@@ -990,7 +990,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/itama-4-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/itama-4-zh.mp3"
           }
         },
         {
@@ -1002,7 +1002,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/itama-5-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/itama-5-zh.mp3"
           }
         },
         {
@@ -1026,12 +1026,12 @@
           "voice": {
             "en": "",
             "id": "assets/audio/itama-6-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/itama-6-zh.mp3"
           }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
     },
     {
       "id": "canifrons",
@@ -1172,7 +1172,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/canifrons-1-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/canifrons-1-zh.mp3"
           }
         },
         {
@@ -1189,7 +1189,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/canifrons-2-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/canifrons-2-zh.mp3"
           }
         },
         {
@@ -1201,7 +1201,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/canifrons-3-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/canifrons-3-zh.mp3"
           }
         },
         {
@@ -1231,7 +1231,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/canifrons-5-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/canifrons-5-zh.mp3"
           }
         },
         {
@@ -1260,7 +1260,7 @@
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
     },
     {
       "id": "terminata",
@@ -1354,7 +1354,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/terminata-4-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/terminata-4-zh.mp3"
           }
         },
         {
@@ -1366,7 +1366,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/terminata-5-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/terminata-5-zh.mp3"
           }
         },
         {
@@ -1390,12 +1390,12 @@
           "voice": {
             "en": "",
             "id": "assets/audio/terminata-6-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/terminata-6-zh.mp3"
           }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
     },
     {
       "id": "apicalis",
@@ -1552,7 +1552,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/apicalis-2-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/apicalis-2-zh.mp3"
           }
         },
         {
@@ -1582,7 +1582,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/apicalis-4-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/apicalis-4-zh.mp3"
           }
         },
         {
@@ -1594,7 +1594,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/apicalis-5-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/apicalis-5-zh.mp3"
           }
         },
         {
@@ -1618,12 +1618,12 @@
           "voice": {
             "en": "",
             "id": "assets/audio/apicalis-6-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/apicalis-6-zh.mp3"
           }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
     },
     {
       "id": "biroi",
@@ -1764,7 +1764,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/biroi-1-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/biroi-1-zh.mp3"
           }
         },
         {
@@ -1781,7 +1781,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/biroi-2-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/biroi-2-zh.mp3"
           }
         },
         {
@@ -1793,7 +1793,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/biroi-3-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/biroi-3-zh.mp3"
           }
         },
         {
@@ -1817,7 +1817,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/biroi-4-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/biroi-4-zh.mp3"
           }
         },
         {
@@ -1829,7 +1829,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/biroi-5-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/biroi-5-zh.mp3"
           }
         },
         {
@@ -1853,12 +1853,12 @@
           "voice": {
             "en": "",
             "id": "assets/audio/biroi-6-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/biroi-6-zh.mp3"
           }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
     },
     {
       "id": "laeviceps",
@@ -1998,7 +1998,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/laeviceps-1-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/laeviceps-1-zh.mp3"
           }
         },
         {
@@ -2015,7 +2015,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/laeviceps-2-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/laeviceps-2-zh.mp3"
           }
         },
         {
@@ -2027,7 +2027,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/laeviceps-3-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/laeviceps-3-zh.mp3"
           }
         },
         {
@@ -2051,7 +2051,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/laeviceps-4-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/laeviceps-4-zh.mp3"
           }
         },
         {
@@ -2063,7 +2063,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/laeviceps-5-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/laeviceps-5-zh.mp3"
           }
         },
         {
@@ -2087,13 +2087,13 @@
           "voice": {
             "en": "",
             "id": "assets/audio/laeviceps-6-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/laeviceps-6-zh.mp3"
           }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
       "_productTodo": "Kelenceng honey linked to Laeviceps (common Tetragonula). Confirm with the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
     },
     {
       "id": "fuscobalteata",
@@ -2228,6 +2228,11 @@
             "en": "Hi! I'm Fusco. My full name is Tetragonula fuscobalteata. I'm one of the smallest bees in the world, only about 3 millimetres long!",
             "id": "Hai! Aku Fusco. Nama lengkapku Tetragonula fuscobalteata. Aku salah satu lebah terkecil di dunia, panjangku cuma sekitar 3 milimeter!",
             "zh": "你好！我是 Fusco，全名叫 Tetragonula fuscobalteata。我是世界上最小的蜜蜂之一，身长只有大约 3 毫米！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/fuscobalteata-1-id.mp3",
+            "zh": "assets/audio/fuscobalteata-1-zh.mp3"
           }
         },
         {
@@ -2244,7 +2249,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/fuscobalteata-2-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/fuscobalteata-2-zh.mp3"
           }
         },
         {
@@ -2262,7 +2267,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/fuscobalteata-3-id.mp3?v=2",
-            "zh": ""
+            "zh": "assets/audio/fuscobalteata-3-zh.mp3"
           }
         },
         {
@@ -2274,7 +2279,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/fuscobalteata-4-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/fuscobalteata-4-zh.mp3"
           }
         },
         {
@@ -2286,7 +2291,7 @@
           "voice": {
             "en": "",
             "id": "assets/audio/fuscobalteata-5-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/fuscobalteata-5-zh.mp3"
           }
         },
         {
@@ -2310,12 +2315,12 @@
           "voice": {
             "en": "",
             "id": "assets/audio/fuscobalteata-6-id.mp3",
-            "zh": ""
+            "zh": "assets/audio/fuscobalteata-6-zh.mp3"
           }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
     }
   ],
   "places": [

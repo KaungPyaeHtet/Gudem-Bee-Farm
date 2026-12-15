@@ -625,10 +625,14 @@ details.more .body { padding: 0 16px 16px 78px; }
 .credits { text-align: center; padding: 16px 12px; border-top: 1px dashed var(--line); margin-top: 24px; }
 .credits-title { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 /* Clear space: NUS asks for nothing within the height of the "N" around its logo, so the logos keep a wide gap. */
-.credits-orgs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 36px; margin-top: 12px;
-  padding: 28px 24px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); }
-.credit-org { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; }
-.credit-org img { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
+.credits-orgs { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; gap: 30px 20px;
+  max-width: 440px; margin: 12px auto 0; padding: 28px 22px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); }
+.credit-org { display: flex; align-items: center; justify-content: center; max-width: 100%; min-width: 0; }
+.credit-org:first-child { grid-column: 1 / -1; } /* NUS Computing across the top, the partners side by side below */
+.credit-org img { height: 42px; width: auto; max-width: 100%; object-fit: contain; }
+.credit-org:first-child img { height: 48px; }
+.credit-org:nth-child(2) img { height: 54px; } /* the CCSGP mark is taller and lighter, so it needs a little more height to match */
+.credit-org span { font-size: .85rem; font-weight: 700; line-height: 1.25; }
 .credit-org span { font-size: .85rem; font-weight: 700; line-height: 1.25; }
 .credits-with { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 /* Finish page: one-tap rating and home country */
