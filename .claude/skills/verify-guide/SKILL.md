@@ -35,5 +35,10 @@ Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760).
 8. Repeat 1–2 in Bahasa Indonesia and 中文: no text overflow, no English left where a translation exists.
 9. Offline: load once, DevTools → Network → Offline, reload → still works, GIFs and photos show.
 
+## 3b. Download size (keep it small: many phones share the farm Wi-Fi)
+Ask the AI: "measure the offline download per language". It adds up every file the guide saves (APP_SHELL in sw.js +
+media in content.json, voices only in the visitor's language), text files gzipped. Target: first screen ~100 KB,
+whole guide under 1.5 MB per language.
+
 ## 4. Report
 Say what was checked, what failed (with the error text), and what was not checked. No push or deploy unless the owner asked.
