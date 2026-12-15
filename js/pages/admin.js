@@ -1,4 +1,4 @@
-/* Owner statistics (staff only; not linked in the guide, opened from the staff QR card). Numbers come from api/stats.js.
+/* Owner statistics (staff only, staff PIN; not linked in the guide, opened from the staff QR card). Numbers come from api/stats.js.
  * "Download all data (CSV)" saves every day since STATS_START as a spreadsheet file (a backup and a monthly report). */
 (function () {
   "use strict";
@@ -38,8 +38,7 @@
   function sum(days, field, id) { return days.reduce(function (s, d) { return s + (((d[field] || {})[id]) || 0); }, 0); }
 
   App.pages.admin = function () {
-    // No PIN (owner's choice): the page is simply not linked anywhere; staff open it from the staff QR card.
-    // The numbers are anonymous daily counts only.
+    var pin = "";
     function form(msg) { // shown only when the numbers cannot be loaded (offline / stats not set up)
       app.innerHTML = "<h1>" + ui("adminTitle") + '</h1><p class="lead" style="color:#A0361C">' + msg + "</p>" +
         '<div class="section stack"><button type="button" class="btn" id="retry">' + icon("reset") + ui("refresh") + "</button></div>";
@@ -48,8 +47,9 @@
     function load() {
       if (navigator.onLine === false) return form(ui("adminOffline"));
       app.innerHTML = '<div class="loading"><img class="brand-logo" src="assets/logo-192.png" alt="" width="72" height="72"></div>';
-      fetch(statsUrl() + "?days=7&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { cache: "no-store" })
+      fetch(statsUrl() + "?days=7&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { headers: { "x-staff-pin": pin }, cache: "no-store" })
         .then(function (r) {
+          if (r.status === 401) { App.staffLock(); throw ui("staffWrongPin"); }
           if (!r.ok) throw ui("adminNotReady");
           return r.json();
         })
@@ -88,19 +88,21 @@
         '<section class="section"><h2>' + icon("globe") + ui("adminFrom") + '</h2><div class="panel">' + listOf("from", F.from) + "</div></section>" +
         '<section class="section stack"><button type="button" class="btn" id="csv">' + icon("download") + ui("adminCsv") + '</button><p class="muted" style="font-size:.9rem">' + ui("adminCsvHint") + "</p></section>" +
         '<p class="muted" style="margin-top:16px;font-size:.9rem">' + ui("privacyNote") + "</p>" +
+        '<div class="section stack"><button type="button" class="btn quiet" id="lock">' + icon("no-entry") + ui("staffLock") + "</button></div>" +
         "";
       setActions('<button type="button" class="btn" id="refresh">' + icon("reset") + ui("refresh") + "</button>");
       document.getElementById("refresh").addEventListener("click", load);
+      document.getElementById("lock").addEventListener("click", App.staffLock);
       document.getElementById("csv").addEventListener("click", function () {
         var btn = this, days = Math.max(7, Math.floor((Date.parse(App.farmDate()) - Date.parse(STATS_START)) / 864e5) + 1);
         btn.disabled = true;
-        fetch(statsUrl() + "?days=" + days + "&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { cache: "no-store" })
+        fetch(statsUrl() + "?days=" + days + "&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { headers: { "x-staff-pin": pin }, cache: "no-store" })
           .then(function (r) { if (!r.ok) throw 0; return r.json(); })
           .then(function (all) { saveFile("gudem-visitors-" + App.farmDate() + ".csv", csv(all)); })
           .catch(function () { alert(ui("adminNotReady")); })
           .then(function () { btn.disabled = false; });
       });
     }
-    load();
+    App.staffGate(ui("adminTitle"), function (p) { pin = p; load(); });
   };
 })();

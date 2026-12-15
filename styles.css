@@ -832,3 +832,5 @@ body.has-tabs.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Staff PIN box (#/admin, #/signs) */
+.pin-input { min-height: 60px; font: inherit; font-size: 1.6rem; letter-spacing: .3em; text-align: center; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); }

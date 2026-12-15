@@ -54,7 +54,9 @@
       "</article>";
   }
 
-  App.pages.signs = function () {
+  App.pages.signs = function () { App.staffGate(ui("signsTitle"), render); };
+
+  function render() {
     // QR codes always point to the live site (content.json farm.siteUrl), even when printed from a laptop (localhost).
     var base = (App.C.farm.siteUrl || location.href.split("#")[0]).replace(/\/?$/, "/");
     var guide = App.C.farm.guide || {};
@@ -83,5 +85,5 @@
         el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
       });
     });
-  };
+  }
 })();

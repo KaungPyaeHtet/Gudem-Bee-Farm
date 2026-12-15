@@ -14,7 +14,7 @@ screen (video) and the Start page (video + a player card: play/pause, draggable 
 counted there). Seeking needs a server with byte ranges (Vercel yes; `python3 -m http.server` no, so locally it restarts).
 Stamps ("seen" hives) are stored only on the visitor's phone in `localStorage` key `gudem.seen`.
 Other pages: `passport` (7 stamps), `map`, `shop`, `help`, `language`, `signs` (print the 9 posters, staff),
-`admin` (owner statistics, no PIN: not linked, opened from the staff QR card). Live: https://gudem-bee-farm.vercel.app (GitHub `main` auto-deploys to Vercel).
+`admin` (owner statistics), both staff pages locked with the staff PIN (not linked, opened from the staff QR card). Live: https://gudem-bee-farm.vercel.app (GitHub `main` auto-deploys to Vercel).
 
 People who maintain this: the farm owner, NUS students, and students from Politeknik in Bintan, mostly with AI help.
 Keep everything simple enough for them: plain words, small files, no new tools.
@@ -85,7 +85,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   "Download all data (CSV)": every day since 2026-12-11, one column per number (monthly backup and report).
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
-- **Staff pages** (`#/admin`, `#/signs`) are not linked in the guide. Staff reach them with the staff QR card
+- **Staff pages** (`#/admin`, `#/signs`) are not linked in the guide and open only with the staff PIN (remembered in that browser tab until "Lock"). Staff reach them with the staff QR card
   (`docs/staff-qr-card.pdf`, A5, kept at reception). If the site address changes, remake that card too.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. QR codes always use `farm.siteUrl` (never
@@ -150,7 +150,7 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
 - Bee names and scientific names are "do not translate": show them with `App.nm()` (or `App.withNames()` for text
   that contains them), or phone translators turn "Terminata" into "Termination".
 - Bees are ordered by `sign` (1–7, the number on the farm's map board). "Next hive" = lowest number not found yet.
-- Owner stats: live at `<site>/#/admin` (no PIN, owner's choice; counts are anonymous). Opened from localhost, the dashboard reads the live numbers from
+- Owner stats: live at `<site>/#/admin` (staff PIN; counts are anonymous). Only the PIN's SHA-256 is in the code (`STAFF_PIN_HASH` in js/core.js and api/stats.js; change both, or set `STAFF_PIN` on Vercel for the server); never write the PIN itself in the repo. Opened from localhost, the dashboard reads the live numbers from
   `farm.siteUrl` (api/stats.js allows only localhost origins); local test visits are never counted.
 - Test on a phone-sized screen in all three languages: `python3 -m http.server 8080`, open `http://localhost:8080`.
   `/api/*` only runs on Vercel; locally stats calls fail quietly (that is fine).

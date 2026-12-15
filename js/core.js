@@ -301,7 +301,39 @@ var App = window.App = {
   function go(hash) { if (location.hash === hash) App.render(); else location.hash = hash; }
 
   // Make every tool above available as App.<name>.
+  // Staff pages (#/admin, #/signs) open only with the staff PIN. Only its SHA-256 fingerprint is kept here;
+  // the stats server checks the same PIN again (api/stats.js). Remembered in this browser tab until "Lock".
+  var STAFF_PIN_HASH = "ec8fd213b99e34d381f205f640bb42bf16bbcc781e17437656ae8d1c0bb0f4f6";
+  function sha256(text) {
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.reject();
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function staffGate(title, open) {
+    var saved = null;
+    try { saved = sessionStorage.getItem("gudem.staffPin"); } catch (e) {}
+    function form(msg) {
+      App.app.innerHTML = "<h1>" + title + "</h1>" + (msg ? '<p class="lead" style="color:#A0361C">' + msg + "</p>" : "") +
+        '<form class="section stack" id="pin-form"><label for="pin" class="muted">' + ui("staffPin") + "</label>" +
+        '<input id="pin" class="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required>' +
+        '<button class="btn" type="submit">' + icon("arrow-right") + ui("staffEnter") + "</button></form>";
+      var input = document.getElementById("pin"); input.focus();
+      document.getElementById("pin-form").addEventListener("submit", function (e) { e.preventDefault(); check(input.value, true); });
+    }
+    function check(pin, typed) {
+      sha256(pin).then(function (h) {
+        if (h !== STAFF_PIN_HASH) { try { sessionStorage.removeItem("gudem.staffPin"); } catch (e) {} return form(typed ? ui("staffWrongPin") : ""); }
+        try { sessionStorage.setItem("gudem.staffPin", pin); } catch (e) {}
+        open(pin);
+      }, function () { form(ui("staffWrongPin")); });
+    }
+    if (saved) check(saved, false); else form("");
+  }
+  function staffLock() { try { sessionStorage.removeItem("gudem.staffPin"); } catch (e) {} window.dispatchEvent(new HashChangeEvent("hashchange")); }
+
   Object.assign(App, {
+    staffGate: staffGate, staffLock: staffLock,
     store: store,
     esc: esc,
     t: t,

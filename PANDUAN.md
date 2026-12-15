@@ -172,7 +172,7 @@ Cerita tiap lebah 5–6 halaman, kalimat pendek yang mudah dibacakan (lihat skil
 
 ## 8. Statistik pemilik
 
-Pindai kartu QR staf → Statistik pengunjung (`#/admin`, atau buka `gudem-bee-farm.vercel.app/#/admin`) (tanpa PIN; halaman ini tidak ditautkan di panduan). Yang dihitung: pengunjung, check-in,
+Pindai kartu QR staf → Statistik pengunjung (`#/admin`, atau buka `gudem-bee-farm.vercel.app/#/admin`) lalu ketik PIN staf (tanya pemilik). Halaman papan QR (`#/signs`) memakai PIN yang sama. Yang dihitung: pengunjung, check-in,
 pemindaian setiap sarang, selesai, lencana, dan bahasa. Tidak ada nama, IP atau data pribadi.
 Data harian disimpan selamanya (tidak dihapus otomatis), sebagai catatan jangka panjang untuk kebun dan pariwisata Bintan.
 Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung. Di dasbor, tombol

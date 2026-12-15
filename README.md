@@ -20,7 +20,7 @@ the logo and the language button. Bee story pages show only the story (no bars).
 **In-guide scanner:** the small round QR button (bottom right) opens the camera inside the guide (no need to switch to the
 camera app). It only follows Gudem Bee Farm signs.
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
-**Owner statistics:** scan the staff QR card, or open `<site>/#/admin` (no PIN: the page is just not linked in the guide). Daily counts are kept forever (no automatic deletion).
+**Owner statistics:** scan the staff QR card, or open `<site>/#/admin` and type the staff PIN (ask the owner; it is not written in the repo). The QR posters page (`#/signs`) asks for the same PIN. Daily counts are kept forever (no automatic deletion).
 The Finish page asks two one-tap questions (visit rating, home country). On the dashboard, **Download all data (CSV)** saves
 every day as a spreadsheet file: do it once a month as a backup and for reports.
 

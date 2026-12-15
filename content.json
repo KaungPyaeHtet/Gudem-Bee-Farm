@@ -743,6 +743,26 @@
       "en": "Pause",
       "id": "Jeda",
       "zh": "暂停"
+    },
+    "staffPin": {
+      "en": "Staff PIN",
+      "id": "PIN staf",
+      "zh": "员工 PIN"
+    },
+    "staffEnter": {
+      "en": "Open",
+      "id": "Buka",
+      "zh": "打开"
+    },
+    "staffWrongPin": {
+      "en": "Wrong PIN. Try again.",
+      "id": "PIN salah. Coba lagi.",
+      "zh": "PIN 错误，请重试。"
+    },
+    "staffLock": {
+      "en": "Lock",
+      "id": "Kunci",
+      "zh": "锁定"
     }
   },
   "bees": [

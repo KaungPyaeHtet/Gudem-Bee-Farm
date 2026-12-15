@@ -1,8 +1,16 @@
-// GET /api/stats?days=7&bees=itama,canifrons
-// Returns anonymous daily totals for the owner's dashboard (#/admin). No PIN (owner's choice, Dec 2026): the counts hold
-// no personal data, and the dashboard is not linked in the guide.
+// GET /api/stats?days=7&bees=itama,canifrons   header: x-staff-pin: <staff PIN>
+// Returns anonymous daily totals for the owner's dashboard (#/admin). Needs the staff PIN (same as js/core.js
+// STAFF_PIN_HASH; set STAFF_PIN in Vercel env vars to use a different PIN without changing code).
 // days: 1 to 2000 (the dashboard asks for 7; "Download all data (CSV)" asks for every day since the start).
+const crypto = require("crypto");
 const { configured, pipeline, farmDate } = require("./_redis");
+
+const STAFF_PIN_HASH = "ec8fd213b99e34d381f205f640bb42bf16bbcc781e17437656ae8d1c0bb0f4f6";
+function pinOk(given) {
+  if (typeof given !== "string" || !given) return false;
+  const want = process.env.STAFF_PIN ? crypto.createHash("sha256").update(process.env.STAFF_PIN).digest() : Buffer.from(STAFF_PIN_HASH, "hex");
+  return crypto.timingSafeEqual(crypto.createHash("sha256").update(given).digest(), want);
+}
 
 const LANGS = ["en", "id", "zh"];
 const RATES = ["great", "ok", "bad"];
@@ -18,10 +26,12 @@ module.exports = async function handler(req, res) {
   const origin = req.headers.origin || "";
   if (LOCAL.test(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Headers", "x-staff-pin");
     res.setHeader("Vary", "Origin");
     if (req.method === "OPTIONS") return res.status(204).end();
   }
   if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
+  if (!pinOk(req.headers["x-staff-pin"])) return res.status(401).json({ error: "wrong PIN" });
   if (!configured()) return res.status(503).json({ error: "stats not configured" });
 
   const days = Math.min(Math.max(parseInt(req.query.days, 10) || 7, 1), 2000);
