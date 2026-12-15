@@ -1190,6 +1190,11 @@
             "en": "Look at my face. It's covered in thick grey-white hair, like I've just been dusted with flour!",
             "id": "Lihat wajahku. Penuh bulu tebal putih keabu-abuan, seperti habis ditaburi tepung!",
             "zh": "看看我的脸，长满了厚厚的灰白色绒毛，就像刚撒过面粉一样！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/canifrons-2-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1215,6 +1220,11 @@
             "en": "I'm the bravest bee on this farm. I have no sting, but my jaws are big and sharp. If you disturb my nest, I may bite you or get stuck in your hair. Please watch me quietly, from a safe distance.",
             "id": "Aku lebah paling berani di kebun ini. Aku tidak punya sengat, tapi rahangku besar dan tajam. Kalau sarangku diganggu, aku bisa menggigit atau tersangkut di rambutmu. Lihat aku dengan tenang, dari jarak aman ya.",
             "zh": "我是这个农场里最勇敢的蜜蜂。我没有刺，但我的上颚又大又锋利。如果你打扰我的巢，我可能会咬你，或者卡在你的头发里。请安静地、在安全距离外看我哦。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/canifrons-4-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1246,6 +1256,11 @@
             "en": "I live in Thailand, the Malay Peninsula, Sumatra and Kalimantan. I'm rare, so at Gudem Bee Farm I'm the star bee. But even a star needs a little space!",
             "id": "Aku tinggal di Thailand, Semenanjung Malaya, Sumatra dan Kalimantan. Aku langka, jadi di Gudem Bee Farm aku lebah bintangnya. Tapi bintang pun butuh sedikit ruang!",
             "zh": "我生活在泰国、马来半岛、苏门答腊和加里曼丹。我很稀有，所以在 Gudem 蜜蜂农场，我是明星蜜蜂。不过，明星也需要一点自己的空间哦！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/canifrons-6-id.mp3",
+            "zh": ""
           }
         }
       ],
@@ -1293,6 +1308,11 @@
             "en": "Hi! I'm Terminata. My full name is Lepidotrigona terminata. I'm a small bee, about 5 millimetres long.",
             "id": "Hai! Aku Terminata. Nama lengkapku Lepidotrigona terminata. Aku lebah kecil, panjangku sekitar 5 milimeter.",
             "zh": "你好！我是 Terminata，全名叫 Lepidotrigona terminata。我是一只小蜜蜂，身长大约 5 毫米。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/terminata-1-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1305,6 +1325,11 @@
             "en": "I have a black body, a golden-yellow back and striped legs. The tiny hairs on my back look like little scales. Fancy, right?",
             "id": "Badanku hitam, punggungku kuning keemasan, dan kakiku bergaris. Bulu-bulu kecil di punggungku terlihat seperti sisik. Keren, kan?",
             "zh": "我有黑色的身体、金黄色的背和带条纹的腿。背上细细的绒毛看起来像小鳞片。很时髦吧？"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/terminata-2-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1318,6 +1343,11 @@
             "en": "My front door is special. It's a wide funnel made of soft resin and wax, and it looks like lace. Can you spot it?",
             "id": "Pintu depan sarangku istimewa. Bentuknya corong lebar dari getah lembut dan lilin, mirip renda. Bisa kamu temukan?",
             "zh": "我的大门很特别：它是用软树脂和蜂蜡做的宽漏斗，看起来像蕾丝花边。你能找到它吗？"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/terminata-3-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1325,6 +1355,11 @@
             "en": "I'm calm and shy. While others make a fuss, I'm busy looking for food. If something scares me, I zip home and hide.",
             "id": "Aku tenang dan pemalu. Saat yang lain ribut, aku sibuk mencari makan. Kalau aku kaget, aku langsung pulang dan sembunyi.",
             "zh": "我又安静又害羞。别的蜜蜂吵吵闹闹时，我在忙着找吃的。如果被吓到，我会“嗖”地飞回家躲起来。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/terminata-4-id.mp3",
+            "zh": ""
           }
         },
         {
