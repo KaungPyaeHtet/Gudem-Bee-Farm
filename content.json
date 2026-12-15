@@ -2671,36 +2671,72 @@
       "target": "",
       "art": "bee",
       "text": {
-        "en": "Welcome! This short tour shows you how to use the guide. It takes 30 seconds.",
-        "id": "Selamat datang! Tur singkat ini menunjukkan cara memakai panduan. Hanya 30 detik.",
-        "zh": "欢迎！这个简短的导览会教你如何使用本指南，只需 30 秒。"
+        "en": "Welcome! This short tour shows you how to use the guide. It takes about 40 seconds.",
+        "id": "Selamat datang! Tur singkat ini menunjukkan cara memakai panduan. Hanya sekitar 40 detik.",
+        "zh": "欢迎！这个简短的导览会教你如何使用本指南，大约 40 秒。"
       }
     },
     {
       "target": "",
       "art": "qr",
       "text": {
-        "en": "At each hive there is a sign with a square code. Open your phone camera, point it at the code, and tap the link. The bee will tell you its story!",
-        "id": "Di setiap sarang ada papan dengan kode kotak. Buka kamera HP, arahkan ke kode itu, lalu ketuk tautannya. Lebah akan bercerita untukmu!",
-        "zh": "每个蜂箱旁都有一个印着方形二维码的标牌。打开手机相机，对准二维码，再点一下出现的链接，蜜蜂就会给你讲它的故事！"
+        "en": "At each hive there is a sign with a square code. Open your phone camera, point it at the code and tap the link.",
+        "id": "Di setiap sarang ada papan dengan kode kotak. Buka kamera HP, arahkan ke kode, lalu ketuk tautannya.",
+        "zh": "每个蜂箱旁都有一个方形二维码牌。打开手机相机，对准二维码，点击链接即可。"
+      }
+    },
+    {
+      "target": "",
+      "art": "bee",
+      "text": {
+        "en": "The bee tells you its story, page by page. Tap \"Listen to me\" to hear it talk.",
+        "id": "Lebah akan bercerita, halaman demi halaman. Ketuk \"Dengarkan aku\" untuk mendengar suaranya.",
+        "zh": "蜜蜂会一页一页地讲它的故事。点“听我说”就能听到它说话。"
+      }
+    },
+    {
+      "target": "",
+      "art": "alert",
+      "text": {
+        "en": "Some bees bite. Check \"Bee safety\" on your passport before you go close.",
+        "id": "Ada lebah yang menggigit. Lihat \"Keamanan lebah\" di paspormu sebelum mendekat.",
+        "zh": "有些蜜蜂会咬人。靠近前，先看看护照里的“蜜蜂安全”。"
+      }
+    },
+    {
+      "target": "[data-nav=\"start\"]",
+      "art": "person",
+      "text": {
+        "en": "Welcome: Mr Meldi's greeting and the story of the farm.",
+        "id": "Sambutan: salam dari Pak Meldi dan kisah kebun.",
+        "zh": "欢迎：Meldi 先生的问候和农场的故事。"
       }
     },
     {
       "target": "[data-nav=\"passport\"]",
       "art": "hex",
       "text": {
-        "en": "Your passport: the number shows how many bees you have found.",
-        "id": "Paspormu: angkanya menunjukkan berapa lebah yang sudah kamu temukan.",
-        "zh": "你的护照：数字表示你已经找到几种蜜蜂。"
+        "en": "Passport: the number shows how many bees you have found.",
+        "id": "Paspor: angkanya menunjukkan berapa lebah yang sudah kamu temukan.",
+        "zh": "护照：数字表示你已经找到几种蜜蜂。"
       }
     },
     {
       "target": "[data-nav=\"map\"]",
       "art": "map",
       "text": {
-        "en": "Map: see where the hives, the toilet and the shop are.",
-        "id": "Peta: lihat letak sarang, toilet dan toko.",
-        "zh": "地图：查看蜂箱、厕所和商店的位置。"
+        "en": "Map: find the hives, the toilet and the rubber trees.",
+        "id": "Peta: temukan sarang, toilet, dan pohon karet.",
+        "zh": "地图：找到蜂箱、洗手间和橡胶树。"
+      }
+    },
+    {
+      "target": "[data-nav=\"shop\"]",
+      "art": "jar",
+      "text": {
+        "en": "Shop: our honey and prices. Buy at the reception.",
+        "id": "Toko: madu kami dan harganya. Beli di resepsionis.",
+        "zh": "商店：我们的蜂蜜和价格。请在接待处购买。"
       }
     },
     {
@@ -2714,20 +2750,20 @@
     },
     {
       "target": "#lang-btn",
-      "art": "walk",
+      "art": "globe",
       "text": {
         "en": "Change the language at any time here.",
         "id": "Ganti bahasa kapan saja di sini.",
-        "zh": "随时可以在这里切换语言。"
+        "zh": "随时在这里切换语言。"
       }
     },
     {
       "target": "",
-      "art": "hex",
+      "art": "gift",
       "text": {
-        "en": "You are ready! Find all 7 bees and get your Honey Expert badge. Enjoy your visit!",
-        "id": "Kamu siap! Temukan ke-7 lebah dan dapatkan lencana Ahli Madu. Selamat berkunjung!",
-        "zh": "准备好了！找到全部 7 种蜜蜂，领取“蜂蜜达人”徽章。祝你参观愉快！"
+        "en": "Found all 7 bees? Scan the Finish sign at the exit to get your Honey Expert badge. Enjoy your visit!",
+        "id": "Sudah menemukan ke-7 lebah? Pindai papan Selesai di pintu keluar untuk lencana Ahli Madu. Selamat menikmati kunjunganmu!",
+        "zh": "找到全部 7 种蜜蜂了吗？在出口扫描终点标牌，领取“蜂蜜达人”徽章。祝你参观愉快！"
       }
     }
   ],
