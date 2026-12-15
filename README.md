@@ -39,14 +39,17 @@ It is a plain static site with no build step.
 
 Then make a QR code for the URL and print it for the reception desk.
 
-### Turn on visitor statistics (Vercel only)
+### Visitor statistics (Vercel only), already set up
+This is done for gudem-bee-farm.vercel.app (December 2026). You only need these steps for a new Vercel project:
 1. Link the project: `vercel link`
 2. Add the free Redis store: `vercel integration add upstash/upstash-kv` (adds `KV_REST_API_URL` / `KV_REST_API_TOKEN`)
 3. Choose an owner PIN: `vercel env add ADMIN_PIN production`
-4. Deploy: `vercel --prod`, then open `<your-site>/#/admin`.
+4. Publish: push to GitHub `main` (Vercel deploys it), then open `<your-site>/#/admin`.
 
-What is counted: guide opened, Start sign check-ins, Finish sign scans, badges earned, each hive page opened, and which language was used.
-Each phone counts at most once per day for each of these. It stores no names, cookies, IP addresses or device IDs.
+What is counted: guide opened, Start sign check-ins, Finish sign scans, badges earned, each hive page opened, which
+language was used, and on the Finish page the one-tap visit rating and home country. Each phone counts at most once per
+day for each of these. It stores no names, cookies, IP addresses or device IDs. Daily totals are kept permanently;
+"Download all data (CSV)" on the dashboard saves every day as a spreadsheet file (do it monthly as a backup).
 Without steps 1–3 the guide still works normally. It just doesn't count.
 
 ---
