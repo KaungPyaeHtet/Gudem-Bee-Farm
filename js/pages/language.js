@@ -19,6 +19,7 @@
       b.addEventListener("click", function () {
         App.lang = b.dataset.lang;
         store("set", App.KEY.LANG, App.lang);
+        if (App.precacheMedia) setTimeout(App.precacheMedia, 3000); // save this language's voices for offline
         var after = store("get", App.KEY.AFTER_LANG);
         store("del", App.KEY.AFTER_LANG);
         App.go(after || (store("get", App.KEY.CHECKIN) ? "#/passport" : "#/start"));

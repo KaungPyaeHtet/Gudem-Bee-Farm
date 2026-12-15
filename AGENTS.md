@@ -87,7 +87,9 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   for offline < 1.5 MB (Dec 2026: first screen ~100 KB, whole guide ~1.3 MB). Offline saving starts 3 s
   after the first screen; Mr Meldi's video shows its poster first and starts ~1 s later (`data-later` in `App.media`). Animations are animated WebP (~30 KB, 420 px), photos WebP (≤ 150 KB, 800 px),
   audio mono 32 kbps MP3. Convert anything new with `sh tools/optimize.sh <file>`. Background saving runs 2 files at a
-  time. Mr Meldi's voice is not saved in advance (played at reception only when tapped).
+  time. Mr Meldi's voice is not saved in advance (played at reception only when tapped). Story voices are saved only in
+  the visitor's chosen language (`App.precacheMedia` runs again after a language is picked); an empty `voice` slot = no
+  Listen button for that language.
 - **Photos must be free to use, with credit.** Use CC-licensed photos (iNaturalist, Wikimedia Commons) and fill
   `photo.credit`, `photo.license`, `photo.link`. Never copy from Pinterest/Google Images.
 - **Design:** follows the farm's black-and-gold logo: dark top bar and passport cover (`--ink`), gold accents (`--gold`),

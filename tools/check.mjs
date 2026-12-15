@@ -20,6 +20,8 @@ const isText = (v) => v && typeof v === "object" && !Array.isArray(v) && ("en" i
 // 2. every translatable text has English, and ideally every language
 function checkText(v, where) {
   if (!isText(v)) return;
+  // Voice recordings may exist in one language only (an empty slot = no Listen button in that language).
+  if (/\.voice$/.test(where)) return;
   if (!String(v.en || "").trim()) err(`${where}: English text is empty`);
   LANGS.forEach((l) => { if (!(l in v)) warn(`${where}: no "${l}" text (English will be shown)`); });
 }

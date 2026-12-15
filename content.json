@@ -1423,6 +1423,11 @@
             "en": "Hello! I'm Apicalis. My full name is Tetrigona apicalis. I'm a big bee, about 7 to 8 millimetres long.",
             "id": "Halo! Aku Apicalis. Nama lengkapku Tetrigona apicalis. Aku lebah besar, panjangku sekitar 7 sampai 8 milimeter.",
             "zh": "你好！我是 Apicalis，全名叫 Tetrigona apicalis。我是个大个子，身长大约 7 到 8 毫米。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/apicalis-1-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1435,6 +1440,11 @@
             "en": "Look at my wings. They're dark at the bottom and milky white at the tips, as if I dipped them in milk!",
             "id": "Lihat sayapku. Bagian pangkalnya gelap dan ujungnya putih susu, seperti habis dicelup ke susu!",
             "zh": "看看我的翅膀：根部是深色的，尖端是乳白色的，好像在牛奶里蘸过一样！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/apicalis-2-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1448,6 +1458,11 @@
             "en": "I may look big, but I have a soft heart. I don't bite! My home is a simple hole inside a big, hard tree.",
             "id": "Badanku besar, tapi hatiku lembut. Aku tidak menggigit! Rumahku cuma lubang sederhana di dalam pohon besar yang keras.",
             "zh": "我看起来很大，但我心很软，不咬人！我的家就是大树干里一个简单的洞。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/apicalis-3-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1455,6 +1470,11 @@
             "en": "If trouble comes, I don't fight. I just fly away quietly. No drama, just quick exits!",
             "id": "Kalau ada masalah, aku tidak melawan. Aku diam-diam terbang pergi. Tanpa drama, langsung kabur!",
             "zh": "遇到麻烦时，我不打架，只是悄悄飞走。不吵不闹，溜得飞快！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/apicalis-4-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1462,6 +1482,11 @@
             "en": "My family makes damar propolis. My honey is very runny, sweet and quite sour.",
             "id": "Keluargaku membuat propolis damar. Maduku sangat encer, manis dan cukup asam.",
             "zh": "我的家人会做达玛蜂胶。我的蜂蜜很稀，甜甜的，也挺酸。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/apicalis-5-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1481,10 +1506,16 @@
             "en": "You can find bees like me in Indonesia, Malaysia and Thailand. Please watch me quietly while I enjoy my peaceful day.",
             "id": "Lebah sepertiku ada di Indonesia, Malaysia dan Thailand. Lihat aku dengan tenang ya, selagi aku menikmati hari yang damai.",
             "zh": "在印度尼西亚、马来西亚和泰国都能找到像我这样的蜜蜂。请安静地看着我，享受我平静的一天吧。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/apicalis-6-id.mp3",
+            "zh": ""
           }
         }
       ],
-      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm."
+      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026). English and Chinese voices: still to record (empty slots)."
     },
     {
       "id": "biroi",

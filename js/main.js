@@ -41,7 +41,7 @@
     });
     menu.addEventListener("click", function (e) {
       var b = e.target.closest("[data-lang]"); if (!b) return;
-      App.lang = b.dataset.lang; store("set", App.KEY.LANG, App.lang); closeLangMenu(); App.render();
+      App.lang = b.dataset.lang; store("set", App.KEY.LANG, App.lang); closeLangMenu(); App.render(); setTimeout(precacheMedia, 3000);
     });
     document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) closeLangMenu(); });
   }
@@ -97,7 +97,8 @@
     App.BEES.forEach(function (b) {
       if (b.photo) add(b.photo.src);
       add(b.gif);
-      (b.story || []).forEach(function (pg) { add(pg.gif); add(pg.voice); if (pg.photo && pg.photo.src) add(pg.photo.src); }); // every GIF, photo and voice works offline
+      // Every GIF and photo works offline; voices only in the visitor's language (all languages would be several MB).
+      (b.story || []).forEach(function (pg) { add(pg.gif); if (pg.voice && App.lang) add(pg.voice[App.lang]); if (pg.photo && pg.photo.src) add(pg.photo.src); });
     });
     // Mr Meldi's voice is NOT saved in advance: it is played at reception (Wi-Fi) only when someone taps it.
     if (App.C.farm.guide) { add(App.C.farm.guide.video); add(App.C.farm.guide.poster); }
@@ -143,4 +144,5 @@
   }
 
   App.render = render; // pages call App.render() / App.go() to redraw
+  App.precacheMedia = precacheMedia; // run again after the visitor picks a language, to save that language's voices
 })();
