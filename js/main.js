@@ -9,6 +9,9 @@
   function updateChrome(route) {
     var bare = route === "language" || route === "signs";
     document.getElementById("topbar").hidden = route === "language" || route === "bee"; // story pages: nothing but the story
+    var tabs = ["start", "passport", "map", "shop", "help", "end"].indexOf(route) !== -1; // bottom tab bar on the main pages
+    document.getElementById("tabbar").hidden = !tabs;
+    document.body.classList.toggle("has-tabs", tabs);
     document.body.classList.toggle("bare", bare);
     closeLangMenu();
     document.documentElement.lang = App.lang === "zh" ? "zh-Hans" : (App.lang || "en");
@@ -78,7 +81,6 @@
     updateChrome(r.name);
     var page = App.pages[r.name] || App.pages.passport; // each page lives in js/pages/<name>.js
     page(r.query, r.arg);
-    if (App.C) app.insertAdjacentHTML("beforeend", App.explore(r.name)); // links to every other main page
     // Who made the guide: last thing on the main pages, below Explore (not on the bee stories).
     if (App.C && ["start", "passport", "end", "help"].indexOf(r.name) !== -1) app.insertAdjacentHTML("beforeend", App.credits());
     if (App.tour) App.tour.maybeStart(r.name); // first visit only: the 30-second tour

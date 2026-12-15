@@ -73,11 +73,8 @@
     <a class="brand" href="#/passport">
       <img class="brand-logo" src="assets/logo-192.png" alt="" width="36" height="36">
       <span id="brand-name"><b>Gudem</b><small>Bee Farm</small></span>
-      <span class="pp-chip" id="pp-chip"></span>
     </a>
-    <nav class="top-actions" aria-label="Main">
-      <a class="top-btn" href="#/map" data-nav="map" data-ui-label="mapLabel"><img class="top-art" src="assets/illus/map.svg" alt=""></a>
-      <a class="top-btn" href="#/help" data-nav="help" data-ui-label="navHelp"><img class="top-art" src="assets/illus/help.svg" alt=""></a>
+    <nav class="top-actions" aria-label="Language">
       <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
         <img class="top-art" src="assets/illus/globe.svg" alt="">
         <span id="lang-label">EN</span>
@@ -93,6 +90,14 @@
   </main>
 
   <div class="actionbar" id="actionbar" hidden></div>
+
+  <!-- Bottom tab bar (main pages only, not the bee stories): picture + word, where the thumb is. -->
+  <nav class="tabbar" id="tabbar" aria-label="Main" hidden>
+    <a class="tab" href="#/passport" data-nav="passport"><img src="assets/illus/hex.svg" alt=""><span data-ui="tabPassport"></span><b class="tab-count" id="pp-chip"></b></a>
+    <a class="tab" href="#/map" data-nav="map"><img src="assets/illus/map.svg" alt=""><span data-ui="mapLabel"></span></a>
+    <a class="tab" href="#/shop" data-nav="shop"><img src="assets/illus/jar.svg" alt=""><span data-ui="tabShop"></span></a>
+    <a class="tab" href="#/help" data-nav="help"><img src="assets/illus/help.svg" alt=""><span data-ui="navHelp"></span></a>
+  </nav>
 
 
   <!-- Scripts: shared tools first, then one file per page, then the starter. No build step. -->

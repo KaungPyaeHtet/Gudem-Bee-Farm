@@ -63,7 +63,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
   Itama, Apicalis, Canifrons (the farm harvests only these 3; the other 4 bees are kept for learning). If the product id
   is not in `products` (Canifrons, not sold in the shop), the card only says "taste it fresh at the hive" (no shop link).
-- **Credits** below Explore on the Start, passport, Finish and Help pages (added by main.js; not the bee stories):
+- **Credits** at the bottom of the Start, passport, Finish and Help pages (added by main.js; not the bee stories):
   "Made by students of" NUS Computing, CCSGP and Politeknik Bintan Cakrawala (PBC), "together with" Gudem Bee Farm
   (its real logo) (`content.json` "credits": `host`, `orgs[].logo` = assets/logo-*.webp).
   Logos only from the official files given by the team; never draw one,
@@ -90,8 +90,10 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. QR codes always use `farm.siteUrl` (never
   the address the page was opened at). After any change, print-preview: exactly 9 pages and nothing cut off at the bottom.
-- **Every main page links to every other**: Map and Help in the top bar, and the "Explore" list (passport, Mr Meldi, shop) (`App.explore()`, added by main.js on
-  start, passport, map, shop, end, help). New main pages must be added to `EXPLORE` in `js/core.js`.
+- **Navigation = bottom tab bar** (`#tabbar` in index.html, shown by main.js on start, passport, map, shop, help, end):
+  Passport (with the stamp count `#pp-chip`), Map, Shop, Help, each a picture + word, where the thumb is. The top bar has
+  only the logo (opens the passport) and the language button. Bee stories, language, admin and signs pages have no tab bar.
+  Mr Meldi's welcome (`#/start`) is reached from Help. A new main page = a new tab (keep 4–5 tabs at most).
 - **Offline after the first visit.** The Start page shows "Ready to use without signal" when every file is saved.
   `sw.js` falls back to the saved copy after 3.5 s on weak signal and serves audio/video byte ranges offline.
   Test it for real: load once, set the browser offline, walk the whole visit (see the verify-guide skill). New files the app needs go into `APP_SHELL` in `sw.js`; bump `CACHE_VERSION`
@@ -109,7 +111,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   `photo.credit`, `photo.license`, `photo.link`. Never copy from Pinterest/Google Images.
 - **Design:** follows the farm's black-and-gold logo: dark top bar and passport cover (`--ink`), gold accents (`--gold`),
   cream background with a faint honeycomb texture, white cards, honey yellow for the main action, leaf green for done.
-  Lists ("How it works", tips, Help, Explore links) use the colourful animated illustrations in `assets/illus/<icon>.svg` when one exists
+  Lists ("How it works", tips, Help) and the tabs use the colourful animated illustrations in `assets/illus/<icon>.svg` when one exists
   (`ILLUS` in `js/core.js`); otherwise the line icon. Same drawing style for new ones: thick dark outline #2A2420,
   honey/leaf/sky fills, round pastel background. Buttons say what they do ("See my stamps", not "My passport").
   Use the farm's real logo (`assets/logo*.`) only; never draw a substitute logo. No emojis anywhere: use the line icons in `index.html` via `App.icon("name")`. Tap targets ≥ 48 px, text ≥ 16 px.
@@ -123,7 +125,7 @@ styles.css          all styling; colour tokens on :root; sections per page
 content.json        ALL content: bees, stories, texts, prices, FAQ, contact, map places, UI labels
 js/core.js          shared tools, available as App.* (esc, t, ui, icon, track, media, beePic, stamps...)
 js/pages/<name>.js  one page each; adds App.pages.<name> = function (query, arg) { ... }
-js/main.js          loads content.json, top bar, language menu, router (#/<name> → App.pages.<name>)
+js/main.js          loads content.json, top bar, bottom tab bar, language menu, router (#/<name> → App.pages.<name>)
 sw.js               offline cache
 api/                Vercel Functions for anonymous stats (CommonJS, no dependencies)
 assets/             gif/ (bee characters + guide video), photos/, map.jpg, logo.jpg + logo-192/512.png (the farm's real logo), vendor/qrcode.js

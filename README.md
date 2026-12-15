@@ -15,7 +15,8 @@ and collect stamps. No app to download, no login, no personal data, and it keeps
 
 Only scanning a sign gives a stamp (stamps are saved on the phone). The passport's "Save my badge" button appears only after the FINISH sign is scanned. Staff open the staff pages from the **staff QR card** (`docs/staff-qr-card.pdf`, keep it at reception): visitor
 statistics (`#/admin`) and printing the 9 signs (`#/signs`). They are not linked anywhere in the guide.
-**Top bar only:** logo with stamp count (opens the passport), Map, Help, Language (switches in place). No bottom bar.
+**Navigation:** a bottom tab bar on the main pages (Passport with the stamp count, Map, Shop, Help); the top bar has only
+the logo and the language button. Bee story pages show only the story (no bars).
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
 **Owner statistics:** scan the staff QR card, or open `<site>/#/admin` (PIN protected). Daily counts are kept forever (no automatic deletion).
 The Finish page asks two one-tap questions (visit rating, home country). On the dashboard, **Download all data (CSV)** saves
@@ -161,7 +162,7 @@ index.html            page shell and icons
 styles.css            design (honey, brown, leaf green, cream)
 js/core.js            shared tools (App.*)
 js/pages/*.js         one file per page: start, passport, bee-story, end, map, shop, help, signs, admin, language
-js/main.js            loads content.json, top bar, chooses the page
+js/main.js            loads content.json, top bar, bottom tab bar, chooses the page
 content.json          <- all editable content
 sw.js                 offline support
 api/                  visitor statistics (Vercel Functions + Upstash Redis)

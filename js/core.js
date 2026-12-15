@@ -252,25 +252,6 @@ var App = window.App = {
       return '<div class="row" data-say="' + i + '">' + art(x.icon) + "<span>" + esc(t(x.text)) + "</span></div>";
     }).join("") + "</div>";
   }
-  // "Explore" links at the bottom of the main pages, so every page connects to every other page.
-  // The current page is left out. Shown by main.js on the pages listed in EXPLORE_ON.
-  // The passport comes first (with the stamp count) so visitors can check their progress at a glance.
-  // Map and Help are not here: they are always in the top bar.
-  var EXPLORE = [
-    { route: "passport", href: "#/passport", art: "hex", label: "viewPassport", count: true },
-    { route: "start", href: "#/start", art: "walk", label: "linkWelcome", hideOn: ["passport"] }, // passport has its own Mr Meldi card
-    { route: "shop", href: "#/shop", art: "jar", label: "shopShort" }
-  ];
-  var EXPLORE_ON = ["start", "passport", "map", "shop", "end", "help"];
-  function explore(route) {
-    if (EXPLORE_ON.indexOf(route) === -1) return "";
-    return '<section class="section explore"><h2>' + icon("route") + ui("exploreTitle") + '</h2><div class="panel">' +
-      EXPLORE.filter(function (x) { return x.route !== route && (x.hideOn || []).indexOf(route) === -1; }).map(function (x) {
-        return '<a class="row' + (x.count ? " explore-main" : "") + '" href="' + x.href + '">' + art(x.art) + "<strong>" + ui(x.label) + "</strong>" +
-          (x.count ? '<span class="pill-count">' + stampCount() + "/" + App.BEES.length + "</span>" : "") +
-          '<span class="end">' + icon("chevron", "go") + "</span></a>";
-      }).join("") + "</div></section>";
-  }
   // How the bee behaves towards people (content.json bees[].temper): gentle / careful / danger.
   function temperChip(b) {
     var k = b.temper || "gentle";
@@ -355,7 +336,6 @@ var App = window.App = {
     stamp: stamp,
     art: art,
     rows: rows,
-    explore: explore,
     temperChip: temperChip,
     suitCard: suitCard, credits: credits, nm: nm, withNames: withNames,
     guideHero: guideHero,

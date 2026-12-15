@@ -445,9 +445,9 @@
       "zh": "这里住着七种无刺蜂。您的蜂蜜护照已准备好，一起去找到它们吧！"
     },
     "openPassport": {
-      "en": "See the 7 bees",
-      "id": "Lihat 7 lebah",
-      "zh": "查看 7 种蜜蜂"
+      "en": "Open my Honey Passport",
+      "id": "Buka Paspor Madu-ku",
+      "zh": "打开我的蜂蜜护照"
     },
     "tipsTitle": {
       "en": "Good to know",
@@ -609,11 +609,6 @@
       "id": "Telepon",
       "zh": "拨打"
     },
-    "exploreTitle": {
-      "en": "Explore",
-      "id": "Jelajahi",
-      "zh": "探索"
-    },
     "linkWelcome": {
       "en": "Welcome from Mr Meldi",
       "id": "Sambutan Pak Meldi",
@@ -678,11 +673,6 @@
       "en": "Open my badge",
       "id": "Buka lencanaku",
       "zh": "打开我的徽章"
-    },
-    "viewPassport": {
-      "en": "View passport",
-      "id": "Lihat paspor",
-      "zh": "查看护照"
     },
     "askPrice": {
       "en": "Ask at reception",
@@ -758,6 +748,16 @@
       "en": "You found all 7 bees! Scan the Finish sign at the exit to get your badge.",
       "id": "Kamu menemukan ke-7 lebah! Pindai papan Selesai di pintu keluar untuk mendapatkan lencanamu.",
       "zh": "你找到了全部 7 种蜜蜂！在出口扫描终点标牌，领取你的徽章。"
+    },
+    "tabPassport": {
+      "en": "Passport",
+      "id": "Paspor",
+      "zh": "护照"
+    },
+    "tabShop": {
+      "en": "Shop",
+      "id": "Toko",
+      "zh": "商店"
     }
   },
   "bees": [
@@ -2706,12 +2706,12 @@
       }
     },
     {
-      "target": "#pp-chip",
+      "target": "[data-nav=\"passport\"]",
       "art": "hex",
       "text": {
-        "en": "This number shows how many bees you have found. Tap here to see your stamps.",
-        "id": "Angka ini menunjukkan berapa lebah yang sudah kamu temukan. Ketuk di sini untuk melihat capmu.",
-        "zh": "这个数字显示你已经找到几只蜜蜂。点这里可以查看你的印章。"
+        "en": "Your passport: the number shows how many bees you have found.",
+        "id": "Paspormu: angkanya menunjukkan berapa lebah yang sudah kamu temukan.",
+        "zh": "你的护照：数字表示你已经找到几种蜜蜂。"
       }
     },
     {
@@ -2727,9 +2727,9 @@
       "target": "[data-nav=\"help\"]",
       "art": "help",
       "text": {
-        "en": "Help: emergency phone numbers, the toilet and answers to questions.",
-        "id": "Bantuan: nomor darurat, toilet dan jawaban pertanyaan.",
-        "zh": "帮助：紧急电话、厕所位置和常见问题。"
+        "en": "Help: the farm's phone number, the toilet and answers to questions.",
+        "id": "Bantuan: nomor telepon kebun, toilet, dan jawaban pertanyaan.",
+        "zh": "帮助：农场电话、洗手间和常见问题。"
       }
     },
     {

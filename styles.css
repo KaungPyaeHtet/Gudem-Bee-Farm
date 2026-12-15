@@ -16,7 +16,7 @@
   --rain-tint: #E8EEF3;
   --radius: 16px;
   --top-h: 56px;
-  --nav-h: 0px; /* no bottom nav: Map, Help and Language live in the top bar */
+  --nav-h: 0px; /* height of the bottom tab bar; set on body.has-tabs */
   --act-h: 84px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
@@ -64,7 +64,6 @@ main:focus, main:focus-visible { outline: none; }
   .brand { gap: 6px; }
   .topbar .top-actions { gap: 0; }
   .topbar .top-btn { width: 40px; }
-  .topbar #lang-label { display: none; } /* the globe alone switches language on narrow phones */
 }
 @media (max-width: 340px) {
   .topbar .top-btn { width: 36px; }
@@ -105,6 +104,20 @@ body.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h) + var(-
 body.bare main { padding-bottom: 32px; }
 .loading { display: grid; place-items: center; min-height: 60vh; }
 
+/* Bottom tab bar on the main pages: Passport (with stamp count), Map, Shop, Help. */
+body.has-tabs { --nav-h: 66px; }
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
+  height: calc(var(--nav-h) + var(--safe-b)); padding: 0 6px var(--safe-b); background: var(--surface);
+  border-top: 1px solid var(--line); box-shadow: 0 -2px 12px rgba(36,25,14,.08);
+}
+.tab { position: relative; flex: 1; max-width: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  text-decoration: none; color: var(--muted); font-size: .74rem; font-weight: 800; border-radius: 14px; margin: 5px 2px; }
+.tab img { width: 30px; height: 30px; border-radius: 50%; }
+.tab[aria-current="page"] { color: var(--text); background: var(--honey-tint); }
+.tab[aria-current="page"] img { box-shadow: 0 0 0 2px var(--honey); }
+.tab-count { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 26px; padding: 1px 5px; border-radius: 99px;
+  background: var(--ink); color: #FBF3DC; font-size: .66rem; font-weight: 800; line-height: 1.4; }
 /* Fixed "go forward" bar: the main action is always in the same place. */
 .actionbar {
   position: fixed; left: 0; right: 0; z-index: 19;
@@ -140,11 +153,6 @@ body.bare main { padding-bottom: 32px; }
 .row .ic { color: var(--text); }
 .illus { flex: none; width: 56px; height: 56px; }
 .help-hero { width: 96px; height: 96px; margin: 8px auto 12px; }
-.explore .row { text-decoration: none; }
-.explore .row .bubble { width: 56px; height: 56px; }
-.explore .explore-main { background: var(--honey-tint); margin: 0 -16px; padding-left: 16px; padding-right: 16px; border-radius: var(--radius) var(--radius) 0 0; }
-.explore .explore-main .pill-count { margin-left: 4px; }
-.explore .go { transform: rotate(-90deg); color: var(--muted); }
 .contact-row { flex-wrap: wrap; gap: 12px; }
 .contact-label { flex: 1; min-width: 0; }
 .contact-call { flex: 1 1 100%; justify-content: center; min-height: 48px; background: var(--leaf); color: #fff; font-size: 1.1rem; }
@@ -782,7 +790,7 @@ details.more .body { padding: 0 16px 16px 78px; }
 .big-sign .sign-qr-wrap { margin-bottom: 4cqw; }
 @page { size: A5 portrait; margin: 0; }
 @media print {
-  .topbar, .actionbar, .offline-bar, .no-print { display: none !important; }
+  .topbar, .actionbar, .tabbar, .offline-bar, .no-print { display: none !important; }
   body { background: #fff; }
   main { max-width: none; padding: 0 !important; margin: 0; }
   .sign-list { display: block; }
