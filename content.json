@@ -609,16 +609,6 @@
       "id": "Telepon",
       "zh": "拨打"
     },
-    "meldiCard": {
-      "en": "Welcome from Mr Meldi",
-      "id": "Sambutan dari Pak Meldi",
-      "zh": "Meldi 先生的欢迎"
-    },
-    "meldiCardSub": {
-      "en": "Tap to see his welcome again",
-      "id": "Ketuk untuk melihat sambutannya lagi",
-      "zh": "点击再看一次他的欢迎"
-    },
     "exploreTitle": {
       "en": "Explore",
       "id": "Jelajahi",

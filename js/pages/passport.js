@@ -54,8 +54,6 @@
           beesBySign().map(function (b) { return '<i class="' + (s.indexOf(b.id) !== -1 ? "on" : "") + '"></i>'; }).join("") +
         "</span><strong>" + n + "<small>/" + total + "</small></strong></div></div>" +
       // Mr Meldi's welcome stays one tap away for visitors who already checked in.
-      (App.C.farm.guide && App.C.farm.guide.poster ? '<a class="meldi-card" href="#/start"><img src="' + esc(App.C.farm.guide.poster) + '" alt="">' +
-        '<span><strong>' + ui("meldiCard") + "</strong><small>" + ui("meldiCardSub") + '</small></span><span class="play">' + icon("arrow-right") + "</span></a>" : "") +
       '<div class="stamp-grid">' + cells + "</div>" +
       safety() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
