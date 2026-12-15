@@ -2807,9 +2807,9 @@
   "credits": {
     "_readme": "Who made the guide, below Explore on the Start, passport, Finish and Help pages: the farm (host, its real logo) with students of the orgs (official logos). Never draw a substitute logo.",
     "title": {
-      "en": "Made together by",
-      "id": "Dibuat bersama oleh",
-      "zh": "共同制作"
+      "en": "Made by students of",
+      "id": "Dibuat oleh mahasiswa",
+      "zh": "由以下学校的学生制作"
     },
     "orgs": [
       {
@@ -2826,9 +2826,9 @@
       }
     ],
     "with": {
-      "en": "with students of",
-      "id": "bersama mahasiswa",
-      "zh": "与以下学校的学生"
+      "en": "together with",
+      "id": "bersama",
+      "zh": "合作伙伴"
     },
     "host": {
       "name": "Gudem Bee Farm",

@@ -64,8 +64,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   Itama, Apicalis, Canifrons (the farm harvests only these 3; the other 4 bees are kept for learning). If the product id
   is not in `products` (Canifrons, not sold in the shop), the card only says "taste it fresh at the hive" (no shop link).
 - **Credits** below Explore on the Start, passport, Finish and Help pages (added by main.js; not the bee stories):
-  "Made together by" Gudem Bee Farm (its real logo) "with students of" NUS Computing, CCSGP and Politeknik Bintan
-  Cakrawala (PBC) (`content.json` "credits": `host`, `orgs[].logo` = assets/logo-*.webp).
+  "Made by students of" NUS Computing, CCSGP and Politeknik Bintan Cakrawala (PBC), "together with" Gudem Bee Farm
+  (its real logo) (`content.json` "credits": `host`, `orgs[].logo` = assets/logo-*.webp).
   Logos only from the official files given by the team; never draw one,
   recolour or stretch one. NUS rules: at least 20 mm wide, clear space around it equal to the height of the "N".
 - **"Our story"** on the Start page (`content.json` "about"): the farm's history, the MADU idea and GERTAKANLAH,

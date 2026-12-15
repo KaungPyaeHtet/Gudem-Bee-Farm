@@ -628,7 +628,7 @@ details.more .body { padding: 0 16px 16px 78px; }
 .credits-host { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .credits-host img { width: 56px; height: 56px; border-radius: 12px; background: #000; object-fit: contain; }
 .credits-host strong { font-size: 1.25rem; font-weight: 900; letter-spacing: .01em; }
-.credits-with { display: flex; align-items: center; gap: 10px; margin: 18px 0 20px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.credits-with { display: flex; align-items: center; gap: 10px; margin: 28px 0 18px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .credits-with::before, .credits-with::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 /* Clear space: NUS asks for nothing within the height of the "N" around its logo, so the logos keep a wide gap. */
 .credits-orgs { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; gap: 30px 20px; }
