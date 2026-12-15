@@ -90,10 +90,10 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   whenever `index.html`, `js/`, `styles.css` or shell files change. Media named in `content.json` is cached by `js/main.js`.
 - **Small and quick download** (many visitors share one farm Wi-Fi). Budget: first screen < 100 KB, whole guide saved
   for offline < 1.5 MB (15 Dec 2026: first screen ~108 KB, whole guide ~1.44 MB in English/Chinese, ~1.62 MB in
-  Indonesian with the Apicalis voices; each bee's voices add ~180 KB per language). Measure with the script in the
+  Indonesian with the Apicalis voices; each bee's voices add ~90 KB per language). Measure with the script in the
   verify-guide skill before adding many files. Offline saving starts 3 s
   after the first screen; Mr Meldi's video shows its poster first and starts ~1 s later (`data-later` in `App.media`). Animations are animated WebP (~30 KB, 420 px), photos WebP (≤ 150 KB, 800 px),
-  audio mono 32 kbps MP3. Convert anything new with `sh tools/optimize.sh <file>`. Background saving runs 2 files at a
+  voices mono 16 kHz 20 kbps MP3 (speech quality, tested by the team). Convert anything new with `sh tools/optimize.sh <file>`. Background saving runs 2 files at a
   time. Mr Meldi's voice is not saved in advance (played at reception only when tapped). Story voices are saved only in
   the visitor's chosen language (`App.precacheMedia` runs again after a language is picked); an empty `voice` slot = no
   Listen button for that language.

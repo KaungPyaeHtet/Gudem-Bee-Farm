@@ -65,7 +65,7 @@ Jangan hapus koma, `{ }` atau `[ ]`. Satu koma hilang = website rusak.
 - `"tag"` (misalnya "Fakta seru") dan `"suit": true` (kartu baju pelindung, cukup sekali per lebah yang menggigit).
 - `gif` di halaman boleh dikosongkan: GIF karakter lebah akan dipakai.
 - Suara hanya diputar jika pengunjung menekan tombolnya.
-- Ukuran: GIF di bawah 1 MB, MP3 pendek (mono, 64 kbps).
+- Ukuran: GIF di bawah 1 MB. Suara: jalankan `sh tools/optimize.sh rekaman.m4a` (mono, 16 kHz, 20 kbps, sekitar 15 KB per halaman).
 
 ### Gambar ikon berwarna
 Gambar lucu di daftar "Cara kerjanya" dan tips ada di `assets/illus/` (misalnya `walk.svg`, `rain.svg`).

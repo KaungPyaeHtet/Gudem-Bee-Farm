@@ -2,7 +2,7 @@
 # Makes pictures small for phones on busy farm Wi-Fi. Run from the project folder:
 #   sh tools/optimize.sh path/to/new-bee.gif      -> assets/gif/new-bee.webp   (animated, ~30 KB)
 #   sh tools/optimize.sh path/to/photo.jpg        -> assets/photos/photo.webp  (800 px, ~50 KB)
-#   sh tools/optimize.sh path/to/voice.m4a        -> assets/audio/voice.mp3    (mono, 32 kbps)
+#   sh tools/optimize.sh path/to/voice.m4a        -> assets/audio/voice.mp3    (speech: mono, 16 kHz, 20 kbps, ~15 KB per 6 s)
 # Needs (Mac: brew install webp imagemagick ffmpeg). Then use the new file name in content.json.
 set -e
 for f in "$@"; do
@@ -18,7 +18,7 @@ for f in "$@"; do
       out="assets/photos/$base.webp" ;;
     m4a|mp3|wav|aac|ogg)
       mkdir -p assets/audio
-      ffmpeg -loglevel error -y -i "$f" -ac 1 -ar 22050 -af "loudnorm=I=-16:TP=-1.5" -c:a libmp3lame -b:a 32k "assets/audio/$base.mp3"
+      ffmpeg -loglevel error -y -i "$f" -ac 1 -ar 16000 -af "highpass=f=80,loudnorm=I=-16:TP=-1.5" -c:a libmp3lame -b:a 20k "assets/audio/$base.mp3"
       out="assets/audio/$base.mp3" ;;
     *) echo "skip $f (unknown type)"; continue ;;
   esac

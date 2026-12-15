@@ -113,7 +113,7 @@ Each bee has `"story"`, a list of pages. While it is empty, 4 blank template pag
 ]
 ```
 Voice plays only when the visitor taps it. Missing languages fall back to English. GIFs and voices are saved for offline use.
-Keep GIFs small (square, about 600 px, under 1 MB each) and voice clips short (mono, 64 kbps MP3).
+Keep GIFs small (square, about 600 px, under 1 MB each) and voice clips short: run `sh tools/optimize.sh recording.m4a` (mono, 16 kHz, 20 kbps, about 15 KB per page).
 
 ### Honey Passport text
 `"passport"` holds the "How it works" steps and "Good to know" tips.
