@@ -265,6 +265,15 @@ var App = window.App = {
     return '<span class="temper temper-' + esc(k) + '">' + icon(k === "gentle" ? "smile" : "alert") + "<span>" + ui("temper_" + k) + "</span></span>";
   }
   // "Wear a bee suit" card with the farm's illustration.
+  // "Made by students of NUS and PBC" (content.json "credits"): the official logos when their files are given, else the names.
+  function credits() {
+    var c = App.C.credits;
+    if (!c) return "";
+    return '<section class="section credits"><p class="credits-title">' + esc(t(c.title)) + '</p><div class="credits-orgs">' +
+      c.orgs.map(function (o) {
+        return '<div class="credit-org">' + (o.logo ? '<img src="' + esc(o.logo) + '" alt="">' : "") + "<span>" + esc(o.name) + "</span></div>";
+      }).join("") + "</div>" + (c.with ? '<p class="credits-with">' + esc(t(c.with)) + "</p>" : "") + "</section>";
+  }
   function suitCard() {
     return '<div class="suit-card"><img src="assets/bee-suit.svg" alt="" loading="lazy"><div><strong>' + ui("suitTitle") + "</strong><p>" + ui("suitTip") + "</p></div></div>";
   }
@@ -330,7 +339,7 @@ var App = window.App = {
     rows: rows,
     explore: explore,
     temperChip: temperChip,
-    suitCard: suitCard,
+    suitCard: suitCard, credits: credits,
     guideHero: guideHero,
     badgeCard: badgeCard,
     loadScript: loadScript,

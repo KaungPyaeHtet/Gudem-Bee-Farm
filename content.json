@@ -2803,5 +2803,28 @@
         }
       }
     ]
+  },
+  "credits": {
+    "_readme": "Who made the guide (bottom of the Start page). logo: an official logo file in assets/ (empty = name only). Never draw a substitute logo.",
+    "title": {
+      "en": "Made by students of",
+      "id": "Dibuat oleh mahasiswa",
+      "zh": "由以下学校的学生制作"
+    },
+    "orgs": [
+      {
+        "name": "National University of Singapore (NUS)",
+        "logo": ""
+      },
+      {
+        "name": "Politeknik Bintan Cakrawala (PBC)",
+        "logo": ""
+      }
+    ],
+    "with": {
+      "en": "together with Gudem Bee Farm",
+      "id": "bersama Gudem Bee Farm",
+      "zh": "与 Gudem 蜜蜂农场合作"
+    }
   }
 }

@@ -25,7 +25,8 @@
       '<p class="offline-ready" id="offline-ready" hidden></p>' +
       ourStory() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
-      '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + App.suitCard() + rows(App.C.passport.tips) + "</section>";
+      '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + App.suitCard() + rows(App.C.passport.tips) + "</section>" +
+      App.credits();
     setActions('<a class="btn" href="#/passport">' + icon("hex") + ui("openPassport") + icon("arrow-right") + "</a>");
     // "Saving for no-signal areas… 60%" → "Ready to use without signal". Staff can check this at reception.
     function offlineStatus() {

@@ -103,6 +103,7 @@
     // Mr Meldi's voice is NOT saved in advance: it is played at reception (Wi-Fi) only when someone taps it.
     if (App.C.farm.guide) { add(App.C.farm.guide.video); add(App.C.farm.guide.poster); }
     App.C.products.forEach(function (p) { add(p.image); });
+    ((App.C.credits || {}).orgs || []).forEach(function (o) { add(o.logo); }); // NUS / PBC logos on the Start page
     var lv = (App.C.passport.safety || {}).levels || {}; // safety animations on the passport
     Object.keys(lv).forEach(function (k) { (lv[k].anim || []).forEach(add); });
     // Progress is shown on the Start page ("Ready to use without signal"), so staff at reception know when it is safe to walk on.

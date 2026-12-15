@@ -619,6 +619,14 @@ details.more .body { padding: 0 16px 16px 78px; }
 .tour-again { justify-content: flex-start; gap: 12px; text-align: left; }
 .tour-again .illus { width: 44px; height: 44px; }
 /* Finish page */
+/* Start page: who made the guide */
+.credits { text-align: center; padding: 16px 12px; border-top: 1px dashed var(--line); margin-top: 24px; }
+.credits-title { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.credits-orgs { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; margin-top: 10px; }
+.credit-org { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 150px; }
+.credit-org img { height: 52px; width: auto; max-width: 140px; object-fit: contain; }
+.credit-org span { font-size: .85rem; font-weight: 700; line-height: 1.25; }
+.credits-with { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 /* Finish page: one-tap rating and home country */
 .feedback { background: var(--surface); border-radius: 20px; padding: 18px 16px; box-shadow: var(--shadow); }
 .feedback h2 { font-size: 1.15rem; margin: 0 0 10px; }
