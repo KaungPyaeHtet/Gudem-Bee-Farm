@@ -104,6 +104,12 @@ body.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h) + var(-
 body.bare main { padding-bottom: 32px; }
 .loading { display: grid; place-items: center; min-height: 60vh; }
 
+/* Round QR scan button, bottom right, above the tab bar (and above the action button when there is one) */
+.scan-fab { position: fixed; z-index: 21; right: max(16px, calc(50% - 264px)); bottom: calc(var(--nav-h) + var(--safe-b) + 14px);
+  width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff; background: var(--honey); color: var(--ink);
+  display: grid; place-items: center; box-shadow: 0 4px 14px rgba(36,25,14,.3); cursor: pointer; }
+.scan-fab .ic { width: 28px; height: 28px; stroke-width: 2.2; }
+body.has-actions .scan-fab { bottom: calc(var(--nav-h) + var(--act-h) + var(--safe-b) + 6px); }
 /* In-guide QR scanner (js/scan.js): full-screen camera with a square guide */
 .scanner { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .scanner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

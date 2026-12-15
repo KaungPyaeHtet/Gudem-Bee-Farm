@@ -31,7 +31,7 @@ Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760).
 6. `#/map`: drawn map shows the whole farm; tapping a bee, the toilet or the rubber tree zooms to it with a caption.
 6a. Bottom tab bar (Welcome, Passport, Map, Shop, Help) on start, passport, map, shop, help and finish: the current tab is highlighted, the stamp count shows on
    Passport, the yellow action button sits above the tabs. No tab bar on bee stories.
-6c. Passport "Scan a QR sign": the camera opens full screen; a hive sign opens that bee with a stamp; any other QR
+6c. Round QR button (bottom right, main pages): the camera opens full screen; a hive sign opens that bee with a stamp; any other QR
    code shows "This is not a Gudem Bee Farm sign"; Close returns to the passport. Test on an Android phone and an iPhone.
 6b. First visit: the short tour appears after choosing a language (on Start or passport), once; Help can replay it.
 7. `#/signs` → print preview: exactly 9 A5 pages (START, 1–7, FINISH), nothing cut off at the bottom,

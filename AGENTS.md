@@ -75,8 +75,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   If you rename a button/selector a step points at, update that step's `target` (missing targets are skipped).
 - **Finish page only through the FINISH QR sign** (`gudem.finish` is set by `#/end?from=qr`; without it `#/end` goes to the
   passport). No link in the site points to it. Everyone can save a badge picture there; missing bees are greyed out.
-- **Passport bottom button**: "Scan a QR sign" during the visit; "Save my badge" only after the FINISH QR was scanned
-  (`gudem.finish`). (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport shows one short line ("You found all 7 bees! Scan the Finish sign…"; after the Finish scan: "Honey
+- **Passport bottom button**: "Save my badge", only after the FINISH QR was scanned (`gudem.finish`). (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport shows one short line ("You found all 7 bees! Scan the Finish sign…"; after the Finish scan: "Honey
   Expert · Earned on …"), not a big badge card: the badge itself lives on the Finish page.
 - **Finish page feedback** (`content.json` "feedback"): under the badge, two one-tap questions, "How was your visit?"
   (great / ok / bad) and "Where are you from?" (sg / id / my / cn / other). Counted like the other numbers (`track("rate"|"from",
@@ -90,7 +89,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. QR codes always use `farm.siteUrl` (never
   the address the page was opened at). After any change, print-preview: exactly 9 pages and nothing cut off at the bottom.
-- **In-guide QR scanner** (`js/scan.js`): "Scan a QR sign" is the passport's bottom button until the FINISH scan. Camera
+- **In-guide QR scanner** (`js/scan.js`): a small round QR button, bottom right, on all main pages (`#scan-fab`). Camera
   full screen; BarcodeDetector where the phone has it, else `assets/vendor/jsqr.js` (Apache-2.0, loaded on first use and
   saved offline). It only follows Gudem signs (`App.scan.gudemHash`: our site + #/start, #/bee/<id>, #/end + ?from=qr),
   so a stamp still needs the real sign.

@@ -2702,12 +2702,12 @@
       }
     },
     {
-      "target": "",
+      "target": "#scan-fab",
       "art": "qr",
       "text": {
-        "en": "At each hive there is a sign with a square code. Tap \"Scan a QR sign\" on your passport and point the camera at it.",
-        "id": "Di setiap sarang ada papan dengan kode kotak. Ketuk \"Pindai papan QR\" di paspormu dan arahkan kamera ke kode itu.",
-        "zh": "每个蜂箱旁都有一个方形二维码牌。在护照页点“扫描二维码牌”，把相机对准它。"
+        "en": "At each hive there is a sign with a square code. Tap this QR button and point the camera at it.",
+        "id": "Di setiap sarang ada papan dengan kode kotak. Ketuk tombol QR ini dan arahkan kamera ke kode itu.",
+        "zh": "每个蜂箱旁都有一个方形二维码牌。点这个二维码按钮，把相机对准它。"
       }
     },
     {

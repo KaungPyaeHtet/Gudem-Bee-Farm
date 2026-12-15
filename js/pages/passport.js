@@ -58,14 +58,10 @@
       safety() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>";
-    // Bottom button: "Scan a QR sign" (in-guide camera, js/scan.js) during the visit; "Save my badge" once the visitor
-    // has scanned the FINISH sign (gudem.finish).
+    // Bottom button: "Save my badge" once the visitor has scanned the FINISH sign (gudem.finish).
     if (App.store("get", App.KEY.FINISH)) {
       setActions('<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>");
       document.getElementById("save-badge").addEventListener("click", function () { App.saveBadge(); });
-    } else if (App.scan) {
-      setActions('<button type="button" class="btn" id="scan-btn">' + icon("qr") + ui("scanButton") + "</button>");
-      document.getElementById("scan-btn").addEventListener("click", App.scan.open);
-    }
+    } // scanning: the small round QR button, bottom right (index.html #scan-fab)
   };
 })();

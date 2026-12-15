@@ -17,7 +17,7 @@ Only scanning a sign gives a stamp (stamps are saved on the phone). The passport
 statistics (`#/admin`) and printing the 9 signs (`#/signs`). They are not linked anywhere in the guide.
 **Navigation:** a bottom tab bar on the main pages (Welcome with Mr Meldi, Passport with the stamp count, Map, Shop, Help); the top bar has only
 the logo and the language button. Bee story pages show only the story (no bars).
-**In-guide scanner:** the passport's "Scan a QR sign" button opens the camera inside the guide (no need to switch to the
+**In-guide scanner:** the small round QR button (bottom right) opens the camera inside the guide (no need to switch to the
 camera app). It only follows Gudem Bee Farm signs.
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
 **Owner statistics:** scan the staff QR card, or open `<site>/#/admin` (no PIN: the page is just not linked in the guide). Daily counts are kept forever (no automatic deletion).

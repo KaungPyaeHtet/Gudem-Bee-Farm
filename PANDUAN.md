@@ -41,7 +41,7 @@ AGENTS.md           aturan proyek untuk AI (bahasa Inggris)
 
 Navigasi: bilah tab di bawah layar (Sambutan Pak Meldi, Paspor dengan jumlah stempel, Peta, Toko, Bantuan) di halaman utama. Bilah atas
 hanya logo dan tombol bahasa. Halaman cerita lebah tidak punya bilah.
-Tombol "Pindai papan QR" di paspor membuka kamera di dalam panduan (tidak perlu pindah ke aplikasi kamera). Hanya papan
+Tombol QR bulat kecil (kanan bawah) membuka kamera di dalam panduan (tidak perlu pindah ke aplikasi kamera). Hanya papan
 Gudem Bee Farm yang diikuti.
 
 

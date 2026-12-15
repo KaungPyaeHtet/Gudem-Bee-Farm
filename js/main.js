@@ -12,6 +12,7 @@
     var tabs = ["start", "passport", "map", "shop", "help", "end"].indexOf(route) !== -1; // bottom tab bar on the main pages
     document.getElementById("tabbar").hidden = !tabs;
     document.body.classList.toggle("has-tabs", tabs);
+    document.getElementById("scan-fab").hidden = !tabs || !App.scan; // round QR scan button, bottom right
     document.body.classList.toggle("bare", bare);
     closeLangMenu();
     document.documentElement.lang = App.lang === "zh" ? "zh-Hans" : (App.lang || "en");
@@ -136,6 +137,7 @@
       if (App.lang && !App.C.languages.some(function (l) { return l.code === App.lang; })) App.lang = null;
       window.addEventListener("hashchange", render);
       setupLangMenu();
+      document.getElementById("scan-fab").addEventListener("click", function () { if (App.scan) App.scan.open(); });
       window.addEventListener("online", function () { updateOffline(); flushStats(); });
       window.addEventListener("offline", updateOffline);
       if (canSpeak()) speechSynthesis.getVoices(); // warm up voice list
