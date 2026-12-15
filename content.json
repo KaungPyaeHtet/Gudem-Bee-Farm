@@ -738,6 +738,11 @@
       "en": "Shop",
       "id": "Toko",
       "zh": "商店"
+    },
+    "tabWelcome": {
+      "en": "Welcome",
+      "id": "Sambutan",
+      "zh": "欢迎"
     }
   },
   "bees": [

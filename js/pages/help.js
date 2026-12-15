@@ -28,7 +28,6 @@
       '<section class="section stack">' +
       '<a class="btn" href="#/map?place=13">' + icon("toilet") + ui("findToilet") + "</a>" +
       '<a class="btn quiet" href="#/map?place=11">' + icon("map") + ui("helpMap") + "</a>" +
-      '<a class="btn quiet" href="#/start">' + icon("volume") + ui("linkWelcome") + "</a>" +
       '<a class="btn quiet" href="#/language">' + icon("globe") + ui("language") + "</a>" +
       '<a class="btn quiet" href="https://instagram.com/' + esc(App.C.farm.instagram) + '" target="_blank" rel="noopener">' + icon("instagram") + "@" + esc(App.C.farm.instagram) + "</a></section>" +
       '<section class="section"><h2>' + icon("help") + ui("faqTitle") + '</h2><div class="panel faq">' + faq + "</div></section>";

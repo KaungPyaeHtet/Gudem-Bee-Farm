@@ -111,9 +111,11 @@ body.has-tabs { --nav-h: 66px; }
   height: calc(var(--nav-h) + var(--safe-b)); padding: 0 6px var(--safe-b); background: var(--surface);
   border-top: 1px solid var(--line); box-shadow: 0 -2px 12px rgba(36,25,14,.08);
 }
-.tab { position: relative; flex: 1; max-width: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+.tab { position: relative; flex: 1; min-width: 0; max-width: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   text-decoration: none; color: var(--muted); font-size: .74rem; font-weight: 800; border-radius: 14px; margin: 5px 2px; }
 .tab img { width: 30px; height: 30px; border-radius: 50%; }
+@media (max-width: 340px) { .tab { font-size: .66rem; margin: 5px 0; } .tabbar { padding: 0 2px var(--safe-b); } }
+.tab-meldi img { object-fit: cover; object-position: 50% 20%; background: #EFE6CF; } /* Mr Meldi's face */
 .tab[aria-current="page"] { color: var(--text); background: var(--honey-tint); }
 .tab[aria-current="page"] img { box-shadow: 0 0 0 2px var(--honey); }
 .tab-count { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 26px; padding: 1px 5px; border-radius: 99px;

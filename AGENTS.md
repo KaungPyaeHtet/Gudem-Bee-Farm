@@ -91,9 +91,9 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. QR codes always use `farm.siteUrl` (never
   the address the page was opened at). After any change, print-preview: exactly 9 pages and nothing cut off at the bottom.
 - **Navigation = bottom tab bar** (`#tabbar` in index.html, shown by main.js on start, passport, map, shop, help, end):
-  Passport (with the stamp count `#pp-chip`), Map, Shop, Help, each a picture + word, where the thumb is. The top bar has
+  Welcome (Mr Meldi, `#/start`), Passport (with the stamp count `#pp-chip`), Map, Shop, Help, each a picture + word, where the thumb is. The top bar has
   only the logo (opens the passport) and the language button. Bee stories, language, admin and signs pages have no tab bar.
-  Mr Meldi's welcome (`#/start`) is reached from Help. A new main page = a new tab (keep 4–5 tabs at most).
+  A new main page = a new tab (5 tabs at most).
 - **Offline after the first visit.** The Start page shows "Ready to use without signal" when every file is saved.
   `sw.js` falls back to the saved copy after 3.5 s on weak signal and serves audio/video byte ranges offline.
   Test it for real: load once, set the browser offline, walk the whole visit (see the verify-guide skill). New files the app needs go into `APP_SHELL` in `sw.js`; bump `CACHE_VERSION`

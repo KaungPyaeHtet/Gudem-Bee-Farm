@@ -15,7 +15,7 @@ and collect stamps. No app to download, no login, no personal data, and it keeps
 
 Only scanning a sign gives a stamp (stamps are saved on the phone). The passport's "Save my badge" button appears only after the FINISH sign is scanned. Staff open the staff pages from the **staff QR card** (`docs/staff-qr-card.pdf`, keep it at reception): visitor
 statistics (`#/admin`) and printing the 9 signs (`#/signs`). They are not linked anywhere in the guide.
-**Navigation:** a bottom tab bar on the main pages (Passport with the stamp count, Map, Shop, Help); the top bar has only
+**Navigation:** a bottom tab bar on the main pages (Welcome with Mr Meldi, Passport with the stamp count, Map, Shop, Help); the top bar has only
 the logo and the language button. Bee story pages show only the story (no bars).
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
 **Owner statistics:** scan the staff QR card, or open `<site>/#/admin` (no PIN: the page is just not linked in the guide). Daily counts are kept forever (no automatic deletion).

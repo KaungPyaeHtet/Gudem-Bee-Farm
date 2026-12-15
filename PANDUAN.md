@@ -39,8 +39,8 @@ tools/check.mjs     pemeriksa otomatis
 AGENTS.md           aturan proyek untuk AI (bahasa Inggris)
 ```
 
-Navigasi: bilah tab di bawah layar (Paspor dengan jumlah stempel, Peta, Toko, Bantuan) di halaman utama. Bilah atas
-hanya logo dan tombol bahasa. Halaman cerita lebah tidak punya bilah. Sambutan Pak Meldi dibuka dari Bantuan.
+Navigasi: bilah tab di bawah layar (Sambutan Pak Meldi, Paspor dengan jumlah stempel, Peta, Toko, Bantuan) di halaman utama. Bilah atas
+hanya logo dan tombol bahasa. Halaman cerita lebah tidak punya bilah.
 
 
 ## 3. Perubahan yang paling sering

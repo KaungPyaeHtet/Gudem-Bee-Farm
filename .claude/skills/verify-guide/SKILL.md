@@ -29,7 +29,7 @@ Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760).
    Under the badge: tap a face and a country once each, both show "Thank you!" and lock.
 5. Fresh profile, `#/end?from=qr` with no stamps → "Bee Explorer" rank, empty honey jar, faded bees linking to the map.
 6. `#/map`: drawn map shows the whole farm; tapping a bee, the toilet or the rubber tree zooms to it with a caption.
-6a. Bottom tab bar on start, passport, map, shop, help and finish: the current tab is highlighted, the stamp count shows on
+6a. Bottom tab bar (Welcome, Passport, Map, Shop, Help) on start, passport, map, shop, help and finish: the current tab is highlighted, the stamp count shows on
    Passport, the yellow action button sits above the tabs. No tab bar on bee stories.
 6b. First visit: the 30-second tour appears after choosing a language (on Start or passport), once; Help can replay it.
 7. `#/signs` → print preview: exactly 9 A5 pages (START, 1–7, FINISH), nothing cut off at the bottom,
