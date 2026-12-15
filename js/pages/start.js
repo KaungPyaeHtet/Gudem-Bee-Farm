@@ -26,7 +26,7 @@
       ourStory() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + App.suitCard() + rows(App.C.passport.tips) + "</section>";
-    setActions('<a class="btn" href="#/passport">' + icon("hex") + ui("openPassport") + icon("arrow-right") + "</a>");
+    // No bottom action button here: the Passport tab right below does the same.
     // "Saving for no-signal areas… 60%" → "Ready to use without signal". Staff can check this at reception.
     function offlineStatus() {
       var el = document.getElementById("offline-ready"), o = App.offline;

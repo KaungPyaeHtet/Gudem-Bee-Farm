@@ -424,11 +424,6 @@
       "id": "Tujuh jenis lebah tanpa sengat tinggal di sini. Paspor Madu kamu sudah siap. Ayo temukan semuanya!",
       "zh": "这里住着七种无刺蜂。您的蜂蜜护照已准备好，一起去找到它们吧！"
     },
-    "openPassport": {
-      "en": "Open my Honey Passport",
-      "id": "Buka Paspor Madu-ku",
-      "zh": "打开我的蜂蜜护照"
-    },
     "tipsTitle": {
       "en": "Good to know",
       "id": "Perlu diketahui",
@@ -2724,15 +2719,6 @@
         "en": "Change the language at any time here.",
         "id": "Ganti bahasa kapan saja di sini.",
         "zh": "随时可以在这里切换语言。"
-      }
-    },
-    {
-      "target": "#actionbar .btn:last-child",
-      "art": "gift",
-      "text": {
-        "en": "The big yellow button at the bottom always takes you to the next step.",
-        "id": "Tombol kuning besar di bawah selalu membawamu ke langkah berikutnya.",
-        "zh": "屏幕下方的黄色大按钮，会一直带你去下一步。"
       }
     },
     {
