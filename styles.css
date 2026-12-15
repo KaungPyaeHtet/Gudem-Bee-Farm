@@ -622,11 +622,16 @@ details.more .body { padding: 0 16px 16px 78px; }
 /* Long words without spaces (e.g. @Taman_Gudem_Bee_Farm) may break on very narrow phones instead of widening the page. */
 .row span { overflow-wrap: anywhere; min-width: 0; }
 /* Start page: who made the guide */
-.credits { text-align: center; padding: 16px 12px; border-top: 1px dashed var(--line); margin-top: 24px; }
+.credits { text-align: center; padding: 8px 0 16px; margin-top: 20px; }
 .credits-title { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.credits-card { max-width: 440px; margin: 10px auto 0; padding: 22px 20px 26px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); }
+.credits-host { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.credits-host img { width: 56px; height: 56px; border-radius: 12px; background: #000; object-fit: contain; }
+.credits-host strong { font-size: 1.25rem; font-weight: 900; letter-spacing: .01em; }
+.credits-with { display: flex; align-items: center; gap: 10px; margin: 18px 0 20px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.credits-with::before, .credits-with::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 /* Clear space: NUS asks for nothing within the height of the "N" around its logo, so the logos keep a wide gap. */
-.credits-orgs { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; gap: 30px 20px;
-  max-width: 440px; margin: 12px auto 0; padding: 28px 22px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); }
+.credits-orgs { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; gap: 30px 20px; }
 .credit-org { display: flex; align-items: center; justify-content: center; max-width: 100%; min-width: 0; }
 .credit-org:first-child { grid-column: 1 / -1; } /* NUS Computing across the top, the partners side by side below */
 .credit-org img { height: 42px; width: auto; max-width: 100%; object-fit: contain; }

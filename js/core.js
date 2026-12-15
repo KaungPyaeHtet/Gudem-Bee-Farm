@@ -281,11 +281,14 @@ var App = window.App = {
   function credits() {
     var c = App.C.credits;
     if (!c) return "";
-    return '<section class="section credits"><p class="credits-title">' + esc(t(c.title)) + '</p><div class="credits-orgs">' +
+    var h = c.host;
+    return '<section class="section credits"><p class="credits-title">' + esc(t(c.title)) + '</p><div class="credits-card">' +
+      (h ? '<div class="credits-host"><img src="' + esc(h.logo) + '" alt="" width="56" height="56"><strong>' + esc(h.name) + "</strong></div>" : "") +
+      (c.with ? '<p class="credits-with">' + esc(t(c.with)) + "</p>" : "") + '<div class="credits-orgs">' +
       c.orgs.map(function (o) {
         // With its official logo the logo says it all (name as alt text); without one, the name.
         return '<div class="credit-org">' + (o.logo ? '<img src="' + esc(o.logo) + '" alt="' + esc(o.name) + '" loading="lazy">' : "<span>" + esc(o.name) + "</span>") + "</div>";
-      }).join("") + "</div>" + (c.with ? '<p class="credits-with">' + esc(t(c.with)) + "</p>" : "") + "</section>";
+      }).join("") + "</div></div></section>";
   }
   function suitCard() {
     return '<div class="suit-card"><img src="assets/bee-suit.svg" alt="" loading="lazy"><div><strong>' + ui("suitTitle") + "</strong><p>" + ui("suitTip") + "</p></div></div>";

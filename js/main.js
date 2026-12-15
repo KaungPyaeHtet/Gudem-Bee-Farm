@@ -79,6 +79,8 @@
     var page = App.pages[r.name] || App.pages.passport; // each page lives in js/pages/<name>.js
     page(r.query, r.arg);
     if (App.C) app.insertAdjacentHTML("beforeend", App.explore(r.name)); // links to every other main page
+    // Who made the guide: last thing on the main pages, below Explore (not on the bee stories).
+    if (App.C && ["start", "passport", "end", "help"].indexOf(r.name) !== -1) app.insertAdjacentHTML("beforeend", App.credits());
     if (App.tour) App.tour.maybeStart(r.name); // first visit only: the 30-second tour
     if (App.C) document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length; // after a scan added a stamp
     window.scrollTo(0, 0);

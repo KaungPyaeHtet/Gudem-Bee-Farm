@@ -105,8 +105,7 @@
       '<section class="section"><div class="panel">' +
       '<div class="row"><span class="bubble">' + icon("gift") + "</span><span>" + ui("finishGifts") + "</span></div>" +
       '<a class="row" href="https://instagram.com/' + esc(App.C.farm.instagram) + '" target="_blank" rel="noopener" style="text-decoration:none"><span class="bubble">' + icon("instagram") + "</span><span>@" + esc(App.C.farm.instagram) + "</span></a>" +
-      "</div></section>" +
-      App.credits();
+      "</div></section>";
     wireFeedback();
     // Everyone can save their badge picture; bees not found yet are greyed out on it.
     setActions('<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>");
