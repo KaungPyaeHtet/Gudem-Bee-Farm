@@ -10,7 +10,8 @@ A local guide leads the group; **9 QR signs** fill in the details in English, Ba
 | FINISH (exit) | `#/end?from=qr` | `js/pages/end.js` (badge when all 7 stamps are collected) |
 
 Mr Meldi (`farm.guide`: looping `video` + recorded `voice`) welcomes visitors only at the first stage: the language
-screen (video) and the Start page (video + "Listen to Mr Meldi" button, where check-in is counted).
+screen (video) and the Start page (video + a player card: play/pause, draggable progress bar, ±10 s, time; check-in is
+counted there). Seeking needs a server with byte ranges (Vercel yes; `python3 -m http.server` no, so locally it restarts).
 Stamps ("seen" hives) are stored only on the visitor's phone in `localStorage` key `gudem.seen`.
 Other pages: `passport` (7 stamps), `map`, `shop`, `help`, `language`, `signs` (print the 9 posters, staff),
 `admin` (owner statistics, no PIN: not linked, opened from the staff QR card). Live: https://gudem-bee-farm.vercel.app (GitHub `main` auto-deploys to Vercel).
@@ -97,7 +98,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   Welcome (Mr Meldi, `#/start`), Passport (with the stamp count `#pp-chip`), Map, Shop, Help, each a picture + word, where the thumb is. The top bar has
   only the logo (opens the passport) and the language button. Bee stories, language, admin and signs pages have no tab bar.
   A new main page = a new tab (5 tabs at most).
-- **Offline after the first visit.** The Start page shows "Ready to use without signal" when every file is saved.
+- **Offline after the first visit.** The Start page shows "Saving for offline… 60% · 1.2 MB", then "Ready offline · 2.1 MB
+  saved" (real size on the phone). Files no longer named in content.json are removed from the phone's media cache.
   `sw.js` falls back to the saved copy after 3.5 s on weak signal and serves audio/video byte ranges offline.
   Test it for real: load once, set the browser offline, walk the whole visit (see the verify-guide skill). New files the app needs go into `APP_SHELL` in `sw.js`; bump `CACHE_VERSION`
   whenever `index.html`, `js/`, `styles.css` or shell files change. Media named in `content.json` is cached by `js/main.js`.

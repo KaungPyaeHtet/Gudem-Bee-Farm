@@ -570,14 +570,14 @@
       "zh": "查看我的印章"
     },
     "offlineSaving": {
-      "en": "Saving the guide for areas without signal… {n}%",
-      "id": "Menyimpan panduan untuk area tanpa sinyal… {n}%",
-      "zh": "正在保存指南，以便在没有信号的地方使用……{n}%"
+      "en": "Saving for offline… {n}% · {mb} MB",
+      "id": "Menyimpan untuk offline… {n}% · {mb} MB",
+      "zh": "正在保存以便离线使用…… {n}% · {mb} MB"
     },
     "offlineReady": {
-      "en": "Ready to use without signal",
-      "id": "Siap dipakai tanpa sinyal",
-      "zh": "已可在无信号时使用"
+      "en": "Ready offline · {mb} MB saved",
+      "id": "Siap tanpa sinyal · {mb} MB tersimpan",
+      "zh": "可离线使用 · 已保存 {mb} MB"
     },
     "callNow": {
       "en": "Call",
@@ -763,6 +763,21 @@
       "en": "Close",
       "id": "Tutup",
       "zh": "关闭"
+    },
+    "pauseMeldi": {
+      "en": "Pause",
+      "id": "Jeda",
+      "zh": "暂停"
+    },
+    "back10": {
+      "en": "Back 10 seconds",
+      "id": "Mundur 10 detik",
+      "zh": "后退 10 秒"
+    },
+    "fwd10": {
+      "en": "Forward 10 seconds",
+      "id": "Maju 10 detik",
+      "zh": "前进 10 秒"
     }
   },
   "bees": [
@@ -2333,12 +2348,6 @@
         "en": "Toilet",
         "id": "Toilet",
         "zh": "洗手间"
-      },
-      "quick": true,
-      "quickLabel": {
-        "en": "Toilet",
-        "id": "Toilet",
-        "zh": "洗手间"
       }
     },
     {
@@ -2350,12 +2359,6 @@
         "en": "Shop and reception",
         "id": "Gerai",
         "zh": "商店和接待处"
-      },
-      "quick": true,
-      "quickLabel": {
-        "en": "Reception and help",
-        "id": "Resepsionis dan bantuan",
-        "zh": "接待处和帮助"
       }
     },
     {
@@ -2367,12 +2370,6 @@
         "en": "Gazebo",
         "id": "Gazebo",
         "zh": "凉亭"
-      },
-      "quick": true,
-      "quickLabel": {
-        "en": "Shade and rest",
-        "id": "Teduh dan istirahat",
-        "zh": "遮阴休息"
       }
     },
     {

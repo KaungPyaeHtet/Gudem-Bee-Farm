@@ -1,6 +1,6 @@
 /* Map: our own drawn map of the farm (traced from the farm's sign board), with clear markers only:
  * every bee as its cartoon character with its hive number, and picture markers for the places.
- * Tap a marker (or a quick button / grid below) to see its name and open it. Pinch, drag and +/- to zoom.
+ * Tap a marker (or a button in the grids below) to see its name and open it. Pinch, drag and +/- to zoom.
  * Positions: bees[].mapX/mapY (and spots), places[].mapX/mapY, in % of the map (same as the sign photo).
  * "Farm sign photo" switches to the photo of the real board (assets/map.webp, loaded only when asked). */
 (function () {
@@ -15,7 +15,7 @@
         spots: b.spots && b.spots.length > 1 ? b.spots : null, href: "#/bee/" + b.id });
     });
     (App.C.places || []).forEach(function (pl) {
-      list.push({ key: "place:" + pl.num, kind: "place", art: pl.icon, x: pl.mapX, y: pl.mapY, title: t(pl.name), sub: pl.note ? esc(t(pl.note)) : "", quick: pl.quick, quickLabel: t(pl.quickLabel || pl.name) });
+      list.push({ key: "place:" + pl.num, kind: "place", art: pl.icon, x: pl.mapX, y: pl.mapY, title: t(pl.name), sub: pl.note ? esc(t(pl.note)) : "" });
     });
     return list;
   }
@@ -61,9 +61,6 @@
       var inner = it.kind === "bee" ? App.beePic(it.b) + '<b class="mk-no">' + esc(it.b.sign) + "</b>" : App.art(it.art);
       return '<button type="button" class="mk mk-' + it.kind + '" data-key="' + esc(it.key) + '" style="left:' + Number(it.x) + "%;top:" + Number(it.y) + '%" aria-label="' + esc(it.title) + '">' + inner + "</button>";
     }).join("");
-    var quick = list.filter(function (it) { return it.quick; }).map(function (it) {
-      return '<button type="button" class="quick" data-key="' + esc(it.key) + '">' + App.art(it.art) + "<span>" + esc(it.quickLabel) + "</span></button>";
-    }).join("");
     var beeGrid = list.filter(function (it) { return it.kind === "bee"; }).map(function (it) {
       return '<button type="button" class="pick-cell" data-key="' + esc(it.key) + '">' + App.beePic(it.b) + '<b class="mk-no">' + esc(it.b.sign) + "</b><span>" + (it.kind === "bee" ? App.nm(it.title) : esc(it.title)) + "</span></button>";
     }).join("");
@@ -72,7 +69,6 @@
     }).join("");
 
     app.innerHTML =
-      '<div class="quick-row">' + quick + "</div>" +
       '<div class="map-wrap" id="map-wrap">' +
         '<div class="map-canvas" id="map-canvas">' + drawing() +
           '<span class="mk-gate" style="left:44%;top:86%">' + icon("walk") + "<span>" + ui("entrance") + "</span></span>" +

@@ -114,17 +114,40 @@
     Object.keys(lv).forEach(function (k) { (lv[k].anim || []).forEach(add); });
     // Progress is shown on the Start page ("Ready to use without signal"), so staff at reception know when it is safe to walk on.
     urls = urls.filter(function (u, k) { return urls.indexOf(u) === k; });
-    App.offline = { done: 0, total: urls.length, failed: 0 };
+    App.offline = { done: 0, total: urls.length, failed: 0, bytes: 0 };
     function tick(ok) { App.offline.done++; if (!ok) App.offline.failed++; window.dispatchEvent(new Event("gudem-offline")); }
+    // Old files from earlier versions (replaced voices, photos) are removed, so the phone keeps only what the guide uses.
+    var keep = urls.concat(App.C.farm.guide && App.C.farm.guide.voice ? [t(App.C.farm.guide.voice)] : []).map(function (u) { return new URL(u, location.href).href; });
+    function prune() {
+      return caches.open(App.MEDIA_CACHE).then(function (c) {
+        return c.keys().then(function (reqs) {
+          return Promise.all(reqs.filter(function (r) { return keep.indexOf(r.url) === -1; }).map(function (r) { return c.delete(r); }));
+        });
+      }).catch(function () {});
+    }
+    // Size of everything saved on the phone (shell + media), shown on the Start page in MB.
+    function measure() {
+      prune().then(function () { return caches.keys(); }).then(function (keys) {
+        return Promise.all(keys.map(function (k) {
+          return caches.open(k).then(function (c) { return c.keys().then(function (reqs) {
+            return Promise.all(reqs.map(function (r) { return c.match(r).then(function (res) { return res ? res.clone().blob().then(function (b) { return b.size; }) : 0; }); }));
+          }); });
+        }));
+      }).then(function (sizes) {
+        App.offline.bytes = [].concat.apply([], sizes).reduce(function (a, b) { return a + b; }, 0);
+        window.dispatchEvent(new Event("gudem-offline"));
+      }).catch(function () {});
+    }
     // Gentle on shared farm Wi-Fi: at most 2 downloads at a time, in the background.
     caches.open(App.MEDIA_CACHE).then(function (c) {
       var queue = urls.slice(), running = 0;
       function save(u) {
         running++;
         c.match(u).then(function (hit) { return hit ? true : c.add(u).then(function () { return true; }, function () { return false; }); })
-          .then(function (ok) { running--; tick(ok); next(); });
+          .then(function (ok) { running--; tick(ok); if (App.offline.done % 10 === 0 || App.offline.done >= App.offline.total) measure(); next(); });
       }
       function next() { while (running < 2 && queue.length) save(queue.shift()); }
+      if (!queue.length) measure();
       next();
     }).catch(function () {});
   }
