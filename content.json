@@ -2323,40 +2323,19 @@
       }
     ],
     "safety": {
-      "intro": {
-        "en": "No stings here, but some bees bite.",
-        "id": "Lebah di sini tidak menyengat, tapi ada yang menggigit.",
-        "zh": "这里的蜜蜂不会蜇人，但有些会咬人。"
-      },
       "levels": {
         "danger": {
-          "tip": {
-            "en": "Bites hard and gets into hair. Watch from far away.",
-            "id": "Gigitannya keras dan bisa masuk ke rambut. Lihat dari jauh.",
-            "zh": "咬人很疼，还会钻进头发。请远远地看。"
-          },
           "anim": [
             "assets/gif/safety-canifrons.webp"
           ]
         },
         "careful": {
-          "tip": {
-            "en": "May bite if disturbed. Keep an arm’s length.",
-            "id": "Bisa menggigit kalau diganggu. Jaga jarak satu lengan.",
-            "zh": "被打扰时可能咬人。请保持一臂距离。"
-          },
           "anim": [
             "assets/gif/safety-biroi.webp",
             "assets/gif/safety-laeviceps.webp"
           ]
         },
-        "gentle": {
-          "tip": {
-            "en": "Shy and calm. Fine to watch up close.",
-            "id": "Pemalu dan tenang. Boleh dilihat dari dekat.",
-            "zh": "害羞又安静，可以近距离观看。"
-          }
-        }
+        "gentle": {}
       },
       "_readme": "levels.<k>.anim: the team's drawn animations (Canifrons cuts hair, Biroi/Laeviceps nibble a finger), several = they take turns. A level without anim (gentle) shows the drawn shy-bee scene."
     }

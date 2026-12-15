@@ -45,7 +45,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Bee safety labels.** `bees[].temper` is `gentle` (does not bite), `careful` (may bite) or `danger` (bites hard),
   from the farm booklet and the owner. It shows on the story header, passport (warning dot + the short "Bee safety" card:
   per label a small looping animation (the team's drawings in `levels.<k>.anim`, e.g. hair cutting / finger nibbling;
-  several take turns), one tip and the bees, `content.json` passport.safety) and QR posters.
+  several take turns), the label and the bee tiles (no extra sentences: pictures explain), `content.json` passport.safety) and QR posters.
   `careful`/`danger` bees also show the bee suit card (`assets/bee-suit.svg`, `App.suitCard()`). Never remove these labels.
 - **Only scanning gives a stamp.** `?from=qr` marks the hive as found; opening a page from a link does not.
 - **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis), kept forever

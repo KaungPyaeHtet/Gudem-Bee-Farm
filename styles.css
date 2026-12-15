@@ -482,14 +482,16 @@ details.more .body { padding: 0 16px 16px 78px; }
 .suit-card strong { display: block; }
 .suit-card p { font-size: .95rem; color: var(--muted); margin-top: 2px; }
 /* Passport: bee safety, one short row per label with a small looping animation of that level's bee */
-.safety-intro { margin: -4px 0 10px; color: var(--muted); font-weight: 700; }
 .safety-rows { padding: 4px 12px; }
 .lvl { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .lvl:first-child { border-top: 0; }
 .lvl-txt { flex: 1; min-width: 0; }
-.lvl-txt p { margin-top: 4px; font-size: .98rem; line-height: 1.35; font-weight: 600; }
-.lvl-txt .lvl-bees { font-size: .85rem; font-weight: 700; color: var(--muted); }
-.lvl-bees a { color: inherit; text-decoration: none; white-space: nowrap; }
+.lvl-bees { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; }
+.lvl-bee { position: relative; min-width: 58px; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--text); }
+.lvl-bee .bee-pic, .lvl-bee svg { width: 40px; height: 40px; object-fit: contain; background: var(--bg); border-radius: 50%; }
+.lvl-bee .hx { position: absolute; top: -2px; left: calc(50% + 8px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--ink); color: #FBF3DC;
+  font-size: .68rem; font-weight: 800; font-style: normal; display: grid; place-items: center; }
+.lvl-bee b { font-size: .72rem; line-height: 1.1; margin-top: 2px; white-space: nowrap; }
 .scene { position: relative; width: 126px; height: 84px; flex: none; border-radius: 16px; overflow: hidden; }
 .scene-anim { background: #FAE3BF; }
 .scene-anim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
