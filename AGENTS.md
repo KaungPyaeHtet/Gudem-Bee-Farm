@@ -67,6 +67,11 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   passport). No link in the site points to it. Everyone can save a badge picture there; missing bees are greyed out.
 - **Passport bottom button = "Save my badge"**, shown only after the FINISH QR was scanned (`gudem.finish`); before that
   the passport has no bottom button. (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport also shows the badge and "scan the Finish sign at the exit".
+- **Finish page feedback** (`content.json` "feedback"): under the badge, two one-tap questions, "How was your visit?"
+  (great / ok / bad) and "Where are you from?" (sg / id / my / cn / other). Counted like the other numbers (`track("rate"|"from",
+  {value})`, once per phone per day, `api/hit.js` accepts only those ids). Never add free-text questions (personal data).
+- **Owner dashboard** (`#/admin`) shows today, 7 days, hive scans, languages, rating and home countries, and has
+  "Download all data (CSV)": every day since 2026-12-11, one column per number (monthly backup and report).
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture

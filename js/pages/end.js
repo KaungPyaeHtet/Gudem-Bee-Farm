@@ -48,6 +48,44 @@
     return facts ? '<section class="section"><h2>' + icon("bulb") + ui("youLearned") + '</h2><div class="panel">' + facts + "</div></section>" : "";
   }
 
+  // Two one-tap questions under the badge: how was the visit, where are you from (content.json "feedback").
+  // Counted anonymously like the other numbers: once per phone per day, no names or free text.
+  function face(kind) {
+    var mouth = kind === "great" ? "M14 27 Q24 36 34 27" : kind === "ok" ? "M15 30 L33 30" : "M15 33 Q24 25 33 33";
+    var fill = kind === "great" ? "#F2B705" : kind === "ok" ? "#F6D77A" : "#E9D9B8";
+    return '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="' + fill + '" stroke="#2A2420" stroke-width="3"/>' +
+      '<circle cx="17" cy="19" r="2.8" fill="#2A2420"/><circle cx="31" cy="19" r="2.8" fill="#2A2420"/>' +
+      '<path d="' + mouth + '" fill="none" stroke="#2A2420" stroke-width="3" stroke-linecap="round"/></svg>';
+  }
+  function feedback() {
+    var F = App.C.feedback;
+    if (!F) return "";
+    var rate = App.store("get", App.KEY.RATE), from = App.store("get", App.KEY.FROM);
+    var rates = F.rate.map(function (o) {
+      return '<button type="button" class="fb-btn fb-rate' + (rate === o.id ? " on" : "") + '" data-rate="' + esc(o.id) + '"' + (rate ? " disabled" : "") + ">" + face(o.id) + "<span>" + esc(t(o.label)) + "</span></button>";
+    }).join("");
+    var froms = F.from.map(function (o) {
+      return '<button type="button" class="fb-btn fb-from' + (from === o.id ? " on" : "") + '" data-from="' + esc(o.id) + '"' + (from ? " disabled" : "") + ">" + esc(t(o.label)) + "</button>";
+    }).join("");
+    return '<section class="section feedback" id="feedback">' +
+      '<h2>' + ui("rateQ") + '</h2><div class="fb-row">' + rates + "</div>" +
+      (rate ? '<p class="fb-thanks">' + icon("check") + ui("feedbackThanks") + "</p>" : "") +
+      '<h2 style="margin-top:18px">' + ui("fromQ") + '</h2><div class="fb-row wrap">' + froms + "</div>" +
+      (from ? '<p class="fb-thanks">' + icon("check") + ui("feedbackThanks") + "</p>" : "") + "</section>";
+  }
+  function wireFeedback() {
+    var box = document.getElementById("feedback");
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".fb-btn");
+      if (!b || b.disabled) return;
+      if (b.dataset.rate) { App.store("set", App.KEY.RATE, b.dataset.rate); track("rate", { value: b.dataset.rate }); }
+      if (b.dataset.from) { App.store("set", App.KEY.FROM, b.dataset.from); track("from", { value: b.dataset.from }); }
+      box.outerHTML = feedback();
+      wireFeedback();
+    });
+  }
+
   App.pages.end = function (query) {
     // The Finish page opens only through the FINISH QR sign at the exit. Without that scan: back to the passport.
     if (cleanQr(query, "#/end")) App.store("set", App.KEY.FINISH, App.farmDate());
@@ -61,12 +99,14 @@
       (done
         ? badgeCard(badgeDate())
         : rankCard(n, total)) +
+      feedback() +
       beeLine(s) +
       learned(s) +
       '<section class="section"><div class="panel">' +
       '<div class="row"><span class="bubble">' + icon("gift") + "</span><span>" + ui("finishGifts") + "</span></div>" +
       '<a class="row" href="https://instagram.com/' + esc(App.C.farm.instagram) + '" target="_blank" rel="noopener" style="text-decoration:none"><span class="bubble">' + icon("instagram") + "</span><span>@" + esc(App.C.farm.instagram) + "</span></a>" +
       "</div></section>";
+    wireFeedback();
     // Everyone can save their badge picture; bees not found yet are greyed out on it.
     setActions('<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>");
     var sv = document.getElementById("save-badge");

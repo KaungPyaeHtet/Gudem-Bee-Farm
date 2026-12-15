@@ -167,3 +167,5 @@ Cerita tiap lebah 5–6 halaman, kalimat pendek yang mudah dibacakan (lihat skil
 Bantuan → Staf → Statistik pengunjung (`#/admin`), dengan PIN pemilik. Yang dihitung: pengunjung, check-in,
 pemindaian setiap sarang, selesai, lencana, dan bahasa. Tidak ada nama, IP atau data pribadi.
 Data harian disimpan selamanya (tidak dihapus otomatis), sebagai catatan jangka panjang untuk kebun dan pariwisata Bintan.
+Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung. Di dasbor, tombol
+**Unduh semua data (CSV)** menyimpan semua hari sebagai file spreadsheet: lakukan sebulan sekali sebagai cadangan dan laporan.

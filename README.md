@@ -17,6 +17,8 @@ Only scanning a sign gives a stamp (stamps are saved on the phone). The passport
 **Top bar only:** logo with stamp count (opens the passport), Map, Help, Language (switches in place). No bottom bar.
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
 **Owner statistics:** Help → Staff → Visitor statistics (`#/admin`, PIN protected). Daily counts are kept forever (no automatic deletion).
+The Finish page asks two one-tap questions (visit rating, home country). On the dashboard, **Download all data (CSV)** saves
+every day as a spreadsheet file: do it once a month as a backup and for reports.
 
 ---
 

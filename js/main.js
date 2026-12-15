@@ -12,7 +12,10 @@
     document.body.classList.toggle("bare", bare);
     closeLangMenu();
     document.documentElement.lang = App.lang === "zh" ? "zh-Hans" : (App.lang || "en");
-    document.getElementById("brand-name").textContent = t(App.C.farm.name);
+    // Farm name on two lines: first word big ("Gudem"), the rest small ("Bee Farm" / "蜜蜂农场").
+    var fname = t(App.C.farm.name), sp = fname.indexOf(" ");
+    document.getElementById("brand-name").innerHTML = sp === -1 ? "<b>" + App.esc(fname) + "</b>"
+      : "<b>" + App.esc(fname.slice(0, sp)) + "</b><small>" + App.esc(fname.slice(sp + 1)) + "</small>";
     document.getElementById("lang-label").textContent = (App.lang || "en").toUpperCase();
     document.getElementById("lang-btn").setAttribute("aria-label", t(App.C.ui.language));
     document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length;

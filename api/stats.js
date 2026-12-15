@@ -1,9 +1,12 @@
-// GET /api/stats?days=7&bees=itama,thoracica   header: x-admin-pin: <ADMIN_PIN>
+// GET /api/stats?days=7&bees=itama,canifrons   header: x-admin-pin: <ADMIN_PIN>
 // Returns daily totals for the owner's dashboard (#/admin). Set ADMIN_PIN in Vercel env vars.
+// days: 1 to 2000 (the dashboard asks for 7; "Download all data (CSV)" asks for every day since the start).
 const crypto = require("crypto");
 const { configured, pipeline, farmDate } = require("./_redis");
 
 const LANGS = ["en", "id", "zh"];
+const RATES = ["great", "ok", "bad"];
+const FROMS = ["sg", "id", "my", "cn", "other"];
 const ID = /^[a-z0-9-]{1,32}$/;
 
 function pinOk(given) {
@@ -31,25 +34,33 @@ module.exports = async function handler(req, res) {
   if (!pinOk(req.headers["x-admin-pin"])) return res.status(401).json({ error: "wrong PIN" });
   if (!configured()) return res.status(503).json({ error: "stats not configured" });
 
-  const days = Math.min(Math.max(parseInt(req.query.days, 10) || 7, 1), 60);
+  const days = Math.min(Math.max(parseInt(req.query.days, 10) || 7, 1), 2000);
   const bees = String(req.query.bees || "").split(",").filter((b) => ID.test(b)).slice(0, 20);
 
   const dates = Array.from({ length: days }, (_, i) => farmDate(i));
   const COUNTS = ["visits", "checkin", "finish", "badge"];
-  const fields = [...COUNTS, ...LANGS.map((l) => "lang:" + l), ...bees.map((b) => "scan:" + b)];
+  const fields = [...COUNTS, ...LANGS.map((l) => "lang:" + l), ...bees.map((b) => "scan:" + b),
+    ...RATES.map((r) => "rate:" + r), ...FROMS.map((f) => "from:" + f)];
   try {
     const keys = dates.flatMap((d) => fields.map((f) => "d:" + d + ":" + f));
-    const values = await pipeline([["MGET", ...keys]]).then((r) => r[0] || []);
+    // MGET in chunks so a long history (CSV download) stays within the request size limits.
+    const values = [];
+    for (let k = 0; k < keys.length; k += 2000) {
+      const part = await pipeline([["MGET", ...keys.slice(k, k + 2000)]]).then((r) => r[0] || []);
+      values.push(...part);
+    }
     // Make sure days counted by older versions (which expired after 400 days) are kept forever too.
     const old = keys.filter((k, n) => values[n] != null).map((k) => ["PERSIST", k]);
-    if (old.length) await pipeline(old).catch(() => {});
+    for (let k = 0; k < old.length; k += 1000) await pipeline(old.slice(k, k + 1000)).catch(() => {});
     let i = 0;
     const out = dates.map((date) => {
-      const row = { date, visits: 0, checkin: 0, finish: 0, badge: 0, lang: {}, scans: {} };
+      const row = { date, visits: 0, checkin: 0, finish: 0, badge: 0, lang: {}, scans: {}, rate: {}, from: {} };
       fields.forEach((f) => {
         const n = parseInt(values[i++], 10) || 0;
         if (COUNTS.includes(f)) row[f] = n;
         else if (f.startsWith("lang:")) row.lang[f.slice(5)] = n;
+        else if (f.startsWith("rate:")) row.rate[f.slice(5)] = n;
+        else if (f.startsWith("from:")) row.from[f.slice(5)] = n;
         else row.scans[f.slice(5)] = n;
       });
       return row;

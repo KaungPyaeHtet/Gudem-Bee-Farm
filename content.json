@@ -620,9 +620,9 @@
       "zh": "Meldi 先生的欢迎"
     },
     "meldiCardSub": {
-      "en": "Watch and listen again",
-      "id": "Tonton dan dengarkan lagi",
-      "zh": "再看一遍、再听一遍"
+      "en": "Tap to see his welcome again",
+      "id": "Ketuk untuk melihat sambutannya lagi",
+      "zh": "点击再看一次他的欢迎"
     },
     "exploreTitle": {
       "en": "Explore",
@@ -713,6 +713,41 @@
       "en": "About our honey",
       "id": "Tentang madu kami",
       "zh": "关于我们的蜂蜜"
+    },
+    "rateQ": {
+      "en": "How was your visit?",
+      "id": "Bagaimana kunjunganmu?",
+      "zh": "这次参观怎么样？"
+    },
+    "fromQ": {
+      "en": "Where are you from?",
+      "id": "Kamu dari mana?",
+      "zh": "你来自哪里？"
+    },
+    "feedbackThanks": {
+      "en": "Thank you!",
+      "id": "Terima kasih!",
+      "zh": "谢谢！"
+    },
+    "adminRating": {
+      "en": "Visit rating (last 7 days)",
+      "id": "Penilaian kunjungan (7 hari terakhir)",
+      "zh": "参观评分（最近 7 天）"
+    },
+    "adminFrom": {
+      "en": "Where visitors come from (last 7 days)",
+      "id": "Asal pengunjung (7 hari terakhir)",
+      "zh": "游客来源（最近 7 天）"
+    },
+    "adminCsv": {
+      "en": "Download all data (CSV)",
+      "id": "Unduh semua data (CSV)",
+      "zh": "下载全部数据（CSV）"
+    },
+    "adminCsvHint": {
+      "en": "Save a copy every month: it opens in Excel or Google Sheets and keeps a backup of every day.",
+      "id": "Simpan salinan setiap bulan: bisa dibuka di Excel atau Google Sheets dan menjadi cadangan setiap hari.",
+      "zh": "建议每月保存一份：可用 Excel 或 Google 表格打开，也是每天数据的备份。"
     }
   },
   "bees": [
@@ -2336,6 +2371,77 @@
       }
     }
   ],
+  "feedback": {
+    "_readme": "Finish page: one-tap visit rating and home country. Counted anonymously (api/hit.js types 'rate' and 'from'), once per phone per day. Ids must stay as they are (they are the stored keys).",
+    "rate": [
+      {
+        "id": "great",
+        "label": {
+          "en": "Loved it",
+          "id": "Suka sekali",
+          "zh": "很喜欢"
+        }
+      },
+      {
+        "id": "ok",
+        "label": {
+          "en": "It was OK",
+          "id": "Lumayan",
+          "zh": "还可以"
+        }
+      },
+      {
+        "id": "bad",
+        "label": {
+          "en": "Not great",
+          "id": "Kurang",
+          "zh": "不太好"
+        }
+      }
+    ],
+    "from": [
+      {
+        "id": "sg",
+        "label": {
+          "en": "Singapore",
+          "id": "Singapura",
+          "zh": "新加坡"
+        }
+      },
+      {
+        "id": "id",
+        "label": {
+          "en": "Indonesia",
+          "id": "Indonesia",
+          "zh": "印度尼西亚"
+        }
+      },
+      {
+        "id": "my",
+        "label": {
+          "en": "Malaysia",
+          "id": "Malaysia",
+          "zh": "马来西亚"
+        }
+      },
+      {
+        "id": "cn",
+        "label": {
+          "en": "China",
+          "id": "Tiongkok",
+          "zh": "中国"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other",
+          "id": "Lainnya",
+          "zh": "其他"
+        }
+      }
+    ]
+  },
   "tour": [
     {
       "target": "",

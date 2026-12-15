@@ -17,6 +17,8 @@ var App = window.App = {
     CHECKIN: "gudem.checkin",     // day the visitor scanned the Start sign
     BADGE: "gudem.badge",         // day all 7 stamps were collected
     FINISH: "gudem.finish",       // day the visitor scanned the FINISH sign (the only way into the Finish page)
+    RATE: "gudem.rate",           // the visitor's one-tap rating on the Finish page (great / ok / bad)
+    FROM: "gudem.from",           // where the visitor said they come from (sg / id / my / cn / other)
     QUEUE: "gudem.statsQueue"
   },
   MEDIA_CACHE: "gudem-media",
@@ -70,6 +72,7 @@ var App = window.App = {
     var q; try { q = JSON.parse(store("get", App.KEY.QUEUE) || "[]"); } catch (e) { q = []; }
     var ev = { type: type, lang: App.lang, day: farmDate() };
     if (extra && extra.bee) ev.bee = extra.bee;
+    if (extra && extra.value) ev.value = extra.value; // "rate" / "from": one answer per phone per day (the first one)
     q.push(ev);
     store("set", App.KEY.QUEUE, JSON.stringify(q.slice(-50)));
     flushStats();

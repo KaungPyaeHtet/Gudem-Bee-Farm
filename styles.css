@@ -55,8 +55,11 @@ main:focus, main:focus-visible { outline: none; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; }
 .brand { min-width: 0; }
 .brand-logo { border-radius: 10px; background: #000; object-fit: contain; }
-.brand #brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 400px) { .brand #brand-name { display: none; } }
+/* Farm name on two short lines so it never gets cut off ("Gudem Bee Fa...") on phones. */
+.brand #brand-name { display: flex; flex-direction: column; line-height: 1.05; white-space: nowrap; }
+.brand #brand-name b { font-size: 1.05rem; font-weight: 800; letter-spacing: .02em; }
+.brand #brand-name small { font-size: .72rem; font-weight: 700; color: var(--gold, #E9B21A); letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 330px) { .brand #brand-name { display: none; } }
 .pp-chip { flex: none; font-size: .8rem; font-weight: 800; background: var(--gold); color: var(--ink); border-radius: 999px; padding: 2px 9px; }
 .top-actions { display: flex; align-items: center; gap: 2px; flex: none; }
 /* top bar: three equal round picture buttons; the current page gets a gold ring */
@@ -552,6 +555,18 @@ details.more .body { padding: 0 16px 16px 78px; }
 .tour-again { justify-content: flex-start; gap: 12px; text-align: left; }
 .tour-again .illus { width: 44px; height: 44px; }
 /* Finish page */
+/* Finish page: one-tap rating and home country */
+.feedback { background: var(--surface); border-radius: 20px; padding: 18px 16px; box-shadow: var(--shadow); }
+.feedback h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.fb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fb-row.wrap { display: flex; flex-wrap: wrap; }
+.fb-btn { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 12px;
+  border-radius: 14px; border: 2px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.fb-row.wrap .fb-btn { flex: 1 1 auto; }
+.fb-btn.on { border-color: var(--honey); background: var(--honey-tint); }
+.fb-btn:disabled:not(.on) { opacity: .45; cursor: default; }
+.fb-thanks { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--leaf); font-weight: 700; }
+.fb-thanks .ic { width: 20px; height: 20px; }
 .rank-card { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 16px; border-radius: 22px; background: var(--ink); color: #FBF3DC; box-shadow: var(--shadow); }
 .honey-jar { width: 112px; height: 130px; flex: none; }
 .honey-fill { animation: rise 1.4s cubic-bezier(.2,.8,.2,1) both; }
