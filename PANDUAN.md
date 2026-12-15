@@ -66,6 +66,7 @@ Jangan hapus koma, `{ }` atau `[ ]`. Satu koma hilang = website rusak.
 - `gif` di halaman boleh dikosongkan: GIF karakter lebah akan dipakai.
 - Suara hanya diputar jika pengunjung menekan tombolnya.
 - Ukuran: GIF di bawah 1 MB. Suara: jalankan `sh tools/optimize.sh rekaman.m4a` (mono, 16 kHz, 20 kbps, sekitar 15 KB per halaman).
+  Ada suara latar (anak-anak, angin)? Bersihkan dulu dengan alat AI, misalnya Adobe Podcast Enhance (gratis, di browser).
 
 ### Gambar ikon berwarna
 Gambar lucu di daftar "Cara kerjanya" dan tips ada di `assets/illus/` (misalnya `walk.svg`, `rain.svg`).

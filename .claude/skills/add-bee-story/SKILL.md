@@ -22,6 +22,8 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
      GIF → `assets/gif/<name>.webp` (animated, ~30 KB), photo → `assets/photos/<name>.webp`, voice → `assets/audio/<name>.mp3`.
      Name them `<id>.webp` (bee character) or `<id>-<page>.webp` (one page).
    - Voice → `assets/audio/<id>-<page>-<lang>.mp3`, made by `tools/optimize.sh` (mono, 16 kHz, 20 kbps: about 15 KB per page).
+     Background noise (children, wind)? Clean it first with an AI speech cleaner, e.g. DeepFilterNet
+     (`deep-filter -D --pf file.wav`, free, runs on a laptop) or Adobe Podcast Enhance (free, in the browser).
    - Photo → `assets/photos/bee-<id>.webp` (≤ 150 KB), CC-licensed only (iNaturalist / Wikimedia Commons;
      never Pinterest). Look at candidates before choosing: sharp, whole bee visible, correct species.
 2. **content.json**, inside the bee:
