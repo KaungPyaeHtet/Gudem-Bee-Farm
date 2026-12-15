@@ -299,21 +299,6 @@
       "id": "Statistik pengunjung",
       "zh": "访客统计"
     },
-    "adminPin": {
-      "en": "Owner PIN",
-      "id": "PIN pemilik",
-      "zh": "管理员 PIN"
-    },
-    "adminEnter": {
-      "en": "Show statistics",
-      "id": "Lihat statistik",
-      "zh": "查看统计"
-    },
-    "adminWrongPin": {
-      "en": "Wrong PIN. Try again.",
-      "id": "PIN salah. Coba lagi.",
-      "zh": "PIN 错误，请重试。"
-    },
     "adminNotReady": {
       "en": "Statistics are not set up yet. See README.",
       "id": "Statistik belum diatur. Lihat README.",
@@ -358,11 +343,6 @@
       "en": "Refresh",
       "id": "Muat ulang",
       "zh": "刷新"
-    },
-    "logout": {
-      "en": "Lock",
-      "id": "Kunci",
-      "zh": "锁定"
     },
     "privacyNote": {
       "en": "Counts only. No names, no tracking. One phone counts once per day.",

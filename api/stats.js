@@ -1,7 +1,7 @@
-// GET /api/stats?days=7&bees=itama,canifrons   header: x-admin-pin: <ADMIN_PIN>
-// Returns daily totals for the owner's dashboard (#/admin). Set ADMIN_PIN in Vercel env vars.
+// GET /api/stats?days=7&bees=itama,canifrons
+// Returns anonymous daily totals for the owner's dashboard (#/admin). No PIN (owner's choice, Dec 2026): the counts hold
+// no personal data, and the dashboard is not linked in the guide.
 // days: 1 to 2000 (the dashboard asks for 7; "Download all data (CSV)" asks for every day since the start).
-const crypto = require("crypto");
 const { configured, pipeline, farmDate } = require("./_redis");
 
 const LANGS = ["en", "id", "zh"];
@@ -9,16 +9,8 @@ const RATES = ["great", "ok", "bad"];
 const FROMS = ["sg", "id", "my", "cn", "other"];
 const ID = /^[a-z0-9-]{1,32}$/;
 
-function pinOk(given) {
-  const want = process.env.ADMIN_PIN || "";
-  if (!want || typeof given !== "string") return false;
-  const a = crypto.createHash("sha256").update(given).digest();
-  const b = crypto.createHash("sha256").update(want).digest();
-  return crypto.timingSafeEqual(a, b);
-}
-
 // Lets the owner dashboard opened from a computer during testing (http://localhost:<port>/#/admin) read the
-// live numbers. Only localhost is allowed; the PIN is still required.
+// live numbers. Only localhost is allowed.
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 module.exports = async function handler(req, res) {
@@ -26,12 +18,10 @@ module.exports = async function handler(req, res) {
   const origin = req.headers.origin || "";
   if (LOCAL.test(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Access-Control-Allow-Headers", "x-admin-pin");
     res.setHeader("Vary", "Origin");
     if (req.method === "OPTIONS") return res.status(204).end();
   }
   if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
-  if (!pinOk(req.headers["x-admin-pin"])) return res.status(401).json({ error: "wrong PIN" });
   if (!configured()) return res.status(503).json({ error: "stats not configured" });
 
   const days = Math.min(Math.max(parseInt(req.query.days, 10) || 7, 1), 2000);

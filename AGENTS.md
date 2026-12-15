@@ -13,7 +13,7 @@ Mr Meldi (`farm.guide`: looping `video` + recorded `voice`) welcomes visitors on
 screen (video) and the Start page (video + "Listen to Mr Meldi" button, where check-in is counted).
 Stamps ("seen" hives) are stored only on the visitor's phone in `localStorage` key `gudem.seen`.
 Other pages: `passport` (7 stamps), `map`, `shop`, `help`, `language`, `signs` (print the 9 posters, staff),
-`admin` (owner statistics, PIN). Live: https://gudem-bee-farm.vercel.app (GitHub `main` auto-deploys to Vercel).
+`admin` (owner statistics, no PIN: not linked, opened from the staff QR card). Live: https://gudem-bee-farm.vercel.app (GitHub `main` auto-deploys to Vercel).
 
 People who maintain this: the farm owner, NUS students, and students from Politeknik in Bintan, mostly with AI help.
 Keep everything simple enough for them: plain words, small files, no new tools.
@@ -144,7 +144,7 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
 - Bee names and scientific names are "do not translate": show them with `App.nm()` (or `App.withNames()` for text
   that contains them), or phone translators turn "Terminata" into "Termination".
 - Bees are ordered by `sign` (1–7, the number on the farm's map board). "Next hive" = lowest number not found yet.
-- Owner stats: live at `<site>/#/admin` (PIN). Opened from localhost, the dashboard reads the live numbers from
+- Owner stats: live at `<site>/#/admin` (no PIN, owner's choice; counts are anonymous). Opened from localhost, the dashboard reads the live numbers from
   `farm.siteUrl` (api/stats.js allows only localhost origins); local test visits are never counted.
 - Test on a phone-sized screen in all three languages: `python3 -m http.server 8080`, open `http://localhost:8080`.
   `/api/*` only runs on Vercel; locally stats calls fail quietly (that is fine).

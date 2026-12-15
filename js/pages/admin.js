@@ -1,10 +1,9 @@
-/* Owner statistics (staff only, PIN). Numbers come from api/stats.js.
+/* Owner statistics (staff only; not linked in the guide, opened from the staff QR card). Numbers come from api/stats.js.
  * "Download all data (CSV)" saves every day since STATS_START as a spreadsheet file (a backup and a monthly report). */
 (function () {
   "use strict";
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, setActions = App.setActions;
 
-  // Owner dashboard. PIN is checked by the server (ADMIN_PIN env var); kept only for this browser tab.
   // On a computer (localhost) there is no stats server, so read the live numbers from the site in content.json "farm.siteUrl".
   function statsUrl() {
     var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -39,30 +38,18 @@
   function sum(days, field, id) { return days.reduce(function (s, d) { return s + (((d[field] || {})[id]) || 0); }, 0); }
 
   App.pages.admin = function () {
-    var KEY_PIN = "gudem.adminPin", pin = null;
-    try { pin = sessionStorage.getItem(KEY_PIN); } catch (e) {}
-    function form(msg) {
-      app.innerHTML =
-        "<h1>" + ui("adminTitle") + "</h1>" +
-        (msg ? '<p class="lead" style="color:#A0361C">' + msg + "</p>" : "") +
-        '<form class="section stack" id="pin-form"><label for="pin" class="muted">' + ui("adminPin") + "</label>" +
-        '<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required ' +
-        'style="min-height:60px;font:inherit;font-size:1.4rem;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface)">' +
-        '<button class="btn" type="submit">' + ui("adminEnter") + "</button></form>" +
-        '<p class="muted" style="margin-top:16px;font-size:.9rem">' + ui("privacyNote") + "</p>";
-      document.getElementById("pin-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        pin = document.getElementById("pin").value;
-        try { sessionStorage.setItem(KEY_PIN, pin); } catch (er) {}
-        load();
-      });
+    // No PIN (owner's choice): the page is simply not linked anywhere; staff open it from the staff QR card.
+    // The numbers are anonymous daily counts only.
+    function form(msg) { // shown only when the numbers cannot be loaded (offline / stats not set up)
+      app.innerHTML = "<h1>" + ui("adminTitle") + '</h1><p class="lead" style="color:#A0361C">' + msg + "</p>" +
+        '<div class="section stack"><button type="button" class="btn" id="retry">' + icon("reset") + ui("refresh") + "</button></div>";
+      document.getElementById("retry").addEventListener("click", load);
     }
     function load() {
       if (navigator.onLine === false) return form(ui("adminOffline"));
       app.innerHTML = '<div class="loading"><img class="brand-logo" src="assets/logo-192.png" alt="" width="72" height="72"></div>';
-      fetch(statsUrl() + "?days=7&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { headers: { "x-admin-pin": pin }, cache: "no-store" })
+      fetch(statsUrl() + "?days=7&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { cache: "no-store" })
         .then(function (r) {
-          if (r.status === 401) { try { sessionStorage.removeItem(KEY_PIN); } catch (e) {} throw ui("adminWrongPin"); }
           if (!r.ok) throw ui("adminNotReady");
           return r.json();
         })
@@ -101,20 +88,19 @@
         '<section class="section"><h2>' + icon("globe") + ui("adminFrom") + '</h2><div class="panel">' + listOf("from", F.from) + "</div></section>" +
         '<section class="section stack"><button type="button" class="btn" id="csv">' + icon("download") + ui("adminCsv") + '</button><p class="muted" style="font-size:.9rem">' + ui("adminCsvHint") + "</p></section>" +
         '<p class="muted" style="margin-top:16px;font-size:.9rem">' + ui("privacyNote") + "</p>" +
-        '<div class="section stack"><button type="button" class="btn quiet" id="lock">' + icon("no-entry") + ui("logout") + "</button></div>";
+        "";
       setActions('<button type="button" class="btn" id="refresh">' + icon("reset") + ui("refresh") + "</button>");
       document.getElementById("refresh").addEventListener("click", load);
       document.getElementById("csv").addEventListener("click", function () {
         var btn = this, days = Math.max(7, Math.floor((Date.parse(App.farmDate()) - Date.parse(STATS_START)) / 864e5) + 1);
         btn.disabled = true;
-        fetch(statsUrl() + "?days=" + days + "&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { headers: { "x-admin-pin": pin }, cache: "no-store" })
+        fetch(statsUrl() + "?days=" + days + "&bees=" + App.BEES.map(function (b) { return b.id; }).join(","), { cache: "no-store" })
           .then(function (r) { if (!r.ok) throw 0; return r.json(); })
           .then(function (all) { saveFile("gudem-visitors-" + App.farmDate() + ".csv", csv(all)); })
           .catch(function () { alert(ui("adminNotReady")); })
           .then(function () { btn.disabled = false; });
       });
-      document.getElementById("lock").addEventListener("click", function () { try { sessionStorage.removeItem(KEY_PIN); } catch (e) {} form(""); });
     }
-    if (pin) load(); else form("");
+    load();
   };
 })();
