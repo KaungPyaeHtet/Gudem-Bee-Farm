@@ -763,6 +763,11 @@
       "en": "Stop",
       "id": "Berhenti",
       "zh": "停止"
+    },
+    "allFoundHint": {
+      "en": "You found all 7 bees! Scan the Finish sign at the exit to get your badge.",
+      "id": "Kamu menemukan ke-7 lebah! Pindai papan Selesai di pintu keluar untuk mendapatkan lencanamu.",
+      "zh": "你找到了全部 7 种蜜蜂！在出口扫描终点标牌，领取你的徽章。"
     }
   },
   "bees": [

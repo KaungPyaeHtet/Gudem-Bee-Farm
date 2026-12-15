@@ -76,7 +76,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Finish page only through the FINISH QR sign** (`gudem.finish` is set by `#/end?from=qr`; without it `#/end` goes to the
   passport). No link in the site points to it. Everyone can save a badge picture there; missing bees are greyed out.
 - **Passport bottom button = "Save my badge"**, shown only after the FINISH QR was scanned (`gudem.finish`); before that
-  the passport has no bottom button. (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport also shows the badge and "scan the Finish sign at the exit".
+  the passport has no bottom button. (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport shows one short line ("You found all 7 bees! Scan the Finish sign…"; after the Finish scan: "Honey
+  Expert · Earned on …"), not a big badge card: the badge itself lives on the Finish page.
 - **Finish page feedback** (`content.json` "feedback"): under the badge, two one-tap questions, "How was your visit?"
   (great / ok / bad) and "Where are you from?" (sg / id / my / cn / other). Counted like the other numbers (`track("rate"|"from",
   {value})`, once per phone per day, `api/hit.js` accepts only those ids). Never add free-text questions (personal data).

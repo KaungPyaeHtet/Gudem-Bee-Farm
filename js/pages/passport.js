@@ -42,7 +42,10 @@
         stamp(b, on) + '<span class="nm">' + App.nm(t(b.short || b.name)) + '</span><span class="hv">' + ui("hiveN", { n: esc(b.sign) }) + "</span></a>";
     }).join("");
     app.innerHTML =
-      (complete() ? badgeCard(badgeDate()) + '<p class="finish-hint">' + App.art("qr") + "<span>" + ui("endHint") + "</span></p>" : "") + // badge page: only via the FINISH QR sign
+      // 7/7: one short line, not a big card (the badge itself is on the Finish page, opened only by the FINISH sign).
+      (complete() ? (App.store("get", App.KEY.FINISH)
+        ? '<p class="finish-hint done">' + icon("check") + "<span><b>" + ui("badgeTitle") + "</b> · " + ui("badgeEarned", { date: App.niceDate(badgeDate()) }) + "</span></p>"
+        : '<p class="finish-hint">' + App.art("qr") + "<span>" + ui("allFoundHint") + "</span></p>") : "") +
       // Passport "cover": the farm's black-and-gold look, with one honeycomb cell per bee found.
       '<div class="pp-cover"><div class="pp-cover-top"><img src="assets/logo-192.png" alt="" width="56" height="56">' +
         '<div><p class="pp-kicker">' + esc(t(App.C.farm.name)) + " · Bintan</p><h1>" + ui("passportTitle") + "</h1>" +

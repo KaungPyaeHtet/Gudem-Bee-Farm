@@ -584,6 +584,10 @@ details.more .body { padding: 0 16px 16px 78px; }
 /* Completion badge */
 .finish-hint { display: flex; align-items: center; gap: 10px; margin: -8px 0 18px; padding: 10px 14px; border-radius: 16px; background: var(--surface); font-weight: 700; box-shadow: var(--shadow); }
 .finish-hint .illus { width: 44px; height: 44px; }
+.finish-hint { margin: 4px 0 18px; border: 2px solid var(--honey); background: var(--honey-tint); line-height: 1.35; }
+.finish-hint.done { border-color: var(--leaf); background: var(--leaf-tint); color: var(--leaf); }
+.finish-hint.done .ic { width: 26px; height: 26px; flex: none; }
+.finish-hint.done b { color: var(--text); }
 .badge-card.tap { display: block; text-decoration: none; color: var(--text); animation: glow 2.2s ease-in-out infinite; }
 .badge-card.tap .badge-open { margin-top: 12px; }
 @keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(242, 183, 5, .35), 0 6px 18px rgba(242, 183, 5, .35); } }
