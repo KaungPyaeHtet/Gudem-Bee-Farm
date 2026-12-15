@@ -31,7 +31,9 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
      2. ffmpeg: `highpass=f=80,lowpass=f=7000`, then edge silence only:
         `silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.3:detection=peak,areverse,`
         `silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.4:detection=peak,areverse`
-        (keeps 0.3 s before and 0.4 s after the speech), then two-pass `loudnorm` with `linear=true`.
+        (keeps 0.3 s before and 0.4 s after the speech), then two-pass `loudnorm` with `linear=true`, then a soft
+        ending `areverse,afade=t=in:d=0.15,areverse,afade=t=in:d=0.02,apad=pad_dur=0.2` (recordings that stop
+        mid-sound don't click).
      3. Mono, 16 kHz, 20 kbps MP3. Compare the length with the original: only a little silence should be gone.
    - Photo → `assets/photos/bee-<id>.webp` (≤ 150 KB), CC-licensed only (iNaturalist / Wikimedia Commons;
      never Pinterest). Look at candidates before choosing: sharp, whole bee visible, correct species.
