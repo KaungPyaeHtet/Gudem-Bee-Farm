@@ -40,6 +40,7 @@ function checkFile(path, where, maxKB) {
   const paths = typeof path === "string" ? [path] : Object.values(path);
   paths.filter(Boolean).forEach((p) => {
     if (/^https?:/.test(p)) return;
+    p = p.split("?")[0]; // "file.mp3?v=2": a new version of a re-recorded file, so phones fetch it again
     if (!existsSync(p)) return err(`${where}: file not found: ${p}`);
     const kb = Math.round(statSync(p).size / 1024);
     if (maxKB && kb > maxKB) warn(`${where}: ${p} is ${kb} KB (keep under ${maxKB} KB for slow phones)`);
