@@ -939,6 +939,11 @@
             "en": "Hello! I'm Itama. My full name is Heterotrigona itama. I'm about 5 to 6 millimetres long, about the size of a grain of rice.",
             "id": "Halo! Aku Itama. Nama lengkapku Heterotrigona itama. Panjangku sekitar 5 sampai 6 milimeter, kira-kira sebesar sebutir beras.",
             "zh": "你好！我是 Itama，全名叫 Heterotrigona itama。我身长大约 5 到 6 毫米，差不多和一粒米一样大。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/itama-1-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -951,6 +956,11 @@
             "en": "Look at my back legs. They're wide and flat, like little spoons! I use them to carry pollen and sticky resin home.",
             "id": "Lihat kaki belakangku. Lebar dan pipih, seperti sendok kecil! Aku memakainya untuk membawa serbuk sari dan getah lengket pulang ke sarang.",
             "zh": "看看我的后腿，又宽又扁，像小勺子一样！我用它们把花粉和黏黏的树脂带回家。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/itama-2-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -964,6 +974,11 @@
             "en": "My family builds a hard, tube-shaped door at the front of our home. We make soft propolis from tree sap.",
             "id": "Keluargaku membangun pintu keras berbentuk tabung di depan rumah kami. Kami membuat propolis lembut dari getah pohon.",
             "zh": "我的家人会在家门口建一个硬硬的管子形大门。我们用树汁做成软软的蜂胶。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/itama-3-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -976,6 +991,11 @@
             "en": "I don't like fighting. If you bother my nest, my sisters and I stick resin on you, in your hair or on your skin. It's our way of saying: \"Please don't touch!\"",
             "id": "Aku tidak suka bertengkar. Kalau sarangku diganggu, aku dan saudari-saudariku menempelkan getah padamu, di rambut atau di kulit. Itu cara kami bilang: \"Tolong jangan sentuh!\"",
             "zh": "我不喜欢打架。如果你打扰我的巢，我和姐妹们会把树脂粘在你的头发或皮肤上。这是我们在说：“请别碰！”"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/itama-4-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -983,6 +1003,11 @@
             "en": "My honey is sweet with a slightly sour taste, and it's one of a kind. Beekeepers love us, because we make lots of it!",
             "id": "Maduku manis dengan sedikit rasa asam, rasanya khas sekali. Peternak lebah suka kami, karena madu kami banyak!",
             "zh": "我的蜂蜜甜中带一点酸，味道很独特。养蜂人很喜欢我们，因为我们能酿很多蜂蜜！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/itama-5-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1002,10 +1027,16 @@
             "en": "You can find bees like me in Sumatra, Kalimantan and the Malay Peninsula. Small bees, sticky teamwork!",
             "id": "Lebah sepertiku ada di Sumatra, Kalimantan dan Semenanjung Malaya. Lebah kecil, kerja sama yang lengket!",
             "zh": "在苏门答腊、加里曼丹和马来半岛都能找到像我这样的蜜蜂。小小蜜蜂，黏黏的团队合作！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/itama-6-id.mp3",
+            "zh": ""
           }
         }
       ],
-      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm."
+      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
     },
     {
       "id": "canifrons",
@@ -1142,6 +1173,11 @@
             "en": "Hi, I'm Canifrons! My full name is Lophotrigona canifrons. I'm one of the biggest stingless bees, about 9 to 10 millimetres long.",
             "id": "Hai, aku Canifrons! Nama lengkapku Lophotrigona canifrons. Aku salah satu lebah tanpa sengat terbesar, panjangku sekitar 9 sampai 10 milimeter.",
             "zh": "你好，我是 Canifrons！全名叫 Lophotrigona canifrons。我是最大的无刺蜂之一，身长大约 9 到 10 毫米。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/canifrons-1-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1161,6 +1197,11 @@
             "en": "In the forest, my family lives high up in tall, old trees. We build a strong front door from resin and mud. Inside, we keep our honey in big pots.",
             "id": "Di hutan, keluargaku tinggal tinggi di pohon-pohon tua yang besar. Kami membangun pintu depan yang kuat dari getah dan lumpur. Di dalam, kami menyimpan madu di kantong-kantong besar.",
             "zh": "在森林里，我的家在高高的老树上。我们用树脂和泥巴建造坚固的大门。家里面，我们把蜂蜜存在大大的蜜罐里。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/canifrons-3-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1181,6 +1222,11 @@
             "en": "We collect damar and other resins to make double propolis. Our honey has a thick texture and a distinctive damar aroma with a sweet-and-sour taste.",
             "id": "Kami mengumpulkan damar dan getah lainnya untuk membuat propolis ganda. Madu kami bertekstur kental dan beraroma damar yang khas, dengan rasa manis dan asam.",
             "zh": "我们收集达玛树脂和其他树脂，做成双重蜂胶。我们的蜂蜜质地浓稠，带有独特的达玛树脂香气，味道酸酸甜甜。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/canifrons-5-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1203,7 +1249,8 @@
           }
         }
       ],
-      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm."
+      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
     },
     {
       "id": "terminata",
@@ -1285,6 +1332,11 @@
             "en": "I like soft resin from mango and jackfruit trees. My nest can be in a tree, in bamboo or even in the ground.",
             "id": "Aku suka getah lembut dari pohon mangga dan nangka. Sarangku bisa di pohon, di bambu, bahkan di dalam tanah.",
             "zh": "我喜欢芒果树和菠萝蜜树的软树脂。我的巢可以在树上、竹子里，甚至在地下。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/terminata-5-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1304,10 +1356,16 @@
             "en": "You'll find bees like me all over Southeast Asia. Please admire my lacy door quietly. I'm off on my snack run!",
             "id": "Lebah sepertiku ada di seluruh Asia Tenggara. Kagumi pintu rendaku dengan tenang ya. Aku mau cari camilan dulu!",
             "zh": "整个东南亚都能找到像我这样的蜜蜂。请安静地欣赏我的蕾丝大门吧。我要去找零食啦！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/terminata-6-id.mp3",
+            "zh": ""
           }
         }
       ],
-      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm."
+      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
     },
     {
       "id": "apicalis",
@@ -1535,7 +1593,7 @@
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026). English and Chinese voices: still to record (empty slots)."
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
     },
     {
       "id": "biroi",
@@ -1672,6 +1730,11 @@
             "en": "Hello! I'm Biroi. My full name is Tetragonula biroi. I'm tiny, only about 4 millimetres long.",
             "id": "Halo! Aku Biroi. Nama lengkapku Tetragonula biroi. Aku mungil, panjangku cuma sekitar 4 milimeter.",
             "zh": "你好！我是 Biroi，全名叫 Tetragonula biroi。我很小，身长只有大约 4 毫米。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/biroi-1-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1684,6 +1747,11 @@
             "en": "My body is shiny and jet black. Look very closely, maybe with a magnifying glass. You might spot a line of white hairs on my sides.",
             "id": "Badanku hitam pekat dan mengilap. Coba lihat dari dekat, mungkin pakai kaca pembesar. Kamu bisa melihat garis bulu putih di sisi tubuhku.",
             "zh": "我的身体乌黑发亮。凑近看看，最好用放大镜，你也许能看到我身体两侧有一排白色的绒毛。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/biroi-2-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1691,6 +1759,11 @@
             "en": "I'm always busy. I find food, collect pollen and guard our nest. My family works as one big team.",
             "id": "Aku selalu sibuk. Aku mencari makan, mengumpulkan serbuk sari dan menjaga sarang. Keluargaku bekerja sebagai satu tim besar.",
             "zh": "我总是很忙：找食物、采花粉、守护蜂巢。我们一家就是一个大团队。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/biroi-3-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1710,6 +1783,11 @@
             "en": "If you disturb us, I call my friends: \"Team meeting!\" Then the whole crew comes out. Our bite hurts, so please leave our nest alone.",
             "id": "Kalau kami diganggu, aku memanggil teman-teman: \"Rapat tim!\" Lalu seluruh kru keluar. Gigitan kami sakit, jadi jangan ganggu sarang kami ya.",
             "zh": "如果你打扰我们，我会大喊：“团队集合！”然后整个小队都会冲出来。我们咬人很疼，所以请别碰我们的巢。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/biroi-4-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1717,6 +1795,11 @@
             "en": "Our honey pots are very small. So when people harvest our honey, some propolis gets squeezed in too. That makes our honey runny and extra sour!",
             "id": "Kantong madu kami sangat kecil. Jadi saat dipanen, sebagian propolis ikut terperas. Itu sebabnya madu kami encer dan ekstra asam!",
             "zh": "我们的蜜罐非常小，所以采蜜时，一些蜂胶也会被一起挤出来。这让我们的蜂蜜又稀又特别酸！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/biroi-5-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1736,10 +1819,16 @@
             "en": "I come from Sulawesi, eastern Indonesia and the Philippines. Gudem Bee Farm brought my family all the way here. I'm small, but my crew is mighty!",
             "id": "Aku berasal dari Sulawesi, Indonesia timur dan Filipina. Gudem Bee Farm membawa keluargaku jauh-jauh ke sini. Aku kecil, tapi kruku hebat!",
             "zh": "我来自苏拉威西、印度尼西亚东部和菲律宾。Gudem 蜜蜂农场把我们一家远道带到了这里。我虽然小，但我的小队很强大！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/biroi-6-id.mp3",
+            "zh": ""
           }
         }
       ],
-      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm."
+      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
     },
     {
       "id": "laeviceps",
@@ -1875,6 +1964,11 @@
             "en": "Hi! I'm Laeviceps. My full name is Tetragonula laeviceps. I'm tiny, only 3 to 4 millimetres long.",
             "id": "Hai! Aku Laeviceps. Nama lengkapku Tetragonula laeviceps. Aku mungil, panjangku cuma 3 sampai 4 milimeter.",
             "zh": "你好！我是 Laeviceps，全名叫 Tetragonula laeviceps。我很小，身长只有 3 到 4 毫米。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/laeviceps-1-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1887,6 +1981,11 @@
             "en": "My head is smooth and shiny, like I just polished it! That's what my name means: \"smooth head\".",
             "id": "Kepalaku licin dan mengilap, seperti baru dipoles! Itulah arti namaku: \"kepala licin\".",
             "zh": "我的头光滑发亮，好像刚擦过一样！这就是我名字的意思：“光滑的头”。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/laeviceps-2-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1894,6 +1993,11 @@
             "en": "I'm happy living near people. You can find my nest in bamboo, cracks in walls or wooden boxes.",
             "id": "Aku senang tinggal dekat manusia. Sarangku bisa ada di bambu, celah dinding atau kotak kayu.",
             "zh": "我喜欢住在人类附近。在竹子里、墙缝里或木箱里，都能找到我的巢。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/laeviceps-3-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1913,6 +2017,11 @@
             "en": "I look calm, but I have a brave side. If you disturb my nest, I'll come out to protect it. Please watch from a safe distance.",
             "id": "Aku terlihat tenang, tapi aku punya sisi berani. Kalau sarangku diganggu, aku akan keluar untuk melindunginya. Lihat dari jarak aman ya.",
             "zh": "我看起来很安静，但我也有勇敢的一面。如果你打扰我的巢，我会冲出来保护它。请在安全距离外观看哦。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/laeviceps-4-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1920,6 +2029,11 @@
             "en": "My cousin Biroi lays its baby cells in a neat spiral. Mine are all mixed up! My honey is soft and a little sour.",
             "id": "Sepupuku Biroi menyusun sel bayinya dalam spiral yang rapi. Punyaku acak-acakan! Maduku lembut dan sedikit asam.",
             "zh": "我的表亲 Biroi 把育儿房排成整齐的螺旋形，我的却乱糟糟的！我的蜂蜜口感柔和，带一点酸。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/laeviceps-5-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -1939,11 +2053,17 @@
             "en": "I live all over Indonesia, especially in Java and Sumatra. Small neighbour, shiny head, serious home security!",
             "id": "Aku ada di seluruh Indonesia, terutama di Jawa dan Sumatra. Lingkungan kecil, kepala mengilap, penjagaan rumah yang serius!",
             "zh": "我生活在印度尼西亚各地，特别是爪哇和苏门答腊。小小邻居，亮亮的头，超认真的看家本领！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/laeviceps-6-id.mp3",
+            "zh": ""
           }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
-      "_productTodo": "Kelenceng honey linked to Laeviceps (common Tetragonula). Confirm with the farm."
+      "_productTodo": "Kelenceng honey linked to Laeviceps (common Tetragonula). Confirm with the farm.",
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
     },
     {
       "id": "fuscobalteata",
@@ -2090,6 +2210,11 @@
             "en": "Because I'm so small, I can squeeze into very narrow flowers to find nectar. I'm a little nectar detective!",
             "id": "Karena aku sangat kecil, aku bisa masuk ke bunga yang sangat sempit untuk mencari nektar. Aku detektif nektar cilik!",
             "zh": "因为我特别小，所以能钻进很窄的花朵里找花蜜。我是个小小花蜜侦探！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/fuscobalteata-2-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -2103,6 +2228,11 @@
             "en": "My body is dark brown, not jet black. I'm quiet around people, and I build my tiny nest in narrow cracks in wood.",
             "id": "Badanku cokelat gelap, bukan hitam pekat. Aku pendiam di dekat manusia, dan membangun sarang mungilku di celah kayu yang sempit.",
             "zh": "我的身体是深棕色的，不是纯黑色。我在人旁边很安静，会在木头的窄缝里建我的小巢。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/fuscobalteata-3-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -2110,6 +2240,11 @@
             "en": "But near other bee families, I can be a cheeky neighbour. I like to stir up a little trouble between them!",
             "id": "Tapi di dekat keluarga lebah lain, aku bisa jadi tetangga yang usil. Aku suka bikin sedikit keributan di antara mereka!",
             "zh": "不过在别的蜜蜂家族旁边，我可是个调皮的邻居，喜欢在它们之间搞点小麻烦！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/fuscobalteata-4-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -2117,6 +2252,11 @@
             "en": "My honey is very hard to collect, because my family and my honey pots are so small. That's why beekeepers rarely keep me.",
             "id": "Maduku sangat sulit dipanen, karena keluargaku dan kantong maduku sangat kecil. Karena itu aku jarang dipelihara peternak lebah.",
             "zh": "我的蜂蜜很难采，因为我们家和蜜罐都太小了。所以养蜂人很少养我。"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/fuscobalteata-5-id.mp3",
+            "zh": ""
           }
         },
         {
@@ -2136,10 +2276,16 @@
             "en": "You can find me in Southeast Asia, including most of Indonesia. Small, but full of mischief!",
             "id": "Kamu bisa menemukanku di Asia Tenggara, termasuk hampir seluruh Indonesia. Kecil, tapi penuh keusilan!",
             "zh": "在东南亚都能找到我，包括印度尼西亚的大部分地区。个子小小，调皮多多！"
+          },
+          "voice": {
+            "en": "",
+            "id": "assets/audio/fuscobalteata-6-id.mp3",
+            "zh": ""
           }
         }
       ],
-      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm."
+      "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
+      "_voiceTodo": "Indonesian voices recorded by the team (Dec 2026), AI-cleaned. Missing pages and English/Chinese voices: still to record (empty slots)."
     }
   ],
   "places": [
