@@ -38,8 +38,8 @@
       "name": "Mr Meldi",
       "video": "assets/gif/mr-meldi.mp4",
       "poster": "assets/gif/mr-meldi.webp",
-      "voice": "assets/audio/mr-meldi-welcome-2.mp3",
-      "_todo": "voice = Mr Meldi's welcome (2.5 min, recorded 14 Dec 2026). When replacing it, use a new file name (phones keep a saved copy of the old one)."
+      "voice": "assets/audio/mr-meldi-welcome-3.mp3",
+      "_todo": "voice = Mr Meldi's welcome (2:33, recorded 14 Dec 2026). When replacing it, use a new file name (phones keep a saved copy of the old one)."
     }
   },
   "products": [
