@@ -369,11 +369,6 @@
       "id": "Hanya jumlah. Tanpa nama, tanpa pelacakan. Satu ponsel dihitung sekali per hari.",
       "zh": "仅统计数量，不记录姓名、不跟踪。每部手机每天只计一次。"
     },
-    "staffArea": {
-      "en": "Staff",
-      "id": "Staf",
-      "zh": "员工"
-    },
     "places": {
       "en": "Places",
       "id": "Tempat",

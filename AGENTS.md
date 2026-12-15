@@ -81,6 +81,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   "Download all data (CSV)": every day since 2026-12-11, one column per number (monthly backup and report).
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
+- **Staff pages** (`#/admin`, `#/signs`) are not linked in the guide. Staff reach them with the staff QR card
+  (`docs/staff-qr-card.pdf`, A5, kept at reception). If the site address changes, remake that card too.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. QR codes always use `farm.siteUrl` (never
   the address the page was opened at). After any change, print-preview: exactly 9 pages and nothing cut off at the bottom.
@@ -121,6 +123,7 @@ js/main.js          loads content.json, top bar, language menu, router (#/<name>
 sw.js               offline cache
 api/                Vercel Functions for anonymous stats (CommonJS, no dependencies)
 assets/             gif/ (bee characters + guide video), photos/, map.jpg, logo.jpg + logo-192/512.png (the farm's real logo), vendor/qrcode.js
+docs/staff-qr-card.pdf  printable staff card: QR codes for #/admin and #/signs (keep at reception)
 tools/check.mjs     content + wiring checker: run `node tools/check.mjs` before every commit
 PANDUAN.md          maintenance guide in Bahasa Indonesia for students (keep it in sync)
 README.md           guide for the farm team (English)

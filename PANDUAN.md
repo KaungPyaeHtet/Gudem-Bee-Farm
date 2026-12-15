@@ -114,7 +114,8 @@ Teksnya ada di `content.json` → `"tour"`. Pengunjung bisa mengulanginya dari B
 Ada di `content.json` → `"posters"` (sapaan di gelembung, judul, dan 3 langkah bergambar).
 
 ### Mencetak 9 papan QR
-Buka website → Bantuan (tanda tanya) → Staf → **Cetak 9 papan QR** (`#/signs`) → Cetak.
+Pindai **kartu QR staf** (`docs/staff-qr-card.pdf`, simpan di resepsionis) → **Cetak 9 papan QR** (`#/signs`) → Cetak.
+Atau buka `gudem-bee-farm.vercel.app/#/signs`. Halaman staf tidak ditautkan di panduan untuk pengunjung.
 Ukuran A5 (atau A4 diperbesar), cetak berwarna, lalu **laminasi** supaya tahan hujan.
 
 ## 4. Memeriksa sebelum menyimpan
@@ -165,7 +166,7 @@ Cerita tiap lebah 5–6 halaman, kalimat pendek yang mudah dibacakan (lihat skil
 
 ## 8. Statistik pemilik
 
-Bantuan → Staf → Statistik pengunjung (`#/admin`), dengan PIN pemilik. Yang dihitung: pengunjung, check-in,
+Pindai kartu QR staf → Statistik pengunjung (`#/admin`, atau buka `gudem-bee-farm.vercel.app/#/admin`), dengan PIN pemilik. Yang dihitung: pengunjung, check-in,
 pemindaian setiap sarang, selesai, lencana, dan bahasa. Tidak ada nama, IP atau data pribadi.
 Data harian disimpan selamanya (tidak dihapus otomatis), sebagai catatan jangka panjang untuk kebun dan pariwisata Bintan.
 Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung. Di dasbor, tombol
