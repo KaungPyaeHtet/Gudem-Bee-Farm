@@ -25,12 +25,14 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
      Recording tip: wait one second after the last word before stopping, or the last word gets cut off.
      Replacing a voice that is already live: keep the file name and add a version to its path in content.json
      (`"assets/audio/fuscobalteata-3-id.mp3?v=2"`), so phones that saved the old one fetch the new one.
-     Keep it gentle (owner's choice, Dec 2026): never trim, never use a noise gate, never cut word endings.
-     A little background noise is fine; re-recording costs the team far more time. The voices are made this way:
-     1. DeepFilterNet noise removal, capped: `deep-filter -D -a 18 file.wav` (free program, 48 kHz mono WAV in;
-        `-a 18` = lower noise by 18 dB at most, no `--pf`).
-     2. ffmpeg: `highpass=f=70`, then two-pass `loudnorm` with `linear=true` (evens out the level only).
-     3. Mono, 16 kHz, 20 kbps MP3. Check the MP3 is as long as the original.
+     Clean them, but never cut words (owner's choice, Dec 2026): no noise gate, and only the silence before the
+     first word and after the last word is shortened. Don't ask for re-recordings over small noises. The voices are made this way:
+     1. DeepFilterNet AI noise removal: `deep-filter -D file.wav` (free program, 48 kHz mono WAV in; no `--pf`).
+     2. ffmpeg: `highpass=f=80,lowpass=f=7000`, then edge silence only:
+        `silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.3:detection=peak,areverse,`
+        `silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.4:detection=peak,areverse`
+        (keeps 0.3 s before and 0.4 s after the speech), then two-pass `loudnorm` with `linear=true`.
+     3. Mono, 16 kHz, 20 kbps MP3. Compare the length with the original: only a little silence should be gone.
    - Photo → `assets/photos/bee-<id>.webp` (≤ 150 KB), CC-licensed only (iNaturalist / Wikimedia Commons;
      never Pinterest). Look at candidates before choosing: sharp, whole bee visible, correct species.
 2. **content.json**, inside the bee:
