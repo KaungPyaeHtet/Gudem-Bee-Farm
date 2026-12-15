@@ -3,22 +3,29 @@
   "use strict";
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, stamp = App.stamp, rows = App.rows, badgeCard = App.badgeCard;
 
-  // Bee safety card: for each label (gentle / careful / danger) what it means, what to do, and which bees
-  // (tap a bee to open its story). Texts: content.json passport.safety. Ends with the bee suit tip.
+  // Bee safety: one short row per label (danger / careful / gentle) with a small looping animation made from that
+  // level's bee character (snaps at hair / shakes / hides shyly behind its hive door), one tip and the bees' names.
+  // Texts: content.json passport.safety. Ends with the bee suit tip.
+  var SCENE = {
+    danger: '<svg class="sc-hair" viewBox="0 0 40 80" aria-hidden="true"><path d="M8 0 C14 20 2 40 10 80M18 0 C24 22 12 42 20 80M28 0 C34 20 22 44 30 80" fill="none" stroke="#5A3A22" stroke-width="3" stroke-linecap="round"/></svg>' +
+      '<svg class="sc-cut" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 C8 8 2 12 6 18" fill="none" stroke="#5A3A22" stroke-width="3" stroke-linecap="round"/></svg>' +
+      '<svg class="sc-snap" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 L9 12 L3 15M21 9 L15 12 L21 15" fill="none" stroke="#B3261E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    careful: '<span class="sc-bang">!</span>',
+    gentle: '<svg class="sc-door" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 2 L57 17 L57 53 L30 68 L3 53 L3 17 Z" fill="#E9C46A" stroke="#2A2420" stroke-width="3"/><ellipse cx="30" cy="40" rx="9" ry="11" fill="#2A2420"/></svg>'
+  };
   function safety() {
     var S = App.C.passport.safety || { levels: {} };
-    var levels = ["danger", "careful", "gentle"].map(function (k) {
-      var L = S.levels[k] || {};
-      var bees = beesBySign().filter(function (b) { return (b.temper || "gentle") === k; }).map(function (b) {
-        return '<a class="lvl-bee" href="#/bee/' + esc(b.id) + '">' + App.beePic(b) + "<span>" + esc(t(b.short || b.name)) + "</span><small>" + ui("hiveN", { n: esc(b.sign) }) + "</small></a>";
-      }).join("");
-      return '<div class="lvl lvl-' + k + '">' + App.temperChip({ temper: k }) +
-        '<div class="lvl-bees">' + bees + "</div>" +
-        (L.means ? '<p class="lvl-line"><b>' + ui("safetyMeans") + "</b>" + esc(t(L.means)) + "</p>" : "") +
-        (L.do ? '<p class="lvl-line"><b>' + ui("safetyDo") + "</b>" + esc(t(L.do)) + "</p>" : "") + "</div>";
+    var rows = ["danger", "careful", "gentle"].map(function (k) {
+      var L = S.levels[k] || {}, bees = beesBySign().filter(function (b) { return (b.temper || "gentle") === k; });
+      if (!bees.length) return "";
+      var names = bees.map(function (b) { return '<a href="#/bee/' + esc(b.id) + '">' + esc(b.sign) + " " + esc(t(b.short || b.name)) + "</a>"; }).join(" · ");
+      return '<div class="lvl lvl-' + k + '"><div class="scene scene-' + k + '" aria-hidden="true">' + SCENE[k] +
+        '<span class="sc-bee">' + App.beePic(bees[0]) + "</span></div>" +
+        '<div class="lvl-txt">' + App.temperChip({ temper: k }) + (L.tip ? "<p>" + esc(t(L.tip)) + "</p>" : "") +
+        '<p class="lvl-bees">' + names + "</p></div></div>";
     }).join("");
-    return '<section class="section safety" id="safety"><div class="safety-head">' + icon("alert") + "<div><h2>" + ui("safetyTitle") + "</h2>" +
-      (S.intro ? "<p>" + esc(t(S.intro)) + "</p>" : "") + "</div></div>" + levels + App.suitCard() + "</section>";
+    return '<section class="section safety" id="safety"><h2>' + icon("alert") + ui("safetyTitle") + "</h2>" +
+      (S.intro ? '<p class="safety-intro">' + esc(t(S.intro)) + "</p>" : "") + '<div class="panel safety-rows">' + rows + "</div>" + App.suitCard() + "</section>";
   }
 
   App.pages.passport = function () {
