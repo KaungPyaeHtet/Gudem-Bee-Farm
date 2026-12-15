@@ -117,7 +117,7 @@ body.bare main { padding-bottom: 32px; }
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 60px; padding: 12px 18px; flex: 1; width: 100%;
+  min-height: 60px; padding: 12px 18px; flex: 1; width: 100%; min-width: 0; overflow-wrap: anywhere;
   border: 0; border-radius: 14px; cursor: pointer;
   font: inherit; font-weight: 700; text-decoration: none; text-align: center;
   background: var(--honey); color: var(--text);
@@ -619,11 +619,14 @@ details.more .body { padding: 0 16px 16px 78px; }
 .tour-again { justify-content: flex-start; gap: 12px; text-align: left; }
 .tour-again .illus { width: 44px; height: 44px; }
 /* Finish page */
+/* Long words without spaces (e.g. @Taman_Gudem_Bee_Farm) may break on very narrow phones instead of widening the page. */
+.row span { overflow-wrap: anywhere; min-width: 0; }
 /* Start page: who made the guide */
 .credits { text-align: center; padding: 16px 12px; border-top: 1px dashed var(--line); margin-top: 24px; }
 .credits-title { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.credits-orgs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 22px; margin-top: 12px;
-  padding: 16px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); }
+/* Clear space: NUS asks for nothing within the height of the "N" around its logo, so the logos keep a wide gap. */
+.credits-orgs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 36px; margin-top: 12px;
+  padding: 28px 24px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); }
 .credit-org { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; }
 .credit-org img { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
 .credit-org span { font-size: .85rem; font-weight: 700; line-height: 1.25; }

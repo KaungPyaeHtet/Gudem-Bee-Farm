@@ -63,9 +63,10 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
   Itama, Apicalis, Canifrons (the farm harvests only these 3; the other 4 bees are kept for learning). If the product id
   is not in `products` (Canifrons, not sold in the shop), the card only says "taste it fresh at the hive" (no shop link).
-- **Credits** at the bottom of the Start page (`content.json` "credits"): "Made by students of" with the official logos of
+- **Credits** at the bottom of the Start, passport, Finish and Help pages (not the bee stories) (`content.json` "credits"): "Made by students of" with the official logos of
   NUS Computing, CCSGP and Politeknik Bintan Cakrawala (PBC) (`orgs[].logo`, assets/logo-*.webp), "together with Gudem Bee
-  Farm". Logos only from the official files given by the team; never draw one.
+  Farm". Logos only from the official files given by the team; never draw one,
+  recolour or stretch one. NUS rules: at least 20 mm wide, clear space around it equal to the height of the "N".
 - **"Our story"** on the Start page (`content.json` "about"): the farm's history, the MADU idea and GERTAKANLAH,
   from the farm's own text. Keep it short.
 - **First-visit tour** (`js/tour.js`, steps in `content.json` "tour"): ~30 s overlay on the real page, one lit

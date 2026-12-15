@@ -56,7 +56,8 @@
       '<div class="stamp-grid">' + cells + "</div>" +
       safety() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
-      '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>";
+      '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>" +
+      App.credits();
     // "Save my badge" only after the visitor has scanned the FINISH sign (gudem.finish); before that, no bottom button.
     if (App.store("get", App.KEY.FINISH)) {
       setActions('<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>");
