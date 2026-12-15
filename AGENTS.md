@@ -40,7 +40,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   (`assets/illus/*.svg`, CSS inside each SVG, switched off for "reduce motion"). Keep animations gentle and looping;
   no animation that blocks reading or delays buttons.
 - **Bee safety labels.** `bees[].temper` is `gentle` (does not bite), `careful` (may bite) or `danger` (bites hard),
-  from the farm booklet and the owner. It shows on the story header, passport (warning dot + legend) and QR posters.
+  from the farm booklet and the owner. It shows on the story header, passport (warning dot + the "Bee safety" card:
+  per label what it means, what to do and which bees, `content.json` passport.safety) and QR posters.
   `careful`/`danger` bees also show the bee suit card (`assets/bee-suit.svg`, `App.suitCard()`). Never remove these labels.
 - **Only scanning gives a stamp.** `?from=qr` marks the hive as found; opening a page from a link does not.
 - **Privacy.** Stats are anonymous daily counts only (`api/hit.js`, `api/stats.js`, Upstash Redis), kept forever

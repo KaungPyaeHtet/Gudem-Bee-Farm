@@ -3,6 +3,24 @@
   "use strict";
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, stamp = App.stamp, rows = App.rows, badgeCard = App.badgeCard;
 
+  // Bee safety card: for each label (gentle / careful / danger) what it means, what to do, and which bees
+  // (tap a bee to open its story). Texts: content.json passport.safety. Ends with the bee suit tip.
+  function safety() {
+    var S = App.C.passport.safety || { levels: {} };
+    var levels = ["danger", "careful", "gentle"].map(function (k) {
+      var L = S.levels[k] || {};
+      var bees = beesBySign().filter(function (b) { return (b.temper || "gentle") === k; }).map(function (b) {
+        return '<a class="lvl-bee" href="#/bee/' + esc(b.id) + '">' + App.beePic(b) + "<span>" + esc(t(b.short || b.name)) + "</span><small>" + ui("hiveN", { n: esc(b.sign) }) + "</small></a>";
+      }).join("");
+      return '<div class="lvl lvl-' + k + '">' + App.temperChip({ temper: k }) +
+        '<div class="lvl-bees">' + bees + "</div>" +
+        (L.means ? '<p class="lvl-line"><b>' + ui("safetyMeans") + "</b>" + esc(t(L.means)) + "</p>" : "") +
+        (L.do ? '<p class="lvl-line"><b>' + ui("safetyDo") + "</b>" + esc(t(L.do)) + "</p>" : "") + "</div>";
+    }).join("");
+    return '<section class="section safety" id="safety"><div class="safety-head">' + icon("alert") + "<div><h2>" + ui("safetyTitle") + "</h2>" +
+      (S.intro ? "<p>" + esc(t(S.intro)) + "</p>" : "") + "</div></div>" + levels + App.suitCard() + "</section>";
+  }
+
   App.pages.passport = function () {
     var s = seen(), n = stampCount(), total = App.BEES.length;
     var cells = beesBySign().map(function (b, i) {
@@ -24,15 +42,9 @@
       (App.C.farm.guide && App.C.farm.guide.poster ? '<a class="meldi-card" href="#/start"><img src="' + esc(App.C.farm.guide.poster) + '" alt="">' +
         '<span><strong>' + ui("meldiCard") + "</strong><small>" + ui("meldiCardSub") + '</small></span><span class="play">' + icon("arrow-right") + "</span></a>" : "") +
       '<div class="stamp-grid">' + cells + "</div>" +
-      // Bee safety: what the labels mean, and the bee suit.
-      '<section class="section"><h2>' + icon("alert") + ui("safetyTitle") + '</h2><div class="panel safety-legend">' +
-        ["gentle", "careful", "danger"].map(function (k) {
-          var who = beesBySign().filter(function (b) { return (b.temper || "gentle") === k; }).map(function (b) { return esc(t(b.short || b.name)); }).join(", ");
-          return '<div class="row">' + App.temperChip({ temper: k }) + '<span class="muted small">' + who + "</span></div>";
-        }).join("") + "</div>" + App.suitCard() + "</section>" +
+      safety() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + rows(App.C.passport.tips) + "</section>";
-    // "Save my badge" (download / share the badge picture) is always here; bees not found yet are greyed out on it.
     // "Save my badge" only after the visitor has scanned the FINISH sign (gudem.finish); before that, no bottom button.
     if (App.store("get", App.KEY.FINISH)) {
       setActions('<button type="button" class="btn" id="save-badge">' + icon("hex") + ui("saveBadge") + "</button>");

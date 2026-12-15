@@ -748,6 +748,16 @@
       "en": "Save a copy every month: it opens in Excel or Google Sheets and keeps a backup of every day.",
       "id": "Simpan salinan setiap bulan: bisa dibuka di Excel atau Google Sheets dan menjadi cadangan setiap hari.",
       "zh": "建议每月保存一份：可用 Excel 或 Google 表格打开，也是每天数据的备份。"
+    },
+    "safetyMeans": {
+      "en": "What it means",
+      "id": "Artinya",
+      "zh": "这是什么意思"
+    },
+    "safetyDo": {
+      "en": "What to do",
+      "id": "Yang perlu dilakukan",
+      "zh": "该怎么做"
     }
   },
   "bees": [
@@ -2301,7 +2311,52 @@
           "zh": "没有信号？指南照样可以用。"
         }
       }
-    ]
+    ],
+    "safety": {
+      "intro": {
+        "en": "Stingless bees cannot sting. Some bite or crawl into hair to protect their home. Check the label before you go close.",
+        "id": "Lebah tanpa sengat tidak bisa menyengat. Beberapa menggigit atau masuk ke rambut untuk melindungi rumahnya. Lihat labelnya sebelum mendekat.",
+        "zh": "无刺蜂不会蜇人，但有些会咬人或钻进头发里来保护自己的家。靠近前先看看标签。"
+      },
+      "levels": {
+        "gentle": {
+          "means": {
+            "en": "Calm and shy. They do not bite.",
+            "id": "Tenang dan pemalu. Tidak menggigit.",
+            "zh": "安静又害羞，不会咬人。"
+          },
+          "do": {
+            "en": "You can watch up close. Stand beside the hive door, not in front of it.",
+            "id": "Boleh melihat dari dekat. Berdiri di samping pintu sarang, jangan di depannya.",
+            "zh": "可以近距离观看。站在蜂箱门口的旁边，不要挡在门前。"
+          }
+        },
+        "careful": {
+          "means": {
+            "en": "May bite or crawl into your hair if their nest is disturbed.",
+            "id": "Bisa menggigit atau masuk ke rambut kalau sarangnya diganggu.",
+            "zh": "如果巢被打扰，可能会咬人或钻进头发里。"
+          },
+          "do": {
+            "en": "Stay an arm’s length away. Never touch or knock on the hive.",
+            "id": "Jaga jarak sejauh satu lengan. Jangan menyentuh atau mengetuk sarang.",
+            "zh": "保持一臂的距离。不要触摸或敲打蜂箱。"
+          }
+        },
+        "danger": {
+          "means": {
+            "en": "Big, strong jaws. Bites hard and can cut skin to defend the nest.",
+            "id": "Rahang besar dan kuat. Gigitannya keras dan bisa melukai kulit untuk membela sarang.",
+            "zh": "上颚又大又有力，为了保护蜂巢会用力咬人，甚至咬破皮肤。"
+          },
+          "do": {
+            "en": "Watch from a distance. Go closer only with a bee suit and a staff member.",
+            "id": "Lihat dari jauh. Mendekat hanya dengan baju lebah dan ditemani staf.",
+            "zh": "请远距离观看。只有穿上防蜂服并有工作人员陪同时才可靠近。"
+          }
+        }
+      }
+    }
   },
   "_storyFormat": "Each bee has \"gif\" and \"story\": pages shown one at a time with arrows. Page = { \"title\": optional heading {en,id,zh}, \"tag\": optional label (Fun fact / Visitor tip), \"photo\": optional picture shown big with the bee GIF small in the corner (\"bee\" = the bee's main photo, or {src, credit, license, link, fit}; distribution maps use fit \"contain\"), \"suit\": true = bee suit card, \"text\": {en,id,zh}, \"voice\": {en,id,zh} mp3 }.",
   "_temperNote": "bees[].temper = how the bee behaves towards people, from the farm booklet: \"gentle\" (does not bite), \"careful\" (may bite if disturbed), \"danger\" (bites hard). Shown on posters, passport and story pages. Owner to confirm.",
