@@ -3,8 +3,8 @@
   "use strict";
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, stamp = App.stamp, rows = App.rows, badgeCard = App.badgeCard;
 
-  // Bee safety: one short row per label (danger / careful / gentle) with a small looping animation made from that
-  // level's bee character (snaps at hair / shakes / hides shyly behind its hive door), one tip and the bees' names.
+  // Bee safety: one short row per label (danger / careful / gentle) with a small looping animation: the team's drawings
+  // (passport.safety.levels.<k>.anim: hair cutting, finger nibbling) or, without one, our drawn scene (shy bee hiding).
   // Texts: content.json passport.safety. Ends with the bee suit tip.
   var SCENE = {
     danger: '<svg class="sc-hair" viewBox="0 0 40 80" aria-hidden="true"><path d="M8 0 C14 20 2 40 10 80M18 0 C24 22 12 42 20 80M28 0 C34 20 22 44 30 80" fill="none" stroke="#5A3A22" stroke-width="3" stroke-linecap="round"/></svg>' +
@@ -19,8 +19,11 @@
       var L = S.levels[k] || {}, bees = beesBySign().filter(function (b) { return (b.temper || "gentle") === k; });
       if (!bees.length) return "";
       var names = bees.map(function (b) { return '<a href="#/bee/' + esc(b.id) + '">' + esc(b.sign) + " " + esc(t(b.short || b.name)) + "</a>"; }).join(" · ");
-      return '<div class="lvl lvl-' + k + '"><div class="scene scene-' + k + '" aria-hidden="true">' + SCENE[k] +
-        '<span class="sc-bee">' + App.beePic(bees[0]) + "</span></div>" +
+      // The team's drawn animations when there are some (several take turns), else our small drawn scene.
+      var scene = L.anim && L.anim.length
+        ? '<div class="scene scene-anim n' + L.anim.length + '" aria-hidden="true">' + L.anim.map(function (src) { return '<img src="' + esc(src) + '" alt="">'; }).join("") + "</div>"
+        : '<div class="scene scene-' + k + '" aria-hidden="true">' + SCENE[k] + '<span class="sc-bee">' + App.beePic(bees[0]) + "</span></div>";
+      return '<div class="lvl lvl-' + k + '">' + scene +
         '<div class="lvl-txt">' + App.temperChip({ temper: k }) + (L.tip ? "<p>" + esc(t(L.tip)) + "</p>" : "") +
         '<p class="lvl-bees">' + names + "</p></div></div>";
     }).join("");

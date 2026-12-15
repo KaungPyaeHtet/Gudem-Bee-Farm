@@ -2334,14 +2334,21 @@
             "en": "Bites hard and gets into hair. Watch from far away.",
             "id": "Gigitannya keras dan bisa masuk ke rambut. Lihat dari jauh.",
             "zh": "咬人很疼，还会钻进头发。请远远地看。"
-          }
+          },
+          "anim": [
+            "assets/gif/safety-canifrons.webp"
+          ]
         },
         "careful": {
           "tip": {
             "en": "May bite if disturbed. Keep an arm’s length.",
             "id": "Bisa menggigit kalau diganggu. Jaga jarak satu lengan.",
             "zh": "被打扰时可能咬人。请保持一臂距离。"
-          }
+          },
+          "anim": [
+            "assets/gif/safety-biroi.webp",
+            "assets/gif/safety-laeviceps.webp"
+          ]
         },
         "gentle": {
           "tip": {
@@ -2350,7 +2357,8 @@
             "zh": "害羞又安静，可以近距离观看。"
           }
         }
-      }
+      },
+      "_readme": "levels.<k>.anim: the team's drawn animations (Canifrons cuts hair, Biroi/Laeviceps nibble a finger), several = they take turns. A level without anim (gentle) shows the drawn shy-bee scene."
     }
   },
   "_storyFormat": "Each bee has \"gif\" and \"story\": pages shown one at a time with arrows. Page = { \"title\": optional heading {en,id,zh}, \"tag\": optional label (Fun fact / Visitor tip), \"photo\": optional picture shown big with the bee GIF small in the corner (\"bee\" = the bee's main photo, or {src, credit, license, link, fit}; distribution maps use fit \"contain\"), \"suit\": true = bee suit card, \"text\": {en,id,zh}, \"voice\": {en,id,zh} mp3 }.",
