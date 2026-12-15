@@ -283,7 +283,8 @@ var App = window.App = {
     if (!c) return "";
     return '<section class="section credits"><p class="credits-title">' + esc(t(c.title)) + '</p><div class="credits-orgs">' +
       c.orgs.map(function (o) {
-        return '<div class="credit-org">' + (o.logo ? '<img src="' + esc(o.logo) + '" alt="">' : "") + "<span>" + esc(o.name) + "</span></div>";
+        // With its official logo the logo says it all (name as alt text); without one, the name.
+        return '<div class="credit-org">' + (o.logo ? '<img src="' + esc(o.logo) + '" alt="' + esc(o.name) + '" loading="lazy">' : "<span>" + esc(o.name) + "</span>") + "</div>";
       }).join("") + "</div>" + (c.with ? '<p class="credits-with">' + esc(t(c.with)) + "</p>" : "") + "</section>";
   }
   function suitCard() {

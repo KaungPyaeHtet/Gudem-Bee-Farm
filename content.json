@@ -2808,12 +2808,16 @@
     },
     "orgs": [
       {
-        "name": "National University of Singapore (NUS)",
-        "logo": ""
+        "name": "NUS School of Computing (National University of Singapore)",
+        "logo": "assets/logo-nus-computing.webp"
+      },
+      {
+        "name": "CCSGP",
+        "logo": "assets/logo-ccsgp.webp"
       },
       {
         "name": "Politeknik Bintan Cakrawala (PBC)",
-        "logo": ""
+        "logo": "assets/logo-pbc.webp"
       }
     ],
     "with": {
