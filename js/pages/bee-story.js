@@ -10,6 +10,8 @@
   var app = App.app, store = App.store, esc = App.esc, t = App.t, fmt = App.fmt, ui = App.ui, icon = App.icon, markSeen = App.markSeen, bee = App.bee, setActions = App.setActions, track = App.track, stopSpeech = App.stopSpeech, toggleSpeak = App.toggleSpeak, complete = App.complete, badgeDate = App.badgeDate, cleanQr = App.cleanQr;
 
   var TEMPLATE_PAGES = 4;
+  var voiceTurn = 0;
+  var KEY_OFF = "gudem.voiceOff"; // "1" = the visitor tapped Stop: voices do not start by themselves
 
   // Full-screen view of a photo (tap anywhere to close), so visitors can see every detail.
   function photoViewer(b, photo) {
@@ -54,7 +56,8 @@
       '<div class="story-meta">' + App.temperChip(b) + "</div>" +
       '<div class="story-bar" id="st-bar">' + pages.map(function () { return "<i></i>"; }).join("") + "</div>" +
       // The bee "speaks": its words sit in a speech bubble pointing down at it.
-      '<div class="speech-bubble"><span class="story-tag" id="st-tag" hidden></span><strong class="story-h" id="st-h" hidden></strong><p class="story-text" id="st-text" aria-live="polite"></p></div>' +
+      '<div class="speech-bubble"><span class="story-tag" id="st-tag" hidden></span><strong class="story-h" id="st-h" hidden></strong><p class="story-text" id="st-text" aria-live="polite"></p>' +
+        '<button type="button" class="voice-pill" id="voice-pill" hidden></button></div>' +
       '<div class="story-gif" id="st-gif"></div>' +
       '<div id="st-extra"></div>' +
       "</div>";
@@ -87,18 +90,42 @@
       document.querySelectorAll("#st-bar i").forEach(function (el, k) { el.className = k <= i ? "on" : ""; });
       history.replaceState(null, "", "#/bee/" + b.id + (i ? "?p=" + (i + 1) : ""));
 
-      // Bottom bar: as few buttons as possible. Back (not on page 1), Listen (only when a recording exists), Next / Done.
+      // The bee's voice: a big button inside the speech bubble. It plays by itself on every page with a recording,
+      // unless the visitor tapped Stop (remembered until they tap Listen again). Phones block sound until the first
+      // tap, so right after a QR scan the button pulses "Tap to hear me".
       var voice = t(pg.voice), last = i === pages.length - 1;
+      voiceButton(voice);
+      // Bottom bar: as few buttons as possible. Back (not on page 1), Next / Done.
       setActions(
         (i ? '<button type="button" class="btn quiet icon-only" id="st-prev" aria-label="' + ui("back") + '">' + icon("arrow-left") + "</button>" : "") +
-        (voice ? '<button type="button" class="btn listen icon-only" id="listen" aria-pressed="false" aria-label="' + ui("listen") + '">' + icon("volume") + "</button>" : "") +
         (last ? '<a class="btn" href="#/passport">' + icon("hex") + ui("seeStamps") + ' <span class="pill-count">' + App.stampCount() + "/" + App.BEES.length + "</span></a>"
               : '<button type="button" class="btn" id="st-next">' + ui("next") + icon("arrow-right") + "</button>"));
       var pv = document.getElementById("st-prev");
       if (pv) pv.addEventListener("click", function () { show(i - 1); });
       var nx = document.getElementById("st-next");
       if (nx) nx.addEventListener("click", function () { show(i + 1); });
-      if (voice) document.getElementById("listen").addEventListener("click", function () { toggleSpeak([{ text: (pg.title ? t(pg.title) + ". " : "") + text }], voice); });
+    }
+    function voiceButton(src) {
+      var b = document.getElementById("voice-pill");
+      b.hidden = !src;
+      if (!src) return;
+      function state(s) { // "play" | "tap" | "again" | "playing"
+        b.className = "voice-pill " + s;
+        var label = s === "playing" ? ui("voiceStop") : s === "tap" ? ui("voiceTap") : s === "again" ? ui("voiceAgain") : ui("voiceListen");
+        b.innerHTML = (s === "playing" ? '<span class="bars"><i></i><i></i><i></i><i></i></span>' : icon("volume")) + "<span>" + label + "</span>";
+        b.setAttribute("aria-pressed", s === "playing" ? "true" : "false");
+      }
+      var mine = ++voiceTurn; // a sound cancelled by turning the page must not change the new page's button
+      function play() {
+        state("playing");
+        App.playVoice(src, function () { if (mine === voiceTurn) state("again"); })
+          .catch(function () { if (mine === voiceTurn) state("tap"); });
+      }
+      b.onclick = function () {
+        if (b.classList.contains("playing")) { stopSpeech(); store("set", KEY_OFF, "1"); state("play"); }
+        else { store("set", KEY_OFF, ""); play(); }
+      };
+      if (store("get", KEY_OFF) === "1") state("play"); else play();
     }
     // One tap switches language (EN → ID → 中文), staying on the same page.
     document.getElementById("st-lang").addEventListener("click", function () {

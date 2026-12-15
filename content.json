@@ -758,6 +758,26 @@
       "en": "What to do",
       "id": "Yang perlu dilakukan",
       "zh": "该怎么做"
+    },
+    "voiceListen": {
+      "en": "Listen to me",
+      "id": "Dengarkan aku",
+      "zh": "听我说"
+    },
+    "voiceTap": {
+      "en": "Tap to hear me",
+      "id": "Ketuk untuk mendengarku",
+      "zh": "点一下听我说"
+    },
+    "voiceAgain": {
+      "en": "Listen again",
+      "id": "Dengarkan lagi",
+      "zh": "再听一遍"
+    },
+    "voiceStop": {
+      "en": "Stop",
+      "id": "Berhenti",
+      "zh": "停止"
     }
   },
   "bees": [

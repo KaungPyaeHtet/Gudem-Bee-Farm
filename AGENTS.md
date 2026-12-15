@@ -33,7 +33,10 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   vitamins, energy). Never add claims that it treats or prevents illness (e.g. "recovering from diabetes", "heals
   wounds", "heart health", "4x/8x the benefits"): Indonesian food rules (BPOM) do not allow them and they can mislead. Never invent GIFs or voices: those come from the team.
 - **Bee pages are only the story.** No top bar, no farm info, no extra sections on `#/bee/<id>`. Keep the screen simple:
-  bottom bar shows only Back (from page 2), Listen (only if a recording exists) and Next / "See my stamps". Say things once
+  bottom bar shows only Back (from page 2) and Next / "See my stamps". The bee's voice is a big button inside the speech
+  bubble (only if a recording exists in the visitor's language): it plays by itself on each page, unless the visitor tapped
+  Stop (`gudem.voiceOff`, until they tap Listen again). Phones block sound before the first tap, so after a QR scan it
+  pulses "Tap to hear me". Say things once
   (e.g. the bee suit card appears on one page per bee, not every page). Real photos sit on the page they explain,
   with the bee GIF small in the corner (`story[].photo`).
 - **Animation:** the bee GIFs, Mr Meldi's video, and small looping animations inside the illustration icons

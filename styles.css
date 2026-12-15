@@ -535,6 +535,19 @@ details.more .body { padding: 0 16px 16px 78px; }
 .btn:disabled { opacity: .4; cursor: default; }
 .btn.listen:disabled { background: var(--line); color: var(--muted); opacity: 1; }
 .actionbar .btn.listen { min-height: 60px; white-space: nowrap; font-size: .95rem; }
+/* Bee story: the voice button inside the speech bubble */
+.voice-pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; min-height: 52px; padding: 10px 20px 10px 16px;
+  border: 0; border-radius: 99px; background: var(--honey); color: var(--text); font: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 3px 0 #C8920A; }
+.voice-pill .ic { width: 24px; height: 24px; }
+.voice-pill.playing { background: var(--text); color: #FBF3DC; box-shadow: none; }
+.voice-pill.tap { animation: voicePulse 1.6s ease-in-out infinite; }
+.voice-pill .bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+.voice-pill .bars i { width: 4px; height: 100%; border-radius: 2px; background: var(--honey); animation: voiceBar .9s ease-in-out infinite; transform-origin: bottom; }
+.voice-pill .bars i:nth-child(2) { animation-delay: .15s; } .voice-pill .bars i:nth-child(3) { animation-delay: .3s; } .voice-pill .bars i:nth-child(4) { animation-delay: .45s; }
+@keyframes voiceBar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@keyframes voicePulse { 0%, 100% { box-shadow: 0 3px 0 #C8920A, 0 0 0 0 rgba(242,183,5,.55); } 50% { box-shadow: 0 3px 0 #C8920A, 0 0 0 10px rgba(242,183,5,0); } }
+@media (prefers-reduced-motion: reduce) { .voice-pill.tap, .voice-pill .bars i { animation: none; } }
 /* Completion badge */
 .finish-hint { display: flex; align-items: center; gap: 10px; margin: -8px 0 18px; padding: 10px 14px; border-radius: 16px; background: var(--surface); font-weight: 700; box-shadow: var(--shadow); }
 .finish-hint .illus { width: 44px; height: 44px; }

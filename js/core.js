@@ -150,6 +150,16 @@ var App = window.App = {
       audioEl.play().catch(function () { audioEl = null; speakTTS(items, id); });
     } else speakTTS(items, id);
   }
+  // Play one recorded voice (bee stories). Returns the play() promise: it rejects when the phone blocks sound
+  // because the visitor has not tapped anything yet. stopSpeech() (page change, Stop) also stops it.
+  function playVoice(src, onEnd) {
+    stopSpeech();
+    var id = speechId, a = new Audio(src);
+    audioEl = a;
+    a.onended = function () { if (id === speechId) { audioEl = null; if (onEnd) onEnd(); } };
+    var p = a.play();
+    return p && p.then ? p : Promise.resolve();
+  }
   // label (optional, already escaped): e.g. ui("listenMeldi") for a recorded voice instead of "Listen".
   function listenButton(audioSrc, label) {
     if (!canSpeak() && !audioSrc) return "";
@@ -303,7 +313,7 @@ var App = window.App = {
     setListenState: setListenState,
     stopSpeech: stopSpeech,
     speakTTS: speakTTS,
-    toggleSpeak: toggleSpeak,
+    toggleSpeak: toggleSpeak, playVoice: playVoice,
     listenButton: listenButton,
     beeArt: beeArt,
     media: media,
