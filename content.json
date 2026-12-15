@@ -490,14 +490,14 @@
       "zh": "获得日期：{date}"
     },
     "signStart": {
-      "en": "Scan me to start your bee adventure!",
-      "id": "Pindai aku untuk mulai petualangan lebahmu!",
-      "zh": "扫我，开始你的蜜蜂探险！"
+      "en": "Scan to start your bee adventure!",
+      "id": "Pindai untuk mulai petualangan lebahmu!",
+      "zh": "扫一扫，开始探险！"
     },
     "signEnd": {
       "en": "Scan me to get your shiny badge!",
       "id": "Pindai aku untuk lencana berkilaumu!",
-      "zh": "扫我，领取闪亮的徽章！"
+      "zh": "扫一扫，领取徽章！"
     },
     "signHive": {
       "en": "Bzzz… scan me! I'll tell you my story",
@@ -2498,14 +2498,14 @@
   },
   "posters": {
     "startBubble": {
-      "en": "Welcome to Gudem!",
-      "id": "Selamat datang di Gudem!",
-      "zh": "欢迎来到 Gudem！"
+      "en": "Hello! Welcome to Gudem!",
+      "id": "Halo! Selamat datang di Gudem!",
+      "zh": "你好！欢迎来到 Gudem！"
     },
     "startTitle": {
-      "en": "Meet our 7 stingless bees",
-      "id": "Kenali 7 lebah tanpa sengat kami",
-      "zh": "认识我们的 7 种无刺蜂"
+      "en": "7 stingless bees are waiting for you",
+      "id": "7 lebah tanpa sengat menunggumu",
+      "zh": "7 种无刺蜂在等你"
     },
     "endBubble": {
       "en": "You did it!",

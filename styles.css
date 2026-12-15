@@ -739,12 +739,13 @@ details.more .body { padding: 0 16px 16px 78px; }
 .hero-bubble::after { content: ""; position: absolute; left: 4cqw; bottom: -3cqw; border: 1.6cqw solid transparent; border-top: 2cqw solid #2A2420; border-bottom: 0; }
 .hero-bubble span:first-child { font-size: 4cqw; }
 .sign-start .big-hero > img { width: 56cqw; object-position: 50% 25%; }
-.sign-start .hero-bubble { right: 0; top: 6cqw; transform: rotate(2deg); }
+.sign-start .hero-bubble { right: -3cqw; top: 3cqw; max-width: 40cqw; transform: rotate(2deg); }
 .sign-start .hero-bubble::after { left: -2.6cqw; bottom: auto; top: 4cqw; border: 1.6cqw solid transparent; border-right: 2.2cqw solid #2A2420; border-left: 0; }
 .badge-hero { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 4cqw; background: radial-gradient(closest-side, #FFE9A6, #FDF3D3 70%, #FFF8E1); box-shadow: 0 0 0 1cqw #fff, 0 0 0 1.6cqw var(--gold); }
 .badge-hero .illus { width: 38cqw; height: 38cqw; }
 
-.big-title { display: flex; flex-direction: column; align-items: center; margin-top: 4cqw; text-align: center; line-height: 1.15; }
+.big-title { display: flex; flex-direction: column; align-items: center; margin-top: 4cqw; max-width: 84cqw; text-align: center; line-height: 1.15; }
+.sign-start .big-title { max-width: 66cqw; }
 .big-title span:first-child { font-size: 5.6cqw; font-weight: 900; }
 .big-title span + span { font-size: 3cqw; font-weight: 700; color: #6E6152; }
 
