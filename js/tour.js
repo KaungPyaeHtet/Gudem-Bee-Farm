@@ -1,4 +1,4 @@
-/* First-visit tour (about 30 seconds): dims the real page and lights up one thing at a time,
+/* First-visit tour (short, about 11 steps): dims the real page and lights up one thing at a time,
  * with a picture, one or two short sentences and a big "Next" button. Steps are in content.json "tour":
  *   { "target": CSS selector of the thing to light up (or "" for a card in the middle), "art": illustration name, "text": {en,id,zh} }
  * Steps whose target is not on the page are skipped. Shown once (localStorage); Help has a button to replay it. */

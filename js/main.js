@@ -83,7 +83,7 @@
     page(r.query, r.arg);
     // Who made the guide: last thing on the main pages, below Explore (not on the bee stories).
     if (App.C && ["start", "passport", "end", "help"].indexOf(r.name) !== -1) app.insertAdjacentHTML("beforeend", App.credits());
-    if (App.tour) App.tour.maybeStart(r.name); // first visit only: the 30-second tour
+    if (App.tour) App.tour.maybeStart(r.name); // first visit only: the short tour
     if (App.C) document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length; // after a scan added a stamp
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
@@ -108,6 +108,7 @@
     if (App.C.farm.guide) { add(App.C.farm.guide.video); add(App.C.farm.guide.poster); }
     App.C.products.forEach(function (p) { add(p.image); });
     ((App.C.credits || {}).orgs || []).forEach(function (o) { add(o.logo); }); // NUS / PBC logos on the Start page
+    if (!("BarcodeDetector" in window)) add("assets/vendor/jsqr.js"); // in-guide QR scanner on iPhone, also offline
     var lv = (App.C.passport.safety || {}).levels || {}; // safety animations on the passport
     Object.keys(lv).forEach(function (k) { (lv[k].anim || []).forEach(add); });
     // Progress is shown on the Start page ("Ready to use without signal"), so staff at reception know when it is safe to walk on.

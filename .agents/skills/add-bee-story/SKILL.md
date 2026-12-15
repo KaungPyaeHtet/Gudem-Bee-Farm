@@ -21,7 +21,17 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
    - Every new file goes through `sh tools/optimize.sh <file>` (keeps the guide small for busy farm Wi-Fi):
      GIF → `assets/gif/<name>.webp` (animated, ~30 KB), photo → `assets/photos/<name>.webp`, voice → `assets/audio/<name>.mp3`.
      Name them `<id>.webp` (bee character) or `<id>-<page>.webp` (one page).
-   - Voice → `assets/audio/<id>-<page>-<lang>.mp3`, mono, 64 kbps, short.
+   - Voice → `assets/audio/<id>-<page>-<lang>.mp3`, made by `tools/optimize.sh` (mono, 16 kHz, 20 kbps: about 15 KB per page).
+     Recording tip: wait one second after the last word before stopping, or the last word gets cut off.
+     Replacing a voice that is already live: keep the file name and add a version to its path in content.json
+     (`"assets/audio/fuscobalteata-3-id.mp3?v=2"`), so phones that saved the old one fetch the new one.
+     Background noise (children, wind)? Clean it first. The Dec 2026 voices were made this way:
+     1. DeepFilterNet AI noise removal: `deep-filter -D --pf file.wav` (free program, 48 kHz mono WAV in), or
+        Adobe Podcast Enhance (free, in the browser).
+     2. ffmpeg: `highpass=f=80,lowpass=f=7000,afftdn=nr=12:nf=-50`, then two-pass `loudnorm` with `linear=true`
+        (levels the whole file once, so quiet gaps are not boosted), then a gentle gate
+        `agate=threshold=0.006:ratio=3:range=0.12:attack=5:release=250` (quiets silence only, keeps soft word endings).
+     3. Mono, 16 kHz, 20 kbps MP3.
    - Photo → `assets/photos/bee-<id>.webp` (≤ 150 KB), CC-licensed only (iNaturalist / Wikimedia Commons;
      never Pinterest). Look at candidates before choosing: sharp, whole bee visible, correct species.
 2. **content.json**, inside the bee:

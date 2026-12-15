@@ -41,6 +41,8 @@ AGENTS.md           aturan proyek untuk AI (bahasa Inggris)
 
 Navigasi: bilah tab di bawah layar (Sambutan Pak Meldi, Paspor dengan jumlah stempel, Peta, Toko, Bantuan) di halaman utama. Bilah atas
 hanya logo dan tombol bahasa. Halaman cerita lebah tidak punya bilah.
+Tombol "Pindai papan QR" di paspor membuka kamera di dalam panduan (tidak perlu pindah ke aplikasi kamera). Hanya papan
+Gudem Bee Farm yang diikuti.
 
 
 ## 3. Perubahan yang paling sering
@@ -111,7 +113,7 @@ Peta digambar sendiri oleh website (bukan foto). Untuk memindahkan lebah atau te
 dan `mapY` (persen dari atas) di `content.json`. Tombol "Foto papan" menampilkan foto papan peta asli.
 
 ### Tur singkat untuk pengunjung baru
-Saat pertama kali membuka panduan, pengunjung melihat tur 30 detik (layar digelapkan, satu tombol disorot).
+Saat pertama kali membuka panduan, pengunjung melihat tur singkat (layar digelapkan, satu tombol disorot).
 Teksnya ada di `content.json` → `"tour"`. Pengunjung bisa mengulanginya dari Bantuan → "Cara memakai panduan ini".
 
 ### Teks poster MULAI dan SELESAI

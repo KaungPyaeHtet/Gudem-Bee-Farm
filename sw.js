@@ -1,6 +1,6 @@
 /* Service worker: keeps the guide working with no signal after the first visit.
  * Bump CACHE_VERSION whenever you change index.html, js/, styles.css or files in APP_SHELL. */
-var CACHE_VERSION = "gudem-shell-v90";
+var CACHE_VERSION = "gudem-shell-v92";
 var MEDIA_CACHE = "gudem-media"; // filled by js/main.js with images named in content.json
 var APP_SHELL = [
   "./",
@@ -47,7 +47,8 @@ var APP_SHELL = [
   "assets/illus/rain.svg",
   "assets/illus/walk.svg",
   "assets/illus/wifi-off.svg",
-  "assets/vendor/qrcode.js"
+  "assets/vendor/qrcode.js",
+  "js/scan.js"
 ];
 
 self.addEventListener("install", function (e) {

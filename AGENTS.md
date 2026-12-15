@@ -70,13 +70,13 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   recolour or stretch one. NUS rules: at least 20 mm wide, clear space around it equal to the height of the "N".
 - **"Our story"** on the Start page (`content.json` "about"): the farm's history, the MADU idea and GERTAKANLAH,
   from the farm's own text. Keep it short.
-- **First-visit tour** (`js/tour.js`, steps in `content.json` "tour"): ~30 s overlay on the real page, one lit
+- **First-visit tour** (`js/tour.js`, steps in `content.json` "tour"): short overlay on the real page (11 steps, no time promised in the texts), one lit
   element + picture + short sentence per step, big Next, small Skip. Shown once (`gudem.tourDone`), replay from Help.
   If you rename a button/selector a step points at, update that step's `target` (missing targets are skipped).
 - **Finish page only through the FINISH QR sign** (`gudem.finish` is set by `#/end?from=qr`; without it `#/end` goes to the
   passport). No link in the site points to it. Everyone can save a badge picture there; missing bees are greyed out.
-- **Passport bottom button = "Save my badge"**, shown only after the FINISH QR was scanned (`gudem.finish`); before that
-  the passport has no bottom button. (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport shows one short line ("You found all 7 bees! Scan the Finish sign…"; after the Finish scan: "Honey
+- **Passport bottom button**: "Scan a QR sign" during the visit; "Save my badge" only after the FINISH QR was scanned
+  (`gudem.finish`). (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport shows one short line ("You found all 7 bees! Scan the Finish sign…"; after the Finish scan: "Honey
   Expert · Earned on …"), not a big badge card: the badge itself lives on the Finish page.
 - **Finish page feedback** (`content.json` "feedback"): under the badge, two one-tap questions, "How was your visit?"
   (great / ok / bad) and "Where are you from?" (sg / id / my / cn / other). Counted like the other numbers (`track("rate"|"from",
@@ -90,6 +90,10 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
   steps from `content.json` "posters", QR); hive posters show photo, character, name, safety label, QR. QR codes always use `farm.siteUrl` (never
   the address the page was opened at). After any change, print-preview: exactly 9 pages and nothing cut off at the bottom.
+- **In-guide QR scanner** (`js/scan.js`): "Scan a QR sign" is the passport's bottom button until the FINISH scan. Camera
+  full screen; BarcodeDetector where the phone has it, else `assets/vendor/jsqr.js` (Apache-2.0, loaded on first use and
+  saved offline). It only follows Gudem signs (`App.scan.gudemHash`: our site + #/start, #/bee/<id>, #/end + ?from=qr),
+  so a stamp still needs the real sign.
 - **Navigation = bottom tab bar** (`#tabbar` in index.html, shown by main.js on start, passport, map, shop, help, end):
   Welcome (Mr Meldi, `#/start`), Passport (with the stamp count `#pp-chip`), Map, Shop, Help, each a picture + word, where the thumb is. The top bar has
   only the logo (opens the passport) and the language button. Bee stories, language, admin and signs pages have no tab bar.
@@ -135,6 +139,7 @@ PANDUAN.md          maintenance guide in Bahasa Indonesia for students (keep it 
 README.md           guide for the farm team (English)
 openspec/           OpenSpec workflow for planning bigger changes (proposal → specs → tasks)
 .claude/skills/     project skills: add-bee-story, verify-guide
+.agents/skills/     the same skills for other AI tools: keep an exact copy of .claude/skills
 ```
 
 ## How to work here

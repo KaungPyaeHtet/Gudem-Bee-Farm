@@ -620,9 +620,9 @@
       "zh": "出发！"
     },
     "tourAgain": {
-      "en": "How to use this guide (30 seconds)",
-      "id": "Cara memakai panduan ini (30 detik)",
-      "zh": "如何使用本指南（30 秒）"
+      "en": "How to use this guide (short tour)",
+      "id": "Cara memakai panduan ini (tur singkat)",
+      "zh": "如何使用本指南（简短导览）"
     },
     "entrance": {
       "en": "Entrance",
@@ -738,6 +738,31 @@
       "en": "Welcome",
       "id": "Sambutan",
       "zh": "欢迎"
+    },
+    "scanButton": {
+      "en": "Scan a QR sign",
+      "id": "Pindai papan QR",
+      "zh": "扫描二维码牌"
+    },
+    "scanHint": {
+      "en": "Point the camera at the square code on the sign.",
+      "id": "Arahkan kamera ke kode kotak di papan.",
+      "zh": "把相机对准标牌上的方形二维码。"
+    },
+    "scanNotOurs": {
+      "en": "This is not a Gudem Bee Farm sign.",
+      "id": "Ini bukan papan Gudem Bee Farm.",
+      "zh": "这不是 Gudem 蜜蜂农场的标牌。"
+    },
+    "scanNoCamera": {
+      "en": "The camera cannot open here. Use your phone's camera app to scan the sign.",
+      "id": "Kamera tidak bisa dibuka di sini. Pakai aplikasi kamera HP untuk memindai papan.",
+      "zh": "这里无法打开相机。请用手机自带的相机扫描标牌。"
+    },
+    "scanClose": {
+      "en": "Close",
+      "id": "Tutup",
+      "zh": "关闭"
     }
   },
   "bees": [
@@ -2671,18 +2696,18 @@
       "target": "",
       "art": "bee",
       "text": {
-        "en": "Welcome! This short tour shows you how to use the guide. It takes about 40 seconds.",
-        "id": "Selamat datang! Tur singkat ini menunjukkan cara memakai panduan. Hanya sekitar 40 detik.",
-        "zh": "欢迎！这个简短的导览会教你如何使用本指南，大约 40 秒。"
+        "en": "Welcome! This short tour shows you how to use the guide.",
+        "id": "Selamat datang! Tur singkat ini menunjukkan cara memakai panduan.",
+        "zh": "欢迎！这个简短的导览会教你如何使用本指南。"
       }
     },
     {
       "target": "",
       "art": "qr",
       "text": {
-        "en": "At each hive there is a sign with a square code. Open your phone camera, point it at the code and tap the link.",
-        "id": "Di setiap sarang ada papan dengan kode kotak. Buka kamera HP, arahkan ke kode, lalu ketuk tautannya.",
-        "zh": "每个蜂箱旁都有一个方形二维码牌。打开手机相机，对准二维码，点击链接即可。"
+        "en": "At each hive there is a sign with a square code. Tap \"Scan a QR sign\" on your passport and point the camera at it.",
+        "id": "Di setiap sarang ada papan dengan kode kotak. Ketuk \"Pindai papan QR\" di paspormu dan arahkan kamera ke kode itu.",
+        "zh": "每个蜂箱旁都有一个方形二维码牌。在护照页点“扫描二维码牌”，把相机对准它。"
       }
     },
     {
