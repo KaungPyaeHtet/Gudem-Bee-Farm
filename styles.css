@@ -739,8 +739,14 @@ details.more .body { padding: 0 16px 16px 78px; }
 .hero-bubble::after { content: ""; position: absolute; left: 4cqw; bottom: -3cqw; border: 1.6cqw solid transparent; border-top: 2cqw solid #2A2420; border-bottom: 0; }
 .hero-bubble span:first-child { font-size: 4cqw; }
 .sign-start .big-hero > img { width: 56cqw; object-position: 50% 25%; }
-.sign-start .hero-bubble { right: -3cqw; top: 3cqw; max-width: 40cqw; transform: rotate(2deg); }
-.sign-start .hero-bubble::after { left: -2.6cqw; bottom: auto; top: 4cqw; border: 1.6cqw solid transparent; border-right: 2.2cqw solid #2A2420; border-left: 0; }
+/* START poster: a round comic speech bubble with a tail pointing at Mr Meldi's mouth */
+.sign-start .hero-bubble { right: -5cqw; top: 1cqw; width: 42cqw; padding: 4.5cqw 4cqw 5cqw; border-radius: 50%; text-align: center;
+  align-items: center; justify-content: center; transform: none; border-width: .8cqw; box-shadow: .8cqw .8cqw 0 rgba(42,36,32,.18); }
+.sign-start .hero-bubble span:first-child { font-size: 3.8cqw; }
+.sign-start .hero-bubble::before, .sign-start .hero-bubble::after {
+  content: ""; position: absolute; top: 40%; width: 0; height: 0; border-style: solid; transform: rotate(-12deg); }
+.sign-start .hero-bubble::before { left: -5.2cqw; border-width: 2.6cqw 6cqw 2.6cqw 0; border-color: transparent #2A2420 transparent transparent; }
+.sign-start .hero-bubble::after { left: -3.6cqw; bottom: auto; border-width: 1.7cqw 4.4cqw 1.7cqw 0; border-color: transparent #fff transparent transparent; margin-top: .9cqw; }
 .badge-hero { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 4cqw; background: radial-gradient(closest-side, #FFE9A6, #FDF3D3 70%, #FFF8E1); box-shadow: 0 0 0 1cqw #fff, 0 0 0 1.6cqw var(--gold); }
 .badge-hero .illus { width: 38cqw; height: 38cqw; }
 
