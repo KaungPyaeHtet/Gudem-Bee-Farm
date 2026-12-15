@@ -194,16 +194,13 @@ body.has-tabs.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h
 @keyframes mpPulse { 50% { box-shadow: 0 0 0 9px rgba(242,183,5,.12); } }
 .mp-body { flex: 1; min-width: 0; }
 .mp-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; line-height: 1.2; }
-.mp-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.mp-skip { flex: none; width: 40px; height: 32px; border-radius: 16px; border: 1.5px solid rgba(251,243,220,.35); background: transparent;
-  color: #FBF3DC; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
-#mp-seek { flex: 1; min-width: 0; height: 24px; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+#mp-seek { display: block; width: 100%; margin-top: 8px; height: 24px; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
 #mp-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--honey) var(--p, 0%), rgba(251,243,220,.25) var(--p, 0%)); }
 #mp-seek::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(251,243,220,.25); }
 #mp-seek::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--honey); }
 #mp-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; background: var(--honey); border: 2px solid #FBF3DC; }
 #mp-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--honey); border: 2px solid #FBF3DC; }
-.mp-time { display: flex; justify-content: space-between; margin: 2px 48px 0; font-size: .78rem; font-weight: 700; color: #D9CFBC; font-variant-numeric: tabular-nums; }
+.mp-time { display: flex; justify-content: space-between; margin: 2px 0 0; font-size: .78rem; font-weight: 700; color: #D9CFBC; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .meldi-player.on .mp-play { animation: none; } }
 .offline-ready { display: flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; margin: 10px auto 0; padding: 4px 12px; border-radius: 99px; background: var(--honey-tint); font-size: .8rem; font-weight: 700; color: #6B4A00; }
 .offline-ready.ok { background: var(--leaf-tint); color: var(--leaf); }

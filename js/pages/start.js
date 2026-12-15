@@ -12,16 +12,14 @@
       '<blockquote class="about-quote">' + esc(t(A.quote)) + "</blockquote>" + rows(A.points) + "</section>";
   }
 
-  // Mr Meldi's recorded welcome (about 2.5 min): play / pause, a bar to jump anywhere, 10 s back and forward, time left.
+  // Mr Meldi's recorded welcome (about 2.5 min): play / pause, a bar to drag to any point, and the time.
   // Not saved in advance (it is played at reception, on Wi-Fi), so only its length is fetched until someone taps play.
   function fmtTime(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
   function meldiPlayer(src) {
     return '<div class="meldi-player" id="meldi-player"><audio id="meldi-audio" preload="metadata" src="' + esc(src) + '"></audio>' +
       '<button type="button" class="mp-play" id="mp-play" aria-pressed="false" aria-label="' + ui("listenMeldi") + '">' + icon("play") + "</button>" +
       '<div class="mp-body"><p class="mp-title">' + ui("listenMeldi") + "</p>" +
-        '<div class="mp-row"><button type="button" class="mp-skip" id="mp-back" aria-label="' + ui("back10") + '">−10</button>' +
         '<input type="range" id="mp-seek" min="0" max="0" step="1" value="0" aria-label="' + ui("listenMeldi") + '">' +
-        '<button type="button" class="mp-skip" id="mp-fwd" aria-label="' + ui("fwd10") + '">+10</button></div>' +
         '<p class="mp-time"><span id="mp-now">0:00</span><span id="mp-len">--:--</span></p></div></div>';
   }
   function wireMeldiPlayer() {
@@ -40,8 +38,6 @@
     }
     play.addEventListener("click", function () { if (a.paused) { App.stopSpeech(); var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); });
     seek.addEventListener("input", function () { a.currentTime = Number(seek.value); paint(); });
-    document.getElementById("mp-back").addEventListener("click", function () { a.currentTime = Math.max(0, a.currentTime - 10); paint(); });
-    document.getElementById("mp-fwd").addEventListener("click", function () { a.currentTime = Math.min(a.duration || 0, a.currentTime + 10); paint(); });
     ["loadedmetadata", "timeupdate", "play", "pause", "ended"].forEach(function (e) { a.addEventListener(e, paint); });
     function leave() { a.pause(); window.removeEventListener("hashchange", leave); }
     window.addEventListener("hashchange", leave);

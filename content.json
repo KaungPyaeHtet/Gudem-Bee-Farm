@@ -743,16 +743,6 @@
       "en": "Pause",
       "id": "Jeda",
       "zh": "暂停"
-    },
-    "back10": {
-      "en": "Back 10 seconds",
-      "id": "Mundur 10 detik",
-      "zh": "后退 10 秒"
-    },
-    "fwd10": {
-      "en": "Forward 10 seconds",
-      "id": "Maju 10 detik",
-      "zh": "前进 10 秒"
     }
   },
   "bees": [

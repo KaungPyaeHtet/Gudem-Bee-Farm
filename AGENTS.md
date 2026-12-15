@@ -10,7 +10,7 @@ A local guide leads the group; **9 QR signs** fill in the details in English, Ba
 | FINISH (exit) | `#/end?from=qr` | `js/pages/end.js` (badge when all 7 stamps are collected) |
 
 Mr Meldi (`farm.guide`: looping `video` + recorded `voice`) welcomes visitors only at the first stage: the language
-screen (video) and the Start page (video + a player card: play/pause, draggable progress bar, ±10 s, time; check-in is
+screen (video) and the Start page (video + a player card: play/pause, draggable progress bar, time; check-in is
 counted there). Seeking needs a server with byte ranges (Vercel yes; `python3 -m http.server` no, so locally it restarts).
 Stamps ("seen" hives) are stored only on the visitor's phone in `localStorage` key `gudem.seen`.
 Other pages: `passport` (7 stamps), `map`, `shop`, `help`, `language`, `signs` (print the 9 posters, staff),
@@ -64,7 +64,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
   Itama, Apicalis, Canifrons (the farm harvests only these 3; the other 4 bees are kept for learning). If the product id
   is not in `products` (Canifrons, not sold in the shop), the card only says "taste it fresh at the hive" (no shop link).
-- **Credits** at the bottom of the Start, passport, Finish and Help pages (added by main.js; not the bee stories):
+- **Credits** at the bottom of the Welcome (Start) and Help pages only (added by main.js):
   "Made by students of" NUS Computing, CCSGP and Politeknik Bintan Cakrawala (PBC), "together with" Gudem Bee Farm
   (its real logo) (`content.json` "credits": `host`, `orgs[].logo` = assets/logo-*.webp).
   Logos only from the official files given by the team; never draw one,

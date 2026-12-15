@@ -82,8 +82,8 @@
     updateChrome(r.name);
     var page = App.pages[r.name] || App.pages.passport; // each page lives in js/pages/<name>.js
     page(r.query, r.arg);
-    // Who made the guide: last thing on the main pages, below Explore (not on the bee stories).
-    if (App.C && ["start", "passport", "end", "help"].indexOf(r.name) !== -1) app.insertAdjacentHTML("beforeend", App.credits());
+    // Who made the guide: last thing on the Welcome and Help pages.
+    if (App.C && ["start", "help"].indexOf(r.name) !== -1) app.insertAdjacentHTML("beforeend", App.credits());
     if (App.tour) App.tour.maybeStart(r.name); // first visit only: the short tour
     if (App.C) document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length; // after a scan added a stamp
     window.scrollTo(0, 0);
