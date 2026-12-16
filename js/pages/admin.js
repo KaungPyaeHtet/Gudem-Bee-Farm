@@ -107,7 +107,8 @@
       fetch(App.settingsUrl(), { method: "POST", headers: { "x-staff-pin": pin, "Content-Type": "application/json" }, body: JSON.stringify(S), cache: "no-store" })
         .then(function (r) {
           if (r.status === 401) { App.staffLock(); throw ui("staffWrongPin"); }
-          if (!r.ok) throw ui("adminNotReady");
+          if (r.status === 404) throw ui("showNotLive"); // the site has not been updated with api/settings.js yet
+          if (!r.ok) throw ui("showNotSaved");
           return r.json();
         })
         .then(function (saved) {
@@ -116,7 +117,7 @@
         })
         .catch(function (m) { // put the switch back: nothing was saved
           if (i === -1) list.splice(list.indexOf(id), 1); else list.push(id);
-          draw('<span class="bad">' + (typeof m === "string" ? m : ui("adminNotReady")) + "</span>");
+          draw('<span class="bad">' + (typeof m === "string" ? m : ui("showNotSaved")) + "</span>");
         });
     }
     draw("");

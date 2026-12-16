@@ -1006,6 +1006,16 @@
       "en": "Staff menu",
       "id": "Menu staf",
       "zh": "员工菜单"
+    },
+    "showNotLive": {
+      "en": "Not saved: switches are not on the live site yet. Publish the update first (push), then try again.",
+      "id": "Tidak tersimpan: saklar belum ada di situs live. Publish pembaruan dulu (push), lalu coba lagi.",
+      "zh": "未保存：开关功能还没有发布到网站。请先发布更新（push），然后再试。"
+    },
+    "showNotSaved": {
+      "en": "Not saved: no connection. Check the internet and try again.",
+      "id": "Tidak tersimpan: tidak ada koneksi. Periksa internet lalu coba lagi.",
+      "zh": "未保存：没有网络连接。请检查网络后再试。"
     }
   },
   "bees": [
