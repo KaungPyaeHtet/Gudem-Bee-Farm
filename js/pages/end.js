@@ -30,14 +30,14 @@
       "<strong>" + esc(r ? t(r.title) : "") + "</strong><p>" + esc(r ? t(r.text) : "") + "</p>" +
       '<p class="muted small">' + ui("endFound", { n: n, total: total }) + "</p></div></div>";
   }
-  // The 7 bees: found ones in colour, missing ones faded with their hive number (tap = show on the map).
+  // The 7 bees: found ones in colour (tap = its story), missing ones faded with their hive number (no map link: hives move often).
   function beeLine(s) {
     return '<section class="section"><h2>' + icon("bee") + ui("yourBees") + '</h2><div class="bee-line">' +
       beesBySign().map(function (b) {
         var on = s.indexOf(b.id) !== -1;
-        return '<a class="bee-dot' + (on ? " on" : "") + '" href="' + (on ? "#/bee/" : "#/map?bee=") + esc(b.id) + '">' +
-          App.beePic(b) + (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "<small>" + App.nm(t(b.short || b.name)) + "</small></a>";
-      }).join("") + "</div>" + (complete() ? "" : '<p class="muted small center">' + ui("tapMissing") + "</p>") + "</section>";
+        var inner = App.beePic(b) + (on ? "" : '<b class="hive-no">' + esc(b.sign) + "</b>") + "<small>" + App.nm(t(b.short || b.name)) + "</small>";
+        return on ? '<a class="bee-dot on" href="#/bee/' + esc(b.id) + '">' + inner + "</a>" : '<span class="bee-dot">' + inner + "</span>";
+      }).join("") + "</div></section>";
   }
   // One fun fact from each bee the visitor met (the story page tagged "Fun fact"), so the visit feels like learning.
   function learned(s) {
@@ -90,9 +90,7 @@
     // The Finish page opens only through the FINISH QR sign at the exit. Without that scan: back to the passport.
     if (cleanQr(query, "#/end")) App.store("set", App.KEY.FINISH, App.farmDate());
     if (!App.store("get", App.KEY.FINISH)) return App.go("#/passport");
-    track("finish");
     var n = stampCount(), total = App.BEES.length, s = seen(), done = complete();
-    if (done) track("badge");
     var missing = beesBySign().filter(function (b) { return s.indexOf(b.id) === -1; });
     app.innerHTML =
       '<h1 class="center" style="margin-top:4px">' + ui("endTitle") + "</h1>" +

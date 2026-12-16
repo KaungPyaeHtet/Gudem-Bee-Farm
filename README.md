@@ -9,7 +9,7 @@ and collect stamps. No app to download, no login, no personal data, and it keeps
 **The Honey Passport (9 QR codes):** a local guide leads the group, and the QR signs fill in the details.
 | Sign | Opens | What happens |
 |---|---|---|
-| Start (entrance) | `#/start?from=qr` | Mr Meldi's welcome video, check-in (counted), how the passport works |
+| Start (entrance) | `#/start?from=qr` | Mr Meldi's welcome video, check-in (counted; "Just me" or "A group" + number of people), how the passport works |
 | Hive 1–7 | `#/bee/<id>?from=qr` | A stamp is added and the bee's story opens: GIF + text + voice, one page at a time with arrows |
 | Finish (exit) | `#/end?from=qr` | Wrap-up; with all 7 stamps the visitor gets the Honey Expert badge to show at reception and save |
 
@@ -49,10 +49,13 @@ This is done for gudem-bee-farm.vercel.app (December 2026). You only need these 
 2. Add the free Redis store: `vercel integration add upstash/upstash-kv` (adds `KV_REST_API_URL` / `KV_REST_API_TOKEN`)
 3. Publish: push to GitHub `main` (Vercel deploys it), then open `<your-site>/#/admin`.
 
-What is counted: guide opened, Start sign check-ins, Finish sign scans, badges earned, each hive page opened, which
-language was used, and on the Finish page the one-tap visit rating and home country. Each phone counts at most once per
-day for each of these. It stores no names, cookies, IP addresses or device IDs. Daily totals are kept permanently;
-"Download all data (CSV)" on the dashboard saves every day as a spreadsheet file (do it monthly as a backup).
+What is counted: guide opened, people checked in at the Start sign (a group leader, e.g. a kindergarten teacher, can
+check in the whole group with one phone by entering the number of people), which
+language was used, and on the Finish page the one-tap visit rating and Indonesia / Foreign. Hive signs, finishes and badges are not counted.
+Each phone counts at most once per day for each of these. It stores no names, cookies, IP addresses or device IDs.
+Daily totals are kept permanently. The dashboard filters by Day, Month (Jan to Dec), Year or All, and
+"Download this period (CSV)" saves the chosen period as a spreadsheet (one row per day, Total at the bottom; choose All
+monthly as a backup). "Visitors" on the dashboard means people checked in at the entrance. Counting restarted on 16 Dec 2026.
 Without steps 1–2 the guide still works normally. It just doesn't count.
 
 ---
@@ -96,7 +99,6 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 | `photo` | Real photo for the QR poster: `src`, `credit`, `license`, `link` (free licence only), optional `fit: "contain"` |
 | `temper` | `gentle`, `careful` or `danger`: how the bee behaves towards people. Shown on posters, passport and story, with the bee suit tip for careful/danger bees |
 | `story` | The story pages (see below). A page may have a `tag` ("Fun fact", "Visitor tip"), a real `photo` (`"bee"` or its own `{src, credit, license, link}`; the cartoon bee shrinks into the corner) and `suit: true` (bee suit card, once per careful/danger bee) |
-| `mapX`, `mapY`, `spots` | Position of the hive on the map (%; `spots` when one bee lives in several places) |
 | `look` | Colours for the simple drawing, used only when there is no GIF |
 
 The farm's guide is in `"farm"` → `"guide"` (`video`, `poster`, `voice`): Mr Meldi welcomes visitors on the first
@@ -133,7 +135,7 @@ Use only photos with a free licence (iNaturalist or Wikimedia Commons: CC BY, CC
 ### Use the real farm map
 1. The map page draws its own clean map. The photo of the farm's sign is `assets/map.webp` ("Sign photo" button).
 2. To replace the sign photo: `sh tools/optimize.sh new-sign.jpg`, then set `"mapImage"` in `"farm"` to the new file.
-3. Move each bee's and place's `mapX` and `mapY` so the pins sit in the right places.
+3. Move each place's `mapX` and `mapY` so the pins sit in the right places. Bees are not on the map (the hives move often).
 
 ### Buttons and labels
 All button text and headings are in the `"ui"` section. Words in curly brackets, such as `{n}`, `{total}`,

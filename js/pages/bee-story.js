@@ -7,7 +7,7 @@
  * Until the farm adds pages, empty template pages are shown. */
 (function () {
   "use strict";
-  var app = App.app, store = App.store, esc = App.esc, t = App.t, fmt = App.fmt, ui = App.ui, icon = App.icon, markSeen = App.markSeen, bee = App.bee, setActions = App.setActions, track = App.track, stopSpeech = App.stopSpeech, toggleSpeak = App.toggleSpeak, complete = App.complete, badgeDate = App.badgeDate, cleanQr = App.cleanQr;
+  var app = App.app, store = App.store, esc = App.esc, t = App.t, fmt = App.fmt, ui = App.ui, icon = App.icon, markSeen = App.markSeen, bee = App.bee, setActions = App.setActions, stopSpeech = App.stopSpeech, toggleSpeak = App.toggleSpeak, complete = App.complete, badgeDate = App.badgeDate, cleanQr = App.cleanQr;
 
   var TEMPLATE_PAGES = 4;
   var voiceTurn = 0;
@@ -40,7 +40,6 @@
     var b = bee(id);
     if (!b) return App.go("#/passport");
     if (cleanQr(query, "#/bee/" + b.id)) markSeen(b.id); // scanning the sign = stamp in the passport
-    track("scan", { bee: b.id });
     if (complete()) badgeDate();
 
     var pages = (b.story && b.story.length) ? b.story : Array.apply(null, Array(TEMPLATE_PAGES)).map(function () { return {}; });

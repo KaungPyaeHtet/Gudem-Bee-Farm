@@ -18,7 +18,8 @@ var App = window.App = {
     BADGE: "gudem.badge",         // day all 7 stamps were collected
     FINISH: "gudem.finish",       // day the visitor scanned the FINISH sign (the only way into the Finish page)
     RATE: "gudem.rate",           // the visitor's one-tap rating on the Finish page (great / ok / bad)
-    FROM: "gudem.from",           // where the visitor said they come from (sg / id / my / cn / other)
+    FROM: "gudem.from",           // where the visitor said they come from (id = Indonesia / foreign)
+    PARTY: "gudem.party",         // "<day>:<people>": answer to "Just me or a group?" at the entrance (a teacher checks in the whole class)
     QUEUE: "gudem.statsQueue"
   },
   MEDIA_CACHE: "gudem-media",

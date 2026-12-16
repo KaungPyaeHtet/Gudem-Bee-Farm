@@ -28,7 +28,7 @@
     "instagram": "Taman_Gudem_Bee_Farm",
     "siteUrl": "https://gudem-bee-farm.vercel.app",
     "mapImage": "assets/map.webp",
-    "_mapNote": "The map page draws its own clean map (js/pages/map.js) traced from the farm sign. mapX/mapY of bees and places are % from left/top of assets/map.webp (the sign photo, shown only when the visitor taps \"Sign photo\").",
+    "_mapNote": "The map page draws its own clean map (js/pages/map.js) traced from the farm sign. It shows the places only, no bees: the farm moves its hives often. places[].mapX/mapY are % from left/top of assets/map.webp (the sign photo, shown only when the visitor taps \"Sign photo\").",
     "guide": {
       "name": "Mr Meldi",
       "video": "assets/gif/mr-meldi.mp4",
@@ -303,35 +303,15 @@
       "id": "Butuh internet untuk memuat statistik.",
       "zh": "需要网络才能加载统计。"
     },
-    "today": {
-      "en": "Today",
-      "id": "Hari ini",
-      "zh": "今天"
-    },
     "visitors": {
       "en": "Visitors",
       "id": "Pengunjung",
       "zh": "访客"
     },
-    "finished": {
-      "en": "Finished the tour",
-      "id": "Selesai tur",
-      "zh": "完成参观"
-    },
-    "hivePages": {
-      "en": "Hive signs opened",
-      "id": "Papan sarang dibuka",
-      "zh": "蜂箱牌打开次数"
-    },
     "languages": {
       "en": "Languages",
       "id": "Bahasa",
       "zh": "语言"
-    },
-    "lastDays": {
-      "en": "Last {n} days",
-      "id": "{n} hari terakhir",
-      "zh": "最近 {n} 天"
     },
     "refresh": {
       "en": "Refresh",
@@ -348,25 +328,15 @@
       "id": "Tempat",
       "zh": "地点"
     },
-    "mapHives": {
-      "en": "Bee hives",
-      "id": "Sarang lebah",
-      "zh": "蜂箱"
-    },
     "findToilet": {
       "en": "Where is the toilet?",
       "id": "Di mana toiletnya?",
       "zh": "洗手间在哪里？"
     },
-    "spots": {
-      "en": "{n} spots",
-      "id": "{n} lokasi",
-      "zh": "{n} 处"
-    },
     "mapPick": {
-      "en": "Tap a bee or a place on the map.",
-      "id": "Ketuk lebah atau tempat di peta.",
-      "zh": "点一下地图上的蜜蜂或地点。"
+      "en": "Tap a place on the map.",
+      "id": "Ketuk tempat di peta.",
+      "zh": "点一下地图上的地点。"
     },
     "open": {
       "en": "Open",
@@ -468,16 +438,6 @@
       "id": "Bzzz… pindai aku! Aku mau bercerita",
       "zh": "嗡嗡嗡～扫我一下！我来讲我的故事"
     },
-    "checkins": {
-      "en": "Checked in",
-      "id": "Check-in",
-      "zh": "签到"
-    },
-    "badges": {
-      "en": "Badges earned",
-      "id": "Lencana didapat",
-      "zh": "获得徽章"
-    },
     "mapLabel": {
       "en": "Map",
       "id": "Peta",
@@ -578,11 +538,6 @@
       "id": "Lebahmu",
       "zh": "你的蜜蜂"
     },
-    "tapMissing": {
-      "en": "Tap a faded bee to see where its hive is.",
-      "id": "Ketuk lebah yang pudar untuk melihat letak sarangnya.",
-      "zh": "点一下灰色的蜜蜂，看看它的蜂箱在哪里。"
-    },
     "youLearned": {
       "en": "What you learned",
       "id": "Yang kamu pelajari",
@@ -659,24 +614,24 @@
       "zh": "谢谢！"
     },
     "adminRating": {
-      "en": "Visit rating (last 7 days)",
-      "id": "Penilaian kunjungan (7 hari terakhir)",
-      "zh": "参观评分（最近 7 天）"
+      "en": "Visit rating",
+      "id": "Penilaian kunjungan",
+      "zh": "参观评分"
     },
     "adminFrom": {
-      "en": "Where visitors come from (last 7 days)",
-      "id": "Asal pengunjung (7 hari terakhir)",
-      "zh": "游客来源（最近 7 天）"
+      "en": "Indonesian or foreign visitors",
+      "id": "Pengunjung Indonesia atau luar negeri",
+      "zh": "印尼游客或外国游客"
     },
     "adminCsv": {
-      "en": "Download all data (CSV)",
-      "id": "Unduh semua data (CSV)",
-      "zh": "下载全部数据（CSV）"
+      "en": "Download this period (CSV)",
+      "id": "Unduh periode ini (CSV)",
+      "zh": "下载这段时间的数据（CSV）"
     },
     "adminCsvHint": {
-      "en": "Save a copy every month: it opens in Excel or Google Sheets and keeps a backup of every day.",
-      "id": "Simpan salinan setiap bulan: bisa dibuka di Excel atau Google Sheets dan menjadi cadangan setiap hari.",
-      "zh": "建议每月保存一份：可用 Excel 或 Google 表格打开，也是每天数据的备份。"
+      "en": "Choose \"All\" to save every day since counting began. It opens in Excel or Google Sheets: one row per day, a total at the bottom.",
+      "id": "Pilih \"Semua\" untuk menyimpan setiap hari sejak penghitungan dimulai. Bisa dibuka di Excel atau Google Sheets: satu baris per hari, total di bawah.",
+      "zh": "选择“全部”可保存从开始统计以来的每一天。可用 Excel 或 Google 表格打开：每天一行，最下面是合计。"
     },
     "voiceListen": {
       "en": "Listen to me",
@@ -767,14 +722,92 @@
       "en": "Lock",
       "id": "Kunci",
       "zh": "锁定"
+    },
+    "adminDay": {
+      "en": "Day",
+      "id": "Hari",
+      "zh": "日"
+    },
+    "adminMonth": {
+      "en": "Month",
+      "id": "Bulan",
+      "zh": "月"
+    },
+    "adminYear": {
+      "en": "Year",
+      "id": "Tahun",
+      "zh": "年"
+    },
+    "adminAll": {
+      "en": "All",
+      "id": "Semua",
+      "zh": "全部"
+    },
+    "adminDate": {
+      "en": "Date",
+      "id": "Tanggal",
+      "zh": "日期"
+    },
+    "adminTotal": {
+      "en": "Total",
+      "id": "Total",
+      "zh": "合计"
+    },
+    "adminChart": {
+      "en": "Visitors over time",
+      "id": "Pengunjung dari waktu ke waktu",
+      "zh": "访客变化"
+    },
+    "adminSince": {
+      "en": "Counting since {date}",
+      "id": "Dihitung sejak {date}",
+      "zh": "自 {date} 起统计"
+    },
+    "partyQ": {
+      "en": "Who is visiting?",
+      "id": "Siapa yang berkunjung?",
+      "zh": "谁来参观？"
+    },
+    "partyMe": {
+      "en": "Just me",
+      "id": "Saya sendiri",
+      "zh": "只有我"
+    },
+    "partyGroup": {
+      "en": "A group",
+      "id": "Rombongan",
+      "zh": "一个团体"
+    },
+    "partyHow": {
+      "en": "How many people, with you?",
+      "id": "Berapa orang, termasuk kamu?",
+      "zh": "一共几个人（包括你）？"
+    },
+    "partyDone": {
+      "en": "Check in",
+      "id": "Check-in",
+      "zh": "签到"
+    },
+    "partyThanks": {
+      "en": "Welcome! {n} people checked in.",
+      "id": "Selamat datang! {n} orang sudah check-in.",
+      "zh": "欢迎！已为 {n} 人签到。"
+    },
+    "partyThanksOne": {
+      "en": "Welcome! You are checked in.",
+      "id": "Selamat datang! Kamu sudah check-in.",
+      "zh": "欢迎！你已签到。"
+    },
+    "visitorsSub": {
+      "en": "People checked in at the entrance, groups included",
+      "id": "Orang yang check-in di pintu masuk, termasuk rombongan",
+      "zh": "在入口签到的人数，包括团体"
     }
   },
   "bees": [
     {
       "id": "itama",
       "sign": "1",
-      "mapX": 26,
-      "mapY": 73,
       "product": "itama",
       "look": {
         "body": "#2A2420",
@@ -792,40 +825,6 @@
       "short": "Itama",
       "scientific": "Heterotrigona itama",
       "temper": "gentle",
-      "spots": [
-        [
-          30,
-          36
-        ],
-        [
-          8,
-          61
-        ],
-        [
-          13,
-          73
-        ],
-        [
-          19,
-          73
-        ],
-        [
-          26,
-          73
-        ],
-        [
-          32,
-          73
-        ],
-        [
-          47,
-          71
-        ],
-        [
-          63,
-          78
-        ]
-      ],
       "photo": {
         "src": "assets/photos/bee-itama.webp",
         "credit": "Angie Gan",
@@ -947,8 +946,6 @@
     {
       "id": "canifrons",
       "sign": "2",
-      "mapX": 63,
-      "mapY": 62,
       "product": "canifrons",
       "look": {
         "body": "#1F1B18",
@@ -1083,8 +1080,6 @@
     {
       "id": "terminata",
       "sign": "3",
-      "mapX": 65,
-      "mapY": 45,
       "product": "",
       "look": {
         "body": "#2E2620",
@@ -1218,8 +1213,6 @@
     {
       "id": "apicalis",
       "sign": "4",
-      "mapX": 70,
-      "mapY": 26,
       "product": "apicalis",
       "look": {
         "body": "#1E1C1A",
@@ -1353,8 +1346,6 @@
     {
       "id": "biroi",
       "sign": "5",
-      "mapX": 86,
-      "mapY": 50,
       "product": "",
       "look": {
         "body": "#2E2620",
@@ -1495,8 +1486,6 @@
     {
       "id": "laeviceps",
       "sign": "6",
-      "mapX": 64,
-      "mapY": 70,
       "product": "",
       "look": {
         "body": "#2E2824",
@@ -1637,8 +1626,6 @@
     {
       "id": "fuscobalteata",
       "sign": "7",
-      "mapX": 47,
-      "mapY": 44,
       "product": "",
       "look": {
         "body": "#5A4026",
@@ -2049,7 +2036,7 @@
     }
   ],
   "feedback": {
-    "_readme": "Finish page: one-tap visit rating and home country. Counted anonymously (api/hit.js types 'rate' and 'from'), once per phone per day. Ids must stay as they are (they are the stored keys).",
+    "_readme": "Finish page: one-tap visit rating and home (Indonesia or foreign, the farm's choice). Counted anonymously (api/hit.js types 'rate' and 'from'), once per phone per day. Ids must stay as they are (they are the stored keys). Older answers sg/my/cn/other are counted as foreign.",
     "rate": [
       {
         "id": "great",
@@ -2078,14 +2065,6 @@
     ],
     "from": [
       {
-        "id": "sg",
-        "label": {
-          "en": "Singapore",
-          "id": "Singapura",
-          "zh": "新加坡"
-        }
-      },
-      {
         "id": "id",
         "label": {
           "en": "Indonesia",
@@ -2094,27 +2073,11 @@
         }
       },
       {
-        "id": "my",
+        "id": "foreign",
         "label": {
-          "en": "Malaysia",
-          "id": "Malaysia",
-          "zh": "马来西亚"
-        }
-      },
-      {
-        "id": "cn",
-        "label": {
-          "en": "China",
-          "id": "Tiongkok",
-          "zh": "中国"
-        }
-      },
-      {
-        "id": "other",
-        "label": {
-          "en": "Other",
-          "id": "Lainnya",
-          "zh": "其他"
+          "en": "Foreign",
+          "id": "Luar negeri",
+          "zh": "外国"
         }
       }
     ]
@@ -2178,9 +2141,9 @@
       "target": "[data-nav=\"map\"]",
       "art": "map",
       "text": {
-        "en": "Map: find the hives, the toilet and the rubber trees.",
-        "id": "Peta: temukan sarang, toilet, dan pohon karet.",
-        "zh": "地图：找到蜂箱、洗手间和橡胶树。"
+        "en": "Map: find the toilet, the shop and the rubber trees.",
+        "id": "Peta: temukan toilet, toko, dan pohon karet.",
+        "zh": "地图：找到洗手间、商店和橡胶树。"
       }
     },
     {

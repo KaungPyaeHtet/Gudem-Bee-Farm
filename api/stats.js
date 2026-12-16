@@ -1,7 +1,7 @@
-// GET /api/stats?days=7&bees=itama,canifrons   header: x-staff-pin: <staff PIN>
-// Returns anonymous daily totals for the owner's dashboard (#/admin). Needs the staff PIN (same as js/core.js
-// STAFF_PIN_HASH; set STAFF_PIN in Vercel env vars to use a different PIN without changing code).
-// days: 1 to 2000 (the dashboard asks for 7; "Download all data (CSV)" asks for every day since the start).
+// GET /api/stats?from=2026-12-01&to=2026-12-31   header: x-staff-pin: <staff PIN>
+// Returns anonymous daily totals for the owner's dashboard (#/admin), one row per day from "to" back to "from"
+// (the dashboard's Day / Month / Year / All filter). All days are kept forever. Older form: ?days=7 (the last 7 days).
+// Needs the staff PIN (same as js/core.js STAFF_PIN_HASH; set STAFF_PIN in Vercel env vars to use a different PIN).
 const crypto = require("crypto");
 const { configured, pipeline, farmDate } = require("./_redis");
 
@@ -14,8 +14,25 @@ function pinOk(given) {
 
 const LANGS = ["en", "id", "zh"];
 const RATES = ["great", "ok", "bad"];
-const FROMS = ["sg", "id", "my", "cn", "other"];
-const ID = /^[a-z0-9-]{1,32}$/;
+// Home: Indonesia or foreign (the farm's choice, Dec 2026). Answers saved before that (sg, my, cn, other) count as foreign.
+const FROMS = ["id", "foreign"];
+const OLD_FOREIGN = ["sg", "my", "cn", "other"];
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_DAYS = 40000; // about 100 years
+
+// Every date from "to" back to "from" (YYYY-MM-DD, newest first), or the last n days.
+function dateList(q) {
+  const today = farmDate();
+  if (DAY.test(q.from || "") && DAY.test(q.to || "")) {
+    const out = [];
+    let t = Date.parse((q.to < today ? q.to : today) + "T00:00:00Z");
+    const f = Date.parse(q.from + "T00:00:00Z");
+    while (t >= f && out.length < MAX_DAYS) { out.push(new Date(t).toISOString().slice(0, 10)); t -= 864e5; }
+    return out;
+  }
+  const days = Math.min(Math.max(parseInt(q.days, 10) || 7, 1), MAX_DAYS);
+  return Array.from({ length: days }, (_, i) => farmDate(i));
+}
 
 // Lets the owner dashboard opened from a computer during testing (http://localhost:<port>/#/admin) read the
 // live numbers. Only localhost is allowed.
@@ -34,13 +51,10 @@ module.exports = async function handler(req, res) {
   if (!pinOk(req.headers["x-staff-pin"])) return res.status(401).json({ error: "wrong PIN" });
   if (!configured()) return res.status(503).json({ error: "stats not configured" });
 
-  const days = Math.min(Math.max(parseInt(req.query.days, 10) || 7, 1), 2000);
-  const bees = String(req.query.bees || "").split(",").filter((b) => ID.test(b)).slice(0, 20);
-
-  const dates = Array.from({ length: days }, (_, i) => farmDate(i));
-  const COUNTS = ["visits", "checkin", "finish", "badge"];
-  const fields = [...COUNTS, ...LANGS.map((l) => "lang:" + l), ...bees.map((b) => "scan:" + b),
-    ...RATES.map((r) => "rate:" + r), ...FROMS.map((f) => "from:" + f)];
+  const dates = dateList(req.query || {});
+  const COUNTS = ["visits", "checkin"];
+  const fields = [...COUNTS, ...LANGS.map((l) => "lang:" + l), ...RATES.map((r) => "rate:" + r),
+    ...FROMS.map((f) => "from:" + f), ...OLD_FOREIGN.map((f) => "from:" + f)];
   try {
     const keys = dates.flatMap((d) => fields.map((f) => "d:" + d + ":" + f));
     // MGET in chunks so a long history (CSV download) stays within the request size limits.
@@ -54,14 +68,14 @@ module.exports = async function handler(req, res) {
     for (let k = 0; k < old.length; k += 1000) await pipeline(old.slice(k, k + 1000)).catch(() => {});
     let i = 0;
     const out = dates.map((date) => {
-      const row = { date, visits: 0, checkin: 0, finish: 0, badge: 0, lang: {}, scans: {}, rate: {}, from: {} };
+      const row = { date, visits: 0, checkin: 0, lang: {}, rate: {}, from: { id: 0, foreign: 0 } };
       fields.forEach((f) => {
         const n = parseInt(values[i++], 10) || 0;
         if (COUNTS.includes(f)) row[f] = n;
         else if (f.startsWith("lang:")) row.lang[f.slice(5)] = n;
         else if (f.startsWith("rate:")) row.rate[f.slice(5)] = n;
-        else if (f.startsWith("from:")) row.from[f.slice(5)] = n;
-        else row.scans[f.slice(5)] = n;
+        else if (f === "from:id") row.from.id += n;
+        else row.from.foreign += n; // from:foreign and the older sg / my / cn / other
       });
       return row;
     });

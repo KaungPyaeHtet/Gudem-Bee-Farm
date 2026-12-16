@@ -1,4 +1,5 @@
-/* Start page: what the START QR sign at the entrance opens (#/start?from=qr). Checks the visitor in.
+/* Start page: what the START QR sign at the entrance opens (#/start?from=qr). Checks the visitor in, and asks
+ * "Just me or a group?" so one phone (e.g. a kindergarten teacher's) can check in the whole group.
  * Mr Meldi welcomes them: his looping video (farm.guide.video) and his recorded voice (farm.guide.voice). */
 (function () {
   "use strict";
@@ -10,6 +11,47 @@
     if (!A) return "";
     return '<section class="section about"><h2>' + icon("book") + esc(t(A.title)) + "</h2>" +
       '<blockquote class="about-quote">' + esc(t(A.quote)) + "</blockquote>" + rows(A.points) + "</section>";
+  }
+
+  // "Just me or a group?" at the entrance. A teacher or tour leader checks in the whole group from one phone,
+  // so the owner's count of people is right. Asked once per phone per day (App.KEY.PARTY = "<day>:<people>").
+  var MAX_GROUP = 200; // same as api/hit.js
+  function partyCard() {
+    var saved = String(store("get", App.KEY.PARTY) || ""), today = farmDate();
+    if (saved.indexOf(today + ":") === 0) {
+      var n = parseInt(saved.slice(11), 10) || 1;
+      return '<p class="party-done" id="party">' + icon("check") + "<span>" + (n > 1 ? ui("partyThanks", { n: n }) : ui("partyThanksOne")) + "</span></p>";
+    }
+    return '<section class="party" id="party"><h2>' + ui("partyQ") + '</h2><div class="party-pick">' +
+      '<button type="button" class="party-btn" data-party="me">' + icon("person") + "<span>" + ui("partyMe") + "</span></button>" +
+      '<button type="button" class="party-btn" data-party="group">' + icon("people") + "<span>" + ui("partyGroup") + "</span></button></div>" +
+      '<form class="party-count" id="party-count" hidden><label for="party-n">' + ui("partyHow") + "</label>" +
+        '<div class="party-step"><button type="button" class="step-btn" data-step="-1" aria-label="-1">' + icon("minus") + "</button>" +
+        '<input id="party-n" type="number" inputmode="numeric" min="2" max="' + MAX_GROUP + '" value="2">' +
+        '<button type="button" class="step-btn" data-step="1" aria-label="+1">' + icon("plus") + "</button></div>" +
+        '<button type="submit" class="btn">' + icon("check") + ui("partyDone") + "</button></form></section>";
+  }
+  function wireParty() {
+    var box = document.getElementById("party"), form = document.getElementById("party-count");
+    if (!form) return;
+    var input = document.getElementById("party-n");
+    function size() { return Math.min(Math.max(parseInt(input.value, 10) || 2, 2), MAX_GROUP); }
+    function done(n) {
+      store("set", App.KEY.PARTY, farmDate() + ":" + n);
+      if (n > 1) track("group", { value: String(n) });
+      box.outerHTML = partyCard();
+    }
+    box.querySelectorAll("[data-party]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.party === "me") return done(1);
+        box.querySelectorAll("[data-party]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        form.hidden = false; input.focus(); input.select();
+      });
+    });
+    box.querySelectorAll("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () { input.value = Math.min(Math.max(size() + Number(b.dataset.step), 2), MAX_GROUP); });
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); done(size()); });
   }
 
   // Mr Meldi's recorded welcome (about 2.5 min): play / pause, a bar to drag to any point, and the time.
@@ -53,6 +95,7 @@
       '<div class="start-hero">' +
       guideHero() +
       "<h1>" + ui("startTitle") + '</h1><p class="lead" id="s-text">' + ui("startText") + "</p></div>" +
+      partyCard() +
       (voice ? meldiPlayer(voice) : listenButton("", "")) +
       '<p class="offline-ready" id="offline-ready" hidden></p>' +
       ourStory() +
@@ -72,6 +115,7 @@
     }
     window.addEventListener("gudem-offline", offlineStatus);
     offlineStatus();
+    wireParty();
     if (voice) wireMeldiPlayer();
     var lb = document.getElementById("listen");
     if (lb) lb.addEventListener("click", function () {

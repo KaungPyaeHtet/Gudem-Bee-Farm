@@ -14,7 +14,7 @@ Pemandu lokal memimpin rombongan. Di kebun ada **9 papan QR**:
 
 | Papan | Letak | Saat dipindai |
 |---|---|---|
-| MULAI | Pintu masuk | Check-in pengunjung (dihitung), video sambutan Pak Meldi, cara bermain |
+| MULAI | Pintu masuk | Check-in pengunjung (dihitung; "Saya sendiri" atau "Rombongan" + jumlah orang), video sambutan Pak Meldi, cara bermain |
 | 1 sampai 7 | Di setiap sarang | Cerita lebah itu: animasi GIF + teks + suara, halaman demi halaman. Pengunjung dapat 1 cap |
 | SELESAI | Pintu keluar | Jika 7 cap lengkap: lencana "Ahli Madu" (bisa disimpan sebagai gambar) |
 
@@ -109,8 +109,8 @@ Kecilkan foto ke lebar ±1000 px dan di bawah 200 KB (https://squoosh.app).
 Bagian "Kisah kami" di halaman Mulai ada di `content.json` → `"about"` (kutipan dan 3 poin singkat).
 
 ### Peta
-Peta digambar sendiri oleh website (bukan foto). Untuk memindahkan lebah atau tempat, ubah `mapX` (persen dari kiri)
-dan `mapY` (persen dari atas) di `content.json`. Tombol "Foto papan" menampilkan foto papan peta asli.
+Peta digambar sendiri oleh website (bukan foto) dan hanya menampilkan tempat, tanpa lebah (sarang sering dipindah).
+Untuk memindahkan tempat, ubah `mapX` (persen dari kiri) dan `mapY` (persen dari atas) di `content.json`. Tombol "Foto papan" menampilkan foto papan peta asli.
 
 ### Tur singkat untuk pengunjung baru
 Saat pertama kali membuka panduan, pengunjung melihat tur singkat (layar digelapkan, satu tombol disorot).
@@ -172,8 +172,11 @@ Cerita tiap lebah 5–6 halaman, kalimat pendek yang mudah dibacakan (lihat skil
 
 ## 8. Statistik pemilik
 
-Pindai kartu QR staf → Statistik pengunjung (`#/admin`, atau buka `gudem-bee-farm.vercel.app/#/admin`) lalu ketik PIN staf (tanya pemilik). Halaman papan QR (`#/signs`) memakai PIN yang sama. Yang dihitung: pengunjung, check-in,
-pemindaian setiap sarang, selesai, lencana, dan bahasa. Tidak ada nama, IP atau data pribadi.
+Pindai kartu QR staf → Statistik pengunjung (`#/admin`, atau buka `gudem-bee-farm.vercel.app/#/admin`) lalu ketik PIN staf (tanya pemilik). Halaman papan QR (`#/signs`) memakai PIN yang sama. Yang dihitung: pengunjung, jumlah orang yang check-in
+(guru TK atau pemimpin rombongan bisa check-in untuk seluruh rombongan dengan memasukkan jumlah orang) dan bahasa.
+Papan sarang, selesai tur, dan lencana tidak dihitung. Tidak ada nama, IP atau data pribadi.
 Data harian disimpan selamanya (tidak dihapus otomatis), sebagai catatan jangka panjang untuk kebun dan pariwisata Bintan.
-Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung. Di dasbor, tombol
-**Unduh semua data (CSV)** menyimpan semua hari sebagai file spreadsheet: lakukan sebulan sekali sebagai cadangan dan laporan.
+Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung (Indonesia / Luar negeri).
+Dasbor bisa difilter per Hari, Bulan (Jan sampai Des), Tahun, atau Semua. Tombol **Unduh periode ini (CSV)** menyimpan
+periode yang dipilih sebagai file spreadsheet (satu baris per hari, total di bawah). Pilih "Semua" sebulan sekali sebagai
+cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang yang check-in di pintu masuk. Penghitungan dimulai ulang pada 16 Des 2026.

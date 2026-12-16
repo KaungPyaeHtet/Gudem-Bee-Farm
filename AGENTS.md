@@ -5,7 +5,7 @@ A local guide leads the group; **9 QR signs** fill in the details in English, Ba
 
 | QR sign | Opens | Page file |
 |---|---|---|
-| START (entrance) | `#/start?from=qr` | `js/pages/start.js` (Mr Meldi's welcome video, check-in counted, how it works) |
+| START (entrance) | `#/start?from=qr` | `js/pages/start.js` (Mr Meldi's welcome video, check-in counted, "Just me / A group" + number of people, how it works) |
 | Hive 1–7 | `#/bee/<id>?from=qr` | `js/pages/bee-story.js` (the bee's story: GIF + text + voice, page by page) |
 | FINISH (exit) | `#/end?from=qr` | `js/pages/end.js` (badge when all 7 stamps are collected) |
 
@@ -56,9 +56,9 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   emergency section, owner's choice). Number: +62 812-1348-3136.
 - **Honey shop = the 3 products** (`content.json` "products": name, size, price, short description) and "About our
   honey" facts (`content.json` "funFacts", icon + text). Nothing else on that page (owner's choice). A product with an empty `price` shows "Ask at reception".
-- **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Every bee
-  is its character + hive number, places are picture markers (`assets/illus/<place icon>.svg`); tap = caption with Open.
-  Positions are % (bees[].mapX/mapY/spots, places[].mapX/mapY). The sign photo is optional ("Sign photo" button) and
+- **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Places only,
+  as picture markers (`assets/illus/<place icon>.svg`); tap = caption. **No bees on the map**: the farm moves its hives
+  often (owner's choice, Dec 2026), so never add bee markers or hive positions. Positions are % (places[].mapX/mapY). The sign photo is optional ("Sign photo" button) and
   not saved in advance.
 - **Places** may have a `note` (shown on the map card), e.g. place 14 "Rubber tree tapping" (an activity with staff).
 - **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
@@ -79,12 +79,19 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Passport bottom button**: "Save my badge", only after the FINISH QR was scanned (`gudem.finish`). (`App.saveBadge`, also on the Finish page; works at any count, missing bees greyed out.) At 7/7 the passport shows one short line ("You found all 7 bees! Scan the Finish sign…"; after the Finish scan: "Honey
   Expert · Earned on …"), not a big badge card: the badge itself lives on the Finish page.
 - **Finish page feedback** (`content.json` "feedback"): under the badge, two one-tap questions, "How was your visit?"
-  (great / ok / bad) and "Where are you from?" (sg / id / my / cn / other). Counted like the other numbers (`track("rate"|"from",
+  (great / ok / bad) and "Where are you from?" with two buttons only: Indonesia / Foreign (`id` / `foreign`, the locals' choice;
+  older answers sg / my / cn / other are counted as foreign). Counted like the other numbers (`track("rate"|"from",
   {value})`, once per phone per day, `api/hit.js` accepts only those ids). Never add free-text questions (personal data).
-- **Owner dashboard** (`#/admin`) shows today, 7 days, hive scans, languages, rating and home countries, and has
-  "Download all data (CSV)": every day since 2026-12-11, one column per number (monthly backup and report).
+- **Group check-in** (Start page): "Who is visiting? Just me / A group"; a group enters the number of people (2–200,
+  e.g. a kindergarten teacher for the whole class). Once per phone per day (`gudem.party`); `track("group", {value: n})`
+  adds n − 1 to that day's check-ins, so Visitors goes up by the number entered. Hive sign scans, finishes and badges are not counted (the owner only needs visitors at the entrance).
+- **Owner dashboard** (`#/admin`) filter: Day (date), Month (year + Jan…Dec buttons), Year, All. Shows Visitors (= people
+  checked in at the entrance; guide opens are not shown, only used for languages), Indonesia / Foreign, visitors over time, languages, rating.
+  "Download this period (CSV)": one row per day + a Total row, column names in the dashboard language (All = every day
+  since `STATS_START`, 2026-12-16: the old test numbers were cleared that day, backup kept outside the repo).
+  Every day is kept forever; `api/stats.js?from=YYYY-MM-DD&to=YYYY-MM-DD`.
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
-  that fills up, the 7 bees (missing ones link to the map), and "What you learned" (each found bee's "Fun fact" page).
+  that fills up, the 7 bees (missing ones greyed out with their hive number, not linked), and "What you learned" (each found bee's "Fun fact" page).
 - **Staff pages** (`#/admin`, `#/signs`) are not linked in the guide and open only with the staff PIN (remembered in that browser tab until "Lock"). Staff reach them with the staff QR card
   (`docs/staff-qr-card.pdf`, A5, kept at reception). If the site address changes, remake that card too.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture

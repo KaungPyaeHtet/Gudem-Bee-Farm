@@ -20,15 +20,17 @@ Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760).
 
 ## 3. Walk the visit (fresh browser profile, so storage is empty)
 1. `#/start?from=qr` → language screen → Start page with the guide video. Address bar becomes `#/start`.
+   "Who is visiting?": "A group" → number box (−/+, 2–200) → Check in → "Welcome! N people checked in." (a `group` hit is sent); "Just me" → "You are checked in."
 2. `#/bee/itama?from=qr` → story page only (no top bar). Arrows and swipe move pages; voice button in the bubble ("Tap to hear me" after a scan, then plays by itself on each page until Stop) when a file
    exists; language button cycles EN → ID → 中文 and stays on the same page. Back to passport: stamp 1/7 shows.
 3. Open every hive `?from=qr` → passport shows 7/7 and the Honey Expert badge.
 4. `#/end` typed without scanning → goes to the passport (Finish is QR-only). `#/end?from=qr` → rank or badge,
    "Save my badge" makes a PNG (missing bees greyed out when not all 7).
    The passport shows no "Save my badge" button before the Finish scan, and shows it after.
-   Under the badge: tap a face and a country once each, both show "Thank you!" and lock.
-5. Fresh profile, `#/end?from=qr` with no stamps → "Bee Explorer" rank, empty honey jar, faded bees linking to the map.
-6. `#/map`: drawn map shows the whole farm; tapping a bee, the toilet or the rubber tree zooms to it with a caption.
+   Under the badge: tap a face and Indonesia / Foreign once each, both show "Thank you!" and lock.
+5. Fresh profile, `#/end?from=qr` with no stamps → "Bee Explorer" rank, empty honey jar, faded bees (not links).
+6. `#/map`: drawn map shows the whole farm with places only (no bees: hives move often); tapping the toilet or the rubber tree zooms to it with a caption.
+6b. `#/admin` (staff PIN): Day / Month (Jan…Dec) / Year / All filter changes the numbers; "Download this period (CSV)" has one row per day and a Total row.
 6a. Bottom tab bar (Welcome, Passport, Map, Shop, Help) on start, passport, map, shop, help and finish: the current tab is highlighted, the stamp count shows on
    Passport, the yellow action button sits above the tabs. No tab bar on bee stories.
 6c. Round QR button (bottom right, main pages): the camera opens full screen; a hive sign opens that bee with a stamp; any other QR

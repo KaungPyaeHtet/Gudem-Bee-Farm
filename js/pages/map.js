@@ -1,7 +1,7 @@
 /* Map: our own drawn map of the farm (traced from the farm's sign board), with clear markers only:
- * every bee as its cartoon character with its hive number, and picture markers for the places.
- * Tap a marker (or a button in the grids below) to see its name and open it. Pinch, drag and +/- to zoom.
- * Positions: bees[].mapX/mapY (and spots), places[].mapX/mapY, in % of the map (same as the sign photo).
+ * picture markers for the places only. No bees: the farm moves its hives often (owner's choice, Dec 2026).
+ * Tap a marker (or a button in the grid below) to see its name. Pinch, drag and +/- to zoom.
+ * Positions: places[].mapX/mapY, in % of the map (same as the sign photo).
  * "Farm sign photo" switches to the photo of the real board (assets/map.webp, loaded only when asked). */
 (function () {
   "use strict";
@@ -10,17 +10,13 @@
 
   function items() {
     var list = [];
-    App.beesBySign().forEach(function (b) {
-      list.push({ key: "bee:" + b.id, kind: "bee", b: b, x: b.mapX, y: b.mapY, title: t(b.short || b.name), sub: App.ui("hiveN", { n: esc(b.sign) }) + " · " + App.nm(b.scientific),
-        spots: b.spots && b.spots.length > 1 ? b.spots : null, href: "#/bee/" + b.id });
-    });
     (App.C.places || []).forEach(function (pl) {
       list.push({ key: "place:" + pl.num, kind: "place", art: pl.icon, x: pl.mapX, y: pl.mapY, title: t(pl.name), sub: pl.note ? esc(t(pl.note)) : "" });
     });
     return list;
   }
 
-  // The drawn farm: ground, road and fence, entrance, paths, trees, the small Itama hives. Coordinates in map pixels.
+  // The drawn farm: ground, road and fence, entrance, paths, trees. Coordinates in map pixels.
   function drawing() {
     function tree(x, y, r) {
       return '<g><rect x="' + (x - 3) + '" y="' + y + '" width="6" height="' + (r * 1.2) + '" rx="2" fill="#7A5230"/>' +
@@ -30,10 +26,6 @@
       [75, 300, 30], [100, 420, 30], [1000, 420, 28], [990, 560, 28], [110, 560, 26], [620, 470, 22], [900, 650, 30], [1020, 660, 26], [560, 640, 24]];
     var fence = "";
     for (var fx = 40; fx <= 1110; fx += 26) { if (fx > 455 && fx < 555) continue; fence += '<rect x="' + fx + '" y="735" width="12" height="46" rx="3" fill="#B98552" stroke="#7A5230" stroke-width="2"/>'; }
-    var hives = "";
-    App.BEES.forEach(function (b) { (b.spots || []).forEach(function (p) {
-      hives += '<g transform="translate(' + (p[0] / 100 * W) + " " + (p[1] / 100 * H) + ')"><ellipse rx="13" ry="16" fill="#F2B705" stroke="#2A2420" stroke-width="2.5"/><circle r="4" cy="2" fill="#2A2420"/></g>';
-    }); });
     return '<svg id="map-art" class="map-art" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' +
       '<rect width="' + W + '" height="' + H + '" fill="#F6EFD9"/>' +
       '<path d="M55 230C70 140 170 95 225 40L420 70 640 45 760 78 900 95 985 140 1090 310 1110 520 1095 735H45C25 600 20 420 55 230Z" fill="#BFE3B4" stroke="#8CC47E" stroke-width="6"/>' +
@@ -45,7 +37,6 @@
       '<rect y="800" width="' + W + '" height="95" fill="#4D6E6A"/><path d="M0 848H' + W + '" stroke="#fff" stroke-width="5" stroke-dasharray="30 26"/>' +
       fence +
       trees.map(function (tr) { return tree(tr[0], tr[1], tr[2]); }).join("") +
-      hives +
       // compass
       '<g transform="translate(70 70)"><circle r="34" fill="#fff" stroke="#2A2420" stroke-width="3"/><path d="M0 -26L8 0 0 26-8 0Z" fill="#2A2420"/><path d="M0 -26L8 0H-8Z" fill="#D9473B"/>' +
         '<text y="-38" text-anchor="middle" font-size="22" font-weight="900" fill="#2A2420" font-family="system-ui,sans-serif">N</text></g>' +
@@ -55,16 +46,12 @@
   App.pages.map = function (query) {
     var list = items(), byKey = {};
     list.forEach(function (it) { byKey[it.key] = it; });
-    var sel = (query.place && byKey["place:" + query.place]) || (query.bee && byKey["bee:" + query.bee]) || null;
+    var sel = (query.place && byKey["place:" + query.place]) || null;
 
     var markers = list.map(function (it) {
-      var inner = it.kind === "bee" ? App.beePic(it.b) + '<b class="mk-no">' + esc(it.b.sign) + "</b>" : App.art(it.art);
-      return '<button type="button" class="mk mk-' + it.kind + '" data-key="' + esc(it.key) + '" style="left:' + Number(it.x) + "%;top:" + Number(it.y) + '%" aria-label="' + esc(it.title) + '">' + inner + "</button>";
+      return '<button type="button" class="mk mk-' + it.kind + '" data-key="' + esc(it.key) + '" style="left:' + Number(it.x) + "%;top:" + Number(it.y) + '%" aria-label="' + esc(it.title) + '">' + App.art(it.art) + "</button>";
     }).join("");
-    var beeGrid = list.filter(function (it) { return it.kind === "bee"; }).map(function (it) {
-      return '<button type="button" class="pick-cell" data-key="' + esc(it.key) + '">' + App.beePic(it.b) + '<b class="mk-no">' + esc(it.b.sign) + "</b><span>" + (it.kind === "bee" ? App.nm(it.title) : esc(it.title)) + "</span></button>";
-    }).join("");
-    var placeGrid = list.filter(function (it) { return it.kind === "place"; }).map(function (it) {
+    var placeGrid = list.map(function (it) {
       return '<button type="button" class="pick-cell" data-key="' + esc(it.key) + '">' + App.art(it.art) + "<span>" + esc(it.title) + "</span></button>";
     }).join("");
 
@@ -78,7 +65,6 @@
           '<button type="button" data-z="in" aria-label="' + ui("zoomIn") + '">' + icon("plus") + "</button>" +
           '<button type="button" data-z="out" aria-label="' + ui("zoomOut") + '">' + icon("minus") + "</button></div></div>" +
       '<div class="map-caption" id="map-caption" aria-live="polite"></div>' +
-      '<section class="section"><h2>' + icon("bee") + ui("mapHives") + '</h2><div class="pick-grid">' + beeGrid + "</div></section>" +
       '<section class="section"><h2>' + icon("pin") + ui("places") + '</h2><div class="pick-grid">' + placeGrid + "</div></section>";
 
     var zoom = setupMapZoom();
@@ -86,21 +72,15 @@
       sel = it;
       app.querySelectorAll("[data-key]").forEach(function (b) { b.classList.toggle("current", !!it && b.dataset.key === it.key); });
       app.querySelector("#pins").classList.toggle("has-sel", !!it);
-      // Bees with several hives (Itama): ring every hive.
-      app.querySelectorAll(".spot-ring").forEach(function (r) { r.remove(); });
-      if (it && it.spots) it.spots.forEach(function (p) {
-        app.querySelector("#pins").insertAdjacentHTML("afterbegin", '<span class="spot-ring" style="left:' + Number(p[0]) + "%;top:" + Number(p[1]) + '%"></span>');
-      });
       var cap = document.getElementById("map-caption");
       if (!it) {
         cap.innerHTML = '<span class="cap-hint">' + App.art("hand") + "<span>" + ui("mapPick") + "</span></span>";
         zoom.overview(); history.replaceState(null, "", "#/map");
         return;
       }
-      cap.innerHTML = '<span class="cap-pic">' + (it.kind === "bee" ? App.beePic(it.b) : App.art(it.art)) + '</span><span class="cap-text"><strong>' + (it.kind === "bee" ? App.nm(it.title) : esc(it.title)) + "</strong>" +
-        (it.sub ? '<span class="muted">' + it.sub + "</span>" : "") + (it.spots ? '<span class="muted">' + ui("spots", { n: it.spots.length }) + "</span>" : "") + "</span>" +
-        (it.href ? '<a class="btn cap-go" href="' + esc(it.href) + '">' + ui("open") + icon("arrow-right") + "</a>" : "");
-      zoom.fit(it.spots || [[it.x, it.y]]);
+      cap.innerHTML = '<span class="cap-pic">' + App.art(it.art) + '</span><span class="cap-text"><strong>' + esc(it.title) + "</strong>" +
+        (it.sub ? '<span class="muted">' + it.sub + "</span>" : "") + "</span>";
+      zoom.fit([[it.x, it.y]]);
       var k = it.key.split(":");
       history.replaceState(null, "", "#/map?" + k[0] + "=" + encodeURIComponent(k[1]));
       if (scroll) document.getElementById("map-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
