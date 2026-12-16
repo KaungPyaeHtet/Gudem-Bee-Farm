@@ -1,6 +1,6 @@
 /* Service worker: keeps the guide working with no signal after the first visit.
  * Bump CACHE_VERSION whenever you change index.html, js/, styles.css or files in APP_SHELL. */
-var CACHE_VERSION = "gudem-shell-v112";
+var CACHE_VERSION = "gudem-shell-v115";
 var MEDIA_CACHE = "gudem-media"; // filled by js/main.js with images named in content.json
 var APP_SHELL = [
   "./",
@@ -131,7 +131,8 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // e.g. Instagram link
-  if (url.pathname.indexOf("/api/") === 0) return;    // statistics: always live
+  if (url.pathname.indexOf("/api/") === 0) return;    // statistics, switches, editor sign-in: always live
+  if (url.pathname.indexOf("/cms/") === 0) return;    // the staff content editor: never saved on visitors' phones
 
   // Pages, code and content: try the network so edits show up, fall back to cache offline.
   if (req.mode === "navigate" || /\.(html|js|css|json|webmanifest)$/.test(url.pathname) || url.pathname.endsWith("/")) {

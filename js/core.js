@@ -250,6 +250,12 @@ var App = window.App = {
    * Start sign  → #/start?from=qr   (check-in, farm intro)
    * Hive 1–7    → #/bee/<id>?from=qr (the bee tells its story; a stamp is added)
    * Finish sign → #/end?from=qr     (wrap-up; badge card when all 7 stamps are collected) */
+  // A story page's photo: {"src": "bee"} (or the older "bee") = the bee's main photo; otherwise its own photo object.
+  function pagePhoto(b, pg) {
+    var p = pg && pg.photo;
+    if (p === "bee" || (p && p.src === "bee")) return b.photo || null;
+    return p && p.src ? p : null;
+  }
   function beesBySign() { return App.BEES.slice().sort(function (a, b) { return Number(a.sign) - Number(b.sign); }); }
   function stampCount() { var s = seen(); return App.BEES.filter(function (b) { return s.indexOf(b.id) !== -1; }).length; }
   function complete() { return App.BEES.length > 0 && stampCount() >= App.BEES.length; }
@@ -385,7 +391,7 @@ var App = window.App = {
     media: media,
     beePic: beePic,
     jarSvg: jarSvg,
-    beesBySign: beesBySign,
+    beesBySign: beesBySign, pagePhoto: pagePhoto,
     stampCount: stampCount,
     complete: complete,
     badgeDate: badgeDate,

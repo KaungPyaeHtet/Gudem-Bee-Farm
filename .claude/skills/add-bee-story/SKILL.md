@@ -16,6 +16,10 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
 - Keep the bee `id` unchanged: it is printed inside the QR code on the hive sign.
 - Every language: `{ "en": "...", "id": "...", "zh": "..." }`. Missing languages fall back to English.
 
+Story text, photos and voices of existing bees can also be changed by the farm team in the content editor
+(`<site>/cms/` → Guide content → Bees and stories). Use this skill for new bees, new GIFs and bigger changes.
+After changing the structure of content.json (new keys), run `node tools/make-cms-config.mjs` so the editor's forms match.
+
 ## Steps
 1. **Files**
    - Every new file goes through `sh tools/optimize.sh <file>` (keeps the guide small for busy farm Wi-Fi):
@@ -51,7 +55,7 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
    - Empty `story` = 4 blank template pages (used while the team is still writing).
    - `photo.fit: "contain"` shows the whole photo (use for museum-specimen pictures).
    - Story pattern (keep it consistent for all bees, 5–6 pages):
-     1. `"title"` ("Meet Canifrons, the Forest Guardian") + "Hi, I'm ... My full name is ... I'm about ... mm long", with `"photo": "bee"`
+     1. `"title"` ("Meet Canifrons, the Forest Guardian") + "Hi, I'm ... My full name is ... I'm about ... mm long", with `"photo": {"src": "bee"}`
      2. `"tag"` "Fun fact": one thing to spot (spoon legs, floury face, milky wing tips). The Finish page shows this page.
      3. my home, with the nest photo if there is one
      4. how I behave (`"tag"` Visitor tip + `"suit": true` for careful/danger bees, guard photo if there is one)
@@ -59,7 +63,7 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
      6. where I live, with the distribution map `assets/maps/<id>.webp` (a replaced map gets a new name like `<id>-2.webp`) (`fit: "contain"`, tag "Where I live")
    - Write like you talk: short sentences, everyday words, numbers as "about 5 millimetres". Nutrition facts from the farm are fine (antioxidants, energy); no claims that honey treats illness.
    - A page can have `"title"` (bold heading in the bubble) and `"tag"` ("Visitor tip", "Where I live").
-   - A page can show a real photo that explains it (close-up, nest entrance, guards at the door): `"photo": "bee"`
+   - A page can show a real photo that explains it (close-up, nest entrance, guards at the door): `"photo": {"src": "bee"}` (the content editor at /cms/ needs this object form; the older `"bee"` still works)
      (the bee's main photo) or `"photo": { "src", "credit", "license", "link" }`. The bee GIF then shrinks into the
      corner, presenting the photo; visitors tap it to see it full screen. Use it where a picture explains the text.
    - `"suit": true` shows the bee suit card on that page. Use it once per careful/danger bee (its visitor tip page).

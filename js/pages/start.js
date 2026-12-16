@@ -5,6 +5,16 @@
   "use strict";
   var esc = App.esc, guideHero = App.guideHero, app = App.app, store = App.store, t = App.t, ui = App.ui, icon = App.icon, bee = App.bee, setActions = App.setActions, farmDate = App.farmDate, track = App.track, toggleSpeak = App.toggleSpeak, listenButton = App.listenButton, beeArt = App.beeArt, cleanQr = App.cleanQr, rows = App.rows;
 
+  // "Why Gudem Bee Farm is special" (content.json "highlights"): the owner's three highlights, picture + bold title + text.
+  function highlights() {
+    var H = App.C.highlights;
+    if (!H || !H.items) return "";
+    return '<section class="section highlights"><h2>' + icon("hex") + esc(t(H.title)) + '</h2><div class="hl-list">' +
+      H.items.map(function (x) {
+        return '<div class="hl-card">' + App.art(x.icon) + '<div><h3>' + esc(t(x.title)) + "</h3><p>" + esc(t(x.text)) + "</p></div></div>";
+      }).join("") + "</div></section>";
+  }
+
   // "Our story": a short history of the farm (content.json "about"), right under Mr Meldi's welcome.
   function ourStory() {
     var A = App.C.about;
@@ -105,6 +115,7 @@
       partyCard() +
       (voice ? meldiPlayer(voice) : listenButton("", "")) +
       '<p class="offline-ready" id="offline-ready" hidden></p>' +
+      highlights() +
       ourStory() +
       '<section class="section"><h2>' + icon("route") + ui("howItWorks") + "</h2>" + rows(App.C.passport.steps) + "</section>" +
       '<section class="section"><h2>' + icon("bulb") + ui("tipsTitle") + "</h2>" + App.suitCard() + rows(App.C.passport.tips) + "</section>";

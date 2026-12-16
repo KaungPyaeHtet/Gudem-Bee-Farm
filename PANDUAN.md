@@ -69,7 +69,7 @@ Toko: semua barang ada di `"products"` (nama, ukuran, `"price"`, foto `assets/ph
 ]
 ```
 - Satu `{ ... }` = satu halaman cerita. Pengunjung pindah halaman dengan tombol panah.
-- `"photo": "bee"` (foto utama lebah) atau foto lain `{ "src", "credit", "license", "link" }` menampilkan foto asli
+- `"photo": {"src": "bee"}` (foto utama lebah; `"bee"` saja juga masih bisa) atau foto lain `{ "src", "credit", "license", "link" }` menampilkan foto asli
   besar, dan GIF lebah mengecil di pojok seperti sedang menjelaskan foto itu.
 - `"tag"` (misalnya "Fakta seru") dan `"suit": true` (kartu baju pelindung, cukup sekali per lebah yang menggigit).
 - `gif` di halaman boleh dikosongkan: GIF karakter lebah akan dipakai.
@@ -133,7 +133,10 @@ Di folder proyek, jalankan:
 ```
 node tools/check.mjs
 ```
-Jika muncul `ERROR`, perbaiki dulu. Lalu coba di komputer:
+Jika muncul `ERROR`, perbaiki dulu. Vercel juga menjalankan pemeriksaan yang sama sebelum setiap publish
+(`vercel.json`): jika ada ERROR, versi baru tidak diterbitkan dan versi lama tetap online (lihat Vercel → Deployments →
+Build Logs). Pemeriksaan ini juga mencegah perubahan id lebah atau nomor sarang yang sudah dicetak di papan QR, dan
+memberi peringatan untuk kata yang terdengar seperti klaim kesehatan. Lalu coba di komputer:
 ```
 python3 -m http.server 8080
 ```
@@ -187,6 +190,40 @@ cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang yang check-in di pin
 ### Halaman staf
 Buka `<situs>/#/admin` (atau pindai kartu QR staf) lalu ketik PIN staf. Ada 3 tab di atas: **Statistik**,
 **Lebah & toko** (saklar) dan **Poster QR** (cetak papan). PIN hanya ditanya sekali per tab browser, sampai **Kunci**.
+
+### Mengedit panduan di browser (editor konten, tanpa kode)
+Buka **`<situs>/cms/`** (misalnya https://gudem-bee-farm.vercel.app/cms/) lalu ketuk **Sign In with GitHub**.
+**Guide content** menampilkan semua bagian panduan sebagai formulir: produk toko, lebah dan cerita, kebun, kontak, FAQ,
+fakta madu, keistimewaan Gudem, kisah kami, paspor, peringkat, tur, poster QR, tombol dan label.
+- Setiap teks punya kotak **English** (wajib), **Indonesian** dan **Chinese**. Kotak kosong = teks bahasa Inggris yang tampil.
+- **Tambah produk:** Shop products → Add → isi id (huruf kecil, tanpa spasi), grup, nama, ukuran, harga, deskripsi, foto.
+  Foto otomatis dikecilkan (WebP, 800 px).
+- **Lebah:** nama, label keamanan, foto (kredit dan lisensi wajib), halaman cerita dan suara. Id dan nomor sarang
+  terkunci (tercetak di papan QR). Menambah spesies lebah baru = tugas pengelola (perlu papan QR baru).
+- Suara atau foto pengganti: unggah dengan **nama file baru** supaya HP mengambil file yang baru.
+- **Save** = terbit dalam sekitar satu menit. Jika pemeriksaan otomatis menemukan masalah, situs tidak berubah
+  (lihat Vercel → Deployments → Build Logs).
+- **Batalkan:** setiap simpanan adalah versi di GitHub (riwayat `content.json`); versi lama bisa dikembalikan.
+- Teks madu dan produk: rasa, tekstur dan kegunaan saja, jangan klaim menyembuhkan atau mencegah penyakit.
+
+### Menyiapkan login editor (sekali saja, sekitar 5 menit)
+1. GitHub → Settings → Developer settings → OAuth Apps → **New OAuth App**. Nama: `Gudem Bee Farm editor`,
+   Homepage URL: `https://gudem-bee-farm.vercel.app`, Authorization callback URL: `https://gudem-bee-farm.vercel.app/api/cms-auth`.
+2. Register, lalu **Generate a new client secret**. Salin Client ID dan secret (secret hanya tampil sekali).
+3. Vercel → proyek → Settings → Environment Variables: tambahkan `GITHUB_CLIENT_ID` dan `GITHUB_CLIENT_SECRET`
+   (Production), lalu Redeploy. Jangan pernah menaruh secret di file repositori.
+4. **Tambah editor:** repositori GitHub → Settings → Collaborators → Add people (peran Write). Setiap editor perlu akun
+   GitHub gratis. **Hapus editor** dengan cara yang sama.
+5. Coba: buka `<situs>/cms/`, login, ubah teks percobaan, simpan, cek situs setelah satu menit, lalu batalkan.
+
+### Agar tetap berjalan bertahun-tahun (periksa setahun sekali)
+- **Akun:** repositori GitHub, proyek Vercel dan OAuth App dimiliki akun yang dikuasai kebun, dengan minimal dua orang yang
+  bisa login. Pindahkan sebelum mahasiswa pergi.
+- **Node.js di Vercel:** Project Settings → Node.js Version: pilih versi terbaru yang tersedia.
+- **Cadangan:** Statistik → Semua → Unduh (CSV) setiap bulan; simpan di Google Drive kebun.
+- **Editor:** buka `/cms/` dan login. Jika editor berhenti bekerja, panduan tidak terpengaruh; content.json tetap bisa
+  diedit manual.
+- **Papan QR:** jangan pernah mengganti nama atau menghapus proyek Vercel (alamatnya tercetak di setiap papan).
 
 ### Mematikan lebah atau produk (tanpa kode)
 Buka `<situs>/#/admin` (PIN staf) → **Lebah & toko**. Ketuk saklar: lebah yang sudah tidak dipelihara, atau produk yang

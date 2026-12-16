@@ -65,6 +65,51 @@ Without steps 1–2 the guide still works normally. It just doesn't count.
 Open `<site>/#/admin` (or scan the staff QR card) and type the staff PIN. Three tabs at the top: **Statistics**,
 **Bees & shop** (switches) and **QR posters** (print the signs). The PIN is asked once per browser tab, until **Lock**.
 
+### Edit the guide in the browser (content editor, no code)
+Open **`<site>/cms/`** (for example https://gudem-bee-farm.vercel.app/cms/) on a computer or tablet and tap
+**Sign In with GitHub**. Then **Guide content** shows every part of the guide as forms: Shop products, Bees and stories,
+Farm, Contact, FAQ, About our honey, Why Gudem is special, Our story, Passport, Ranks, Tour, QR posters, Buttons and labels.
+
+- Every text has **English** (required), **Indonesian** and **Chinese** boxes. An empty Indonesian or Chinese box shows English.
+- **Add a product:** Shop products → Add → fill id (lowercase, no spaces), group, name, size, price, description, photo.
+  Photos are made small automatically (WebP, 800 px). Remove or reorder products with the item's buttons.
+- **Bees:** edit names, safety label, photos (credit and licence are required), story pages and voices. The id and hive
+  number are locked (they are printed in the QR signs). Adding a new bee species is a maintainer task (new QR sign).
+- **Voices and photos that replace an old one:** upload them under a **new file name**, so phones fetch the new file.
+- **Save** publishes in about a minute. If the automatic check finds a problem, nothing changes on the site and the
+  error is in Vercel → Deployments → Build Logs.
+- **Undo:** every save is a version on GitHub (repository → History of `content.json`). A maintainer can restore any
+  older version; the editor's entry menu also shows recent changes.
+- Honey and product texts: taste, texture and use only, never that it treats or prevents illness.
+- The program is Sveltia CMS 5.1.0, stored in `cms/vendor/` so it keeps working (see `cms/vendor/VERSION.txt` to update).
+  The forms come from `cms/config.yml`, made by `node tools/make-cms-config.mjs` (run it after changing the structure of
+  content.json; the checker reminds you). The file is also valid for Decap CMS if Sveltia ever stops.
+
+### Set up editor sign-in (once, about 5 minutes)
+The editor's "Sign In with GitHub" needs a free GitHub OAuth App. Do this with the account that owns the repository
+(ideally the farm's own GitHub account):
+1. GitHub → Settings → Developer settings → OAuth Apps → **New OAuth App**.
+   - Application name: `Gudem Bee Farm editor`
+   - Homepage URL: `https://gudem-bee-farm.vercel.app`
+   - Authorization callback URL: `https://gudem-bee-farm.vercel.app/api/cms-auth`
+2. Register, then **Generate a new client secret**. Copy the Client ID and the secret (the secret is shown once).
+3. Vercel → the project → Settings → Environment Variables: add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`
+   (Production). Then Deployments → the newest → Redeploy. Never put the secret in a file in the repository.
+4. **Add editors:** GitHub repository → Settings → Collaborators → Add people (role Write). Each editor needs a free
+   GitHub account. **Remove an editor** the same way; they can no longer save, even if they are still signed in.
+5. Test: open `<site>/cms/`, Sign In with GitHub, change a test text, save, check the live guide after a minute, then undo.
+If the site address changes, update the two URLs in the OAuth App and `SITE` in `tools/make-cms-config.mjs`.
+If the repository moves to another account, update `REPO` there too, then run `node tools/make-cms-config.mjs`.
+
+### Keep it running for years (check once a year)
+- **Accounts:** the GitHub repository, the Vercel project and the OAuth App belong to an account the farm controls,
+  with at least two people who can log in. Move them before a student leaves.
+- **Node.js on Vercel:** Project Settings → Node.js Version: choose the newest offered (old ones are retired).
+- **Backups:** Statistics → choose All → Download (CSV) every month; keep it in the farm's Google Drive.
+- **Editor:** open `/cms/` and sign in. If it ever stops working, the guide is not affected; content.json can still be
+  edited by hand, and `cms/vendor/VERSION.txt` explains how to update or swap the editor program.
+- **QR signs:** never rename or delete the Vercel project (`gudem-bee-farm.vercel.app` is printed on every sign).
+
 ### Switch a bee or a product off (no code)
 Open `<site>/#/admin` (staff PIN) → **Bees & shop**. Tap a switch: a bee the farm no longer keeps, or a product that is
 sold out, disappears from every visitor's guide within a minute (passport, stamp count, badge, posters, shop). Tap again to
@@ -129,7 +174,7 @@ flower, sun, pin, route, check. Please don't use emojis. Ask the developer if yo
 | `gif` | The bee's character animation (`assets/gif/`), shown on its story and on the passport stamps |
 | `photo` | Real photo for the QR poster: `src`, `credit`, `license`, `link` (free licence only), optional `fit: "contain"` |
 | `temper` | `gentle`, `careful` or `danger`: how the bee behaves towards people. Shown on posters, passport and story, with the bee suit tip for careful/danger bees |
-| `story` | The story pages (see below). A page may have a `tag` ("Fun fact", "Visitor tip"), a real `photo` (`"bee"` or its own `{src, credit, license, link}`; the cartoon bee shrinks into the corner) and `suit: true` (bee suit card, once per careful/danger bee) |
+| `story` | The story pages (see below). A page may have a `tag` ("Fun fact", "Visitor tip"), a real `photo` (`{"src": "bee"}` = the bee's main photo, or its own `{src, credit, license, link}`; the cartoon bee shrinks into the corner) and `suit: true` (bee suit card, once per careful/danger bee) |
 | `look` | Colours for the simple drawing, used only when there is no GIF |
 
 The farm's guide is in `"farm"` → `"guide"` (`video`, `poster`, `voice`): Mr Meldi welcomes visitors on the first
@@ -175,7 +220,12 @@ All button text and headings are in the `"ui"` section. Words in curly brackets,
 Visitors get the new content the next time they open the guide with signal.
 If you change `index.html`, anything in `js/` or `styles.css`, also change `CACHE_VERSION` in `sw.js`
 (e.g. `v13` → `v14`). Before publishing, run `node tools/check.mjs`: it lists broken JSON, missing files and
-missing translations.
+missing translations, and warns about words that sound like health claims.
+
+**Safety net when publishing:** Vercel runs the same check (`vercel.json` → `node tools/check.mjs`) before every
+publish. If it finds an ERROR, the new version is not published and the previous one stays live; the error is shown in
+the Vercel dashboard (Deployments → the failed one → Build Logs). Fix it and push again. The check also stops a change
+that would break a printed QR sign (a bee id or hive number changed or removed).
 
 ---
 

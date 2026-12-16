@@ -31,6 +31,7 @@ Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760).
    Under the badge: tap a face and Indonesia / Foreign once each, both show "Thank you!" and lock.
 5. Fresh profile, `#/end?from=qr` with no stamps → "Bee Explorer" rank, empty honey jar, faded bees (not links).
 6. `#/map`: drawn map shows the whole farm with places only (no bees: hives move often); tapping the toilet or the rubber tree zooms to it with a caption.
+6d. `/cms/` (content editor) loads with "Sign In with GitHub" and no config error; `node tools/check.mjs` says the editor forms match content.json.
 6c. `#/admin?view=show` (staff PIN): switch Biroi and a product off → a fresh phone shows 6 stamps (x/6), "6 kinds", no product in the shop, 8 posters, the Biroi sign opens the passport; switch them back on afterwards (it is the live setting!).
 6b. `#/admin` (staff PIN): Day / Month (Jan…Dec) / Year / All filter changes the numbers; "Download this period (CSV)" has one row per day and a Total row.
 6a. Bottom tab bar (Welcome, Passport, Map, Shop, Help) on start, passport, map, shop, help and finish: the current tab is highlighted, the stamp count shows on

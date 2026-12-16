@@ -1,6 +1,6 @@
 /* Bee story player: what each HIVE QR sign opens (#/bee/<id>?from=qr).
  * Only the story, one page at a time, at the visitor's own pace. Pages come from content.json bees[].story:
- *   { "title": {en,id,zh}, "tag": {en,id,zh}, "photo": "bee" | {src,credit,license,link,fit}, "suit": true, "gif": "...", "text": {en,id,zh}, "voice": {en,id,zh} }
+ *   { "title": {en,id,zh}, "tag": {en,id,zh}, "photo": {"src":"bee"} (the bee's main photo; "bee" also works) | {src,credit,license,link,fit}, "suit": true, "gif": "...", "text": {en,id,zh}, "voice": {en,id,zh} }
  * - No photo: the bee's GIF fills the stage, speaking through the bubble.
  * - With a photo: the real photo fills the stage and the bee GIF sits small in the corner, "presenting" it.
  * - "suit": true adds the bee suit card (used once per careful/danger bee, on its visitor tip page).
@@ -65,7 +65,7 @@
       stopSpeech();
       i = n;
       var pg = pages[i], gif = pg.gif || b.gif, text = t(pg.text);
-      var photo = pg.photo === "bee" ? b.photo : pg.photo;
+      var photo = App.pagePhoto(b, pg);
       var stage = document.getElementById("st-gif");
       stage.classList.toggle("has-media", !!gif);
       stage.classList.toggle("real", !!(photo && photo.src));

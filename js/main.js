@@ -108,7 +108,7 @@
       if (b.photo) add(b.photo.src);
       add(b.gif);
       // Every GIF and photo works offline; voices only in the visitor's language (all languages would be several MB).
-      (b.story || []).forEach(function (pg) { add(pg.gif); if (pg.voice && App.lang) add(pg.voice[App.lang]); if (pg.photo && pg.photo.src) add(pg.photo.src); });
+      (b.story || []).forEach(function (pg) { add(pg.gif); if (pg.voice && App.lang) add(pg.voice[App.lang]); var ph = App.pagePhoto(b, pg); if (ph) add(ph.src); });
     });
     // Mr Meldi's voice is NOT saved in advance: it is played at reception (Wi-Fi) only when someone taps it.
     if (App.C.farm.guide) { add(App.C.farm.guide.video); add(App.C.farm.guide.poster); }
