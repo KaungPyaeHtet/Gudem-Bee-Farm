@@ -139,9 +139,9 @@
       "id": "sachets",
       "group": "more",
       "name": {
-        "en": "Honey sachets",
-        "id": "Madu sachet",
-        "zh": "蜂蜜条"
+        "en": "Honey sachets · Pack",
+        "id": "Madu sachet · Bungkus",
+        "zh": "蜂蜜条 · 整包"
       },
       "size": {
         "en": "1 pack of sticks",
@@ -155,11 +155,28 @@
         "en": "Natural honey in small sticks. Easy to carry and share.",
         "id": "Madu alami dalam stik kecil. Mudah dibawa dan dibagi.",
         "zh": "小条装天然蜂蜜，方便携带和分享。"
+      }
+    },
+    {
+      "id": "stick",
+      "group": "more",
+      "name": {
+        "en": "Honey stick",
+        "id": "Madu stik",
+        "zh": "蜂蜜条 · 单条"
       },
-      "priceNote": {
-        "en": "or 1 stick: Rp5,000",
-        "id": "atau 1 stik: Rp5,000",
-        "zh": "单条：Rp5,000"
+      "size": {
+        "en": "1 stick",
+        "id": "1 stik",
+        "zh": "1 条"
+      },
+      "price": "Rp5,000",
+      "image": "assets/photos/shop-stick.webp",
+      "color": "#C98A1B",
+      "description": {
+        "en": "One stick of natural honey. Tear it open and enjoy.",
+        "id": "Satu stik madu alami. Sobek dan nikmati.",
+        "zh": "一条天然蜂蜜，撕开即可享用。"
       }
     },
     {
@@ -2375,5 +2392,5 @@
       "logo": "assets/logo-192.png"
     }
   },
-  "_productsNote": "Shop (js/pages/shop.js): products[] with group 'honey' or 'more', name, size (text or {en,id,zh}), price (empty = 'Ask at reception'), optional priceNote {en,id,zh} (a second price, e.g. 1 stick), image (assets/photos/shop-*.webp, 480x600), description. Prices from the farm's price list, 16 Dec 2026."
+  "_productsNote": "Shop (js/pages/shop.js): products[] with group 'honey' or 'more', name, size (text or {en,id,zh}), price (empty = 'Ask at reception'), image (assets/photos/shop-*.webp, 480x600), description. Prices from the farm's price list, 16 Dec 2026."
 }

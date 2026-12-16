@@ -57,7 +57,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Shop = what the farm sells** (`content.json` "products": `group` "honey" | "more", name, size, price, `image`
   `assets/photos/shop-<id>.webp` (the team's photos, cropped 480x600, ~25-50 KB), short description: taste / use only, no health claims),
   shown as a 2-column picture grid: "Our honey" (Itama large / medium / small, Apicalis) and "More from the farm"
-  (butterfly pea tea with honey, honey sachets, honey soap = body soap, not food, crochet bee keychain), prices from the
+  (butterfly pea tea with honey, honey sachets pack + single honey stick, honey soap = body soap, not food, crochet bee keychain), prices from the
   farm's price list (16 Dec 2026), then "About our honey" facts (`content.json` "funFacts", icon + text). Nothing else on that page (owner's choice). A product with an empty `price` shows "Ask at reception".
 - **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Places only,
   as picture markers (`assets/illus/<place icon>.svg`); tap = caption. **No bees on the map**: the farm moves its hives
