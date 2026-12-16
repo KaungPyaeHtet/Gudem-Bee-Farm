@@ -69,13 +69,6 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
 
-  // Two staff views: the numbers, and "Bees & shop" (switch a bee or a product off for every visitor).
-  function viewTabs(cur) {
-    return '<div class="adm-tabs adm-views" role="group">' +
-      '<a href="#/admin" aria-pressed="' + (cur === "stats") + '">' + icon("person") + ui("adminViewStats") + "</a>" +
-      '<a href="#/admin?view=show" aria-pressed="' + (cur === "show") + '">' + icon("hex") + ui("adminViewShow") + "</a></div>";
-  }
-
   /* ---------- Bees & shop: what visitors see (api/settings.js) ---------- */
   function showView(pin) {
     var S = { hiddenBees: (App.settings && App.settings.hiddenBees || []).slice(), hiddenProducts: (App.settings && App.settings.hiddenProducts || []).slice() };
@@ -93,7 +86,7 @@
       var prods = App.C.allProducts.map(function (p) {
         return sw("product", p.id, p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : "", App.withNames(t(p.name)), esc(p.price || ""));
       }).join("");
-      app.innerHTML = "<h1>" + ui("adminTitle") + "</h1>" + viewTabs("show") +
+      app.innerHTML = "<h1>" + ui("adminTitle") + "</h1>" + App.staffTabs("show") +
         '<p class="lead" style="margin-top:12px">' + ui("showHint") + "</p>" +
         '<p class="show-status" id="show-status" aria-live="polite">' + (msg || "") + "</p>" +
         '<section class="section"><h2>' + icon("bee") + ui("showBees") + '</h2><div class="panel show-list">' + bees + "</div>" +
@@ -224,7 +217,7 @@
       var days = data.days, s = totals(days), p = period(f), F = App.C.feedback || { rate: [], from: [] };
       var label = function (o) { return { id: o.id, label: t(o.label) }; };
       app.innerHTML =
-        "<h1>" + ui("adminTitle") + "</h1>" + viewTabs("stats") + '<p class="muted" style="margin-top:8px">' + ui("adminSince", { date: esc(niceDay(STATS_START)) }) + " · " + esc(data.timezone) + "</p>" +
+        "<h1>" + ui("adminTitle") + "</h1>" + App.staffTabs("stats") + '<p class="muted" style="margin-top:8px">' + ui("adminSince", { date: esc(niceDay(STATS_START)) }) + " · " + esc(data.timezone) + "</p>" +
         filterBar() +
         '<div id="adm-body">' +
         '<section class="adm-hero"><span class="adm-hero-period">' + icon("clock") + esc(p.title) + "</span>" +

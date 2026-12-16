@@ -184,6 +184,10 @@ Dasbor bisa difilter per Hari, Bulan (Jan sampai Des), Tahun, atau Semua. Tombol
 periode yang dipilih sebagai file spreadsheet (satu baris per hari, total di bawah). Pilih "Semua" sebulan sekali sebagai
 cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang yang check-in di pintu masuk. Penghitungan dimulai ulang pada 16 Des 2026.
 
+### Halaman staf
+Buka `<situs>/#/admin` (atau pindai kartu QR staf) lalu ketik PIN staf. Ada 3 tab di atas: **Statistik**,
+**Lebah & toko** (saklar) dan **Poster QR** (cetak papan). PIN hanya ditanya sekali per tab browser, sampai **Kunci**.
+
 ### Mematikan lebah atau produk (tanpa kode)
 Buka `<situs>/#/admin` (PIN staf) → **Lebah & toko**. Ketuk saklar: lebah yang sudah tidak dipelihara, atau produk yang
 habis, hilang dari panduan semua pengunjung dalam satu menit (paspor, jumlah cap, lencana, poster, toko). Ketuk lagi untuk

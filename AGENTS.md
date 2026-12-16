@@ -95,6 +95,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   Every day is kept forever; `api/stats.js?from=YYYY-MM-DD&to=YYYY-MM-DD`.
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones greyed out with their hive number, not linked), and "What you learned" (each found bee's "Fun fact" page).
+- **Staff menu**: every staff page starts with 3 tabs (`App.staffTabs`): Statistics `#/admin`, Bees & shop `#/admin?view=show`,
+  QR posters `#/signs` (hidden when printing). One PIN entry covers all three.
 - **Bees & shop switches** (`#/admin?view=show`, staff PIN): the owner switches off a bee the farm no longer keeps or a
   sold-out product. Saved in `api/settings.js` (one Redis key `settings:show` = `{hiddenBees, hiddenProducts}`, public GET,
   POST needs the PIN). `main.js` applies the phone's saved copy at once (`gudem.settings`, works offline), then fetches the

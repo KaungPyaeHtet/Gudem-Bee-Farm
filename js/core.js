@@ -67,6 +67,12 @@ var App = window.App = {
     if (!App.BEES.length) App.BEES = App.ALL_BEES.slice(); // never an empty guide
     App.C.products = App.C.allProducts.filter(function (p) { return hp.indexOf(p.id) === -1; });
   }
+  // Staff menu on every staff page: Statistics, Bees & shop (#/admin?view=show), QR posters (#/signs).
+  function staffTabs(cur) {
+    function tab(id, href, ic, key) { return '<a href="' + href + '" aria-pressed="' + (cur === id) + '"' + (cur === id ? ' aria-current="page"' : "") + ">" + icon(ic) + "<span>" + ui(key) + "</span></a>"; }
+    return '<nav class="adm-tabs adm-views no-print" aria-label="' + ui("staffMenu") + '">' +
+      tab("stats", "#/admin", "person", "adminViewStats") + tab("show", "#/admin?view=show", "hex", "adminViewShow") + tab("signs", "#/signs", "print", "adminViewSigns") + "</nav>";
+  }
   function settingsUrl() { // on a computer (localhost) there is no API: use the live site (content.json farm.siteUrl)
     var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     return local && App.C.farm.siteUrl ? App.C.farm.siteUrl.replace(/\/$/, "") + "/api/settings" : "api/settings";
@@ -367,7 +373,7 @@ var App = window.App = {
     markSeen: markSeen,
     bee: bee,
     setActions: setActions,
-    applySettings: applySettings, settingsUrl: settingsUrl, counts: counts,
+    applySettings: applySettings, settingsUrl: settingsUrl, counts: counts, staffTabs: staffTabs,
     farmDate: farmDate,
     track: track,
     flushStats: flushStats,

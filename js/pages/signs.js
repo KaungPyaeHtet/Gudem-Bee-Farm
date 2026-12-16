@@ -73,7 +73,7 @@
     });
 
     app.innerHTML =
-      '<div class="no-print"><h1>' + ui("signsTitle") + '</h1><p class="lead muted">' + ui("signsHint") + "</p>" +
+      '<div class="no-print">' + App.staffTabs("signs") + '<h1 style="margin-top:14px">' + ui("signsTitle") + '</h1><p class="lead muted">' + ui("signsHint") + "</p>" +
       '<div class="stack" style="margin:16px 0 24px"><button type="button" class="btn" onclick="window.print()">' + icon("print") + ui("print") + "</button>" +
       '<a class="btn quiet" href="#/help">' + icon("arrow-left") + ui("back") + "</a></div></div>" +
       '<div class="sign-list">' + [start].concat(hives, [finish]).map(sign).join("") + "</div>";

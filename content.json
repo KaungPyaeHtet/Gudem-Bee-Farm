@@ -996,6 +996,16 @@
       "en": "At least one bee must stay on.",
       "id": "Minimal satu lebah harus tetap aktif.",
       "zh": "至少要保留一种蜜蜂。"
+    },
+    "adminViewSigns": {
+      "en": "QR posters",
+      "id": "Poster QR",
+      "zh": "二维码海报"
+    },
+    "staffMenu": {
+      "en": "Staff menu",
+      "id": "Menu staf",
+      "zh": "员工菜单"
     }
   },
   "bees": [

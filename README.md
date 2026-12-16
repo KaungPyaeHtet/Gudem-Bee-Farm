@@ -61,6 +61,10 @@ Without steps 1–2 the guide still works normally. It just doesn't count.
 
 ---
 
+### Staff pages
+Open `<site>/#/admin` (or scan the staff QR card) and type the staff PIN. Three tabs at the top: **Statistics**,
+**Bees & shop** (switches) and **QR posters** (print the signs). The PIN is asked once per browser tab, until **Lock**.
+
 ### Switch a bee or a product off (no code)
 Open `<site>/#/admin` (staff PIN) → **Bees & shop**. Tap a switch: a bee the farm no longer keeps, or a product that is
 sold out, disappears from every visitor's guide within a minute (passport, stamp count, badge, posters, shop). Tap again to

@@ -908,8 +908,8 @@ body.party-open { overflow: hidden; }
 .party-step input::-webkit-outer-spin-button, .party-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 /* Staff page tabs (Statistics / Bees & shop) and on-off switches (#/admin?view=show) */
-.adm-views { margin-top: 12px; grid-template-columns: 1fr 1fr; }
-.adm-views a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 12px; font-weight: 800; color: var(--text); text-decoration: none; }
+.adm-views { margin-top: 12px; grid-template-columns: repeat(3, 1fr); }
+.adm-views a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 4px 2px; text-align: center; font-size: .9rem; line-height: 1.15; border-radius: 12px; font-weight: 800; color: var(--text); text-decoration: none; }
 .adm-views a[aria-pressed="true"] { background: linear-gradient(180deg, #FFD95C, var(--honey)); box-shadow: 0 3px 0 #C99406; }
 .show-status { min-height: 1.5em; margin-top: 8px; font-weight: 700; }
 .show-status .good { color: var(--leaf); display: inline-flex; align-items: center; gap: 6px; }
