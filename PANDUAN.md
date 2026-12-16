@@ -184,6 +184,12 @@ Dasbor bisa difilter per Hari, Bulan (Jan sampai Des), Tahun, atau Semua. Tombol
 periode yang dipilih sebagai file spreadsheet (satu baris per hari, total di bawah). Pilih "Semua" sebulan sekali sebagai
 cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang yang check-in di pintu masuk. Penghitungan dimulai ulang pada 16 Des 2026.
 
+### Mematikan lebah atau produk (tanpa kode)
+Buka `<situs>/#/admin` (PIN staf) → **Lebah & toko**. Ketuk saklar: lebah yang sudah tidak dipelihara, atau produk yang
+habis, hilang dari panduan semua pengunjung dalam satu menit (paspor, jumlah cap, lencana, poster, toko). Ketuk lagi untuk
+menampilkannya kembali. Lepas juga papan sarang lebah itu. Minimal satu lebah selalu aktif. Di teks, tulis `{bees}`
+(bukan angka 7) supaya jumlahnya selalu benar.
+
 ### Mengganti PIN staf
 PIN staf membuka Statistik (`#/admin`) dan papan QR (`#/signs`). **Jangan pernah menulis PIN itu sendiri di file mana pun**
 (repo bisa dilihat orang lain). Yang disimpan hanya "sidik jari" PIN (hash SHA-256): 64 huruf/angka acak.
@@ -196,7 +202,7 @@ PIN staf membuka Statistik (`#/admin`) dan papan QR (`#/signs`). **Jangan pernah
    Ganti `123456` dengan PIN baru. Salin 64 huruf/angka yang muncul (tanpa tanda `-` di belakangnya).
 2. Tempel hash itu di **dua** tempat, menggantikan yang lama (cari `STAFF_PIN_HASH`):
    - `js/core.js` (yang memeriksa PIN di layar)
-   - `api/stats.js` (server yang memberi angka statistik)
+   - `api/_pin.js` (server: statistik dan saklar Lebah & toko)
 
    Keduanya harus sama. Kalau hanya satu yang diganti, PIN baru akan ditolak.
 3. Di `sw.js`, naikkan `CACHE_VERSION` (misalnya `gudem-shell-v105` → `gudem-shell-v106`) supaya ponsel memuat versi baru.

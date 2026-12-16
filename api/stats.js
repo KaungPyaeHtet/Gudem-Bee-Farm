@@ -1,16 +1,9 @@
 // GET /api/stats?from=2026-12-01&to=2026-12-31   header: x-staff-pin: <staff PIN>
 // Returns anonymous daily totals for the owner's dashboard (#/admin), one row per day from "to" back to "from"
 // (the dashboard's Day / Month / Year / All filter). All days are kept forever. Older form: ?days=7 (the last 7 days).
-// Needs the staff PIN (same as js/core.js STAFF_PIN_HASH; set STAFF_PIN in Vercel env vars to use a different PIN).
-const crypto = require("crypto");
+// Needs the staff PIN (api/_pin.js, same hash as js/core.js STAFF_PIN_HASH).
 const { configured, pipeline, farmDate } = require("./_redis");
-
-const STAFF_PIN_HASH = "6d036232c409dd5d717c895d8d695d9e1750d9062a13788bb2dda8dad603a5c5";
-function pinOk(given) {
-  if (typeof given !== "string" || !given) return false;
-  const want = process.env.STAFF_PIN ? crypto.createHash("sha256").update(process.env.STAFF_PIN).digest() : Buffer.from(STAFF_PIN_HASH, "hex");
-  return crypto.timingSafeEqual(crypto.createHash("sha256").update(given).digest(), want);
-}
+const { pinOk, LOCAL } = require("./_pin");
 
 const LANGS = ["en", "id", "zh"];
 const RATES = ["great", "ok", "bad"];
@@ -33,10 +26,6 @@ function dateList(q) {
   const days = Math.min(Math.max(parseInt(q.days, 10) || 7, 1), MAX_DAYS);
   return Array.from({ length: days }, (_, i) => farmDate(i));
 }
-
-// Lets the owner dashboard opened from a computer during testing (http://localhost:<port>/#/admin) read the
-// live numbers. Only localhost is allowed.
-const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");

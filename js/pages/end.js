@@ -6,9 +6,12 @@
   var fmt = App.fmt, app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon, seen = App.seen, setActions = App.setActions, track = App.track, beesBySign = App.beesBySign, stampCount = App.stampCount, complete = App.complete, badgeDate = App.badgeDate, niceDate = App.niceDate, cleanQr = App.cleanQr, stamp = App.stamp, badgeCard = App.badgeCard;
 
   // Rank for the number of bees found (content.json "ranks": [{ min, title, text }], highest min that fits).
+  // Ranks by bees found (content.json "ranks", min = bees needed). The last rank (Honey Expert) = every bee on show,
+  // even when the owner switched a bee off (then there are fewer than 7 to find).
   function rankFor(n) {
-    var r = null;
-    (App.C.ranks || []).forEach(function (x) { if (n >= x.min) r = x; });
+    var R = App.C.ranks || [], r = null;
+    if (complete() && R.length) return R[R.length - 1];
+    R.slice(0, -1).forEach(function (x) { if (n >= x.min) r = x; });
     return r;
   }
   // A honey jar that fills up with each bee found (drawn here so it can show any level).

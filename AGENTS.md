@@ -95,6 +95,13 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   Every day is kept forever; `api/stats.js?from=YYYY-MM-DD&to=YYYY-MM-DD`.
 - **Finish page rewards every visitor**, not only 7/7: rank from `content.json` "ranks" (by bees found), a honey jar
   that fills up, the 7 bees (missing ones greyed out with their hive number, not linked), and "What you learned" (each found bee's "Fun fact" page).
+- **Bees & shop switches** (`#/admin?view=show`, staff PIN): the owner switches off a bee the farm no longer keeps or a
+  sold-out product. Saved in `api/settings.js` (one Redis key `settings:show` = `{hiddenBees, hiddenProducts}`, public GET,
+  POST needs the PIN). `main.js` applies the phone's saved copy at once (`gudem.settings`, works offline), then fetches the
+  latest and redraws (not during a story or on Start). `App.ALL_BEES` / `App.C.allProducts` = everything in content.json;
+  `App.BEES` / `App.C.products` = what visitors see (passport, stamps count, badge, ranks, posters, safety card, shop). Texts
+  never say "7": they use `{bees}` (and `{posters}` = bees + 2), filled in by `App.t()`. At least one bee always stays on.
+  A switched-off bee's old QR sign opens the passport (no stamp). To remove a bee or product for good, delete it from content.json.
 - **Staff pages** (`#/admin`, `#/signs`) are not linked in the guide and open only with the staff PIN (remembered in that browser tab until "Lock"). Staff reach them with the staff QR card
   (`docs/staff-qr-card.pdf`, A5, kept at reception). If the site address changes, remake that card too.
 - **QR posters** (`#/signs`, A5, one per page): START/FINISH are picture-first (hero, 7 bee characters, 3 picture
@@ -142,7 +149,7 @@ js/core.js          shared tools, available as App.* (esc, t, ui, icon, track, m
 js/pages/<name>.js  one page each; adds App.pages.<name> = function (query, arg) { ... }
 js/main.js          loads content.json, top bar, bottom tab bar, language menu, router (#/<name> → App.pages.<name>)
 sw.js               offline cache
-api/                Vercel Functions for anonymous stats (CommonJS, no dependencies)
+api/                Vercel Functions (CommonJS, no dependencies): hit/stats = anonymous counts, settings = Bees & shop switches, _pin/_redis = helpers
 assets/             gif/ (bee characters + guide video), photos/, maps/ (bee distribution maps), logo.jpg + logo-192/512.png (the farm's real logo), vendor/qrcode.js
 docs/staff-qr-card.pdf  printable staff card: QR codes for #/admin and #/signs (keep at reception)
 tools/check.mjs     content + wiring checker: run `node tools/check.mjs` before every commit
@@ -160,8 +167,8 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
 - Bee names and scientific names are "do not translate": show them with `App.nm()` (or `App.withNames()` for text
   that contains them), or phone translators turn "Terminata" into "Termination".
 - Bees are ordered by `sign` (1–7, the number on the farm's map board). "Next hive" = lowest number not found yet.
-- Owner stats: live at `<site>/#/admin` (staff PIN; counts are anonymous). Only the PIN's SHA-256 is in the code (`STAFF_PIN_HASH` in js/core.js and api/stats.js; change both, or set `STAFF_PIN` on Vercel for the server); never write the PIN itself in the repo. Step-by-step for the team: README "Change the staff PIN" / PANDUAN "Mengganti PIN staf". Opened from localhost, the dashboard reads the live numbers from
-  `farm.siteUrl` (api/stats.js allows only localhost origins); local test visits are never counted.
+- Owner stats: live at `<site>/#/admin` (staff PIN; counts are anonymous). Only the PIN's SHA-256 is in the code (`STAFF_PIN_HASH` in js/core.js and api/_pin.js; change both, or set `STAFF_PIN` on Vercel for the server); never write the PIN itself in the repo. Step-by-step for the team: README "Change the staff PIN" / PANDUAN "Mengganti PIN staf". Opened from localhost, the dashboard reads the live numbers from
+  `farm.siteUrl` (api/stats.js and api/settings.js allow only localhost origins); local test visits are never counted.
 - Test on a phone-sized screen in all three languages: `python3 -m http.server 8080`, open `http://localhost:8080`.
   `/api/*` only runs on Vercel; locally stats calls fail quietly (that is fine).
 - Before finishing: `node tools/check.mjs` passes, no errors in the browser console, the 9 QR posters still print

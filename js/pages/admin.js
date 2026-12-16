@@ -1,4 +1,5 @@
-/* Owner statistics (staff only, staff PIN; not linked in the guide, opened from the staff QR card). Numbers come from api/stats.js.
+/* Staff page (staff PIN; not linked in the guide, opened from the staff QR card): owner statistics (api/stats.js) and
+ * "Bees & shop" (#/admin?view=show): switch a bee the farm no longer keeps, or a sold-out product, off for every visitor (api/settings.js).
  * "Visitors" = people checked in at the entrance (a group adds the number of people its leader entered). Guide opens are only used for the languages.
  * Filter: one Day, one Month (Jan to Dec of a year), one Year, or All (every day since STATS_START). Every day is kept forever.
  * "Download this period (CSV)" saves the chosen period as a spreadsheet file: one row per day, a Total row at the bottom. */
@@ -68,7 +69,74 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
 
-  App.pages.admin = function () {
+  // Two staff views: the numbers, and "Bees & shop" (switch a bee or a product off for every visitor).
+  function viewTabs(cur) {
+    return '<div class="adm-tabs adm-views" role="group">' +
+      '<a href="#/admin" aria-pressed="' + (cur === "stats") + '">' + icon("person") + ui("adminViewStats") + "</a>" +
+      '<a href="#/admin?view=show" aria-pressed="' + (cur === "show") + '">' + icon("hex") + ui("adminViewShow") + "</a></div>";
+  }
+
+  /* ---------- Bees & shop: what visitors see (api/settings.js) ---------- */
+  function showView(pin) {
+    var S = { hiddenBees: (App.settings && App.settings.hiddenBees || []).slice(), hiddenProducts: (App.settings && App.settings.hiddenProducts || []).slice() };
+    function sw(kind, id, pic, name, sub) {
+      var list = kind === "bee" ? S.hiddenBees : S.hiddenProducts, on = list.indexOf(id) === -1;
+      return '<div class="show-row' + (on ? "" : " off") + '"><span class="show-pic">' + pic + '</span><span class="show-name"><strong>' + name + "</strong>" +
+        (sub ? "<small>" + sub + "</small>" : "") + "</span>" +
+        '<button type="button" class="switch" role="switch" aria-checked="' + on + '" data-kind="' + kind + '" data-id="' + esc(id) + '" aria-label="' + esc(name.replace(/<[^>]+>/g, "")) + '">' +
+        "<i></i><span>" + ui(on ? "showOn" : "showOff") + "</span></button></div>";
+    }
+    function draw(msg) {
+      var bees = App.ALL_BEES.slice().sort(function (a, b) { return Number(a.sign) - Number(b.sign); }).map(function (b) {
+        return sw("bee", b.id, App.beePic(b), App.nm(t(b.short || b.name)), ui("hiveN", { n: esc(b.sign) }));
+      }).join("");
+      var prods = App.C.allProducts.map(function (p) {
+        return sw("product", p.id, p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : "", App.withNames(t(p.name)), esc(p.price || ""));
+      }).join("");
+      app.innerHTML = "<h1>" + ui("adminTitle") + "</h1>" + viewTabs("show") +
+        '<p class="lead" style="margin-top:12px">' + ui("showHint") + "</p>" +
+        '<p class="show-status" id="show-status" aria-live="polite">' + (msg || "") + "</p>" +
+        '<section class="section"><h2>' + icon("bee") + ui("showBees") + '</h2><div class="panel show-list">' + bees + "</div>" +
+          '<p class="muted" style="font-size:.9rem;margin-top:8px">' + ui("showSignsNote") + "</p></section>" +
+        '<section class="section"><h2>' + icon("bag") + ui("showProducts") + '</h2><div class="panel show-list">' + prods + "</div></section>" +
+        '<div class="section stack"><button type="button" class="btn quiet" id="lock">' + icon("no-entry") + ui("staffLock") + "</button></div>";
+      setActions("");
+      document.getElementById("lock").addEventListener("click", App.staffLock);
+      app.querySelectorAll(".switch").forEach(function (b) { b.addEventListener("click", function () { toggle(b.dataset.kind, b.dataset.id); }); });
+    }
+    function toggle(kind, id) {
+      var list = kind === "bee" ? S.hiddenBees : S.hiddenProducts, i = list.indexOf(id);
+      if (i === -1) {
+        if (kind === "bee" && S.hiddenBees.length >= App.ALL_BEES.length - 1) return draw('<span class="bad">' + ui("showLastBee") + "</span>");
+        list.push(id);
+      } else list.splice(i, 1);
+      draw(ui("showSaving"));
+      fetch(App.settingsUrl(), { method: "POST", headers: { "x-staff-pin": pin, "Content-Type": "application/json" }, body: JSON.stringify(S), cache: "no-store" })
+        .then(function (r) {
+          if (r.status === 401) { App.staffLock(); throw ui("staffWrongPin"); }
+          if (!r.ok) throw ui("adminNotReady");
+          return r.json();
+        })
+        .then(function (saved) {
+          S = saved; App.store("set", App.KEY.SETTINGS, JSON.stringify(saved)); App.applySettings(saved);
+          draw('<span class="good">' + icon("check") + ui("showSaved") + "</span>");
+        })
+        .catch(function (m) { // put the switch back: nothing was saved
+          if (i === -1) list.splice(list.indexOf(id), 1); else list.push(id);
+          draw('<span class="bad">' + (typeof m === "string" ? m : ui("adminNotReady")) + "</span>");
+        });
+    }
+    draw("");
+    // Show the newest switches (another staff phone may have changed them).
+    fetch(App.settingsUrl(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      if (!s || !document.getElementById("show-status")) return;
+      S = { hiddenBees: s.hiddenBees || [], hiddenProducts: s.hiddenProducts || [] };
+      App.store("set", App.KEY.SETTINGS, JSON.stringify(S)); App.applySettings(S); draw("");
+    }).catch(function () {});
+  }
+
+  App.pages.admin = function (query) {
+    if (query && query.view === "show") return App.staffGate(ui("adminTitle"), showView);
     var pin = "", today = App.farmDate(), thisYear = +today.slice(0, 4), data = null, ask = 0; // ask: only the newest request is shown (quick taps)
     var f = { kind: "day", day: today, month: +today.slice(5, 7), year: thisYear };
     try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (saved && saved.kind) f = saved; } catch (e) { /* private mode */ }
@@ -156,7 +224,7 @@
       var days = data.days, s = totals(days), p = period(f), F = App.C.feedback || { rate: [], from: [] };
       var label = function (o) { return { id: o.id, label: t(o.label) }; };
       app.innerHTML =
-        "<h1>" + ui("adminTitle") + '</h1><p class="muted" style="margin-top:4px">' + ui("adminSince", { date: esc(niceDay(STATS_START)) }) + " · " + esc(data.timezone) + "</p>" +
+        "<h1>" + ui("adminTitle") + "</h1>" + viewTabs("stats") + '<p class="muted" style="margin-top:8px">' + ui("adminSince", { date: esc(niceDay(STATS_START)) }) + " · " + esc(data.timezone) + "</p>" +
         filterBar() +
         '<div id="adm-body">' +
         '<section class="adm-hero"><span class="adm-hero-period">' + icon("clock") + esc(p.title) + "</span>" +

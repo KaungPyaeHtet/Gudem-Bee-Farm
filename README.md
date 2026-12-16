@@ -61,6 +61,12 @@ Without steps 1–2 the guide still works normally. It just doesn't count.
 
 ---
 
+### Switch a bee or a product off (no code)
+Open `<site>/#/admin` (staff PIN) → **Bees & shop**. Tap a switch: a bee the farm no longer keeps, or a product that is
+sold out, disappears from every visitor's guide within a minute (passport, stamp count, badge, posters, shop). Tap again to
+bring it back. Take the bee's hive sign down too. At least one bee always stays on. In texts, write `{bees}` instead of a
+number of bees, so they stay right.
+
 ### Change the staff PIN
 The staff PIN opens the statistics (`#/admin`) and the QR posters (`#/signs`). **Never write the PIN itself in any file**
 (the repo can be read by others). Only its SHA-256 hash (64 random-looking letters and digits) is stored.
@@ -71,7 +77,7 @@ The staff PIN opens the statistics (`#/admin`) and the QR posters (`#/signs`). *
    - Windows PowerShell: `[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('123456'))).Replace('-','').ToLower()`
 
    Copy the 64 characters (not the trailing `-`).
-2. Paste it as `STAFF_PIN_HASH` in **both** `js/core.js` (the PIN screen) and `api/stats.js` (the server). They must match.
+2. Paste it as `STAFF_PIN_HASH` in **both** `js/core.js` (the PIN screen) and `api/_pin.js` (the server, used by the statistics and the Bees & shop switches). They must match.
 3. Bump `CACHE_VERSION` in `sw.js` so phones load the new version.
 4. Run `node tools/check.mjs` ("All good"), commit and push to `main`.
 5. Test on the live site: the new PIN opens `#/admin`, the old one is refused. Tell staff the new PIN in person.

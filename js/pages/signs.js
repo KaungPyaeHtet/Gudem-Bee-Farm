@@ -1,4 +1,4 @@
-/* Print the 9 QR signs (staff only): START, hives 1-7, FINISH.
+/* Print the QR signs (staff only): START, one per bee on show (owner's switches in #/admin), FINISH (9 with all 7 bees).
  * One poster per sheet (A5 portrait; also fine scaled up to A4). Everything is sized in "cqw"
  * (percent of the sign's width), so the screen preview and the printed sheet look the same. */
 (function () {
@@ -7,7 +7,7 @@
 
   // One text in all three languages, each on its own line (visitors find their own language).
   function all3(v) {
-    return App.C.languages.map(function (l) { return '<span lang="' + esc(l.code) + '">' + esc(v[l.code] || v.en) + "</span>"; }).join("");
+    return App.C.languages.map(function (l) { return '<span lang="' + esc(l.code) + '">' + esc(App.counts(v[l.code] || v.en)) + "</span>"; }).join("");
   }
 
   function hexRow(current) { // "collect all 7": the 7 hive numbers, this sign's number highlighted
@@ -50,7 +50,7 @@
       '<div class="sign-qr-wrap"><div class="sign-qr" data-url="' + esc(g.url) + '"></div>' +
         '<div class="sign-cta"><div class="sign-say">' + all3(App.C.ui[g.say]) + "</div></div></div>" +
       '<footer class="sign-foot"><div class="hex-row">' + hexRow(g.number) + "</div>" +
-        '<p>' + esc(App.C.ui.passportSub.en) + " · @" + esc(App.C.farm.instagram) + "</p></footer>" +
+        '<p>' + esc(App.counts(App.C.ui.passportSub.en)) + " · @" + esc(App.C.farm.instagram) + "</p></footer>" +
       "</article>";
   }
 

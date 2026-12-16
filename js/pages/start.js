@@ -72,8 +72,9 @@
   }
   function wireMeldiPlayer() {
     var a = document.getElementById("meldi-audio"), play = document.getElementById("mp-play"), seek = document.getElementById("mp-seek");
-    var now = document.getElementById("mp-now"), len = document.getElementById("mp-len");
+    var now = document.getElementById("mp-now"), len = document.getElementById("mp-len"), card = document.getElementById("meldi-player");
     function paint() {
+      if (!document.body.contains(card)) return; // the page was left (leave() pauses the audio, which fires "pause")
       var d = isFinite(a.duration) ? a.duration : 0;
       seek.max = Math.floor(d); seek.value = Math.floor(a.currentTime);
       seek.style.setProperty("--p", d ? (a.currentTime / d * 100) + "%" : "0%");
@@ -82,7 +83,7 @@
       play.setAttribute("aria-pressed", on ? "true" : "false");
       play.setAttribute("aria-label", on ? ui("pauseMeldi") : ui("listenMeldi"));
       play.innerHTML = icon(on ? "pause" : "play");
-      document.getElementById("meldi-player").classList.toggle("on", on);
+      card.classList.toggle("on", on);
     }
     play.addEventListener("click", function () { if (a.paused) { App.stopSpeech(); var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); });
     seek.addEventListener("input", function () { a.currentTime = Number(seek.value); paint(); });

@@ -236,9 +236,9 @@
     {
       "icon": "jar",
       "text": {
-        "en": "We harvest honey from 3 of our 7 bees: Itama, Apicalis and Canifrons. The other 4 live here so you can meet them.",
-        "id": "Kami memanen madu dari 3 dari 7 lebah kami: Itama, Apicalis dan Canifrons. 4 lainnya tinggal di sini agar kamu bisa mengenal mereka.",
-        "zh": "我们 7 种蜜蜂中，只从 3 种采蜜：Itama、Apicalis 和 Canifrons。另外 4 种住在这里，让你可以认识它们。"
+        "en": "We harvest honey from 3 of our {bees} bees: Itama, Apicalis and Canifrons. The others live here so you can meet them.",
+        "id": "Kami memanen madu dari 3 dari {bees} lebah kami: Itama, Apicalis dan Canifrons. Yang lainnya tinggal di sini agar kamu bisa mengenal mereka.",
+        "zh": "我们 {bees} 种蜜蜂中，只从 3 种采蜜：Itama、Apicalis 和 Canifrons。其余的住在这里，让你可以认识它们。"
       }
     },
     {
@@ -408,9 +408,9 @@
       "zh": "打印 9 个二维码标牌"
     },
     "signsHint": {
-      "en": "For staff. 9 posters, one per sheet (A5, or A4 scaled up). START at the entrance, 1 to 7 at the hives, FINISH at the exit. Print in colour, then laminate so rain cannot damage them.",
-      "id": "Untuk staf. 9 poster, satu per lembar (A5, atau A4 diperbesar). MULAI di pintu masuk, 1 sampai 7 di sarang, SELESAI di pintu keluar. Cetak berwarna, lalu laminasi agar tahan hujan.",
-      "zh": "供工作人员使用。共 9 张海报，每张一页（A5，或放大到 A4）。起点放在入口，1 至 7 号放在蜂箱旁，终点放在出口。请彩色打印并过塑，以防雨淋。"
+      "en": "For staff. {posters} posters, one per sheet (A5, or A4 scaled up). START at the entrance, 1 to {bees} at the hives, FINISH at the exit. Print in colour, then laminate so rain cannot damage them.",
+      "id": "Untuk staf. {posters} poster, satu per lembar (A5, atau A4 diperbesar). MULAI di pintu masuk, 1 sampai {bees} di sarang, SELESAI di pintu keluar. Cetak berwarna, lalu laminasi agar tahan hujan.",
+      "zh": "供工作人员使用。共 {posters} 张海报，每张一页（A5，或放大到 A4）。起点放在入口，1 至 {bees} 号放在蜂箱旁，终点放在出口。请彩色打印并过塑，以防雨淋。"
     },
     "print": {
       "en": "Print",
@@ -483,9 +483,9 @@
       "zh": "蜂蜜护照"
     },
     "passportSub": {
-      "en": "Find all 7 stingless bees",
-      "id": "Temukan 7 lebah tanpa sengat",
-      "zh": "找到全部 7 种无刺蜂"
+      "en": "Find all {bees} stingless bees",
+      "id": "Temukan {bees} lebah tanpa sengat",
+      "zh": "找到全部 {bees} 种无刺蜂"
     },
     "stampsOf": {
       "en": "{n} of {total} stamps",
@@ -513,9 +513,9 @@
       "zh": "欢迎来到 Gudem 蜜蜂农场！"
     },
     "startText": {
-      "en": "Seven kinds of stingless bees live here. Your Honey Passport is ready. Let's find them all!",
-      "id": "Tujuh jenis lebah tanpa sengat tinggal di sini. Paspor Madu kamu sudah siap. Ayo temukan semuanya!",
-      "zh": "这里住着七种无刺蜂。您的蜂蜜护照已准备好，一起去找到它们吧！"
+      "en": "{bees} kinds of stingless bees live here. Your Honey Passport is ready. Let's find them all!",
+      "id": "{bees} jenis lebah tanpa sengat tinggal di sini. Paspor Madu kamu sudah siap. Ayo temukan semuanya!",
+      "zh": "这里住着 {bees} 种无刺蜂。您的蜂蜜护照已准备好，一起去找到它们吧！"
     },
     "tipsTitle": {
       "en": "Good to know",
@@ -538,9 +538,9 @@
       "zh": "蜂蜜达人"
     },
     "badgeText": {
-      "en": "You found all 7 stingless bees!",
-      "id": "Kamu menemukan ke-7 lebah tanpa sengat!",
-      "zh": "您找到了全部 7 种无刺蜂！"
+      "en": "You found all {bees} stingless bees!",
+      "id": "Kamu menemukan ke-{bees} lebah tanpa sengat!",
+      "zh": "您找到了全部 {bees} 种无刺蜂！"
     },
     "saveBadge": {
       "en": "Save my badge",
@@ -778,9 +778,9 @@
       "zh": "停止"
     },
     "allFoundHint": {
-      "en": "You found all 7 bees! Scan the Finish sign at the exit to get your badge.",
-      "id": "Kamu menemukan ke-7 lebah! Pindai papan Selesai di pintu keluar untuk mendapatkan lencanamu.",
-      "zh": "你找到了全部 7 种蜜蜂！在出口扫描终点标牌，领取你的徽章。"
+      "en": "You found all {bees} bees! Scan the Finish sign at the exit to get your badge.",
+      "id": "Kamu menemukan ke-{bees} lebah! Pindai papan Selesai di pintu keluar untuk mendapatkan lencanamu.",
+      "zh": "你找到了全部 {bees} 种蜜蜂！在出口扫描终点标牌，领取你的徽章。"
     },
     "tabPassport": {
       "en": "Passport",
@@ -941,6 +941,61 @@
       "en": "Pay at reception",
       "id": "Bayar di resepsionis",
       "zh": "请在接待处付款"
+    },
+    "adminViewStats": {
+      "en": "Statistics",
+      "id": "Statistik",
+      "zh": "统计"
+    },
+    "adminViewShow": {
+      "en": "Bees & shop",
+      "id": "Lebah & toko",
+      "zh": "蜜蜂和商店"
+    },
+    "showHint": {
+      "en": "Switch off a bee the farm no longer keeps, or a product that is sold out. Every visitor's guide changes within a minute.",
+      "id": "Matikan lebah yang sudah tidak dipelihara, atau produk yang habis. Panduan semua pengunjung berubah dalam satu menit.",
+      "zh": "关掉农场不再饲养的蜜蜂，或已售完的商品。所有游客的指南会在一分钟内更新。"
+    },
+    "showBees": {
+      "en": "Bees",
+      "id": "Lebah",
+      "zh": "蜜蜂"
+    },
+    "showProducts": {
+      "en": "Shop products",
+      "id": "Produk toko",
+      "zh": "商店商品"
+    },
+    "showSignsNote": {
+      "en": "A bee that is off disappears from the passport, the stamps count, the badge and the QR posters. Take its hive sign down too.",
+      "id": "Lebah yang dimatikan hilang dari paspor, jumlah cap, lencana dan poster QR. Lepas juga papan sarangnya.",
+      "zh": "关掉的蜜蜂会从护照、印章数量、徽章和二维码海报中消失。也请把它的蜂箱标牌取下来。"
+    },
+    "showOn": {
+      "en": "On",
+      "id": "Aktif",
+      "zh": "开"
+    },
+    "showOff": {
+      "en": "Off",
+      "id": "Mati",
+      "zh": "关"
+    },
+    "showSaving": {
+      "en": "Saving...",
+      "id": "Menyimpan...",
+      "zh": "正在保存..."
+    },
+    "showSaved": {
+      "en": "Saved. Visitors see it now.",
+      "id": "Tersimpan. Pengunjung sudah melihatnya.",
+      "zh": "已保存，游客现在就能看到。"
+    },
+    "showLastBee": {
+      "en": "At least one bee must stay on.",
+      "id": "Minimal satu lebah harus tetap aktif.",
+      "zh": "至少要保留一种蜜蜂。"
     }
   },
   "bees": [
@@ -2009,9 +2064,9 @@
       {
         "icon": "hex",
         "text": {
-          "en": "Collect all 7 stamps.",
-          "id": "Kumpulkan ke-7 cap.",
-          "zh": "集齐 7 个印章。"
+          "en": "Collect all {bees} stamps.",
+          "id": "Kumpulkan ke-{bees} cap.",
+          "zh": "集齐 {bees} 个印章。"
         }
       },
       {
@@ -2092,9 +2147,9 @@
       "zh": "你好！欢迎来到 Gudem 蜜蜂农场！"
     },
     "startTitle": {
-      "en": "7 stingless bees are waiting for you",
-      "id": "7 lebah tanpa sengat menunggumu",
-      "zh": "7 种无刺蜂在等你"
+      "en": "{bees} stingless bees are waiting for you",
+      "id": "{bees} lebah tanpa sengat menunggumu",
+      "zh": "{bees} 种无刺蜂在等你"
     },
     "endBubble": {
       "en": "You did it!",
@@ -2168,9 +2223,9 @@
         "zh": "蜂蜜达人"
       },
       "text": {
-        "en": "You found all 7 stingless bees!",
-        "id": "Kamu menemukan ke-7 lebah tanpa sengat!",
-        "zh": "你找到了全部 7 种无刺蜂！"
+        "en": "You found all {bees} stingless bees!",
+        "id": "Kamu menemukan ke-{bees} lebah tanpa sengat!",
+        "zh": "你找到了全部 {bees} 种无刺蜂！"
       }
     }
   ],
@@ -2316,9 +2371,9 @@
       "target": "",
       "art": "gift",
       "text": {
-        "en": "Found all 7 bees? Scan the Finish sign at the exit to get your Honey Expert badge. Enjoy your visit!",
-        "id": "Sudah menemukan ke-7 lebah? Pindai papan Selesai di pintu keluar untuk lencana Ahli Madu. Selamat menikmati kunjunganmu!",
-        "zh": "找到全部 7 种蜜蜂了吗？在出口扫描终点标牌，领取“蜂蜜达人”徽章。祝你参观愉快！"
+        "en": "Found all {bees} bees? Scan the Finish sign at the exit to get your Honey Expert badge. Enjoy your visit!",
+        "id": "Sudah menemukan ke-{bees} lebah? Pindai papan Selesai di pintu keluar untuk lencana Ahli Madu. Selamat menikmati kunjunganmu!",
+        "zh": "找到全部 {bees} 种蜜蜂了吗？在出口扫描终点标牌，领取“蜂蜜达人”徽章。祝你参观愉快！"
       }
     }
   ],

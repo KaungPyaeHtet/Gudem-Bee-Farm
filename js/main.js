@@ -157,11 +157,31 @@
     }).catch(function () {});
   }
 
+  // Bees / products the owner switched off (api/settings.js). Redraw only if something changed since the saved copy.
+  function loadSettings() {
+    if (!window.fetch || navigator.onLine === false) return;
+    fetch(App.settingsUrl(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (s) {
+        var now = JSON.stringify({ hiddenBees: s.hiddenBees || [], hiddenProducts: s.hiddenProducts || [] });
+        if (now === JSON.stringify(App.settings)) return;
+        store("set", App.KEY.SETTINGS, now);
+        App.applySettings(JSON.parse(now));
+        var r = parseHash().name;
+        if (r !== "admin" && r !== "bee" && r !== "start") render(); // never interrupt a story or Mr Meldi's welcome
+        document.getElementById("pp-chip").textContent = stampCount() + "/" + App.BEES.length;
+      })
+      .catch(function () { /* offline or no API: keep the saved copy */ });
+  }
+
   fetch("content.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       App.C = data;
-      App.BEES = (App.C.bees || []).slice();
+      App.ALL_BEES = (App.C.bees || []).slice();
+      App.C.allProducts = (App.C.products || []).slice();
+      var savedSettings = null; try { savedSettings = JSON.parse(store("get", App.KEY.SETTINGS) || "null"); } catch (e) { /* none yet */ }
+      App.applySettings(savedSettings); // the last copy, so it also works offline
       if (App.lang && !App.C.languages.some(function (l) { return l.code === App.lang; })) App.lang = null;
       window.addEventListener("hashchange", render);
       setupLangMenu();
@@ -170,6 +190,7 @@
       window.addEventListener("offline", updateOffline);
       if (canSpeak()) speechSynthesis.getVoices(); // warm up voice list
       render();
+      loadSettings();
       setTimeout(precacheMedia, 3000); // save the rest for offline after the first screen has loaded
     })
     .catch(function () {

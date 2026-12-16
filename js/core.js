@@ -2,7 +2,7 @@
  * Load order (index.html): core.js → pages/*.js → main.js. No build step, no frameworks.
  *
  * Every page can use these through the global App object, e.g. App.ui("listen") or App.icon("bee").
- * State:  App.C (all of content.json), App.BEES (the 7 bees), App.lang ("en" | "id" | "zh").
+ * State:  App.C (all of content.json), App.BEES (the bees on show; App.ALL_BEES = all in content.json), App.lang ("en" | "id" | "zh").
  * Pages:  each file in js/pages/ adds one function: App.pages.<name> = function (query, arg) { ... }  */
 var App = window.App = {
   C: null,          // content.json, loaded by main.js
@@ -19,6 +19,7 @@ var App = window.App = {
     FINISH: "gudem.finish",       // day the visitor scanned the FINISH sign (the only way into the Finish page)
     RATE: "gudem.rate",           // the visitor's one-tap rating on the Finish page (great / ok / bad)
     FROM: "gudem.from",           // where the visitor said they come from (id = Indonesia / foreign)
+    SETTINGS: "gudem.settings",   // last copy of /api/settings (bees / products the owner switched off), for offline
     PARTY: "gudem.party",         // "<day>:<people>": answer to "Just me or a group?" at the entrance (a teacher checks in the whole class)
     QUEUE: "gudem.statsQueue"
   },
@@ -47,7 +48,28 @@ var App = window.App = {
   function t(v) { // {en,id,zh} → current language, falling back to English
     if (v == null) return "";
     if (typeof v === "string" || typeof v === "number") return String(v);
-    return v[App.lang] || v.en || "";
+    return counts(v[App.lang] || v.en || "");
+  }
+  // Texts say "{bees}" instead of 7, so they stay right when the owner switches a bee off (#/admin → Bees & shop).
+  // "{posters}" = bees + START + FINISH.
+  function counts(s) {
+    if (s.indexOf("{") === -1 || !App.BEES) return s;
+    return s.replace(/\{bees\}/g, App.BEES.length).replace(/\{posters\}/g, App.BEES.length + 2);
+  }
+
+  /* ---------- what the owner switched off (api/settings.js) ----------
+   * App.ALL_BEES / App.C.allProducts keep everything in content.json; App.BEES / App.C.products are what visitors see. */
+  function applySettings(s) {
+    s = s || {};
+    var hb = s.hiddenBees || [], hp = s.hiddenProducts || [];
+    App.settings = { hiddenBees: hb.slice(), hiddenProducts: hp.slice() };
+    App.BEES = App.ALL_BEES.filter(function (b) { return hb.indexOf(b.id) === -1; });
+    if (!App.BEES.length) App.BEES = App.ALL_BEES.slice(); // never an empty guide
+    App.C.products = App.C.allProducts.filter(function (p) { return hp.indexOf(p.id) === -1; });
+  }
+  function settingsUrl() { // on a computer (localhost) there is no API: use the live site (content.json farm.siteUrl)
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    return local && App.C.farm.siteUrl ? App.C.farm.siteUrl.replace(/\/$/, "") + "/api/settings" : "api/settings";
   }
   function fmt(s, vars) {
     return String(s).replace(/\{(\w+)\}/g, function (_, k) { return vars && k in vars ? vars[k] : "{" + k + "}"; });
@@ -345,6 +367,7 @@ var App = window.App = {
     markSeen: markSeen,
     bee: bee,
     setActions: setActions,
+    applySettings: applySettings, settingsUrl: settingsUrl, counts: counts,
     farmDate: farmDate,
     track: track,
     flushStats: flushStats,
