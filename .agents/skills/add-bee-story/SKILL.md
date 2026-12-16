@@ -62,7 +62,7 @@ After changing the structure of content.json (new keys), run `node tools/make-cm
      3. my home, with the nest photo if there is one
      4. how I behave (`"tag"` Visitor tip + `"suit": true` for careful/danger bees, guard photo if there is one)
      5. my honey (bee GIF alone; skip or merge if short)
-     6. where I live, with the distribution map `assets/maps/<id>.webp` (a replaced map gets a new name like `<id>-2.webp`) (`fit: "contain"`, tag "Where I live")
+     6. where I live, with the distribution map `assets/maps/<id>-3.webp`, 800 px wide (a replaced map gets a new name like `<id>-4.webp`) (`fit: "contain"`, tag "Where I live")
    - Write like you talk: short sentences, everyday words, numbers as "about 5 millimetres". Nutrition facts from the farm are fine (antioxidants, energy); no claims that honey treats illness.
    - A page can have `"title"` (bold heading in the bubble) and `"tag"` ("Visitor tip", "Where I live").
    - A page can show a real photo that explains it (close-up, nest entrance, guards at the door): `"photo": {"src": "bee"}` (the content editor at /cms/ needs this object form; the older `"bee"` still works)

@@ -331,7 +331,7 @@
             {
               "name": "bees",
               "label": "Bees and stories",
-              "hint": "The bees and their story pages. Add a new species with Add (it gets its own QR sign on the QR posters page). Never change the id or hive number of an existing bee: they are printed in its QR sign. To hide a bee, use the staff page (Bees & shop).",
+              "hint": "Delete (three dots on a bee): only for a new bee whose QR sign is not printed yet. A printed bee cannot be deleted (publishing is blocked); hide it with the staff switch instead.",
               "widget": "list",
               "collapsed": true,
               "required": false,
@@ -702,7 +702,7 @@
               ],
               "summary": "Hive {{sign}}: {{short}}",
               "allow_add": true,
-              "allow_remove": false,
+              "allow_remove": true,
               "allow_reorder": false,
               "label_singular": "Bee"
             },

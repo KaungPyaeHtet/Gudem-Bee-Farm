@@ -36,7 +36,8 @@ const LIST_SUMMARY = {
   faq: "{{q.en}}", funFacts: "{{text.en}}", places: "{{name.en}}", ranks: "{{title.en}}", tour: "{{text.en}}",
 };
 const OVERRIDES = {
-  bees: { allow_add: true, allow_remove: false, allow_reorder: false, label_singular: "Bee" },
+  bees: { allow_add: true, allow_remove: true, allow_reorder: false, label_singular: "Bee",
+    hint: "Delete (three dots on a bee): only for a new bee whose QR sign is not printed yet. A printed bee cannot be deleted (publishing is blocked); hide it with the staff switch instead." },
   "bees.*.id": { required: true, pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and - only"],
     hint: "New bee: a short lowercase id, e.g. tetragonula-x (it goes into the QR code). Existing bee: never change it (its printed QR sign would stop working; publishing is blocked)." },
   "bees.*.sign": { required: true, pattern: ["^[0-9]+$", "Numbers only, e.g. 8"], hint: "Hive number shown on the map, passport and QR poster. New bee: the next free number (8, 9, ...). Existing bee: never change it." },

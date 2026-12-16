@@ -203,7 +203,7 @@ Shop, Bees and stories, Welcome page, Help and map, Passport and finish, Buttons
   atau nomor sarang lebah yang sudah ada (tercetak di papan QR; publish akan ditolak).
 - **Tambah spesies lebah baru:** Bees and stories → Add Bee → id (huruf kecil, misalnya `tetragonula-x`), nomor sarang
   berikutnya, nama, label keamanan, halaman cerita. Simpan, lalu cetak papan QR-nya di halaman staf (Poster QR).
-  Pengelola menambahkan `id: nomor` ke `PRINTED_SIGNS` di `tools/check.mjs`. Lebah tidak bisa dihapus; sembunyikan dengan saklar.
+  Pengelola menambahkan `id: nomor` ke `PRINTED_SIGNS` di `tools/check.mjs`. Lebah baru yang papannya belum dicetak bisa dihapus (titik tiga pada lebah, Delete); lebah yang papannya sudah dicetak tidak bisa (publikasi diblokir): sembunyikan dengan saklar.
 - Suara atau foto pengganti: unggah dengan **nama file baru** supaya HP mengambil file yang baru.
 - **Muat ulang (reload) halaman editor sebelum mulai mengedit**, dan jangan dibiarkan terbuka berjam-jam: editor bekerja
   dari salinan konten saat dibuka, jadi perubahan orang lain di antaranya bisa tertimpa.
