@@ -24,12 +24,13 @@
   }
 
   // "Just me or a group?" at the entrance. A teacher or tour leader checks in the whole group from one phone,
-  // so the owner's count of people is right. Asked once per phone per day (App.KEY.PARTY = "<day>:<people>").
+  // so the owner's count of people is right. Asked ONCE per phone, ever (App.KEY.PARTY = "<day>:<people>").
+  // This answer is the only thing that counts visitors (owner's choice): "Just me" = 1, a group = its number of people.
   // It is a must-answer window over the whole page (no close, no skip): nothing else can be tapped until they choose.
   var MAX_GROUP = 200; // same as api/hit.js
   function partyCard() {
-    var saved = String(store("get", App.KEY.PARTY) || ""), today = farmDate();
-    if (saved.indexOf(today + ":") === 0) {
+    var saved = String(store("get", App.KEY.PARTY) || "");
+    if (saved) {
       var n = parseInt(saved.slice(11), 10) || 1;
       return '<p class="party-done" id="party">' + icon("check") + "<span>" + (n > 1 ? ui("partyThanks", { n: n }) : ui("partyThanksOne")) + "</span></p>";
     }
@@ -52,7 +53,7 @@
     function size() { return Math.min(Math.max(parseInt(input.value, 10) || 2, 2), MAX_GROUP); }
     function done(n) {
       store("set", App.KEY.PARTY, farmDate() + ":" + n);
-      if (n > 1) track("group", { value: String(n) });
+      track("checkin", { value: String(n) }); // Visitors goes up by n (1 for "Just me")
       box.outerHTML = partyCard();
       document.body.classList.remove("party-open");
       if (App.tour) App.tour.maybeStart("start"); // the first-visit tour waits until they have answered
@@ -105,8 +106,7 @@
 
   App.pages.start = function (query) {
     cleanQr(query, "#/start");
-    store("set", App.KEY.CHECKIN, farmDate());
-    track("checkin");
+    store("set", App.KEY.CHECKIN, farmDate()); // on this phone only (opens the passport next time); not counted
     var voice = App.C.farm.guide && t(App.C.farm.guide.voice);
     app.innerHTML =
       '<div class="start-hero">' +

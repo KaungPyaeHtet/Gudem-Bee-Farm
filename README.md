@@ -56,7 +56,7 @@ language was used, and on the Finish page the one-tap visit rating and Indonesia
 Each phone counts at most once per day for each of these. It stores no names, cookies, IP addresses or device IDs.
 Daily totals are kept permanently. The dashboard filters by Day, Month (Jan to Dec), Year or All, and
 "Download this period (CSV)" saves the chosen period as a spreadsheet (one row per day, Total at the bottom; choose All
-monthly as a backup). "Visitors" on the dashboard means people checked in at the entrance. Counting restarted on 16 Dec 2026.
+monthly as a backup). "Visitors" on the dashboard = the people from the "Just me / A group" answer (asked once per phone; opening pages or scanning signs is not counted). Counting restarted on 16 Dec 2026.
 Without steps 1–2 the guide still works normally. It just doesn't count.
 
 ---

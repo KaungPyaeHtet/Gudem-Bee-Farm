@@ -185,7 +185,8 @@ Data harian disimpan selamanya (tidak dihapus otomatis), sebagai catatan jangka 
 Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung (Indonesia / Luar negeri).
 Dasbor bisa difilter per Hari, Bulan (Jan sampai Des), Tahun, atau Semua. Tombol **Unduh periode ini (CSV)** menyimpan
 periode yang dipilih sebagai file spreadsheet (satu baris per hari, total di bawah). Pilih "Semua" sebulan sekali sebagai
-cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang yang check-in di pintu masuk. Penghitungan dimulai ulang pada 16 Des 2026.
+cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang dari jawaban "Saya sendiri / Rombongan" (ditanya sekali saja per HP; membuka
+halaman atau memindai papan tidak dihitung). Penghitungan dimulai ulang pada 16 Des 2026.
 
 ### Halaman staf
 Buka `<situs>/#/admin` (atau pindai kartu QR staf) lalu ketik PIN staf. Ada 3 tab di atas: **Statistik**,

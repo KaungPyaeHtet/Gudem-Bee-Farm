@@ -1,6 +1,6 @@
 // POST /api/hit  { type: "visit" | "checkin" | "rate" | "from" | "group", value?: "great", lang?: "en" }
-// "group" (value = number of people, 2 to 200): one phone checks in a whole group (e.g. a kindergarten teacher).
-// The phone already counted itself with "checkin", so the others (people - 1) are added: Visitors goes up by the number entered.
+// "checkin" (value = people, 1 to 200): the "Just me / A group" answer on the Start page, asked once per phone. It is
+// the only visitor count. "group" (people - 1) is still accepted from phones that have the older guide cached.
 // (Hive sign scans, finishes and badges are no longer counted: the owner only needs visitors at the entrance, Dec 2026.)
 // Anonymous counter. Stores only daily totals: no cookies, no IP, no device ID.
 // The app sends each type at most once per device per day, so totals ≈ people.
@@ -38,7 +38,15 @@ module.exports = async function handler(req, res) {
     keys.push(day + ":visits");
     if (LANGS.has(body.lang)) keys.push(day + ":lang:" + body.lang);
   } else if (type === "checkin") {
-    keys.push(day + ":checkin");
+    // value = number of people from the "Just me / A group" answer (1 to 200). Without a value (older phones): 1.
+    const n = body.value === undefined ? 1 : parseInt(body.value, 10);
+    if (!(n >= 1 && n <= MAX_GROUP)) return res.status(400).json({ error: "bad number of people" });
+    try {
+      await pipeline([["INCRBY", day + ":checkin", n], ["PERSIST", day + ":checkin"]]);
+      return res.status(204).end();
+    } catch (e) {
+      return res.status(502).json({ error: "store unavailable" });
+    }
   } else {
     if (!VALUES[type].has(String(body.value || ""))) return res.status(400).json({ error: "bad value" });
     keys.push(day + ":" + type + ":" + body.value);

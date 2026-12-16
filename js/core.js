@@ -20,7 +20,7 @@ var App = window.App = {
     RATE: "gudem.rate",           // the visitor's one-tap rating on the Finish page (great / ok / bad)
     FROM: "gudem.from",           // where the visitor said they come from (id = Indonesia / foreign)
     SETTINGS: "gudem.settings",   // last copy of /api/settings (bees / products the owner switched off), for offline
-    PARTY: "gudem.party",         // "<day>:<people>": answer to "Just me or a group?" at the entrance (a teacher checks in the whole class)
+    PARTY: "gudem.party",         // "<day>:<people>": answer to "Just me or a group?" (asked once per phone, ever; the only visitor count)
     QUEUE: "gudem.statsQueue"
   },
   MEDIA_CACHE: "gudem-media",

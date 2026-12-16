@@ -20,7 +20,8 @@ Open http://localhost:8080 at phone size (DevTools device toolbar, ~375 × 760).
 
 ## 3. Walk the visit (fresh browser profile, so storage is empty)
 1. `#/start?from=qr` → language screen → Start page with the guide video. Address bar becomes `#/start`.
-   Scanning START again on a phone that already has a language: language screen first, then the pop-up (until answered that day).
+   The pop-up is asked once per phone, ever: after answering, reloads, new START scans and the next day show no pop-up.
+   Only the answer is counted (one `checkin` hit with the number of people); opening pages sends no check-in.
    "Who is visiting?" pop-up covers the page (tabs cannot be tapped, no tour yet): "A group" → number box (−/+, 2–200) → Check in → "Welcome! N people checked in." (a `group` hit is sent); "Just me" → "You are checked in."
 2. `#/bee/itama?from=qr` → story page only (no top bar). Arrows and swipe move pages; voice button in the bubble ("Tap to hear me" after a scan, then plays by itself on each page until Stop) when a file
    exists; language button cycles EN → ID → 中文 and stays on the same page. Back to passport: stamp 1/7 shows.

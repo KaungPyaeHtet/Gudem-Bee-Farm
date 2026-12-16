@@ -72,9 +72,9 @@
       // Arrived from a hive QR code before choosing a language: ask first, then continue there.
       if (r.name) store("set", App.KEY.AFTER_LANG, r.name === "start" ? "#/start" : location.hash); // START: then the pop-up, no second language screen
       r.name = "language";
-    } else if (r.name === "start" && r.query.from === "qr" && String(store("get", App.KEY.PARTY) || "").indexOf(App.farmDate() + ":") !== 0) {
+    } else if (r.name === "start" && r.query.from === "qr" && !store("get", App.KEY.PARTY)) {
       // START sign at the entrance: language first, then the must-answer "Just me / A group?" pop-up (start.js),
-      // every day until that question is answered (a phone used yesterday may need another language today).
+      // until that question has been answered once on this phone.
       store("set", App.KEY.AFTER_LANG, "#/start");
       r.name = "language";
     }

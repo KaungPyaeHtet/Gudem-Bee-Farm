@@ -87,9 +87,10 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   (great / ok / bad) and "Where are you from?" with two buttons only: Indonesia / Foreign (`id` / `foreign`, the locals' choice;
   older answers sg / my / cn / other are counted as foreign). Counted like the other numbers (`track("rate"|"from",
   {value})`, once per phone per day, `api/hit.js` accepts only those ids). Never add free-text questions (personal data).
-- **Group check-in** (Start page): scanning START shows the language screen first (main.js, until the question is answered that day), then a must-answer pop-up over the whole page (no close / skip; the first-visit tour waits for it): "Who is visiting? Just me / A group"; a group enters the number of people (2–200,
-  e.g. a kindergarten teacher for the whole class). Once per phone per day (`gudem.party`); `track("group", {value: n})`
-  adds n − 1 to that day's check-ins, so Visitors goes up by the number entered. Hive sign scans, finishes and badges are not counted (the owner only needs visitors at the entrance).
+- **Group check-in** (Start page): scanning START shows the language screen first (main.js, until the question has been answered once on that phone), then a must-answer pop-up over the whole page (no close / skip; the first-visit tour waits for it): "Who is visiting? Just me / A group"; a group enters the number of people (2–200,
+  e.g. a kindergarten teacher for the whole class). Asked ONCE per phone, ever (`gudem.party`). The answer is the only
+  visitor count (owner's choice): `track("checkin", {value: n})` adds n (1 for "Just me"); opening pages or scanning
+  signs counts nothing. (`api/hit.js` still accepts the older `checkin` without value and `group` from cached phones.) Hive sign scans, finishes and badges are not counted (the owner only needs visitors at the entrance).
 - **Owner dashboard** (`#/admin`) filter: Day (date), Month (year + Jan…Dec buttons), Year, All. Shows Visitors (= people
   checked in at the entrance; guide opens are not shown, only used for languages), Indonesia / Foreign, visitors over time, languages, rating.
   "Download this period (CSV)": one row per day + a Total row, column names in the dashboard language (All = every day
