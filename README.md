@@ -96,9 +96,11 @@ The staff PIN opens the statistics (`#/admin`) and the QR posters (`#/signs`). *
 ### Change a price
 Find the product in `"products"` and edit `"price"`:
 ```json
-"price": "IDR 175,000",
+"price": "Rp175,000",
 ```
-Leave `"price"` empty to show "Ask at reception". The "About our honey" facts under the products are in `"funFacts"`.
+To add a product: copy one `{ ... }` in `"products"`, give it a new `"id"`, `"group"` (`"honey"` or `"more"`), name, size,
+price and description, and a photo made with `sh tools/optimize.sh photo.jpg` (crop it around the product first, upright, 4:5),
+saved as `assets/photos/shop-<id>.webp`. Leave `"price"` empty to show "Ask at reception". The "About our honey" facts under the products are in `"funFacts"`.
 The farm phone number on Help is in `"contact"` → `"number"` (+62 812-1348-3136).
 
 ### Steps and safety tips

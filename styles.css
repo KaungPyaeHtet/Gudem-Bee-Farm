@@ -340,14 +340,18 @@ body.has-tabs.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h
 .pick-cell span { line-height: 1.2; text-align: center; overflow-wrap: normal; word-break: keep-all; font-size: min(.95rem, 3.7vw); letter-spacing: -.01em; }
 .pick-cell.current { border-color: var(--gold); background: var(--honey-tint); }
 /* ---------- Shop ---------- */
-.product { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; padding: 14px 0; }
-.product + .product { border-top: 1px solid var(--line); }
-.product-img { width: 72px; height: 88px; display: grid; place-items: center; }
-.product-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
-.product h3 { font-size: 1.05rem; }
-.product .meta { color: var(--muted); font-size: .95rem; }
-.product .price { font-size: 1.3rem; font-weight: 800; margin-top: 2px; }
-.product .desc { font-size: .95rem; margin-top: 4px; }
+.shop-pay { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 14px; border-radius: 99px; background: var(--honey-tint); font-weight: 700; }
+.shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 560px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.shop-card { display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+.shop-pic { position: relative; aspect-ratio: 4 / 5; background: var(--honey-tint); display: grid; place-items: center; }
+.shop-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shop-pic svg { width: 60%; height: auto; }
+.shop-size { position: absolute; left: 8px; bottom: 8px; padding: 3px 10px; border-radius: 99px; background: rgba(27, 21, 16, .78); color: #fff; font-size: .8rem; font-weight: 800; }
+.shop-info { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.shop-info h3 { font-size: 1rem; line-height: 1.25; }
+.shop-price { font-size: 1.2rem; font-weight: 900; color: #8A5A00; }
+.shop-desc { font-size: .88rem; color: var(--muted); line-height: 1.35; }
 
 /* ---------- FAQ ---------- */
 .faq details + details { border-top: 1px solid var(--line); }

@@ -42,33 +42,16 @@
   },
   "products": [
     {
-      "id": "kelenceng",
-      "name": {
-        "en": "Gunung Demit Kelenceng Honey",
-        "id": "Madu Kelenceng Gunung Demit",
-        "zh": "Gunung Demit Kelenceng 蜂蜜"
-      },
-      "size": "300 g",
-      "price": "IDR 175,000",
-      "image": "",
-      "color": "#C98A1B",
-      "_todo": "Get real taste notes from the farm.",
-      "description": {
-        "en": "Our everyday honey. Sweet with a light sour finish.",
-        "id": "Madu sehari-hari kami. Manis dengan sedikit rasa asam.",
-        "zh": "我们的日常蜂蜜。甜中带一丝微酸。"
-      }
-    },
-    {
       "id": "itama",
+      "group": "honey",
       "name": {
-        "en": "Premium Trigona Itama Honey",
-        "id": "Madu Premium Trigona Itama",
-        "zh": "优质 Trigona Itama 蜂蜜"
+        "en": "Itama Honey · Large",
+        "id": "Madu Itama · Besar",
+        "zh": "Itama 蜂蜜 · 大瓶"
       },
       "size": "435 g",
-      "price": "IDR 250,000",
-      "image": "",
+      "price": "Rp250,000",
+      "image": "assets/photos/shop-itama-large.webp",
       "color": "#9A5B12",
       "description": {
         "en": "From our Itama bees, made with soft propolis from tree sap. Sweet, with a slightly sour finish.",
@@ -77,20 +60,145 @@
       }
     },
     {
-      "id": "apicalis",
+      "id": "itama-medium",
+      "group": "honey",
       "name": {
-        "en": "Premium Apicalis Honey",
-        "id": "Madu Premium Apicalis",
-        "zh": "优质 Apicalis 蜂蜜"
+        "en": "Itama Honey · Medium",
+        "id": "Madu Itama · Sedang",
+        "zh": "Itama 蜂蜜 · 中瓶"
+      },
+      "size": "300 g",
+      "price": "Rp175,000",
+      "image": "assets/photos/shop-itama-medium.webp",
+      "color": "#C98A1B",
+      "description": {
+        "en": "Our Itama honey in a 300 g bottle with a gift box.",
+        "id": "Madu Itama kami dalam botol 300 g dengan kotak hadiah.",
+        "zh": "我们的 Itama 蜂蜜，300 克瓶装，附礼盒。"
+      }
+    },
+    {
+      "id": "itama-small",
+      "group": "honey",
+      "name": {
+        "en": "Itama Honey · Small",
+        "id": "Madu Itama · Kecil",
+        "zh": "Itama 蜂蜜 · 小瓶"
+      },
+      "size": "125 g",
+      "price": "Rp80,000",
+      "image": "assets/photos/shop-itama-small.webp",
+      "color": "#C98A1B",
+      "description": {
+        "en": "Our Itama honey in a small bottle. Easy to take home.",
+        "id": "Madu Itama kami dalam botol kecil. Mudah dibawa pulang.",
+        "zh": "我们的 Itama 蜂蜜，小瓶装，方便带回家。"
+      }
+    },
+    {
+      "id": "apicalis",
+      "group": "honey",
+      "name": {
+        "en": "Apicalis Honey · Large",
+        "id": "Madu Apicalis · Besar",
+        "zh": "Apicalis 蜂蜜 · 大瓶"
       },
       "size": "375 g",
-      "price": "IDR 275,000",
-      "image": "",
+      "price": "Rp275,000",
+      "image": "assets/photos/shop-apicalis.webp",
       "color": "#5E3A12",
       "description": {
         "en": "From our Apicalis bees, made with damar propolis. Very runny, sweet and sour, with a strong tangy taste.",
         "id": "Dari lebah Apicalis kami, dibuat dengan propolis damar. Sangat encer, manis-asam, dengan rasa asam yang kuat.",
         "zh": "来自我们的 Apicalis 蜂，用达玛蜂胶酿成。非常稀，酸甜，酸味明显。"
+      }
+    },
+    {
+      "id": "butterfly-tea",
+      "group": "more",
+      "name": {
+        "en": "Butterfly pea tea with honey",
+        "id": "Teh bunga telang dengan madu",
+        "zh": "蜂蜜蝶豆花茶"
+      },
+      "size": {
+        "en": "1 glass",
+        "id": "1 gelas",
+        "zh": "1 杯"
+      },
+      "price": "Rp25,000",
+      "image": "assets/photos/shop-butterfly-tea.webp",
+      "color": "#C98A1B",
+      "description": {
+        "en": "Cold blue flower tea with honey and a slice of lemon. Enjoy it here at the farm.",
+        "id": "Teh bunga telang dingin dengan madu dan irisan lemon. Nikmati di kebun kami.",
+        "zh": "冰镇蓝色蝶豆花茶，加蜂蜜和一片柠檬。就在农场里享用吧。"
+      }
+    },
+    {
+      "id": "sachets",
+      "group": "more",
+      "name": {
+        "en": "Honey sachets",
+        "id": "Madu sachet",
+        "zh": "蜂蜜条"
+      },
+      "size": {
+        "en": "1 pack of sticks",
+        "id": "1 bungkus stik",
+        "zh": "1 包"
+      },
+      "price": "Rp25,000",
+      "image": "assets/photos/shop-sachets.webp",
+      "color": "#C98A1B",
+      "description": {
+        "en": "Natural honey in small sticks. Easy to carry and share.",
+        "id": "Madu alami dalam stik kecil. Mudah dibawa dan dibagi.",
+        "zh": "小条装天然蜂蜜，方便携带和分享。"
+      }
+    },
+    {
+      "id": "soap",
+      "group": "more",
+      "name": {
+        "en": "Honey soap",
+        "id": "Sabun madu",
+        "zh": "蜂蜜香皂"
+      },
+      "size": {
+        "en": "1 bar",
+        "id": "1 batang",
+        "zh": "1 块"
+      },
+      "price": "Rp20,000",
+      "image": "assets/photos/shop-soap.webp",
+      "color": "#C98A1B",
+      "description": {
+        "en": "Body soap made with honey. For washing only, not for eating.",
+        "id": "Sabun mandi dari madu. Hanya untuk mandi, bukan untuk dimakan.",
+        "zh": "用蜂蜜做的沐浴香皂。只用来洗澡，不能吃。"
+      }
+    },
+    {
+      "id": "crochet",
+      "group": "more",
+      "name": {
+        "en": "Bee crochet",
+        "id": "Rajutan lebah",
+        "zh": "钩针小蜜蜂"
+      },
+      "size": {
+        "en": "Keychain",
+        "id": "Gantungan kunci",
+        "zh": "钥匙扣"
+      },
+      "price": "Rp50,000",
+      "image": "assets/photos/shop-crochet.webp",
+      "color": "#C98A1B",
+      "description": {
+        "en": "A cute handmade crochet bee keychain.",
+        "id": "Gantungan kunci lebah rajutan tangan yang lucu.",
+        "zh": "手工钩织的可爱小蜜蜂钥匙扣。"
       }
     }
   ],
@@ -796,6 +904,21 @@
       "en": "People checked in at the entrance, groups included",
       "id": "Orang yang check-in di pintu masuk, termasuk rombongan",
       "zh": "在入口签到的人数，包括团体"
+    },
+    "shopHoney": {
+      "en": "Our honey",
+      "id": "Madu kami",
+      "zh": "我们的蜂蜜"
+    },
+    "shopMore": {
+      "en": "More from the farm",
+      "id": "Lainnya dari kebun",
+      "zh": "农场的其他好物"
+    },
+    "shopPay": {
+      "en": "Pay at reception",
+      "id": "Bayar di resepsionis",
+      "zh": "请在接待处付款"
     }
   },
   "bees": [
@@ -2246,5 +2369,6 @@
       "name": "Gudem Bee Farm",
       "logo": "assets/logo-192.png"
     }
-  }
+  },
+  "_productsNote": "Shop (js/pages/shop.js): products[] with group 'honey' or 'more', name, size (text or {en,id,zh}), price (empty = 'Ask at reception'), image (assets/photos/shop-*.webp, 480x600), description. Prices from the farm's price list, 16 Dec 2026."
 }

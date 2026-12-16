@@ -54,6 +54,9 @@ Buka `content.json`, ubah teks **di dalam tanda kutip** saja. Setiap teks punya 
 ```
 Jangan hapus koma, `{ }` atau `[ ]`. Satu koma hilang = website rusak.
 
+Toko: semua barang ada di `"products"` (nama, ukuran, `"price"`, foto `assets/photos/shop-<id>.webp`, deskripsi).
+`"group": "honey"` = Madu kami, `"more"` = Lainnya dari kebun. Harga kosong = "Tanya di resepsionis".
+
 ### Menambah cerita lebah (GIF + teks + suara)
 1. Simpan GIF di `assets/gif/`, suara MP3 di `assets/audio/` (contoh nama: `itama-1-id.mp3`).
 2. Di `content.json`, cari lebahnya (misalnya `"id": "itama"`) lalu isi `"story"`:
