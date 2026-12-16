@@ -15,7 +15,10 @@ const COOKIE = "gudem-cms-csrf";
 const TRUSTED = [/^gudem-bee-farm\.vercel\.app$/, /^gudem-bee-farm-[a-z0-9-]+\.vercel\.app$/, /^localhost$/, /^127\.0\.0\.1$/];
 const SETUP_HELP = "README.md, section \"Set up editor sign-in\" (PANDUAN.md: \"Menyiapkan login editor\")";
 
-function configured() { return Boolean(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET); }
+// The two codes from Vercel, without stray spaces or line breaks from copy-paste.
+const clientId = () => String(process.env.GITHUB_CLIENT_ID || "").trim();
+const clientSecret = () => String(process.env.GITHUB_CLIENT_SECRET || "").trim();
+function configured() { return Boolean(clientId() && clientSecret()); }
 
 // The popup page: tells the editor window the result, and shows a short note for people.
 function page(res, { token, error, errorCode, note }) {
@@ -66,13 +69,23 @@ module.exports = async function handler(req, res) {
       const r = await fetch("https://github.com/login/oauth/access_token", {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ client_id: process.env.GITHUB_CLIENT_ID, client_secret: process.env.GITHUB_CLIENT_SECRET, code: String(q.code), redirect_uri: selfUrl(req) }),
+        body: JSON.stringify({ client_id: clientId(), client_secret: clientSecret(), code: String(q.code), redirect_uri: selfUrl(req) }),
       });
       data = await r.json();
     } catch (e) {
+      console.error("cms-auth: could not reach GitHub:", e && e.message);
       return page(res, { error: "Could not reach GitHub.", errorCode: "TOKEN_REQUEST_FAILED", note: "Could not reach GitHub. Check the internet and try again." });
     }
-    if (!data || !data.access_token) return page(res, { error: String((data && (data.error_description || data.error)) || "No token"), errorCode: "TOKEN_REQUEST_FAILED", note: "GitHub did not give a sign-in token. Close this window and try again." });
+    if (!data || !data.access_token) {
+      // GitHub's reason (never the secret), visible in Vercel -> Logs. The usual one: incorrect_client_credentials
+      // = GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET in Vercel do not match the OAuth App (copy them again, then Redeploy).
+      const why = String((data && data.error) || "no_token"), detail = String((data && data.error_description) || "");
+      console.error("cms-auth: GitHub refused the token request:", why, detail, "| client id ends with", clientId().slice(-4));
+      const hint = why === "incorrect_client_credentials" ? " The Client ID or secret in Vercel does not match the GitHub OAuth App: copy them again, save, and Redeploy."
+        : why === "redirect_uri_mismatch" ? " The Redirect URI in the GitHub OAuth App must be exactly " + selfUrl(req) + "."
+        : why === "bad_verification_code" ? " The sign-in took too long or was used twice. Try again." : "";
+      return page(res, { error: `${why}: ${detail}${hint}`, errorCode: "TOKEN_REQUEST_FAILED", note: `GitHub did not give a sign-in token (${why}).${hint}` });
+    }
     return page(res, { token: data.access_token });
   }
 
@@ -81,7 +94,7 @@ module.exports = async function handler(req, res) {
   if (!configured()) return page(res, { error: "Sign-in is not set up yet.", errorCode: "MISCONFIGURED_CLIENT", note: `Sign-in is not set up yet. See ${SETUP_HELP}.` });
   const scope = SCOPES.includes(String(q.scope)) ? String(q.scope) : "repo";
   const state = crypto.randomBytes(16).toString("hex");
-  const url = "https://github.com/login/oauth/authorize?" + new URLSearchParams({ client_id: process.env.GITHUB_CLIENT_ID, scope, state, redirect_uri: selfUrl(req) });
+  const url = "https://github.com/login/oauth/authorize?" + new URLSearchParams({ client_id: clientId(), scope, state, redirect_uri: selfUrl(req) });
   res.setHeader("Set-Cookie", `${COOKIE}=${state}; HttpOnly; Max-Age=600; Path=/api/; SameSite=Lax; Secure`);
   res.setHeader("Cache-Control", "no-store");
   res.statusCode = 302;
