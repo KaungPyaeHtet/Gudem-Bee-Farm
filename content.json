@@ -1186,41 +1186,6 @@
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
       "_voiceTodo": "English, Indonesian and Chinese voices recorded by the team (Dec 2026), AI-cleaned. Empty slots: still to record."
-    },
-    {
-      "id": "testasdfj",
-      "sign": "8",
-      "product": "test",
-      "name": {
-        "en": "test",
-        "id": "test",
-        "zh": "test"
-      },
-      "short": "test",
-      "scientific": "test",
-      "temper": "careful",
-      "photo": {
-        "src": "/assets/photos/shop-sachets.webp",
-        "credit": "test",
-        "license": "test",
-        "link": "test"
-      },
-      "gif": "assets/gif/mr-meldi.webp",
-      "story": [
-        {
-          "title": {
-            "en": "test",
-            "id": "test",
-            "zh": "test"
-          },
-          "text": {
-            "en": "test",
-            "id": "test",
-            "zh": "test"
-          },
-          "suit": false
-        }
-      ]
     }
   ],
   "farm": {
