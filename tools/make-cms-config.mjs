@@ -134,6 +134,27 @@ function field(key, value, path, problems) {
   return Object.assign(f, o);
 }
 
+// The editor shows one screen per part of the guide (easier on a phone). Every screen edits the same content.json and
+// lists ALL top-level sections, the ones it does not edit as hidden fields: then saving one screen keeps every other part
+// and the order of the file unchanged (tested: two screens saved one after the other keep both changes).
+const SCREENS = [
+  ["shop", "Shop", "storefront", "Products, prices and honey facts.", ["products", "funFacts"]],
+  ["bees", "Bees and stories", "emoji_nature", "Bees, their story pages, photos and voices. Add a new species here.", ["bees"]],
+  ["welcome", "Welcome page", "home", "Why Gudem is special, Our story, farm name and Mr Meldi.", ["highlights", "about", "farm"]],
+  ["help", "Help and map", "help", "Questions (FAQ), phone number and the places on the map.", ["faq", "contact", "places"]],
+  ["passport", "Passport and finish", "badge", "How it works, tips, safety card, ranks, tour, posters and finish questions.", ["passport", "ranks", "tour", "posters", "feedback"]],
+  ["labels", "Buttons and labels", "translate", "Every button and label in the guide, in 3 languages.", ["ui"]],
+];
+function screens(fields) {
+  const used = new Set(SCREENS.flatMap((x) => x[4]));
+  const rest = fields.filter((f) => f.widget !== "hidden" && !used.has(f.name)).map((f) => f.name); // credits, languages, new sections
+  const list = SCREENS.concat([["more", "Credits and other", "info", "Credits, languages and anything else.", rest]]);
+  return list.filter((x) => x[4].length).map(([name, label, icon, description, keys]) => ({
+    name, label, icon, description, file: "content.json", format: "json",
+    fields: fields.map((f) => (keys.includes(f.name) ? f : { name: f.name, widget: "hidden" })),
+  }));
+}
+
 export function buildConfig(C) {
   const problems = [];
   const keys = Object.keys(C);
@@ -149,9 +170,9 @@ export function buildConfig(C) {
     media_libraries: { default: { config: { max_file_size: 15000000, slugify_filename: true,
       transformations: { raster_image: { format: "webp", quality: 65, width: 800, height: 1200 } } } } },
     collections: [{ name: "guide", label: "Guide content", icon: "edit_note",
-      description: "Everything visitors read. Each text has English (required), Indonesian and Chinese. Saving publishes in about a minute; every save can be undone (GitHub history).",
+      description: "Choose a part of the guide. Each text has English (required), Indonesian and Chinese. Saving publishes in about a minute; every save can be undone (GitHub history).",
       editor: { preview: false },
-      files: [{ name: "content", label: "Guide content", file: "content.json", format: "json", fields }] }],
+      files: screens(fields) }],
   };
   return { config, problems };
 }

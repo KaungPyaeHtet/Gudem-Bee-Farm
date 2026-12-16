@@ -67,8 +67,9 @@ Open `<site>/#/admin` (or scan the staff QR card) and type the staff PIN. Three 
 
 ### Edit the guide in the browser (content editor, no code)
 Open **`<site>/cms/`** (for example https://gudem-bee-farm.vercel.app/cms/) on a computer or tablet and tap
-**Sign In with GitHub**. Then **Guide content** shows every part of the guide as forms: Shop products, Bees and stories,
-Farm, Contact, FAQ, About our honey, Why Gudem is special, Our story, Passport, Ranks, Tour, QR posters, Buttons and labels.
+**Sign In with GitHub** (staff can also tap **Edit content** in the staff menu). **Guide content** then lists the parts
+of the guide, one screen each (easy on a phone): Shop, Bees and stories, Welcome page, Help and map, Passport and
+finish, Buttons and labels, Credits and other. Each screen saves on its own; the other parts stay as they are.
 
 - Every text has **English** (required), **Indonesian** and **Chinese** boxes. An empty Indonesian or Chinese box shows English.
 - **Add a product:** Shop products → Add → fill id (lowercase, no spaces), group, name, size, price, description, photo.

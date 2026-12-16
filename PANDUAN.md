@@ -194,8 +194,8 @@ Buka `<situs>/#/admin` (atau pindai kartu QR staf) lalu ketik PIN staf. Ada 3 ta
 
 ### Mengedit panduan di browser (editor konten, tanpa kode)
 Buka **`<situs>/cms/`** (misalnya https://gudem-bee-farm.vercel.app/cms/) lalu ketuk **Sign In with GitHub**.
-**Guide content** menampilkan semua bagian panduan sebagai formulir: produk toko, lebah dan cerita, kebun, kontak, FAQ,
-fakta madu, keistimewaan Gudem, kisah kami, paspor, peringkat, tur, poster QR, tombol dan label.
+Staf juga bisa mengetuk **Edit konten** di menu staf. **Guide content** berisi satu layar per bagian (mudah di HP):
+Shop, Bees and stories, Welcome page, Help and map, Passport and finish, Buttons and labels, Credits and other.
 - Setiap teks punya kotak **English** (wajib), **Indonesian** dan **Chinese**. Kotak kosong = teks bahasa Inggris yang tampil.
 - **Tambah produk:** Shop products → Add → isi id (huruf kecil, tanpa spasi), grup, nama, ukuran, harga, deskripsi, foto.
   Foto otomatis dikecilkan (WebP, 800 px).

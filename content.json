@@ -2466,6 +2466,11 @@
       "en": "Not saved: no connection. Check the internet and try again.",
       "id": "Tidak tersimpan: tidak ada koneksi. Periksa internet lalu coba lagi.",
       "zh": "未保存：没有网络连接。请检查网络后再试。"
+    },
+    "adminViewEdit": {
+      "en": "Edit content",
+      "id": "Edit konten",
+      "zh": "编辑内容"
     }
   },
   "credits": {

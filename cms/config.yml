@@ -46,14 +46,16 @@
       "name": "guide",
       "label": "Guide content",
       "icon": "edit_note",
-      "description": "Everything visitors read. Each text has English (required), Indonesian and Chinese. Saving publishes in about a minute; every save can be undone (GitHub history).",
+      "description": "Choose a part of the guide. Each text has English (required), Indonesian and Chinese. Saving publishes in about a minute; every save can be undone (GitHub history).",
       "editor": {
         "preview": false
       },
       "files": [
         {
-          "name": "content",
-          "label": "Guide content",
+          "name": "shop",
+          "label": "Shop",
+          "icon": "storefront",
+          "description": "Products, prices and honey facts.",
           "file": "content.json",
           "format": "json",
           "fields": [
@@ -194,6 +196,137 @@
                 }
               ],
               "summary": "{{name.en}} · {{price}}"
+            },
+            {
+              "name": "bees",
+              "widget": "hidden"
+            },
+            {
+              "name": "farm",
+              "widget": "hidden"
+            },
+            {
+              "name": "contact",
+              "widget": "hidden"
+            },
+            {
+              "name": "faq",
+              "widget": "hidden"
+            },
+            {
+              "name": "funFacts",
+              "label": "About our honey",
+              "hint": "Short facts under the shop. Taste and farm facts only, no health claims.",
+              "widget": "list",
+              "collapsed": true,
+              "required": false,
+              "fields": [
+                {
+                  "name": "icon",
+                  "widget": "hidden"
+                },
+                {
+                  "name": "text",
+                  "label": "Text",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "required": true,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesian",
+                      "required": false,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Chinese",
+                      "required": false,
+                      "widget": "text"
+                    }
+                  ]
+                }
+              ],
+              "summary": "{{text.en}}"
+            },
+            {
+              "name": "about",
+              "widget": "hidden"
+            },
+            {
+              "name": "passport",
+              "widget": "hidden"
+            },
+            {
+              "name": "ranks",
+              "widget": "hidden"
+            },
+            {
+              "name": "tour",
+              "widget": "hidden"
+            },
+            {
+              "name": "posters",
+              "widget": "hidden"
+            },
+            {
+              "name": "feedback",
+              "widget": "hidden"
+            },
+            {
+              "name": "places",
+              "widget": "hidden"
+            },
+            {
+              "name": "ui",
+              "widget": "hidden"
+            },
+            {
+              "name": "credits",
+              "widget": "hidden"
+            },
+            {
+              "name": "languages",
+              "widget": "hidden"
+            },
+            {
+              "name": "_readme",
+              "widget": "hidden"
+            },
+            {
+              "name": "_storyFormat",
+              "widget": "hidden"
+            },
+            {
+              "name": "_temperNote",
+              "widget": "hidden"
+            },
+            {
+              "name": "highlights",
+              "widget": "hidden"
+            },
+            {
+              "name": "_productsNote",
+              "widget": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "bees",
+          "label": "Bees and stories",
+          "icon": "emoji_nature",
+          "description": "Bees, their story pages, photos and voices. Add a new species here.",
+          "file": "content.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "products",
+              "widget": "hidden"
             },
             {
               "name": "bees",
@@ -575,6 +708,100 @@
             },
             {
               "name": "farm",
+              "widget": "hidden"
+            },
+            {
+              "name": "contact",
+              "widget": "hidden"
+            },
+            {
+              "name": "faq",
+              "widget": "hidden"
+            },
+            {
+              "name": "funFacts",
+              "widget": "hidden"
+            },
+            {
+              "name": "about",
+              "widget": "hidden"
+            },
+            {
+              "name": "passport",
+              "widget": "hidden"
+            },
+            {
+              "name": "ranks",
+              "widget": "hidden"
+            },
+            {
+              "name": "tour",
+              "widget": "hidden"
+            },
+            {
+              "name": "posters",
+              "widget": "hidden"
+            },
+            {
+              "name": "feedback",
+              "widget": "hidden"
+            },
+            {
+              "name": "places",
+              "widget": "hidden"
+            },
+            {
+              "name": "ui",
+              "widget": "hidden"
+            },
+            {
+              "name": "credits",
+              "widget": "hidden"
+            },
+            {
+              "name": "languages",
+              "widget": "hidden"
+            },
+            {
+              "name": "_readme",
+              "widget": "hidden"
+            },
+            {
+              "name": "_storyFormat",
+              "widget": "hidden"
+            },
+            {
+              "name": "_temperNote",
+              "widget": "hidden"
+            },
+            {
+              "name": "highlights",
+              "widget": "hidden"
+            },
+            {
+              "name": "_productsNote",
+              "widget": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "welcome",
+          "label": "Welcome page",
+          "icon": "home",
+          "description": "Why Gudem is special, Our story, farm name and Mr Meldi.",
+          "file": "content.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "products",
+              "widget": "hidden"
+            },
+            {
+              "name": "bees",
+              "widget": "hidden"
+            },
+            {
+              "name": "farm",
               "label": "Farm",
               "hint": "Farm name, place, Instagram and Mr Meldi's welcome.",
               "widget": "object",
@@ -743,6 +970,301 @@
             },
             {
               "name": "contact",
+              "widget": "hidden"
+            },
+            {
+              "name": "faq",
+              "widget": "hidden"
+            },
+            {
+              "name": "funFacts",
+              "widget": "hidden"
+            },
+            {
+              "name": "about",
+              "label": "Our story",
+              "hint": "The farm's history on the Welcome page.",
+              "widget": "object",
+              "collapsed": true,
+              "required": false,
+              "fields": [
+                {
+                  "name": "_source",
+                  "widget": "hidden"
+                },
+                {
+                  "name": "title",
+                  "label": "Title",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "required": true,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesian",
+                      "required": false,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Chinese",
+                      "required": false,
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "quote",
+                  "label": "Quote",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "required": true,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesian",
+                      "required": false,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Chinese",
+                      "required": false,
+                      "widget": "text"
+                    }
+                  ]
+                },
+                {
+                  "name": "points",
+                  "label": "Points",
+                  "widget": "list",
+                  "collapsed": true,
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "icon",
+                      "widget": "hidden"
+                    },
+                    {
+                      "name": "text",
+                      "label": "Text",
+                      "widget": "object",
+                      "required": false,
+                      "fields": [
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "required": true,
+                          "widget": "text"
+                        },
+                        {
+                          "name": "id",
+                          "label": "Indonesian",
+                          "required": false,
+                          "widget": "text"
+                        },
+                        {
+                          "name": "zh",
+                          "label": "Chinese",
+                          "required": false,
+                          "widget": "text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "passport",
+              "widget": "hidden"
+            },
+            {
+              "name": "ranks",
+              "widget": "hidden"
+            },
+            {
+              "name": "tour",
+              "widget": "hidden"
+            },
+            {
+              "name": "posters",
+              "widget": "hidden"
+            },
+            {
+              "name": "feedback",
+              "widget": "hidden"
+            },
+            {
+              "name": "places",
+              "widget": "hidden"
+            },
+            {
+              "name": "ui",
+              "widget": "hidden"
+            },
+            {
+              "name": "credits",
+              "widget": "hidden"
+            },
+            {
+              "name": "languages",
+              "widget": "hidden"
+            },
+            {
+              "name": "_readme",
+              "widget": "hidden"
+            },
+            {
+              "name": "_storyFormat",
+              "widget": "hidden"
+            },
+            {
+              "name": "_temperNote",
+              "widget": "hidden"
+            },
+            {
+              "name": "highlights",
+              "label": "Highlights",
+              "widget": "object",
+              "collapsed": false,
+              "required": false,
+              "fields": [
+                {
+                  "name": "_source",
+                  "widget": "hidden"
+                },
+                {
+                  "name": "title",
+                  "label": "Title",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "required": true,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesian",
+                      "required": false,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Chinese",
+                      "required": false,
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "items",
+                  "label": "Items",
+                  "widget": "list",
+                  "collapsed": true,
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "icon",
+                      "widget": "hidden"
+                    },
+                    {
+                      "name": "title",
+                      "label": "Title",
+                      "widget": "object",
+                      "required": false,
+                      "fields": [
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "required": true,
+                          "widget": "string"
+                        },
+                        {
+                          "name": "id",
+                          "label": "Indonesian",
+                          "required": false,
+                          "widget": "string"
+                        },
+                        {
+                          "name": "zh",
+                          "label": "Chinese",
+                          "required": false,
+                          "widget": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "text",
+                      "label": "Text",
+                      "widget": "object",
+                      "required": false,
+                      "fields": [
+                        {
+                          "name": "en",
+                          "label": "English",
+                          "required": true,
+                          "widget": "text"
+                        },
+                        {
+                          "name": "id",
+                          "label": "Indonesian",
+                          "required": false,
+                          "widget": "text"
+                        },
+                        {
+                          "name": "zh",
+                          "label": "Chinese",
+                          "required": false,
+                          "widget": "text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "_productsNote",
+              "widget": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "label": "Help and map",
+          "icon": "help",
+          "description": "Questions (FAQ), phone number and the places on the map.",
+          "file": "content.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "products",
+              "widget": "hidden"
+            },
+            {
+              "name": "bees",
+              "widget": "hidden"
+            },
+            {
+              "name": "farm",
+              "widget": "hidden"
+            },
+            {
+              "name": "contact",
               "label": "Contact",
               "hint": "The farm's phone number on the Help page.",
               "widget": "object",
@@ -852,60 +1374,62 @@
             },
             {
               "name": "funFacts",
-              "label": "About our honey",
-              "hint": "Short facts under the shop. Taste and farm facts only, no health claims.",
+              "widget": "hidden"
+            },
+            {
+              "name": "about",
+              "widget": "hidden"
+            },
+            {
+              "name": "passport",
+              "widget": "hidden"
+            },
+            {
+              "name": "ranks",
+              "widget": "hidden"
+            },
+            {
+              "name": "tour",
+              "widget": "hidden"
+            },
+            {
+              "name": "posters",
+              "widget": "hidden"
+            },
+            {
+              "name": "feedback",
+              "widget": "hidden"
+            },
+            {
+              "name": "places",
+              "label": "Map places",
+              "hint": "Names and notes of the places on the farm map.",
               "widget": "list",
               "collapsed": true,
               "required": false,
               "fields": [
                 {
+                  "name": "num",
+                  "label": "Num",
+                  "widget": "number",
+                  "value_type": "int",
+                  "required": false
+                },
+                {
                   "name": "icon",
                   "widget": "hidden"
                 },
                 {
-                  "name": "text",
-                  "label": "Text",
-                  "widget": "object",
-                  "required": false,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "required": true,
-                      "widget": "text"
-                    },
-                    {
-                      "name": "id",
-                      "label": "Indonesian",
-                      "required": false,
-                      "widget": "text"
-                    },
-                    {
-                      "name": "zh",
-                      "label": "Chinese",
-                      "required": false,
-                      "widget": "text"
-                    }
-                  ]
-                }
-              ],
-              "summary": "{{text.en}}"
-            },
-            {
-              "name": "about",
-              "label": "Our story",
-              "hint": "The farm's history on the Welcome page.",
-              "widget": "object",
-              "collapsed": true,
-              "required": false,
-              "fields": [
-                {
-                  "name": "_source",
+                  "name": "mapX",
                   "widget": "hidden"
                 },
                 {
-                  "name": "title",
-                  "label": "Title",
+                  "name": "mapY",
+                  "widget": "hidden"
+                },
+                {
+                  "name": "name",
+                  "label": "Name",
                   "widget": "object",
                   "required": false,
                   "fields": [
@@ -930,8 +1454,8 @@
                   ]
                 },
                 {
-                  "name": "quote",
-                  "label": "Quote",
+                  "name": "note",
+                  "label": "Note",
                   "widget": "object",
                   "required": false,
                   "fields": [
@@ -956,45 +1480,81 @@
                   ]
                 },
                 {
-                  "name": "points",
-                  "label": "Points",
-                  "widget": "list",
-                  "collapsed": true,
-                  "required": false,
-                  "fields": [
-                    {
-                      "name": "icon",
-                      "widget": "hidden"
-                    },
-                    {
-                      "name": "text",
-                      "label": "Text",
-                      "widget": "object",
-                      "required": false,
-                      "fields": [
-                        {
-                          "name": "en",
-                          "label": "English",
-                          "required": true,
-                          "widget": "text"
-                        },
-                        {
-                          "name": "id",
-                          "label": "Indonesian",
-                          "required": false,
-                          "widget": "text"
-                        },
-                        {
-                          "name": "zh",
-                          "label": "Chinese",
-                          "required": false,
-                          "widget": "text"
-                        }
-                      ]
-                    }
-                  ]
+                  "name": "_todo",
+                  "widget": "hidden"
                 }
-              ]
+              ],
+              "summary": "{{name.en}}"
+            },
+            {
+              "name": "ui",
+              "widget": "hidden"
+            },
+            {
+              "name": "credits",
+              "widget": "hidden"
+            },
+            {
+              "name": "languages",
+              "widget": "hidden"
+            },
+            {
+              "name": "_readme",
+              "widget": "hidden"
+            },
+            {
+              "name": "_storyFormat",
+              "widget": "hidden"
+            },
+            {
+              "name": "_temperNote",
+              "widget": "hidden"
+            },
+            {
+              "name": "highlights",
+              "widget": "hidden"
+            },
+            {
+              "name": "_productsNote",
+              "widget": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "passport",
+          "label": "Passport and finish",
+          "icon": "badge",
+          "description": "How it works, tips, safety card, ranks, tour, posters and finish questions.",
+          "file": "content.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "products",
+              "widget": "hidden"
+            },
+            {
+              "name": "bees",
+              "widget": "hidden"
+            },
+            {
+              "name": "farm",
+              "widget": "hidden"
+            },
+            {
+              "name": "contact",
+              "widget": "hidden"
+            },
+            {
+              "name": "faq",
+              "widget": "hidden"
+            },
+            {
+              "name": "funFacts",
+              "widget": "hidden"
+            },
+            {
+              "name": "about",
+              "widget": "hidden"
             },
             {
               "name": "passport",
@@ -1434,89 +1994,101 @@
             },
             {
               "name": "places",
-              "label": "Map places",
-              "hint": "Names and notes of the places on the farm map.",
-              "widget": "list",
-              "collapsed": true,
-              "required": false,
-              "fields": [
-                {
-                  "name": "num",
-                  "label": "Num",
-                  "widget": "number",
-                  "value_type": "int",
-                  "required": false
-                },
-                {
-                  "name": "icon",
-                  "widget": "hidden"
-                },
-                {
-                  "name": "mapX",
-                  "widget": "hidden"
-                },
-                {
-                  "name": "mapY",
-                  "widget": "hidden"
-                },
-                {
-                  "name": "name",
-                  "label": "Name",
-                  "widget": "object",
-                  "required": false,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "required": true,
-                      "widget": "string"
-                    },
-                    {
-                      "name": "id",
-                      "label": "Indonesian",
-                      "required": false,
-                      "widget": "string"
-                    },
-                    {
-                      "name": "zh",
-                      "label": "Chinese",
-                      "required": false,
-                      "widget": "string"
-                    }
-                  ]
-                },
-                {
-                  "name": "note",
-                  "label": "Note",
-                  "widget": "object",
-                  "required": false,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "required": true,
-                      "widget": "text"
-                    },
-                    {
-                      "name": "id",
-                      "label": "Indonesian",
-                      "required": false,
-                      "widget": "text"
-                    },
-                    {
-                      "name": "zh",
-                      "label": "Chinese",
-                      "required": false,
-                      "widget": "text"
-                    }
-                  ]
-                },
-                {
-                  "name": "_todo",
-                  "widget": "hidden"
-                }
-              ],
-              "summary": "{{name.en}}"
+              "widget": "hidden"
+            },
+            {
+              "name": "ui",
+              "widget": "hidden"
+            },
+            {
+              "name": "credits",
+              "widget": "hidden"
+            },
+            {
+              "name": "languages",
+              "widget": "hidden"
+            },
+            {
+              "name": "_readme",
+              "widget": "hidden"
+            },
+            {
+              "name": "_storyFormat",
+              "widget": "hidden"
+            },
+            {
+              "name": "_temperNote",
+              "widget": "hidden"
+            },
+            {
+              "name": "highlights",
+              "widget": "hidden"
+            },
+            {
+              "name": "_productsNote",
+              "widget": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Buttons and labels",
+          "icon": "translate",
+          "description": "Every button and label in the guide, in 3 languages.",
+          "file": "content.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "products",
+              "widget": "hidden"
+            },
+            {
+              "name": "bees",
+              "widget": "hidden"
+            },
+            {
+              "name": "farm",
+              "widget": "hidden"
+            },
+            {
+              "name": "contact",
+              "widget": "hidden"
+            },
+            {
+              "name": "faq",
+              "widget": "hidden"
+            },
+            {
+              "name": "funFacts",
+              "widget": "hidden"
+            },
+            {
+              "name": "about",
+              "widget": "hidden"
+            },
+            {
+              "name": "passport",
+              "widget": "hidden"
+            },
+            {
+              "name": "ranks",
+              "widget": "hidden"
+            },
+            {
+              "name": "tour",
+              "widget": "hidden"
+            },
+            {
+              "name": "posters",
+              "widget": "hidden"
+            },
+            {
+              "name": "feedback",
+              "widget": "hidden"
+            },
+            {
+              "name": "places",
+              "widget": "hidden"
             },
             {
               "name": "ui",
@@ -5139,8 +5711,128 @@
                       "widget": "string"
                     }
                   ]
+                },
+                {
+                  "name": "adminViewEdit",
+                  "label": "Admin View Edit",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "required": true,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesian",
+                      "required": false,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Chinese",
+                      "required": false,
+                      "widget": "string"
+                    }
+                  ]
                 }
               ]
+            },
+            {
+              "name": "credits",
+              "widget": "hidden"
+            },
+            {
+              "name": "languages",
+              "widget": "hidden"
+            },
+            {
+              "name": "_readme",
+              "widget": "hidden"
+            },
+            {
+              "name": "_storyFormat",
+              "widget": "hidden"
+            },
+            {
+              "name": "_temperNote",
+              "widget": "hidden"
+            },
+            {
+              "name": "highlights",
+              "widget": "hidden"
+            },
+            {
+              "name": "_productsNote",
+              "widget": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "more",
+          "label": "Credits and other",
+          "icon": "info",
+          "description": "Credits, languages and anything else.",
+          "file": "content.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "products",
+              "widget": "hidden"
+            },
+            {
+              "name": "bees",
+              "widget": "hidden"
+            },
+            {
+              "name": "farm",
+              "widget": "hidden"
+            },
+            {
+              "name": "contact",
+              "widget": "hidden"
+            },
+            {
+              "name": "faq",
+              "widget": "hidden"
+            },
+            {
+              "name": "funFacts",
+              "widget": "hidden"
+            },
+            {
+              "name": "about",
+              "widget": "hidden"
+            },
+            {
+              "name": "passport",
+              "widget": "hidden"
+            },
+            {
+              "name": "ranks",
+              "widget": "hidden"
+            },
+            {
+              "name": "tour",
+              "widget": "hidden"
+            },
+            {
+              "name": "posters",
+              "widget": "hidden"
+            },
+            {
+              "name": "feedback",
+              "widget": "hidden"
+            },
+            {
+              "name": "places",
+              "widget": "hidden"
+            },
+            {
+              "name": "ui",
+              "widget": "hidden"
             },
             {
               "name": "credits",
@@ -5294,107 +5986,7 @@
             },
             {
               "name": "highlights",
-              "label": "Highlights",
-              "widget": "object",
-              "collapsed": false,
-              "required": false,
-              "fields": [
-                {
-                  "name": "_source",
-                  "widget": "hidden"
-                },
-                {
-                  "name": "title",
-                  "label": "Title",
-                  "widget": "object",
-                  "required": false,
-                  "fields": [
-                    {
-                      "name": "en",
-                      "label": "English",
-                      "required": true,
-                      "widget": "string"
-                    },
-                    {
-                      "name": "id",
-                      "label": "Indonesian",
-                      "required": false,
-                      "widget": "string"
-                    },
-                    {
-                      "name": "zh",
-                      "label": "Chinese",
-                      "required": false,
-                      "widget": "string"
-                    }
-                  ]
-                },
-                {
-                  "name": "items",
-                  "label": "Items",
-                  "widget": "list",
-                  "collapsed": true,
-                  "required": false,
-                  "fields": [
-                    {
-                      "name": "icon",
-                      "widget": "hidden"
-                    },
-                    {
-                      "name": "title",
-                      "label": "Title",
-                      "widget": "object",
-                      "required": false,
-                      "fields": [
-                        {
-                          "name": "en",
-                          "label": "English",
-                          "required": true,
-                          "widget": "string"
-                        },
-                        {
-                          "name": "id",
-                          "label": "Indonesian",
-                          "required": false,
-                          "widget": "string"
-                        },
-                        {
-                          "name": "zh",
-                          "label": "Chinese",
-                          "required": false,
-                          "widget": "string"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "text",
-                      "label": "Text",
-                      "widget": "object",
-                      "required": false,
-                      "fields": [
-                        {
-                          "name": "en",
-                          "label": "English",
-                          "required": true,
-                          "widget": "text"
-                        },
-                        {
-                          "name": "id",
-                          "label": "Indonesian",
-                          "required": false,
-                          "widget": "text"
-                        },
-                        {
-                          "name": "zh",
-                          "label": "Chinese",
-                          "required": false,
-                          "widget": "text"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
+              "widget": "hidden"
             },
             {
               "name": "_productsNote",
