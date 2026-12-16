@@ -81,6 +81,9 @@ finish, Buttons and labels, Credits and other. Each screen saves on its own; the
   on the staff page (QR posters) and put it at the hive. Finally a maintainer adds `id: number` to `PRINTED_SIGNS` in
   `tools/check.mjs` so that sign is protected too (the checker reminds you). Bees cannot be deleted; hide one with the switch.
 - **Voices and photos that replace an old one:** upload them under a **new file name**, so phones fetch the new file.
+- **Reload the editor page before you start editing** (and do not keep it open for hours): it works from the copy of
+  the content it loaded, so a change someone else published meanwhile (another editor, or a maintainer's push) could be
+  written over. The publish check catches the most harmful cases, but reloading first avoids them.
 - **Save** publishes in about a minute. If the automatic check finds a problem, nothing changes on the site and the
   error is in Vercel → Deployments → Build Logs.
 - **Undo:** every save is a version on GitHub (repository → History of `content.json`). A maintainer can restore any
