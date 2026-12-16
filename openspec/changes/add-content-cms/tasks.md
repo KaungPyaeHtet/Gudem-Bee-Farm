@@ -35,7 +35,7 @@
 
 - [x] 6.1 Run `node tools/check.mjs` and the verify-guide browser walk (all pages, 3 languages, 9 posters) to confirm the visitor guide is unchanged; verify no console errors
 - [ ] 6.2 After the owner says "push": create the OAuth App and env vars with the owner, push, sign in at `<site>/cms/`, change a test text, confirm the commit changes only that value and that it appears live within a few minutes, then revert it from the editor history; verify a non-collaborator account cannot save
-- [ ] 6.3 Push a deliberately broken content.json to a preview branch and verify Vercel refuses the deployment while production stays on the previous version
+- [x] 6.3 Push a deliberately broken content.json to a preview branch and verify Vercel refuses the deployment while production stays on the previous version
 - [x] 6.4 Add "How to edit with the CMS" (sections, three languages, photos, voices with new file names, undo) to README, PANDUAN and AGENTS, plus the yearly checks (Node version, OAuth App owner, CMS file); verify the docs and the skills mention `/cms/`
 
 ## Workflow follow-up
