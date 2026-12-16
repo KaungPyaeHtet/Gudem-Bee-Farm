@@ -260,12 +260,12 @@
             "id": "assets/audio/itama-2-id.mp3?v=6",
             "zh": "assets/audio/itama-2-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Fun fact",
             "id": "Fakta seru",
             "zh": "趣味小知识"
-          },
-          "suit": false
+          }
         },
         {
           "photo": {
@@ -297,12 +297,12 @@
             "id": "assets/audio/itama-4-id.mp3?v=6",
             "zh": "assets/audio/itama-4-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Visitor tip",
             "id": "Tips pengunjung",
             "zh": "参观小贴士"
-          },
-          "suit": false
+          }
         },
         {
           "text": {
@@ -334,10 +334,21 @@
             "id": "assets/audio/itama-6-id.mp3?v=6",
             "zh": "assets/audio/itama-6-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
+          }
+        },
+        {
+          "title": {
+            "en": "Test Story",
+            "id": "Test Story",
+            "zh": "Stest"
+          },
+          "text": {
+            "en": "I don't know meh"
           },
           "suit": false
         }
@@ -406,12 +417,12 @@
             "id": "assets/audio/canifrons-2-id.mp3?v=6",
             "zh": "assets/audio/canifrons-2-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Fun fact",
             "id": "Fakta seru",
             "zh": "趣味小知识"
-          },
-          "suit": false
+          }
         },
         {
           "text": {
@@ -437,12 +448,12 @@
             "id": "assets/audio/canifrons-4-id.mp3?v=6",
             "zh": "assets/audio/canifrons-4-zh.mp3?v=6"
           },
+          "suit": true,
           "tag": {
             "en": "Visitor tip",
             "id": "Tips pengunjung",
             "zh": "参观小贴士"
-          },
-          "suit": true
+          }
         },
         {
           "text": {
@@ -474,12 +485,12 @@
             "id": "assets/audio/canifrons-6-id.mp3?v=6",
             "zh": "assets/audio/canifrons-6-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
-          },
-          "suit": false
+          }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
@@ -544,12 +555,12 @@
             "id": "assets/audio/terminata-2-id.mp3?v=6",
             "zh": "assets/audio/terminata-2-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Fun fact",
             "id": "Fakta seru",
             "zh": "趣味小知识"
-          },
-          "suit": false
+          }
         },
         {
           "photo": {
@@ -613,12 +624,12 @@
             "id": "assets/audio/terminata-6-id.mp3?v=6",
             "zh": "assets/audio/terminata-6-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
-          },
-          "suit": false
+          }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
@@ -684,12 +695,12 @@
             "id": "assets/audio/apicalis-2-id.mp3?v=6",
             "zh": "assets/audio/apicalis-2-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Fun fact",
             "id": "Fakta seru",
             "zh": "趣味小知识"
-          },
-          "suit": false
+          }
         },
         {
           "photo": {
@@ -753,12 +764,12 @@
             "id": "assets/audio/apicalis-6-id.mp3?v=6",
             "zh": "assets/audio/apicalis-6-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
-          },
-          "suit": false
+          }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
@@ -824,12 +835,12 @@
             "id": "assets/audio/biroi-2-id.mp3?v=6",
             "zh": "assets/audio/biroi-2-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Fun fact",
             "id": "Fakta seru",
             "zh": "趣味小知识"
-          },
-          "suit": false
+          }
         },
         {
           "text": {
@@ -861,12 +872,12 @@
             "id": "assets/audio/biroi-4-id.mp3?v=6",
             "zh": "assets/audio/biroi-4-zh.mp3?v=6"
           },
+          "suit": true,
           "tag": {
             "en": "Visitor tip",
             "id": "Tips pengunjung",
             "zh": "参观小贴士"
-          },
-          "suit": true
+          }
         },
         {
           "text": {
@@ -898,12 +909,12 @@
             "id": "assets/audio/biroi-6-id.mp3?v=6",
             "zh": "assets/audio/biroi-6-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
-          },
-          "suit": false
+          }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
@@ -968,12 +979,12 @@
             "id": "assets/audio/laeviceps-2-id.mp3?v=6",
             "zh": "assets/audio/laeviceps-2-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Fun fact",
             "id": "Fakta seru",
             "zh": "趣味小知识"
-          },
-          "suit": false
+          }
         },
         {
           "text": {
@@ -1005,12 +1016,12 @@
             "id": "assets/audio/laeviceps-4-id.mp3?v=6",
             "zh": "assets/audio/laeviceps-4-zh.mp3?v=6"
           },
+          "suit": true,
           "tag": {
             "en": "Visitor tip",
             "id": "Tips pengunjung",
             "zh": "参观小贴士"
-          },
-          "suit": true
+          }
         },
         {
           "text": {
@@ -1042,12 +1053,12 @@
             "id": "assets/audio/laeviceps-6-id.mp3?v=6",
             "zh": "assets/audio/laeviceps-6-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
-          },
-          "suit": false
+          }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
@@ -1110,12 +1121,12 @@
             "id": "assets/audio/fuscobalteata-2-id.mp3?v=6",
             "zh": "assets/audio/fuscobalteata-2-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Fun fact",
             "id": "Fakta seru",
             "zh": "趣味小知识"
-          },
-          "suit": false
+          }
         },
         {
           "photo": {
@@ -1176,12 +1187,12 @@
             "id": "assets/audio/fuscobalteata-6-id.mp3?v=6",
             "zh": "assets/audio/fuscobalteata-6-zh.mp3?v=6"
           },
+          "suit": false,
           "tag": {
             "en": "Where I live",
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
-          },
-          "suit": false
+          }
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
@@ -1530,13 +1541,13 @@
       }
     },
     {
-      "target": "#scan-fab",
       "art": "qr",
       "text": {
         "en": "At each hive there is a sign with a square code. Tap this QR button and point the camera at it.",
         "id": "Di setiap sarang ada papan dengan kode kotak. Ketuk tombol QR ini dan arahkan kamera ke kode itu.",
         "zh": "每个蜂箱旁都有一个方形二维码牌。点这个二维码按钮，把相机对准它。"
-      }
+      },
+      "target": "#scan-fab"
     },
     {
       "art": "bee",
@@ -1555,58 +1566,58 @@
       }
     },
     {
-      "target": "[data-nav=\"start\"]",
       "art": "person",
       "text": {
         "en": "Welcome: Mr Meldi's greeting and the story of the farm.",
         "id": "Sambutan: salam dari Pak Meldi dan kisah kebun.",
         "zh": "欢迎：Meldi 先生的问候和农场的故事。"
-      }
+      },
+      "target": "[data-nav=\"start\"]"
     },
     {
-      "target": "[data-nav=\"passport\"]",
       "art": "hex",
       "text": {
         "en": "Passport: the number shows how many bees you have found.",
         "id": "Paspor: angkanya menunjukkan berapa lebah yang sudah kamu temukan.",
         "zh": "护照：数字表示你已经找到几种蜜蜂。"
-      }
+      },
+      "target": "[data-nav=\"passport\"]"
     },
     {
-      "target": "[data-nav=\"map\"]",
       "art": "map",
       "text": {
         "en": "Map: find the toilet, the shop and the rubber trees.",
         "id": "Peta: temukan toilet, toko, dan pohon karet.",
         "zh": "地图：找到洗手间、商店和橡胶树。"
-      }
+      },
+      "target": "[data-nav=\"map\"]"
     },
     {
-      "target": "[data-nav=\"shop\"]",
       "art": "jar",
       "text": {
         "en": "Shop: our honey and prices. Buy at the reception.",
         "id": "Toko: madu kami dan harganya. Beli di resepsionis.",
         "zh": "商店：我们的蜂蜜和价格。请在接待处购买。"
-      }
+      },
+      "target": "[data-nav=\"shop\"]"
     },
     {
-      "target": "[data-nav=\"help\"]",
       "art": "help",
       "text": {
         "en": "Help: the farm's phone number, the toilet and answers to questions.",
         "id": "Bantuan: nomor telepon kebun, toilet, dan jawaban pertanyaan.",
         "zh": "帮助：农场电话、洗手间和常见问题。"
-      }
+      },
+      "target": "[data-nav=\"help\"]"
     },
     {
-      "target": "#lang-btn",
       "art": "globe",
       "text": {
         "en": "Change the language at any time here.",
         "id": "Ganti bahasa kapan saja di sini.",
         "zh": "随时在这里切换语言。"
-      }
+      },
+      "target": "#lang-btn"
     },
     {
       "art": "gift",
@@ -2466,11 +2477,6 @@
       "en": "Not saved: no connection. Check the internet and try again.",
       "id": "Tidak tersimpan: tidak ada koneksi. Periksa internet lalu coba lagi.",
       "zh": "未保存：没有网络连接。请检查网络后再试。"
-    },
-    "adminViewEdit": {
-      "en": "Edit content",
-      "id": "Edit konten",
-      "zh": "编辑内容"
     }
   },
   "credits": {
