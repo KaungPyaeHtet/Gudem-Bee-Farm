@@ -19,8 +19,8 @@
 - No new paid service, no new database, nothing that needs updating to keep working; works if the CMS project disappears.
 
 **Non-Goals:**
-- Adding a brand-new bee species in the editor (it needs a new QR sign, character GIF and map; stays a maintainer/AI
-  task using the add-bee-story skill). Removing a bee from view is done with the PIN switches.
+- Deleting a bee in the editor (its printed sign would break); removing a bee from view is done with the PIN switches.
+  (Adding a species IS in scope since 16 Dec 2026: the owner plans more species; a new bee gets a new QR sign.)
 - Processing voice recordings (noise removal) in the browser; voices are uploaded already processed.
 - Editing the guide's code, map positions or the staff QR card.
 - A preview of the visitor guide inside the editor (editors check the live site after about a minute).
@@ -47,8 +47,9 @@
    required. This keeps the current JSON shape, so the guide's `App.t()` works unchanged. (Sveltia's own i18n mode
    expects one file per language, which does not fit.)
 
-4. **Bees: edit only.** The bees list allows no add/remove; `id` and `sign` are read-only (hidden if read-only is not
-   supported), and the checker guards them anyway (decision 7).
+4. **Bees: add and edit, no delete.** The bees list allows Add but not remove or reorder. `id` and `sign` are editable
+   (a new bee needs them) with hints and patterns; the checker's printed-sign list blocks any change to a printed bee
+   (decision 7) and warns about new bees until their sign is printed and listed. Without a GIF the guide draws the bee.
 
 5. **Story page photo: one object shape.** The CMS cannot edit "string or object" in one field, so the content is
    migrated once from `"photo": "bee"` to `"photo": {"src": "bee"}` and the guide accepts both forms (a one-line change in

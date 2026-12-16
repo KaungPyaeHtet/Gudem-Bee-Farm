@@ -31,6 +31,10 @@
 - [x] 5.2 Point `cms/config.yml` backend at the repo, branch `main`, and `base_url` = the site + `auth_endpoint: api/cms-auth`; verify the generated config contains them and no secret
 - [ ] 5.3 Write the README and PANDUAN steps "Set up editor sign-in" (create the GitHub OAuth App under the farm's account, callback URL, the two Vercel env vars, add editors as collaborators, how to remove one); verify the steps by following them once on the real accounts in task 6.2
 
+## 5b. Adding bee species (owner request, 16 Dec 2026)
+
+- [x] 5b.1 Allow Add on the bees list (no delete/reorder), id/sign editable with hints and patterns, name/short/temper required; checker: basics for every bee, warning for bees not yet in PRINTED_SIGNS; verified: simulated 8th bee gives 8 stamps, "8 kinds", its own QR link + stamp, 10 poster pages, a switch; changing Itama's hive number is still blocked; the editor shows "Add Bee" with empty id/sign boxes
+
 ## 6. Go live and integration checks
 
 - [x] 6.1 Run `node tools/check.mjs` and the verify-guide browser walk (all pages, 3 languages, 9 posters) to confirm the visitor guide is unchanged; verify no console errors

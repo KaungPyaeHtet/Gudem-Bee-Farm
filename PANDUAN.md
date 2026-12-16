@@ -198,8 +198,11 @@ fakta madu, keistimewaan Gudem, kisah kami, paspor, peringkat, tur, poster QR, t
 - Setiap teks punya kotak **English** (wajib), **Indonesian** dan **Chinese**. Kotak kosong = teks bahasa Inggris yang tampil.
 - **Tambah produk:** Shop products → Add → isi id (huruf kecil, tanpa spasi), grup, nama, ukuran, harga, deskripsi, foto.
   Foto otomatis dikecilkan (WebP, 800 px).
-- **Lebah:** nama, label keamanan, foto (kredit dan lisensi wajib), halaman cerita dan suara. Id dan nomor sarang
-  terkunci (tercetak di papan QR). Menambah spesies lebah baru = tugas pengelola (perlu papan QR baru).
+- **Lebah:** nama, label keamanan, foto (kredit dan lisensi wajib), halaman cerita dan suara. Jangan pernah mengubah id
+  atau nomor sarang lebah yang sudah ada (tercetak di papan QR; publish akan ditolak).
+- **Tambah spesies lebah baru:** Bees and stories → Add Bee → id (huruf kecil, misalnya `tetragonula-x`), nomor sarang
+  berikutnya, nama, label keamanan, halaman cerita. Simpan, lalu cetak papan QR-nya di halaman staf (Poster QR).
+  Pengelola menambahkan `id: nomor` ke `PRINTED_SIGNS` di `tools/check.mjs`. Lebah tidak bisa dihapus; sembunyikan dengan saklar.
 - Suara atau foto pengganti: unggah dengan **nama file baru** supaya HP mengambil file yang baru.
 - **Save** = terbit dalam sekitar satu menit. Jika pemeriksaan otomatis menemukan masalah, situs tidak berubah
   (lihat Vercel → Deployments → Build Logs).

@@ -17,7 +17,9 @@ A hive QR code opens `#/bee/<id>`, which shows only that bee's story, one page a
 - Every language: `{ "en": "...", "id": "...", "zh": "..." }`. Missing languages fall back to English.
 
 Story text, photos and voices of existing bees can also be changed by the farm team in the content editor
-(`<site>/cms/` → Guide content → Bees and stories). Use this skill for new bees, new GIFs and bigger changes.
+(`<site>/cms/` → Guide content → Bees and stories), and they can add a new species there (Add Bee). Use this skill
+for new GIFs, voice processing, photo research and bigger changes; after a new bee's QR sign is printed, add it to
+`PRINTED_SIGNS` in tools/check.mjs.
 After changing the structure of content.json (new keys), run `node tools/make-cms-config.mjs` so the editor's forms match.
 
 ## Steps

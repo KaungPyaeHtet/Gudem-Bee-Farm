@@ -56,12 +56,23 @@ Editors SHALL be able to edit each bee's names, safety label, product link, main
 - **WHEN** an editor uploads an MP3 file as the Chinese voice of a story page and saves
 - **THEN** that page in the live guide has a Listen button in Chinese that plays the file
 
-### Requirement: Locked bee identity
-The editor SHALL NOT allow changing the id or hive number of an existing bee, because both are printed in the QR signs.
+### Requirement: Protected bee identity
+The id and hive number of a bee whose QR sign is printed SHALL NOT reach the live guide changed; the editor SHALL warn against changing them and the publish check SHALL block such a change.
 
-#### Scenario: Id is read-only
-- **WHEN** an editor opens an existing bee
-- **THEN** its id and hive number are shown but cannot be edited
+#### Scenario: Existing id changed
+- **WHEN** an editor changes the hive number of Itama and saves
+- **THEN** publishing stops with a message that the printed QR sign for hive 1 would stop working, and the live guide keeps the previous version
+
+### Requirement: Add a bee species
+Editors SHALL be able to add a new bee with its own id, hive number, names, safety label and story pages; the new bee SHALL get its own QR sign on the posters page, and bees SHALL NOT be deletable in the editor (hiding uses the staff switch).
+
+#### Scenario: New species
+- **WHEN** an editor adds a bee with id `tetragonula-x`, hive 8, names and one story page, and saves
+- **THEN** the live guide shows 8 bees (passport, counts, badge), `#/bee/tetragonula-x?from=qr` opens its story and gives a stamp, and the QR posters page has a poster for hive 8
+
+#### Scenario: Reminder to print
+- **WHEN** a bee that is not yet in the printed-sign list is published
+- **THEN** the checker shows a warning (not an error) to print its QR sign and add it to the printed-sign list
 
 ### Requirement: Photo uploads stay small
 Photos uploaded through the editor SHALL be converted to WebP and resized to at most 800 px wide before they are saved; voice uploads SHALL be refused above 500 KB; a saved photo above 150 KB SHALL produce a checker warning. Animations SHALL NOT be converted.

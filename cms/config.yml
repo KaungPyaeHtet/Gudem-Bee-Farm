@@ -198,7 +198,7 @@
             {
               "name": "bees",
               "label": "Bees and stories",
-              "hint": "The 7 bees and their story pages. The id and hive number are printed in the QR signs and cannot be changed here. To hide a bee, use the staff page (Bees & shop).",
+              "hint": "The bees and their story pages. Add a new species with Add (it gets its own QR sign on the QR posters page). Never change the id or hive number of an existing bee: they are printed in its QR sign. To hide a bee, use the staff page (Bees & shop).",
               "widget": "list",
               "collapsed": true,
               "required": false,
@@ -207,17 +207,23 @@
                   "name": "id",
                   "label": "Id",
                   "widget": "string",
-                  "required": false,
-                  "readonly": true,
-                  "hint": "Printed in the QR sign. Cannot be changed."
+                  "required": true,
+                  "pattern": [
+                    "^[a-z0-9-]+$",
+                    "Lowercase letters, numbers and - only"
+                  ],
+                  "hint": "New bee: a short lowercase id, e.g. tetragonula-x (it goes into the QR code). Existing bee: never change it (its printed QR sign would stop working; publishing is blocked)."
                 },
                 {
                   "name": "sign",
                   "label": "Sign",
                   "widget": "string",
-                  "required": false,
-                  "readonly": true,
-                  "hint": "Hive number, printed in the QR sign. Cannot be changed."
+                  "required": true,
+                  "pattern": [
+                    "^[0-9]+$",
+                    "Numbers only, e.g. 8"
+                  ],
+                  "hint": "Hive number shown on the map, passport and QR poster. New bee: the next free number (8, 9, ...). Existing bee: never change it."
                 },
                 {
                   "name": "product",
@@ -238,7 +244,7 @@
                   "name": "name",
                   "label": "Name",
                   "widget": "object",
-                  "required": false,
+                  "required": true,
                   "fields": [
                     {
                       "name": "en",
@@ -258,30 +264,34 @@
                       "required": false,
                       "widget": "string"
                     }
-                  ]
+                  ],
+                  "hint": "Full name in 3 languages, e.g. Itama bee / Lebah Itama / Itama 蜂."
                 },
                 {
                   "name": "short",
                   "label": "Short",
                   "widget": "string",
-                  "required": false
+                  "required": true,
+                  "hint": "Short name shown everywhere, e.g. Itama."
                 },
                 {
                   "name": "scientific",
                   "label": "Scientific",
                   "widget": "string",
-                  "required": false
+                  "required": false,
+                  "hint": "Scientific name, e.g. Heterotrigona itama."
                 },
                 {
                   "name": "temper",
                   "label": "Temper",
                   "widget": "select",
-                  "required": false,
+                  "required": true,
                   "options": [
                     "gentle",
                     "careful",
                     "danger"
                   ],
+                  "default": "gentle",
                   "hint": "Safety label: gentle = low, careful = medium, danger = high aggression (owner confirms)."
                 },
                 {
@@ -558,9 +568,10 @@
                 }
               ],
               "summary": "Hive {{sign}}: {{short}}",
-              "allow_add": false,
+              "allow_add": true,
               "allow_remove": false,
-              "allow_reorder": false
+              "allow_reorder": false,
+              "label_singular": "Bee"
             },
             {
               "name": "farm",

@@ -73,8 +73,12 @@ Farm, Contact, FAQ, About our honey, Why Gudem is special, Our story, Passport, 
 - Every text has **English** (required), **Indonesian** and **Chinese** boxes. An empty Indonesian or Chinese box shows English.
 - **Add a product:** Shop products → Add → fill id (lowercase, no spaces), group, name, size, price, description, photo.
   Photos are made small automatically (WebP, 800 px). Remove or reorder products with the item's buttons.
-- **Bees:** edit names, safety label, photos (credit and licence are required), story pages and voices. The id and hive
-  number are locked (they are printed in the QR signs). Adding a new bee species is a maintainer task (new QR sign).
+- **Bees:** edit names, safety label, photos (credit and licence are required), story pages and voices. Never change
+  the id or hive number of an existing bee (they are in its printed QR sign; publishing is blocked if you do).
+- **Add a new bee species:** Bees and stories → Add Bee → id (lowercase, e.g. `tetragonula-x`), the next free hive
+  number, names, safety label, story pages. No animation yet? The guide draws a simple bee. Save, then print its QR sign
+  on the staff page (QR posters) and put it at the hive. Finally a maintainer adds `id: number` to `PRINTED_SIGNS` in
+  `tools/check.mjs` so that sign is protected too (the checker reminds you). Bees cannot be deleted; hide one with the switch.
 - **Voices and photos that replace an old one:** upload them under a **new file name**, so phones fetch the new file.
 - **Save** publishes in about a minute. If the automatic check finds a problem, nothing changes on the site and the
   error is in Vercel → Deployments → Build Logs.

@@ -13,7 +13,7 @@ export const SITE = "https://gudem-bee-farm.vercel.app";
 // Section order and names in the editor. Keys not listed here come after, with a generated label.
 const SECTIONS = {
   products: ["Shop products", "What visitors can buy. Prices from the farm's price list. Honey: describe taste and texture only, never health effects."],
-  bees: ["Bees and stories", "The 7 bees and their story pages. The id and hive number are printed in the QR signs and cannot be changed here. To hide a bee, use the staff page (Bees & shop)."],
+  bees: ["Bees and stories", "The bees and their story pages. Add a new species with Add (it gets its own QR sign on the QR posters page). Never change the id or hive number of an existing bee: they are printed in its QR sign. To hide a bee, use the staff page (Bees & shop)."],
   farm: ["Farm", "Farm name, place, Instagram and Mr Meldi's welcome."],
   contact: ["Contact", "The farm's phone number on the Help page."],
   faq: ["Questions (FAQ)", "Questions and answers on the Help page."],
@@ -36,10 +36,14 @@ const LIST_SUMMARY = {
   faq: "{{q.en}}", funFacts: "{{text.en}}", places: "{{name.en}}", ranks: "{{title.en}}", tour: "{{text.en}}",
 };
 const OVERRIDES = {
-  bees: { allow_add: false, allow_remove: false, allow_reorder: false },
-  "bees.*.id": { readonly: true, hint: "Printed in the QR sign. Cannot be changed." },
-  "bees.*.sign": { readonly: true, hint: "Hive number, printed in the QR sign. Cannot be changed." },
-  "bees.*.temper": { widget: "select", options: ["gentle", "careful", "danger"], hint: "Safety label: gentle = low, careful = medium, danger = high aggression (owner confirms)." },
+  bees: { allow_add: true, allow_remove: false, allow_reorder: false, label_singular: "Bee" },
+  "bees.*.id": { required: true, pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and - only"],
+    hint: "New bee: a short lowercase id, e.g. tetragonula-x (it goes into the QR code). Existing bee: never change it (its printed QR sign would stop working; publishing is blocked)." },
+  "bees.*.sign": { required: true, pattern: ["^[0-9]+$", "Numbers only, e.g. 8"], hint: "Hive number shown on the map, passport and QR poster. New bee: the next free number (8, 9, ...). Existing bee: never change it." },
+  "bees.*.name": { required: true, hint: "Full name in 3 languages, e.g. Itama bee / Lebah Itama / Itama 蜂." },
+  "bees.*.short": { required: true, hint: "Short name shown everywhere, e.g. Itama." },
+  "bees.*.scientific": { hint: "Scientific name, e.g. Heterotrigona itama." },
+  "bees.*.temper": { widget: "select", options: ["gentle", "careful", "danger"], default: "gentle", required: true, hint: "Safety label: gentle = low, careful = medium, danger = high aggression (owner confirms)." },
   "bees.*.product": { hint: "Id of the shop product made from this bee's honey (e.g. itama), or empty." },
   "bees.*.photo": { hint: "Free-licence photo only (iNaturalist, Wikimedia Commons). Credit and licence are required." },
   "bees.*.photo.credit": { required: true }, "bees.*.photo.license": { required: true },

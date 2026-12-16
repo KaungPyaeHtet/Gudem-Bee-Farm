@@ -82,6 +82,13 @@ const ids = new Set(), signs = new Set();
 // Changing or removing one breaks a real sign. Update this list only after new signs are printed (#/signs).
 // (To hide a bee, use the staff switches in #/admin -> Bees & shop instead of deleting it.)
 const PRINTED_SIGNS = { itama: 1, canifrons: 2, terminata: 3, apicalis: 4, biroi: 5, laeviceps: 6, fuscobalteata: 7 };
+(C.bees || []).forEach((b) => {
+  // A bee added in the content editor: it needs the basics, and then its own QR sign.
+  if (!(b.id in PRINTED_SIGNS)) warn(`new bee "${b.id}" (hive ${b.sign}): print its QR sign from #/signs, then add  ${b.id}: ${b.sign}  to PRINTED_SIGNS in tools/check.mjs`);
+  if (!(Number(b.sign) >= 1 && Number.isInteger(Number(b.sign)))) err(`bee "${b.id}": hive number must be a whole number (1, 2, 3 ...)`);
+  if (!String(b.short || "").trim()) err(`bee "${b.id}": the short name is empty`);
+  if (!["gentle", "careful", "danger"].includes(b.temper)) err(`bee "${b.id}": safety label must be gentle, careful or danger`);
+});
 Object.keys(PRINTED_SIGNS).forEach((id) => {
   const b = (C.bees || []).find((x) => x.id === id);
   if (!b) return err(`bee "${id}" is missing: the printed QR sign for hive ${PRINTED_SIGNS[id]} would stop working (keep the bee; hide it with the staff switch)`);
