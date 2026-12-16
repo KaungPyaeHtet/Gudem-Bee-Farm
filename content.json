@@ -27,8 +27,7 @@
     },
     "instagram": "Taman_Gudem_Bee_Farm",
     "siteUrl": "https://gudem-bee-farm.vercel.app",
-    "mapImage": "assets/map.webp",
-    "_mapNote": "The map page draws its own clean map (js/pages/map.js) traced from the farm sign. It shows the places only, no bees: the farm moves its hives often. places[].mapX/mapY are % from left/top of assets/map.webp (the sign photo, shown only when the visitor taps \"Sign photo\").",
+    "_mapNote": "The map page draws its own clean map (js/pages/map.js) traced from the farm sign. It shows the places only: no bees (the farm moves its hives often) and no photo of the sign. places[].mapX/mapY are % from left/top of the drawn map.",
     "guide": {
       "name": "Mr Meldi",
       "video": "assets/gif/mr-meldi.mp4",
@@ -562,11 +561,6 @@
       "en": "Entrance",
       "id": "Pintu masuk",
       "zh": "入口"
-    },
-    "signPhoto": {
-      "en": "Sign photo",
-      "id": "Foto papan",
-      "zh": "实景图"
     },
     "tasteMyHoney": {
       "en": "Taste my honey!",

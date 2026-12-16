@@ -132,10 +132,9 @@ Keep GIFs small (square, about 600 px, under 1 MB each) and voice clips short: r
 3. Set it on the bee (`"photo"`, with credit and licence) or product (`"image"`).
 Use only photos with a free licence (iNaturalist or Wikimedia Commons: CC BY, CC BY-SA, CC0). Never Pinterest.
 
-### Use the real farm map
-1. The map page draws its own clean map. The photo of the farm's sign is `assets/map.webp` ("Sign photo" button).
-2. To replace the sign photo: `sh tools/optimize.sh new-sign.jpg`, then set `"mapImage"` in `"farm"` to the new file.
-3. Move each place's `mapX` and `mapY` so the pins sit in the right places. Bees are not on the map (the hives move often).
+### The farm map
+1. The map page draws its own clean map (no photo of the farm sign).
+2. Move each place's `mapX` and `mapY` so the pins sit in the right places. Bees are not on the map (the hives move often).
 
 ### Buttons and labels
 All button text and headings are in the `"ui"` section. Words in curly brackets, such as `{n}`, `{total}`,

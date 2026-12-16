@@ -58,8 +58,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   honey" facts (`content.json` "funFacts", icon + text). Nothing else on that page (owner's choice). A product with an empty `price` shows "Ask at reception".
 - **Map** (`js/pages/map.js`): our own drawn SVG map traced from the farm sign (no confusing board numbers). Places only,
   as picture markers (`assets/illus/<place icon>.svg`); tap = caption. **No bees on the map**: the farm moves its hives
-  often (owner's choice, Dec 2026), so never add bee markers or hive positions. Positions are % (places[].mapX/mapY). The sign photo is optional ("Sign photo" button) and
-  not saved in advance.
+  often (owner's choice, Dec 2026), so never add bee markers or hive positions. Positions are % (places[].mapX/mapY). No photo of the farm sign
+  (removed, owner's choice).
 - **Places** may have a `note` (shown on the map card), e.g. place 14 "Rubber tree tapping" (an activity with staff).
 - **"Taste my honey!"** card on the last story page of bees whose honey the farm sells (`bees[].product` → `products`):
   Itama, Apicalis, Canifrons (the farm harvests only these 3; the other 4 bees are kept for learning). If the product id
@@ -140,7 +140,7 @@ js/pages/<name>.js  one page each; adds App.pages.<name> = function (query, arg)
 js/main.js          loads content.json, top bar, bottom tab bar, language menu, router (#/<name> → App.pages.<name>)
 sw.js               offline cache
 api/                Vercel Functions for anonymous stats (CommonJS, no dependencies)
-assets/             gif/ (bee characters + guide video), photos/, map.jpg, logo.jpg + logo-192/512.png (the farm's real logo), vendor/qrcode.js
+assets/             gif/ (bee characters + guide video), photos/, maps/ (bee distribution maps), logo.jpg + logo-192/512.png (the farm's real logo), vendor/qrcode.js
 docs/staff-qr-card.pdf  printable staff card: QR codes for #/admin and #/signs (keep at reception)
 tools/check.mjs     content + wiring checker: run `node tools/check.mjs` before every commit
 PANDUAN.md          maintenance guide in Bahasa Indonesia for students (keep it in sync)

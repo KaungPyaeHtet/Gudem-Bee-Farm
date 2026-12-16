@@ -46,7 +46,6 @@ function checkFile(path, where, maxKB) {
     if (maxKB && kb > maxKB) warn(`${where}: ${p} is ${kb} KB (keep under ${maxKB} KB for slow phones)`);
   });
 }
-checkFile(C.farm?.mapImage, "farm.mapImage", 400);
 checkFile(C.farm?.guide?.video, "farm.guide.video", 1500);
 checkFile(C.farm?.guide?.poster, "farm.guide.poster", 200);
 checkFile(C.farm?.guide?.voice, "farm.guide.voice", 2500);

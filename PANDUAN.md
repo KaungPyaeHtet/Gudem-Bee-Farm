@@ -110,7 +110,7 @@ Bagian "Kisah kami" di halaman Mulai ada di `content.json` → `"about"` (kutipa
 
 ### Peta
 Peta digambar sendiri oleh website (bukan foto) dan hanya menampilkan tempat, tanpa lebah (sarang sering dipindah).
-Untuk memindahkan tempat, ubah `mapX` (persen dari kiri) dan `mapY` (persen dari atas) di `content.json`. Tombol "Foto papan" menampilkan foto papan peta asli.
+Untuk memindahkan tempat, ubah `mapX` (persen dari kiri) dan `mapY` (persen dari atas) di `content.json`.
 
 ### Tur singkat untuk pengunjung baru
 Saat pertama kali membuka panduan, pengunjung melihat tur singkat (layar digelapkan, satu tombol disorot).

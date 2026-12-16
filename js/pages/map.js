@@ -1,12 +1,11 @@
 /* Map: our own drawn map of the farm (traced from the farm's sign board), with clear markers only:
  * picture markers for the places only. No bees: the farm moves its hives often (owner's choice, Dec 2026).
  * Tap a marker (or a button in the grid below) to see its name. Pinch, drag and +/- to zoom.
- * Positions: places[].mapX/mapY, in % of the map (same as the sign photo).
- * "Farm sign photo" switches to the photo of the real board (assets/map.webp, loaded only when asked). */
+ * Positions: places[].mapX/mapY, in % of the drawn map. (No photo of the farm sign: owner's choice, Dec 2026.) */
 (function () {
   "use strict";
   var app = App.app, esc = App.esc, t = App.t, ui = App.ui, icon = App.icon;
-  var W = 1155, H = 895; // map size (same proportions as the farm sign photo)
+  var W = 1155, H = 895; // map size in pixels (traced from the farm sign)
 
   function items() {
     var list = [];
@@ -61,7 +60,6 @@
           '<span class="mk-gate" style="left:44%;top:86%">' + icon("walk") + "<span>" + ui("entrance") + "</span></span>" +
           '<div id="pins">' + markers + "</div></div>" +
         '<div class="map-tools">' +
-          '<button type="button" id="map-photo-btn" aria-pressed="false">' + icon("map") + "<span>" + ui("signPhoto") + "</span></button>" +
           '<button type="button" data-z="in" aria-label="' + ui("zoomIn") + '">' + icon("plus") + "</button>" +
           '<button type="button" data-z="out" aria-label="' + ui("zoomOut") + '">' + icon("minus") + "</button></div></div>" +
       '<div class="map-caption" id="map-caption" aria-live="polite"></div>' +
@@ -87,19 +85,6 @@
     }
     app.querySelectorAll("[data-key]").forEach(function (b) {
       b.addEventListener("click", function () { var it = byKey[b.dataset.key]; select(sel === it && b.classList.contains("mk") ? null : it, !b.classList.contains("mk")); });
-    });
-    // The real farm sign, only downloaded when asked.
-    var photoBtn = document.getElementById("map-photo-btn"), photo = null;
-    photoBtn.addEventListener("click", function () {
-      var on = photoBtn.getAttribute("aria-pressed") !== "true";
-      if (on && !photo) {
-        photo = document.createElement("img");
-        photo.id = "map-photo"; photo.className = "map-photo"; photo.alt = t(App.C.ui.mapTitle); photo.src = App.C.farm.mapImage;
-        photo.addEventListener("error", function () { photo.hidden = true; photoBtn.setAttribute("aria-pressed", "false"); });
-        document.getElementById("map-art").after(photo);
-      }
-      if (photo) photo.hidden = !on;
-      photoBtn.setAttribute("aria-pressed", String(on));
     });
     zoom.ready(function () { select(sel, false); });
   };

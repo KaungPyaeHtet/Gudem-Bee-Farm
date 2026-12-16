@@ -311,7 +311,6 @@ body.has-tabs.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h
 
 /* ---------- Drawn map (v2) ---------- */
 .map-art { display: block; width: 100%; height: auto; aspect-ratio: 1155 / 895; }
-.map-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mk {
   position: absolute; width: 42px; height: 42px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2;
   transform: translate(-50%, -50%) scale(var(--inv, 1)); transition: opacity .2s;
@@ -326,9 +325,6 @@ body.has-tabs.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h
   transform: translate(-50%, -50%) scale(var(--inv, 1));
 }
 .mk-gate .ic { width: 15px; height: 15px; }
-#map-photo-btn { width: auto; padding: 0 10px; gap: 6px; display: inline-flex; font: inherit; font-size: .8rem; font-weight: 800; }
-#map-photo-btn[aria-pressed="true"] { background: var(--gold); }
-#map-photo-btn .ic { width: 18px; height: 18px; }
 .cap-hint { display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 600; }
 .cap-hint .illus { width: 44px; height: 44px; }
 .cap-pic img, .cap-pic svg, .cap-pic .illus { width: 52px; height: 52px; object-fit: contain; flex: none; display: block; }
