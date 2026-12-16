@@ -882,8 +882,17 @@ select.adm-input { background: var(--surface) url("data:image/svg+xml,%3Csvg xml
 .adm-bar { width: 100%; max-width: 30px; background: linear-gradient(180deg, #FFD95C, var(--honey)); border-radius: 6px 6px 3px 3px; }
 
 /* Start page: "Who is visiting?" (just me / a group + how many people) */
-.party { margin-top: 16px; padding: 14px 16px 16px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
-.party h2 { margin: 0 0 10px; }
+.party-modal { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(27, 21, 16, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: partyIn .25s ease-out; }
+body.party-open { overflow: hidden; }
+.party { width: 100%; max-width: 420px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px 18px 20px; background: var(--surface); border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .3); text-align: center; animation: partyPop .3s cubic-bezier(.2, 1.4, .4, 1); }
+.party-logo { display: block; margin: 0 auto 8px; border-radius: 50%; }
+.party h2 { margin: 0 0 16px; font-size: 1.35rem; font-weight: 900; }
+.party-count label { text-align: left; }
+@keyframes partyIn { from { opacity: 0; } }
+@keyframes partyPop { from { transform: scale(.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .party-modal, .party { animation: none; } }
 .party-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .party-btn { min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); font: inherit; font-weight: 800; color: var(--text); cursor: pointer; }
 .party-btn .ic { width: 34px; height: 34px; }
@@ -895,3 +904,5 @@ select.adm-input { background: var(--surface) url("data:image/svg+xml,%3Csvg xml
 .party-step input { width: 110px; min-height: 56px; text-align: center; font: inherit; font-size: 1.8rem; font-weight: 900; border: 2px solid var(--line); border-radius: 14px; background: var(--bg, #fff); color: var(--text); }
 .step-btn { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line); background: var(--honey-tint); display: grid; place-items: center; cursor: pointer; color: var(--text); }
 .party-done { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px auto 0; width: fit-content; padding: 8px 14px; border-radius: 99px; background: var(--honey-tint); font-weight: 700; }
+.party-step input { -moz-appearance: textfield; appearance: textfield; }
+.party-step input::-webkit-outer-spin-button, .party-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

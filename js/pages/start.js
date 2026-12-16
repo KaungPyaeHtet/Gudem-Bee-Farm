@@ -15,6 +15,7 @@
 
   // "Just me or a group?" at the entrance. A teacher or tour leader checks in the whole group from one phone,
   // so the owner's count of people is right. Asked once per phone per day (App.KEY.PARTY = "<day>:<people>").
+  // It is a must-answer window over the whole page (no close, no skip): nothing else can be tapped until they choose.
   var MAX_GROUP = 200; // same as api/hit.js
   function partyCard() {
     var saved = String(store("get", App.KEY.PARTY) || ""), today = farmDate();
@@ -22,24 +23,29 @@
       var n = parseInt(saved.slice(11), 10) || 1;
       return '<p class="party-done" id="party">' + icon("check") + "<span>" + (n > 1 ? ui("partyThanks", { n: n }) : ui("partyThanksOne")) + "</span></p>";
     }
-    return '<section class="party" id="party"><h2>' + ui("partyQ") + '</h2><div class="party-pick">' +
+    return '<div class="party-modal" id="party" role="dialog" aria-modal="true" aria-labelledby="party-q"><section class="party">' +
+      '<img class="party-logo" src="assets/logo-192.png" alt="" width="56" height="56"><h2 id="party-q">' + ui("partyQ") + '</h2><div class="party-pick">' +
       '<button type="button" class="party-btn" data-party="me">' + icon("person") + "<span>" + ui("partyMe") + "</span></button>" +
       '<button type="button" class="party-btn" data-party="group">' + icon("people") + "<span>" + ui("partyGroup") + "</span></button></div>" +
       '<form class="party-count" id="party-count" hidden><label for="party-n">' + ui("partyHow") + "</label>" +
         '<div class="party-step"><button type="button" class="step-btn" data-step="-1" aria-label="-1">' + icon("minus") + "</button>" +
         '<input id="party-n" type="number" inputmode="numeric" min="2" max="' + MAX_GROUP + '" value="2">' +
         '<button type="button" class="step-btn" data-step="1" aria-label="+1">' + icon("plus") + "</button></div>" +
-        '<button type="submit" class="btn">' + icon("check") + ui("partyDone") + "</button></form></section>";
+        '<button type="submit" class="btn">' + icon("check") + ui("partyDone") + "</button></form></section></div>";
   }
   function wireParty() {
     var box = document.getElementById("party"), form = document.getElementById("party-count");
+    document.body.classList.toggle("party-open", !!form); // stops the page behind from scrolling
     if (!form) return;
+    window.addEventListener("hashchange", function off() { document.body.classList.remove("party-open"); window.removeEventListener("hashchange", off); });
     var input = document.getElementById("party-n");
     function size() { return Math.min(Math.max(parseInt(input.value, 10) || 2, 2), MAX_GROUP); }
     function done(n) {
       store("set", App.KEY.PARTY, farmDate() + ":" + n);
       if (n > 1) track("group", { value: String(n) });
       box.outerHTML = partyCard();
+      document.body.classList.remove("party-open");
+      if (App.tour) App.tour.maybeStart("start"); // the first-visit tour waits until they have answered
     }
     box.querySelectorAll("[data-party]").forEach(function (b) {
       b.addEventListener("click", function () {

@@ -61,6 +61,7 @@
     maybeStart: function (route) {
       if (App.store("get", KEY) || layer || !App.lang) return;
       if (route !== "start" && route !== "passport") return;
+      if (document.getElementById("party-count")) return; // the "Who is visiting?" question comes first (start.js starts the tour after it)
       var hash = location.hash;
       // Start only if the visitor is still on the same page (they may already have moved on, e.g. to a bee story).
       setTimeout(function () { if (location.hash === hash && !App.store("get", KEY)) App.tour.start(); }, 700);

@@ -9,7 +9,7 @@ and collect stamps. No app to download, no login, no personal data, and it keeps
 **The Honey Passport (9 QR codes):** a local guide leads the group, and the QR signs fill in the details.
 | Sign | Opens | What happens |
 |---|---|---|
-| Start (entrance) | `#/start?from=qr` | Mr Meldi's welcome video, check-in (counted; "Just me" or "A group" + number of people), how the passport works |
+| Start (entrance) | `#/start?from=qr` | Mr Meldi's welcome video, check-in (counted; a pop-up they must answer: "Just me" or "A group" + number of people), how the passport works |
 | Hive 1–7 | `#/bee/<id>?from=qr` | A stamp is added and the bee's story opens: GIF + text + voice, one page at a time with arrows |
 | Finish (exit) | `#/end?from=qr` | Wrap-up; with all 7 stamps the visitor gets the Honey Expert badge to show at reception and save |
 

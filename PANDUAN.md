@@ -14,7 +14,7 @@ Pemandu lokal memimpin rombongan. Di kebun ada **9 papan QR**:
 
 | Papan | Letak | Saat dipindai |
 |---|---|---|
-| MULAI | Pintu masuk | Check-in pengunjung (dihitung; "Saya sendiri" atau "Rombongan" + jumlah orang), video sambutan Pak Meldi, cara bermain |
+| MULAI | Pintu masuk | Check-in pengunjung (dihitung; jendela yang wajib dijawab: "Saya sendiri" atau "Rombongan" + jumlah orang), video sambutan Pak Meldi, cara bermain |
 | 1 sampai 7 | Di setiap sarang | Cerita lebah itu: animasi GIF + teks + suara, halaman demi halaman. Pengunjung dapat 1 cap |
 | SELESAI | Pintu keluar | Jika 7 cap lengkap: lencana "Ahli Madu" (bisa disimpan sebagai gambar) |
 
