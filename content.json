@@ -155,6 +155,11 @@
         "en": "Natural honey in small sticks. Easy to carry and share.",
         "id": "Madu alami dalam stik kecil. Mudah dibawa dan dibagi.",
         "zh": "小条装天然蜂蜜，方便携带和分享。"
+      },
+      "priceNote": {
+        "en": "or 1 stick: Rp5,000",
+        "id": "atau 1 stik: Rp5,000",
+        "zh": "单条：Rp5,000"
       }
     },
     {
@@ -2370,5 +2375,5 @@
       "logo": "assets/logo-192.png"
     }
   },
-  "_productsNote": "Shop (js/pages/shop.js): products[] with group 'honey' or 'more', name, size (text or {en,id,zh}), price (empty = 'Ask at reception'), image (assets/photos/shop-*.webp, 480x600), description. Prices from the farm's price list, 16 Dec 2026."
+  "_productsNote": "Shop (js/pages/shop.js): products[] with group 'honey' or 'more', name, size (text or {en,id,zh}), price (empty = 'Ask at reception'), optional priceNote {en,id,zh} (a second price, e.g. 1 stick), image (assets/photos/shop-*.webp, 480x600), description. Prices from the farm's price list, 16 Dec 2026."
 }

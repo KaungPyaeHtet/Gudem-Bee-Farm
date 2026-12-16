@@ -351,6 +351,7 @@ body.has-tabs.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h
 .shop-info { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .shop-info h3 { font-size: 1rem; line-height: 1.25; }
 .shop-price { font-size: 1.2rem; font-weight: 900; color: #8A5A00; }
+.shop-price2 { font-size: .9rem; font-weight: 800; color: #8A5A00; background: var(--honey-tint); border-radius: 8px; padding: 2px 8px; width: fit-content; }
 .shop-desc { font-size: .88rem; color: var(--muted); line-height: 1.35; }
 
 /* ---------- FAQ ---------- */

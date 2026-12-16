@@ -11,6 +11,7 @@
         (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(name) + '" loading="lazy" width="480" height="600">' : jarSvg(p.color, name)) +
         (size ? '<span class="shop-size">' + esc(size) + "</span>" : "") + "</div>" +
       '<div class="shop-info"><h3>' + App.withNames(name) + '</h3><div class="shop-price">' + (p.price ? esc(p.price) : ui("askPrice")) + "</div>" +
+        (p.priceNote ? '<div class="shop-price2">' + esc(t(p.priceNote)) + "</div>" : "") +
       '<p class="shop-desc">' + App.withNames(t(p.description)) + "</p></div></article>";
   }
   function group(id, title, ic) {
