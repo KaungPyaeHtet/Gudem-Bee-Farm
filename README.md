@@ -110,7 +110,13 @@ If the repository moves to another account, update `REPO` there too, then run `n
 - **Accounts:** the GitHub repository, the Vercel project and the OAuth App belong to an account the farm controls,
   with at least two people who can log in. Move them before a student leaves.
 - **Node.js on Vercel:** Project Settings → Node.js Version: choose the newest offered (old ones are retired).
-- **Backups:** Statistics → choose All → Download (CSV) every month; keep it in the farm's Google Drive.
+- **Backups:** automatic. On the 1st of every month a GitHub Action (`.github/workflows/monthly-backup.yml`) saves all
+  statistics into the **`backups` branch** of the repository: `stats-all.csv` (every day), `months/YYYY-MM.csv` (one
+  file per finished month, never changed) and `switches.json`. That branch is never published, so the numbers stay
+  private. Setup once: GitHub repository → Settings → Secrets and variables → Actions → New repository secret
+  `STATS_PIN` = the staff PIN (change it there too if the PIN changes). Run it by hand: Actions → Monthly backup → Run
+  workflow. A failed run e-mails the repository owner. An extra copy now and then (Statistics → All → Download CSV,
+  kept in the farm's Google Drive) does not hurt.
 - **Editor:** open `/cms/` and sign in. If it ever stops working, the guide is not affected; content.json can still be
   edited by hand, and `cms/vendor/VERSION.txt` explains how to update or swap the editor program.
 - **QR signs:** never rename or delete the Vercel project (`gudem-bee-farm.vercel.app` is printed on every sign).
@@ -133,6 +139,7 @@ The staff PIN opens the statistics (`#/admin`) and the QR posters (`#/signs`). *
    Copy the 64 characters (not the trailing `-`).
 2. Paste it as `STAFF_PIN_HASH` in **both** `js/core.js` (the PIN screen) and `api/_pin.js` (the server, used by the statistics and the Bees & shop switches). They must match.
 3. Bump `CACHE_VERSION` in `sw.js` so phones load the new version.
+   Also update the GitHub secret `STATS_PIN` (Settings → Secrets and variables → Actions) so the monthly backup keeps working.
 4. Run `node tools/check.mjs` ("All good"), commit and push to `main`.
 5. Test on the live site: the new PIN opens `#/admin`, the old one is refused. Tell staff the new PIN in person.
    The staff QR card does not change.

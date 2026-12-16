@@ -170,6 +170,8 @@ tools/check.mjs     content + wiring checker: run `node tools/check.mjs` before 
 tools/make-cms-config.mjs  builds cms/config.yml (the content editor's forms) from content.json
 cms/                content editor for the farm team (/cms/): index.html, config.yml, vendor/ (Sveltia CMS, pinned)
 vercel.json         publish gate: Vercel runs the checker before every deployment
+tools/backup-stats.mjs  statistics backup (CSV + switches); run monthly by .github/workflows/monthly-backup.yml into the
+                    unpublished `backups` branch (secret STATS_PIN). Never write backups into main (Vercel publishes main).
 PANDUAN.md          maintenance guide in Bahasa Indonesia for students (keep it in sync)
 README.md           guide for the farm team (English)
 openspec/           OpenSpec workflow for planning bigger changes (proposal → specs → tasks)

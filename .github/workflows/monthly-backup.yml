@@ -1,0 +1,57 @@
+# Monthly backup of the visitor statistics into the "backups" branch of this repository (kept forever, with history).
+# Runs on the 1st of every month at 09:00 Bintan time, and by hand: GitHub -> Actions -> Monthly backup -> Run workflow.
+# Needs one repository secret: STATS_PIN = the staff PIN (Settings -> Secrets and variables -> Actions).
+# The "backups" branch is never published as a website (its vercel.json turns deployments off), so the numbers stay private.
+name: Monthly backup
+
+on:
+  schedule:
+    - cron: "0 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Open the backups branch (created the first time)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin backups 2>/dev/null; then
+            git worktree add -B backups bk FETCH_HEAD
+          else
+            git worktree add --detach bk
+            cd bk && git checkout --orphan backups && git rm -rf -q . && cd ..
+          fi
+
+      - name: Download the statistics
+        env:
+          STATS_PIN: ${{ secrets.STATS_PIN }}
+        run: node tools/backup-stats.mjs bk
+
+      - name: Save them in the backups branch
+        working-directory: bk
+        run: |
+          printf '{\n  "git": { "deploymentEnabled": false }\n}\n' > vercel.json
+          printf '# Gudem Bee Farm statistics backups\n\nMade every month by .github/workflows/monthly-backup.yml on the main branch.\n\n- stats-all.csv: every day since 16 Dec 2026 (one row per day, Total at the bottom)\n- months/YYYY-MM.csv: one file per finished month, never changed\n- switches.json: which bees and products were switched off\n\nOpen the CSV files in Excel or Google Sheets. Older versions: see the history of this branch.\n' > README.md
+          git add -A
+          if git diff --cached --quiet; then echo "No changes since the last backup."; exit 0; fi
+          git commit -q -m "Statistics backup $(date -u +%Y-%m-%d)"
+          git push origin backups

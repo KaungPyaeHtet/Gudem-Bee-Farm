@@ -224,7 +224,11 @@ Shop, Bees and stories, Welcome page, Help and map, Passport and finish, Buttons
 - **Akun:** repositori GitHub, proyek Vercel dan OAuth App dimiliki akun yang dikuasai kebun, dengan minimal dua orang yang
   bisa login. Pindahkan sebelum mahasiswa pergi.
 - **Node.js di Vercel:** Project Settings → Node.js Version: pilih versi terbaru yang tersedia.
-- **Cadangan:** Statistik → Semua → Unduh (CSV) setiap bulan; simpan di Google Drive kebun.
+- **Cadangan:** otomatis. Setiap tanggal 1, GitHub Action (`.github/workflows/monthly-backup.yml`) menyimpan semua
+  statistik ke **branch `backups`** di repositori (`stats-all.csv`, `months/YYYY-MM.csv`, `switches.json`). Branch itu
+  tidak pernah dipublikasikan, jadi angkanya tetap privat. Sekali saja: GitHub → Settings → Secrets and variables →
+  Actions → New repository secret `STATS_PIN` = PIN staf (ganti juga di sana jika PIN diganti). Menjalankan manual:
+  Actions → Monthly backup → Run workflow.
 - **Editor:** buka `/cms/` dan login. Jika editor berhenti bekerja, panduan tidak terpengaruh; content.json tetap bisa
   diedit manual.
 - **Papan QR:** jangan pernah mengganti nama atau menghapus proyek Vercel (alamatnya tercetak di setiap papan).
