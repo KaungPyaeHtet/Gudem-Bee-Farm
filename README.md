@@ -21,8 +21,9 @@ the logo and the language button. Bee story pages show only the story (no bars).
 camera app). It only follows Gudem Bee Farm signs.
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
 **Owner statistics:** scan the staff QR card, or open `<site>/#/admin` and type the staff PIN (ask the owner; it is not written in the repo). The QR posters page (`#/signs`) asks for the same PIN. Daily counts are kept forever (no automatic deletion).
-The Finish page asks two one-tap questions (visit rating, home country). On the dashboard, **Download all data (CSV)** saves
-every day as a spreadsheet file: do it once a month as a backup and for reports.
+The Finish page asks two one-tap questions (visit rating, Indonesia / Foreign). The dashboard filters by Day, Month, Year
+or All; **Download this period (CSV)** saves it as a spreadsheet (choose All once a month as a backup and for reports).
+To change the staff PIN, see "Change the staff PIN" below.
 
 ---
 
@@ -59,6 +60,24 @@ monthly as a backup). "Visitors" on the dashboard means people checked in at the
 Without steps 1–2 the guide still works normally. It just doesn't count.
 
 ---
+
+### Change the staff PIN
+The staff PIN opens the statistics (`#/admin`) and the QR posters (`#/signs`). **Never write the PIN itself in any file**
+(the repo can be read by others). Only its SHA-256 hash (64 random-looking letters and digits) is stored.
+
+1. Pick the new PIN and make its hash (replace `123456`):
+   - Mac: `printf '123456' | shasum -a 256`
+   - Linux: `printf '123456' | sha256sum`
+   - Windows PowerShell: `[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('123456'))).Replace('-','').ToLower()`
+
+   Copy the 64 characters (not the trailing `-`).
+2. Paste it as `STAFF_PIN_HASH` in **both** `js/core.js` (the PIN screen) and `api/stats.js` (the server). They must match.
+3. Bump `CACHE_VERSION` in `sw.js` so phones load the new version.
+4. Run `node tools/check.mjs` ("All good"), commit and push to `main`.
+5. Test on the live site: the new PIN opens `#/admin`, the old one is refused. Tell staff the new PIN in person.
+   The staff QR card does not change.
+
+(The `STAFF_PIN` env var on Vercel only changes the server check, not the PIN screen, so use the steps above.)
 
 ## How to edit the content (for the farm team)
 

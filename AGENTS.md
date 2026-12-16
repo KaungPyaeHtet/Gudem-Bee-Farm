@@ -157,7 +157,7 @@ openspec/           OpenSpec workflow for planning bigger changes (proposal → 
 - Bee names and scientific names are "do not translate": show them with `App.nm()` (or `App.withNames()` for text
   that contains them), or phone translators turn "Terminata" into "Termination".
 - Bees are ordered by `sign` (1–7, the number on the farm's map board). "Next hive" = lowest number not found yet.
-- Owner stats: live at `<site>/#/admin` (staff PIN; counts are anonymous). Only the PIN's SHA-256 is in the code (`STAFF_PIN_HASH` in js/core.js and api/stats.js; change both, or set `STAFF_PIN` on Vercel for the server); never write the PIN itself in the repo. Opened from localhost, the dashboard reads the live numbers from
+- Owner stats: live at `<site>/#/admin` (staff PIN; counts are anonymous). Only the PIN's SHA-256 is in the code (`STAFF_PIN_HASH` in js/core.js and api/stats.js; change both, or set `STAFF_PIN` on Vercel for the server); never write the PIN itself in the repo. Step-by-step for the team: README "Change the staff PIN" / PANDUAN "Mengganti PIN staf". Opened from localhost, the dashboard reads the live numbers from
   `farm.siteUrl` (api/stats.js allows only localhost origins); local test visits are never counted.
 - Test on a phone-sized screen in all three languages: `python3 -m http.server 8080`, open `http://localhost:8080`.
   `/api/*` only runs on Vercel; locally stats calls fail quietly (that is fine).

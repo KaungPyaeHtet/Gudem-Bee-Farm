@@ -180,3 +180,26 @@ Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan 
 Dasbor bisa difilter per Hari, Bulan (Jan sampai Des), Tahun, atau Semua. Tombol **Unduh periode ini (CSV)** menyimpan
 periode yang dipilih sebagai file spreadsheet (satu baris per hari, total di bawah). Pilih "Semua" sebulan sekali sebagai
 cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang yang check-in di pintu masuk. Penghitungan dimulai ulang pada 16 Des 2026.
+
+### Mengganti PIN staf
+PIN staf membuka Statistik (`#/admin`) dan papan QR (`#/signs`). **Jangan pernah menulis PIN itu sendiri di file mana pun**
+(repo bisa dilihat orang lain). Yang disimpan hanya "sidik jari" PIN (hash SHA-256): 64 huruf/angka acak.
+
+1. Pilih PIN baru (misalnya 6 angka). Buat hash-nya di Terminal:
+   - Mac: `printf '123456' | shasum -a 256`
+   - Linux: `printf '123456' | sha256sum`
+   - Windows (PowerShell): `[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes('123456'))).Replace('-','').ToLower()`
+
+   Ganti `123456` dengan PIN baru. Salin 64 huruf/angka yang muncul (tanpa tanda `-` di belakangnya).
+2. Tempel hash itu di **dua** tempat, menggantikan yang lama (cari `STAFF_PIN_HASH`):
+   - `js/core.js` (yang memeriksa PIN di layar)
+   - `api/stats.js` (server yang memberi angka statistik)
+
+   Keduanya harus sama. Kalau hanya satu yang diganti, PIN baru akan ditolak.
+3. Di `sw.js`, naikkan `CACHE_VERSION` (misalnya `gudem-shell-v105` → `gudem-shell-v106`) supaya ponsel memuat versi baru.
+4. Jalankan `node tools/check.mjs` (harus "All good"), lalu simpan dan publish (lihat bagian 6).
+5. Coba: buka `<situs>/#/admin`, ketik PIN baru (harus terbuka) dan PIN lama (harus ditolak).
+6. Beri tahu staf PIN baru secara langsung (bukan lewat grup chat atau file). Kartu QR staf tidak perlu dicetak ulang.
+
+Catatan: di Vercel juga bisa diisi variabel `STAFF_PIN`, tetapi itu hanya mengganti PIN di server, bukan di layar.
+Jadi tetap pakai langkah di atas.
