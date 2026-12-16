@@ -304,7 +304,7 @@ var App = window.App = {
   // Make every tool above available as App.<name>.
   // Staff pages (#/admin, #/signs) open only with the staff PIN. Only its SHA-256 fingerprint is kept here;
   // the stats server checks the same PIN again (api/stats.js). Remembered in this browser tab until "Lock".
-  var STAFF_PIN_HASH = "ec8fd213b99e34d381f205f640bb42bf16bbcc781e17437656ae8d1c0bb0f4f6";
+  var STAFF_PIN_HASH = "6d036232c409dd5d717c895d8d695d9e1750d9062a13788bb2dda8dad603a5c5";
   function sha256(text) {
     if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.reject();
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {

@@ -5,7 +5,7 @@
 const crypto = require("crypto");
 const { configured, pipeline, farmDate } = require("./_redis");
 
-const STAFF_PIN_HASH = "ec8fd213b99e34d381f205f640bb42bf16bbcc781e17437656ae8d1c0bb0f4f6";
+const STAFF_PIN_HASH = "6d036232c409dd5d717c895d8d695d9e1750d9062a13788bb2dda8dad603a5c5";
 function pinOk(given) {
   if (typeof given !== "string" || !given) return false;
   const want = process.env.STAFF_PIN ? crypto.createHash("sha256").update(process.env.STAFF_PIN).digest() : Buffer.from(STAFF_PIN_HASH, "hex");
