@@ -43,7 +43,7 @@ Keep everything simple enough for them: plain words, small files, no new tools.
 - **Animation:** the bee GIFs, Mr Meldi's video, and small looping animations inside the illustration icons
   (`assets/illus/*.svg`, CSS inside each SVG, switched off for "reduce motion"). Keep animations gentle and looping;
   no animation that blocks reading or delays buttons.
-- **Bee safety labels.** `bees[].temper` is `gentle` (does not bite), `careful` (may bite) or `danger` (bites hard),
+- **Bee safety labels.** `bees[].temper` is `gentle` / `careful` / `danger`, shown as an aggression scale: "Low / Medium / High aggression" (owner's wording, Dec 2026: "does not bite" was too strong a promise),
   from the farm booklet and the owner. It shows on the story header, passport (warning dot + the short "Bee safety" card:
   per label a small looping animation (the team's drawings in `levels.<k>.anim`, e.g. hair cutting / finger nibbling;
   several take turns), the label and the bee tiles (no extra sentences: pictures explain), `content.json` passport.safety) and QR posters.

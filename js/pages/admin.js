@@ -69,7 +69,7 @@
   }
 
   App.pages.admin = function () {
-    var pin = "", today = App.farmDate(), thisYear = +today.slice(0, 4), data = null;
+    var pin = "", today = App.farmDate(), thisYear = +today.slice(0, 4), data = null, ask = 0; // ask: only the newest request is shown (quick taps)
     var f = { kind: "day", day: today, month: +today.slice(5, 7), year: thisYear };
     try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (saved && saved.kind) f = saved; } catch (e) { /* private mode */ }
 
@@ -81,18 +81,19 @@
     function load() {
       try { sessionStorage.setItem(KEY, JSON.stringify(f)); } catch (e) { /* private mode */ }
       if (navigator.onLine === false) return form(ui("adminOffline"));
-      var p = period(f);
+      var p = period(f), mine = ++ask;
       var box = document.getElementById("adm-body");
-      if (box) box.style.opacity = ".4";
+      if (box) { box.style.opacity = ".4"; box.setAttribute("aria-busy", "true"); } // dimmed while the new numbers load
       else app.innerHTML = '<div class="loading"><img class="brand-logo" src="assets/logo-192.png" alt="" width="72" height="72"></div>';
       fetch(statsUrl() + "?from=" + clampFrom(p) + "&to=" + p.to, { headers: { "x-staff-pin": pin }, cache: "no-store" })
         .then(function (r) {
+          if (mine !== ask) throw null; // a newer filter was chosen meanwhile
           if (r.status === 401) { App.staffLock(); throw ui("staffWrongPin"); }
           if (!r.ok) throw ui("adminNotReady");
           return r.json();
         })
-        .then(function (d) { data = d; show(); })
-        .catch(function (m) { form(typeof m === "string" ? m : ui("adminNotReady")); });
+        .then(function (d) { if (mine === ask) { data = d; show(); } })
+        .catch(function (m) { if (m !== null && mine === ask) form(typeof m === "string" ? m : ui("adminNotReady")); });
     }
     function pct(v, tot) { return tot ? Math.round(v / tot * 100) : 0; }
     // One row per answer: name, number, percent, and a bar on a light track (empty track when 0).

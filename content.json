@@ -468,19 +468,19 @@
       "zh": "听 Meldi 先生介绍"
     },
     "temper_gentle": {
-      "en": "Gentle: does not bite",
-      "id": "Jinak: tidak menggigit",
-      "zh": "温和：不咬人"
+      "en": "Low aggression",
+      "id": "Agresivitas rendah",
+      "zh": "攻击性低"
     },
     "temper_careful": {
-      "en": "Careful: may bite",
-      "id": "Hati-hati: bisa menggigit",
-      "zh": "小心：可能会咬人"
+      "en": "Medium aggression",
+      "id": "Agresivitas sedang",
+      "zh": "攻击性中等"
     },
     "temper_danger": {
-      "en": "Danger: bites hard",
-      "id": "Bahaya: gigitan kuat",
-      "zh": "危险：咬人很疼"
+      "en": "High aggression",
+      "id": "Agresivitas tinggi",
+      "zh": "攻击性高"
     },
     "suitTitle": {
       "en": "Want to look closely?",

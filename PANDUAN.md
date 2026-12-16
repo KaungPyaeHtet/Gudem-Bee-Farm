@@ -80,8 +80,8 @@ Untuk mengganti, simpan gambar SVG baru dengan nama yang sama. Untuk menambah ya
 ke daftar `ILLUS` di `js/core.js` dan ke `sw.js`.
 
 ### Label keamanan lebah
-Setiap lebah punya `"temper"`: `gentle` (jinak, tidak menggigit), `careful` (hati-hati, bisa menggigit) atau
-`danger` (bahaya, gigitan kuat). Label ini muncul di papan QR, paspor dan halaman cerita. Untuk lebah `careful` dan
+Setiap lebah punya `"temper"`: `gentle` ("Agresivitas rendah"), `careful` ("Agresivitas sedang") atau
+`danger` ("Agresivitas tinggi"). Label ini muncul di papan QR, paspor dan halaman cerita. Untuk lebah `careful` dan
 `danger`, pengunjung juga melihat saran memakai baju pelindung lebah. Ubah hanya jika pemilik kebun setuju.
 
 ### Suara sambutan Pak Meldi
