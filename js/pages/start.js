@@ -9,10 +9,13 @@
   function highlights() {
     var H = App.C.highlights;
     if (!H || !H.items) return "";
-    return '<section class="section highlights"><h2>' + icon("hex") + esc(t(H.title)) + '</h2><div class="hl-list">' +
-      H.items.map(function (x) {
-        return '<div class="hl-card">' + App.art(x.icon) + '<div><h3>' + esc(t(x.title)) + "</h3><p>" + esc(t(x.text)) + "</p></div></div>";
-      }).join("") + "</div></section>";
+    return '<section class="section highlights"><div class="hl-panel">' +
+      '<img class="hl-logo" src="assets/logo-192.png" alt="" width="48" height="48">' +
+      '<h2 class="hl-title">' + esc(t(H.title)) + "</h2>" +
+      '<div class="hl-list">' + H.items.map(function (x, i) {
+        return '<div class="hl-item"><span class="hl-badge">' + App.art(x.icon) + '<b class="hl-num">' + (i + 1) + "</b></span>" +
+          '<div class="hl-body"><h3>' + esc(t(x.title)) + "</h3><p>" + esc(t(x.text)) + "</p></div></div>";
+      }).join("") + "</div></div></section>";
   }
 
   // "Our story": a short history of the farm (content.json "about"), right under Mr Meldi's welcome.
