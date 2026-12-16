@@ -29,7 +29,7 @@
 
 - [x] 5.1 Write `api/cms-auth.js` (no dependencies): redirect to GitHub OAuth (scope `repo`) with a state value, handle the callback, exchange the code using `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET`, and hand the token to the editor window in the Decap/Sveltia message format; return a clear "not set up yet, see README" page when the env vars are missing; verify with a local run without env vars (message page) and by unit-checking the state/redirect URL
 - [x] 5.2 Point `cms/config.yml` backend at the repo, branch `main`, and `base_url` = the site + `auth_endpoint: api/cms-auth`; verify the generated config contains them and no secret
-- [ ] 5.3 Write the README and PANDUAN steps "Set up editor sign-in" (create the GitHub OAuth App under the farm's account, callback URL, the two Vercel env vars, add editors as collaborators, how to remove one); verify the steps by following them once on the real accounts in task 6.2
+- [x] 5.3 Write the README and PANDUAN steps "Set up editor sign-in" (create the GitHub OAuth App under the farm's account, callback URL, the two Vercel env vars, add editors as collaborators, how to remove one); verify the steps by following them once on the real accounts in task 6.2
 
 ## 5b. Adding bee species (owner request, 16 Dec 2026)
 
@@ -39,6 +39,7 @@
 
 - [x] 6.1 Run `node tools/check.mjs` and the verify-guide browser walk (all pages, 3 languages, 9 posters) to confirm the visitor guide is unchanged; verify no console errors
 - [ ] 6.2 After the owner says "push": create the OAuth App and env vars with the owner, push, sign in at `<site>/cms/`, change a test text, confirm the commit changes only that value and that it appears live within a few minutes, then revert it from the editor history; verify a non-collaborator account cannot save
+  - Done 16 Dec 2026: OAuth App + Vercel env vars set (two fixes found on the way: a trailing dot in the redirect URI, a wrong client secret; the helper now trims codes and names GitHub's reason). Live saves: the first, made from an editor opened before a push, overwrote one new label (restored; docs now say reload first) and was not deployed by Vercel; the second (Bees screen) deployed by itself and changed only its own value. Still open: confirm a non-collaborator cannot save.
 - [x] 6.3 Push a deliberately broken content.json to a preview branch and verify Vercel refuses the deployment while production stays on the previous version
 - [x] 6.4 Add "How to edit with the CMS" (sections, three languages, photos, voices with new file names, undo) to README, PANDUAN and AGENTS, plus the yearly checks (Node version, OAuth App owner, CMS file); verify the docs and the skills mention `/cms/`
 
