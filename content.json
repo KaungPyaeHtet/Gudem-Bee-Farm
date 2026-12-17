@@ -1494,7 +1494,7 @@
       }
     },
     {
-      "min": 6,
+      "min": -1,
       "title": {
         "en": "Almost an Expert",
         "id": "Hampir Ahli",

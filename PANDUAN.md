@@ -194,16 +194,19 @@ Buka `<situs>/#/admin` (atau pindai kartu QR staf) lalu ketik PIN staf. Ada 3 ta
 
 ### Mengedit panduan di browser (editor konten, tanpa kode)
 Buka **`<situs>/cms/`** (misalnya https://gudem-bee-farm.vercel.app/cms/) lalu ketuk **Sign In with GitHub**.
-Staf juga bisa mengetuk **Edit konten** di menu staf. **Guide content** berisi satu layar per bagian (mudah di HP):
-Shop, Bees and stories, Welcome page, Help and map, Passport and finish, Buttons and labels, Credits and other.
-- Setiap teks punya kotak **English** (wajib), **Indonesian** dan **Chinese**. Kotak kosong = teks bahasa Inggris yang tampil.
-- **Tambah produk:** Shop products → Add → isi id (huruf kecil, tanpa spasi), grup, nama, ukuran, harga, deskripsi, foto.
+Staf juga bisa mengetuk **Edit konten** di menu staf. **Isi panduan** berisi satu layar per bagian (mudah di HP):
+Toko, Lebah dan cerita, Halaman Selamat datang, Bantuan dan peta, Paspor dan selesai, Tombol dan label, Kredit dan lainnya.
+Nama kolom dan petunjuknya dalam Bahasa Indonesia; tombol editor sendiri (Save = simpan, Add = tambah, Expand All = buka semua) tetap bahasa Inggris.
+- Setiap teks punya kotak **Inggris** (wajib), **Indonesia** dan **Mandarin**. Kotak kosong = teks bahasa Inggris yang tampil.
+- **Setiap Save langsung tayang untuk pengunjung.** Jangan pernah menulis percobaan (lebah atau produk "test") di editor.
+- **Menghapus:** tombol ✕ selalu bertanya "Hapus ini?" dulu. Tidak sengaja? Pilih Cancel, atau ketuk **Restore** sebelum Save.
+- **Tambah produk:** Produk toko → Add → isi id (huruf kecil, tanpa spasi), grup, nama, ukuran, harga, deskripsi, foto.
   Foto otomatis dikecilkan (WebP, 800 px).
 - **Lebah:** nama, label keamanan, foto (kredit dan lisensi wajib), halaman cerita dan suara. Jangan pernah mengubah id
   atau nomor sarang lebah yang sudah ada (tercetak di papan QR; publish akan ditolak).
-- **Tambah spesies lebah baru:** Bees and stories → Add Bee → id (huruf kecil, misalnya `tetragonula-x`), nomor sarang
+- **Tambah spesies lebah baru:** Lebah dan cerita → Add Bee → id (huruf kecil, misalnya `tetragonula-x`), nomor sarang
   berikutnya, nama, label keamanan, halaman cerita. Simpan, lalu cetak papan QR-nya di halaman staf (Poster QR).
-  Pengelola menambahkan `id: nomor` ke `PRINTED_SIGNS` di `tools/check.mjs`. Lebah baru yang papannya belum dicetak bisa dihapus (titik tiga pada lebah, Delete); lebah yang papannya sudah dicetak tidak bisa (publikasi diblokir): sembunyikan dengan saklar.
+  Pengelola menambahkan `id: nomor` ke `PRINTED_SIGNS` di `tools/check.mjs`. Lebah baru yang papannya belum dicetak bisa dihapus (✕ pada lebah, lalu OK); lebah yang papannya sudah dicetak tidak bisa (publikasi diblokir): sembunyikan dengan saklar.
 - Suara atau foto pengganti: unggah dengan **nama file baru** supaya HP mengambil file yang baru.
 - **Muat ulang (reload) halaman editor sebelum mulai mengedit**, dan jangan dibiarkan terbuka berjam-jam: editor bekerja
   dari salinan konten saat dibuka, jadi perubahan orang lain di antaranya bisa tertimpa.

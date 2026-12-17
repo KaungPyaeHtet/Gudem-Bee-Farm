@@ -11,23 +11,46 @@ export const REPO = "KaungPyaeHtet/Gudem-Bee-Farm"; // owner/name on GitHub: cha
 export const SITE = "https://gudem-bee-farm.vercel.app";
 
 // Section order and names in the editor. Keys not listed here come after, with a generated label.
+// Labels are "Bahasa Indonesia (English)": most editors (farm staff, Politeknik students) read Indonesian first.
+// Hints are in Indonesian. The editor's own buttons (Save, Add, Expand All...) stay English: Sveltia CMS 5.1 has no Indonesian.
 const SECTIONS = {
-  products: ["Shop products", "What visitors can buy. Prices from the farm's price list. Honey: describe taste and texture only, never health effects."],
-  bees: ["Bees and stories", "The bees and their story pages. Add a new species with Add (it gets its own QR sign on the QR posters page). Never change the id or hive number of an existing bee: they are printed in its QR sign. To hide a bee, use the staff page (Bees & shop)."],
-  farm: ["Farm", "Farm name, place, Instagram and Mr Meldi's welcome."],
-  contact: ["Contact", "The farm's phone number on the Help page."],
-  faq: ["Questions (FAQ)", "Questions and answers on the Help page."],
-  funFacts: ["About our honey", "Short facts under the shop. Taste and farm facts only, no health claims."],
-  about: ["Our story", "The farm's history on the Welcome page."],
-  passport: ["Passport", "How it works, tips and the bee safety card."],
-  ranks: ["Ranks", "Finish page ranks by number of bees found."],
-  tour: ["First-visit tour", "Steps of the short tour. Do not change \"target\" (it points at a button)."],
-  posters: ["QR posters", "Texts on the START and FINISH posters."],
-  feedback: ["Finish page questions", "The two one-tap questions. Do not change the ids (they are the stored answers)."],
-  places: ["Map places", "Names and notes of the places on the farm map."],
-  ui: ["Buttons and labels", "Every button and label in the guide. Write {bees} instead of a number of bees; keep words in {curly brackets} as they are."],
-  credits: ["Credits", "Who made the guide (Welcome and Help pages). Logos only from official files."],
-  languages: ["Languages", "The guide's languages. Do not change."],
+  products: ["Produk toko (Shop products)", "Apa yang bisa dibeli pengunjung. Harga dari daftar harga kebun. Madu: tulis rasa dan tekstur saja, jangan khasiat kesehatan."],
+  bees: ["Lebah dan cerita (Bees and stories)", "Lebah dan halaman ceritanya. Spesies baru: tombol Add Bee (dapat papan QR sendiri di halaman Poster QR). Jangan ubah id atau nomor sarang lebah yang sudah ada: keduanya tercetak di papan QR. Menyembunyikan lebah: halaman staf (Lebah & toko)."],
+  farm: ["Kebun (Farm)", "Nama kebun, tempat, Instagram dan sambutan Pak Meldi."],
+  contact: ["Kontak (Contact)", "Nomor telepon kebun di halaman Bantuan."],
+  faq: ["Pertanyaan (FAQ)", "Pertanyaan dan jawaban di halaman Bantuan."],
+  funFacts: ["Tentang madu kami (About our honey)", "Fakta singkat di bawah toko. Hanya rasa dan fakta kebun, tanpa klaim kesehatan."],
+  about: ["Kisah kami (Our story)", "Sejarah kebun di halaman Selamat datang."],
+  passport: ["Paspor (Passport)", "Cara kerja, tips dan kartu keamanan lebah."],
+  ranks: ["Peringkat (Ranks)", "Peringkat di halaman Selesai menurut jumlah lebah yang ditemukan."],
+  tour: ["Tur kunjungan pertama (First-visit tour)", "Langkah-langkah tur singkat. Jangan ubah \"target\" (menunjuk ke sebuah tombol)."],
+  posters: ["Poster QR (QR posters)", "Teks di poster START dan FINISH."],
+  feedback: ["Pertanyaan halaman Selesai (Finish page questions)", "Dua pertanyaan sekali ketuk. Jangan ubah id-nya (itu jawaban yang disimpan)."],
+  places: ["Tempat di peta (Map places)", "Nama dan catatan tempat di peta kebun."],
+  ui: ["Tombol dan label (Buttons and labels)", "Semua tombol dan label di panduan. Nama kolom di sini teknis: kotak Inggris (English) menunjukkan teksnya. Tulis {bees}, bukan angka jumlah lebah; kata dalam {kurung kurawal} biarkan apa adanya."],
+  credits: ["Kredit (Credits)", "Siapa yang membuat panduan (halaman Selamat datang dan Bantuan). Logo hanya dari file resmi."],
+  languages: ["Bahasa (Languages)", "Bahasa panduan. Jangan diubah."],
+};
+
+// What one item of a list is called: the editor's button then says "Add Produk", "Add Halaman"...
+const SINGULAR = { products: "Produk", "bees.*.story": "Halaman", faq: "Pertanyaan", funFacts: "Fakta", places: "Tempat",
+  ranks: "Peringkat", tour: "Langkah", highlights: "Keistimewaan" };
+
+// Field names in Indonesian (English). Keys not listed (mostly the technical names in "Buttons and labels") keep an
+// English label made from the key.
+const NAMES = {
+  name: "Nama (Name)", short: "Nama pendek (Short name)", scientific: "Nama ilmiah (Scientific name)", temper: "Label keamanan (Safety label)",
+  product: "Produk (Product)", photo: "Foto (Photo)", credit: "Kredit foto (Credit)", license: "Lisensi (License)", link: "Tautan (Link)",
+  src: "File (Source)", fit: "Tampilan foto (Fit)", story: "Halaman cerita (Story pages)", title: "Judul (Title)", text: "Teks (Text)",
+  tag: "Label kecil (Tag)", suit: "Kartu baju lebah (Bee suit card)", voice: "Suara (Voice)", gif: "Animasi lebah (Animation)", id: "Id",
+  sign: "Nomor sarang (Hive number)", group: "Kelompok (Group)", size: "Ukuran (Size)", price: "Harga (Price)",
+  description: "Deskripsi (Description)", image: "Foto (Image)", q: "Pertanyaan (Question)", a: "Jawaban (Answer)", note: "Catatan (Note)",
+  min: "Minimal lebah (Bees needed)", target: "Target (teknis)", items: "Daftar (Items)", label: "Label", steps: "Langkah (Steps)",
+  tips: "Tips", quote: "Kutipan (Quote)", number: "Nomor (Number)", num: "Nomor (Number)", code: "Kode (Code)", host: "Tuan rumah (Host)",
+  orgs: "Organisasi (Organisations)", logo: "Logo", with: "Bersama (Together with)", place: "Tempat (Place)", video: "Video",
+  poster: "Gambar awal video (Poster)", instagram: "Instagram", guide: "Pemandu: Pak Meldi (Guide)", points: "Poin (Points)",
+  rate: "Penilaian (Rating)", from: "Asal pengunjung (Where from)", safety: "Keamanan lebah (Bee safety)", startTitle: "Judul START (Start title)",
+  startBubble: "Teks START (Start text)", endTitle: "Judul FINISH (Finish title)", endBubble: "Teks FINISH (Finish text)",
 };
 
 // Per-field settings by path ("bees.*.id" = the id of every bee). Anything not listed is inferred from the content.
@@ -37,28 +60,29 @@ const LIST_SUMMARY = {
 };
 const OVERRIDES = {
   bees: { allow_add: true, allow_remove: true, allow_reorder: false, label_singular: "Bee",
-    hint: "Delete (three dots on a bee): only for a new bee whose QR sign is not printed yet. A printed bee cannot be deleted (publishing is blocked); hide it with the staff switch instead." },
-  "bees.*.id": { required: true, pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and - only"],
-    hint: "New bee: a short lowercase id, e.g. tetragonula-x (it goes into the QR code). Existing bee: never change it (its printed QR sign would stop working; publishing is blocked)." },
-  "bees.*.sign": { required: true, pattern: ["^[0-9]+$", "Numbers only, e.g. 8"], hint: "Hive number shown on the map, passport and QR poster. New bee: the next free number (8, 9, ...). Existing bee: never change it." },
-  "bees.*.name": { required: true, hint: "Full name in 3 languages, e.g. Itama bee / Lebah Itama / Itama 蜂." },
-  "bees.*.short": { required: true, hint: "Short name shown everywhere, e.g. Itama." },
-  "bees.*.scientific": { hint: "Scientific name, e.g. Heterotrigona itama." },
-  "bees.*.temper": { widget: "select", options: ["gentle", "careful", "danger"], default: "gentle", required: true, hint: "Safety label: gentle = low, careful = medium, danger = high aggression (owner confirms)." },
-  "bees.*.product": { hint: "Id of the shop product made from this bee's honey (e.g. itama), or empty." },
-  "bees.*.photo": { hint: "Free-licence photo only (iNaturalist, Wikimedia Commons). Credit and licence are required." },
+    hint: "Menghapus lebah (✕ di kanan atas lebah, lalu OK): hanya untuk lebah baru yang papan QR-nya belum dicetak. Lebah yang papannya sudah dicetak tidak bisa dihapus (publikasi diblokir); sembunyikan dengan saklar di halaman staf." },
+  "bees.*.id": { required: true, pattern: ["^[a-z0-9-]+$", "Hanya huruf kecil, angka dan - (Lowercase letters, numbers and - only)"],
+    hint: "Lebah baru: id pendek huruf kecil, mis. tetragonula-x (masuk ke kode QR). Lebah yang sudah ada: jangan pernah diubah (papan QR-nya tidak akan berfungsi; publikasi diblokir)." },
+  "bees.*.sign": { required: true, pattern: ["^[0-9]+$", "Hanya angka, mis. 8 (Numbers only)"], hint: "Nomor sarang di peta, paspor dan poster QR. Lebah baru: nomor berikutnya yang kosong (8, 9, ...). Lebah yang sudah ada: jangan diubah." },
+  "bees.*.name": { required: true, hint: "Nama lengkap dalam 3 bahasa, mis. Itama bee / Lebah Itama / Itama 蜂." },
+  "bees.*.short": { required: true, hint: "Nama pendek yang tampil di mana-mana, mis. Itama." },
+  "bees.*.scientific": { hint: "Nama ilmiah, mis. Heterotrigona itama." },
+  "bees.*.temper": { widget: "select", options: [{ label: "Rendah (gentle)", value: "gentle" }, { label: "Sedang (careful)", value: "careful" }, { label: "Tinggi (danger)", value: "danger" }], default: "gentle", required: true, hint: "Tingkat agresi lebah terhadap orang: rendah, sedang atau tinggi (dikonfirmasi pemilik)." },
+  "bees.*.product": { hint: "Id produk toko dari madu lebah ini (mis. itama), atau kosong." },
+  "bees.*.photo": { hint: "Hanya foto berlisensi bebas (iNaturalist, Wikimedia Commons). Kredit dan lisensi wajib diisi." },
   "bees.*.photo.credit": { required: true }, "bees.*.photo.license": { required: true },
-  "bees.*.story": { hint: "5-6 pages. The bee speaks: first person, 2-3 short sentences. Honey: taste and texture only, no health claims." },
-  "bees.*.story.*.photo": { hint: "Write bee in \"src\" to show the bee's main photo. Your own photo needs credit and licence (publishing stops without them)." },
-  "bees.*.story.*.voice": { hint: "Processed MP3 (mono, 20 kbps). Upload a replaced recording under a NEW file name so phones fetch it." },
-  products: { hint: "Order here = order in the shop." },
-  "products.*.id": { hint: "Short id, lowercase, no spaces (e.g. honey-jar). Do not change it later (used by the staff switches)." , pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and - only"] },
-  "products.*.group": { widget: "select", options: [{ label: "Our honey", value: "honey" }, { label: "More from the farm", value: "more" }] },
-  "products.*.price": { required: false, hint: "Like Rp250,000. Empty = \"Ask at reception\"." },
-  "products.*.description": { hint: "Taste, texture or use only. Never say it treats or prevents illness." },
-  "products.*.image": { hint: "The product photo (upright, product in the middle). It is made small automatically." },
-  "ranks.*.min": { hint: "Bees needed for this rank." },
-  "tour.*.target": { hint: "Technical: which button the step points at. Leave as it is." },
+  "bees.*.story": { hint: "5-6 halaman. Lebah bercerita sendiri: orang pertama, 2-3 kalimat pendek. Madu: rasa dan tekstur saja, tanpa klaim kesehatan." },
+  "bees.*.story.*.photo": { hint: "Tulis bee di \"src\" untuk menampilkan foto utama lebah. Foto sendiri wajib ada kredit dan lisensi (tanpa itu publikasi berhenti)." },
+  "bees.*.story.*.voice": { hint: "MP3 yang sudah diolah (mono, 20 kbps). Rekaman pengganti: unggah dengan nama file BARU agar ponsel mengambilnya." },
+  highlights: { label: "Keistimewaan Gudem (Why Gudem is special)", hint: "Tiga keunggulan kebun di halaman Selamat datang, dengan kata-kata pemilik." },
+  products: { hint: "Urutan di sini = urutan di toko. Menghapus: ✕ lalu OK. Produk habis hari ini? Pakai saklar di halaman staf, jangan dihapus." },
+  "products.*.id": { hint: "Id pendek, huruf kecil, tanpa spasi (mis. honey-jar). Jangan diubah nanti (dipakai saklar staf)." , pattern: ["^[a-z0-9-]+$", "Hanya huruf kecil, angka dan - (Lowercase letters, numbers and - only)"] },
+  "products.*.group": { widget: "select", options: [{ label: "Madu kami (Our honey)", value: "honey" }, { label: "Lainnya dari kebun (More from the farm)", value: "more" }] },
+  "products.*.price": { required: false, hint: "Seperti Rp250,000. Kosong = \"Tanya di resepsionis\" (Ask at reception)." },
+  "products.*.description": { hint: "Rasa, tekstur atau kegunaan saja. Jangan tulis bahwa madu mengobati atau mencegah penyakit." },
+  "products.*.image": { hint: "Foto produk (tegak, produk di tengah). Otomatis dibuat kecil." },
+  "ranks.*.min": { hint: "Jumlah lebah yang diperlukan untuk peringkat ini. Angka negatif dihitung dari total: -1 = semua lebah kecuali satu (\"Tinggal satu lagi!\"). Peringkat terakhir = semua lebah." },
+  "tour.*.target": { hint: "Teknis: tombol yang ditunjuk langkah ini. Biarkan apa adanya." },
   "feedback.rate.*.id": { readonly: true }, "feedback.from.*.id": { readonly: true },
   languages: { readonly: true },
   "credits.orgs.*.logo": { readonly: true },
@@ -82,7 +106,7 @@ function merge(values) {
 
 function field(key, value, path, problems) {
   const o = OVERRIDES[path] || {};
-  const base = { name: key, label: SECTIONS[path] ? SECTIONS[path][0] : label(key) };
+  const base = { name: key, label: SECTIONS[path] ? SECTIONS[path][0] : (!path.startsWith("ui.") && NAMES[key]) || label(key) };
   if (SECTIONS[path]) base.hint = SECTIONS[path][1];
   if (key.startsWith("_") || HIDDEN_KEYS.has(key)) return { name: key, widget: "hidden" };
   let samples = value && value.__merged ? value.__merged : [value];
@@ -94,12 +118,12 @@ function field(key, value, path, problems) {
     const voice = /(^|\.)voice$/.test(path);
     const media = voice ? { widget: "file", accept: "audio/mpeg,.mp3", media_folder: FOLDERS.voice, public_folder: FOLDERS.voice, media_libraries: { default: { config: { max_file_size: 512000 } } } } : null;
     const long = samples.some((v) => v && String(v.en || "").length > 70);
-    const sub = (l, req) => Object.assign({ name: l, label: { en: "English", id: "Indonesian", zh: "Chinese" }[l], required: req }, media || { widget: long ? "text" : "string" });
+    const sub = (l, req) => Object.assign({ name: l, label: { en: "Inggris (English)", id: "Indonesia (Indonesian)", zh: "Mandarin (Chinese)" }[l], required: req }, media || { widget: long ? "text" : "string" });
     f = Object.assign(base, { widget: "object", required: false, fields: [sub("en", !voice), sub("id", false), sub("zh", false)] }); // optional group; English required once it is used
   } else if (kind === "list") {
     const items = samples.flat();
     const shape = merge(items);
-    f = Object.assign(base, { widget: "list", collapsed: true, required: false });
+    f = Object.assign(base, { widget: "list", collapsed: true, required: false, label_singular: SINGULAR[path] || "Item" });
     if (shape && typeof shape === "object" && !isText(shape)) {
       f.fields = Object.keys(shape).map((k) => field(k, shape[k], `${path}.*.${k}`, problems));
       if (LIST_SUMMARY[path]) f.summary = LIST_SUMMARY[path];
@@ -123,7 +147,7 @@ function field(key, value, path, problems) {
       const folder = FOLDERS[key] || FOLDERS.default;
       f = Object.assign(base, { widget: "image", choose_url: true, media_folder: folder, public_folder: folder, required: false });
       // Bee animations are animated WebP made with tools/optimize.sh: no conversion (it would make them still), max 200 KB.
-      if (key === "gif") Object.assign(f, { hint: "Animated WebP made with  sh tools/optimize.sh  (about 30 KB). It is not converted here.",
+      if (key === "gif") Object.assign(f, { hint: "WebP animasi dibuat dengan  sh tools/optimize.sh  (sekitar 30 KB). Di sini tidak diubah.",
         media_libraries: { default: { config: { max_file_size: 200000, transformations: {} } } } });
     } else if (isMedia) {
       const folder = FOLDERS[key] || FOLDERS.voice;
@@ -139,17 +163,17 @@ function field(key, value, path, problems) {
 // lists ALL top-level sections, the ones it does not edit as hidden fields: then saving one screen keeps every other part
 // and the order of the file unchanged (tested: two screens saved one after the other keep both changes).
 const SCREENS = [
-  ["shop", "Shop", "storefront", "Products, prices and honey facts.", ["products", "funFacts"]],
-  ["bees", "Bees and stories", "emoji_nature", "Bees, their story pages, photos and voices. Add a new species here.", ["bees"]],
-  ["welcome", "Welcome page", "home", "Why Gudem is special, Our story, farm name and Mr Meldi.", ["highlights", "about", "farm"]],
-  ["help", "Help and map", "help", "Questions (FAQ), phone number and the places on the map.", ["faq", "contact", "places"]],
-  ["passport", "Passport and finish", "badge", "How it works, tips, safety card, ranks, tour, posters and finish questions.", ["passport", "ranks", "tour", "posters", "feedback"]],
-  ["labels", "Buttons and labels", "translate", "Every button and label in the guide, in 3 languages.", ["ui"]],
+  ["shop", "Toko (Shop)", "storefront", "Produk, harga dan fakta madu.", ["products", "funFacts"]],
+  ["bees", "Lebah dan cerita (Bees and stories)", "emoji_nature", "Lebah, halaman cerita, foto dan suara. Tambah spesies baru di sini.", ["bees"]],
+  ["welcome", "Halaman Selamat datang (Welcome page)", "home", "Keistimewaan Gudem, Kisah kami, nama kebun dan Pak Meldi.", ["highlights", "about", "farm"]],
+  ["help", "Bantuan dan peta (Help and map)", "help", "Pertanyaan (FAQ), nomor telepon dan tempat di peta.", ["faq", "contact", "places"]],
+  ["passport", "Paspor dan selesai (Passport and finish)", "badge", "Cara kerja, tips, kartu keamanan, peringkat, tur, poster dan pertanyaan selesai.", ["passport", "ranks", "tour", "posters", "feedback"]],
+  ["labels", "Tombol dan label (Buttons and labels)", "translate", "Semua tombol dan label di panduan, dalam 3 bahasa.", ["ui"]],
 ];
 function screens(fields) {
   const used = new Set(SCREENS.flatMap((x) => x[4]));
   const rest = fields.filter((f) => f.widget !== "hidden" && !used.has(f.name)).map((f) => f.name); // credits, languages, new sections
-  const list = SCREENS.concat([["more", "Credits and other", "info", "Credits, languages and anything else.", rest]]);
+  const list = SCREENS.concat([["more", "Kredit dan lainnya (Credits and other)", "info", "Kredit, bahasa dan bagian lain.", rest]]);
   return list.filter((x) => x[4].length).map(([name, label, icon, description, keys]) => ({
     name, label, icon, description, file: "content.json", format: "json",
     fields: fields.map((f) => (keys.includes(f.name) ? f : { name: f.name, widget: "hidden" })),
@@ -170,8 +194,8 @@ export function buildConfig(C) {
     media_folder: FOLDERS.default, public_folder: FOLDERS.default,
     media_libraries: { default: { config: { max_file_size: 15000000, slugify_filename: true,
       transformations: { raster_image: { format: "webp", quality: 65, width: 800, height: 1200 } } } } },
-    collections: [{ name: "guide", label: "Guide content", icon: "edit_note",
-      description: "Choose a part of the guide. Each text has English (required), Indonesian and Chinese. Saving publishes in about a minute; every save can be undone (GitHub history).",
+    collections: [{ name: "guide", label: "Isi panduan (Guide content)", icon: "edit_note",
+      description: "Pilih bagian panduan. Setiap teks punya Inggris (wajib), Indonesia dan Mandarin. Save langsung tayang untuk pengunjung dalam sekitar 1 menit, jadi jangan menulis percobaan di sini. Setiap simpanan bisa dibatalkan (riwayat GitHub).",
       editor: { preview: false },
       files: screens(fields) }],
   };

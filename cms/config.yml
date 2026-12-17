@@ -44,77 +44,78 @@
   "collections": [
     {
       "name": "guide",
-      "label": "Guide content",
+      "label": "Isi panduan (Guide content)",
       "icon": "edit_note",
-      "description": "Choose a part of the guide. Each text has English (required), Indonesian and Chinese. Saving publishes in about a minute; every save can be undone (GitHub history).",
+      "description": "Pilih bagian panduan. Setiap teks punya Inggris (wajib), Indonesia dan Mandarin. Save langsung tayang untuk pengunjung dalam sekitar 1 menit, jadi jangan menulis percobaan di sini. Setiap simpanan bisa dibatalkan (riwayat GitHub).",
       "editor": {
         "preview": false
       },
       "files": [
         {
           "name": "shop",
-          "label": "Shop",
+          "label": "Toko (Shop)",
           "icon": "storefront",
-          "description": "Products, prices and honey facts.",
+          "description": "Produk, harga dan fakta madu.",
           "file": "content.json",
           "format": "json",
           "fields": [
             {
               "name": "products",
-              "label": "Shop products",
-              "hint": "Order here = order in the shop.",
+              "label": "Produk toko (Shop products)",
+              "hint": "Urutan di sini = urutan di toko. Menghapus: ✕ lalu OK. Produk habis hari ini? Pakai saklar di halaman staf, jangan dihapus.",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Produk",
               "fields": [
                 {
                   "name": "id",
                   "label": "Id",
                   "widget": "string",
                   "required": false,
-                  "hint": "Short id, lowercase, no spaces (e.g. honey-jar). Do not change it later (used by the staff switches).",
+                  "hint": "Id pendek, huruf kecil, tanpa spasi (mis. honey-jar). Jangan diubah nanti (dipakai saklar staf).",
                   "pattern": [
                     "^[a-z0-9-]+$",
-                    "Lowercase letters, numbers and - only"
+                    "Hanya huruf kecil, angka dan - (Lowercase letters, numbers and - only)"
                   ]
                 },
                 {
                   "name": "group",
-                  "label": "Group",
+                  "label": "Kelompok (Group)",
                   "widget": "select",
                   "required": false,
                   "options": [
                     {
-                      "label": "Our honey",
+                      "label": "Madu kami (Our honey)",
                       "value": "honey"
                     },
                     {
-                      "label": "More from the farm",
+                      "label": "Lainnya dari kebun (More from the farm)",
                       "value": "more"
                     }
                   ]
                 },
                 {
                   "name": "name",
-                  "label": "Name",
+                  "label": "Nama (Name)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -122,25 +123,25 @@
                 },
                 {
                   "name": "size",
-                  "label": "Size",
+                  "label": "Ukuran (Size)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -148,20 +149,20 @@
                 },
                 {
                   "name": "price",
-                  "label": "Price",
+                  "label": "Harga (Price)",
                   "widget": "string",
                   "required": false,
-                  "hint": "Like Rp250,000. Empty = \"Ask at reception\"."
+                  "hint": "Seperti Rp250,000. Kosong = \"Tanya di resepsionis\" (Ask at reception)."
                 },
                 {
                   "name": "image",
-                  "label": "Image",
+                  "label": "Foto (Image)",
                   "widget": "image",
                   "choose_url": true,
                   "media_folder": "assets/photos",
                   "public_folder": "assets/photos",
                   "required": false,
-                  "hint": "The product photo (upright, product in the middle). It is made small automatically."
+                  "hint": "Foto produk (tegak, produk di tengah). Otomatis dibuat kecil."
                 },
                 {
                   "name": "color",
@@ -169,30 +170,30 @@
                 },
                 {
                   "name": "description",
-                  "label": "Description",
+                  "label": "Deskripsi (Description)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
                   ],
-                  "hint": "Taste, texture or use only. Never say it treats or prevents illness."
+                  "hint": "Rasa, tekstur atau kegunaan saja. Jangan tulis bahwa madu mengobati atau mencegah penyakit."
                 }
               ],
               "summary": "{{name.en}} · {{price}}"
@@ -215,11 +216,12 @@
             },
             {
               "name": "funFacts",
-              "label": "About our honey",
-              "hint": "Short facts under the shop. Taste and farm facts only, no health claims.",
+              "label": "Tentang madu kami (About our honey)",
+              "hint": "Fakta singkat di bawah toko. Hanya rasa dan fakta kebun, tanpa klaim kesehatan.",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Fakta",
               "fields": [
                 {
                   "name": "icon",
@@ -227,25 +229,25 @@
                 },
                 {
                   "name": "text",
-                  "label": "Text",
+                  "label": "Teks (Text)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -318,9 +320,9 @@
         },
         {
           "name": "bees",
-          "label": "Bees and stories",
+          "label": "Lebah dan cerita (Bees and stories)",
           "icon": "emoji_nature",
-          "description": "Bees, their story pages, photos and voices. Add a new species here.",
+          "description": "Lebah, halaman cerita, foto dan suara. Tambah spesies baru di sini.",
           "file": "content.json",
           "format": "json",
           "fields": [
@@ -330,11 +332,12 @@
             },
             {
               "name": "bees",
-              "label": "Bees and stories",
-              "hint": "Delete (three dots on a bee): only for a new bee whose QR sign is not printed yet. A printed bee cannot be deleted (publishing is blocked); hide it with the staff switch instead.",
+              "label": "Lebah dan cerita (Bees and stories)",
+              "hint": "Menghapus lebah (✕ di kanan atas lebah, lalu OK): hanya untuk lebah baru yang papan QR-nya belum dicetak. Lebah yang papannya sudah dicetak tidak bisa dihapus (publikasi diblokir); sembunyikan dengan saklar di halaman staf.",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Bee",
               "fields": [
                 {
                   "name": "id",
@@ -343,27 +346,27 @@
                   "required": true,
                   "pattern": [
                     "^[a-z0-9-]+$",
-                    "Lowercase letters, numbers and - only"
+                    "Hanya huruf kecil, angka dan - (Lowercase letters, numbers and - only)"
                   ],
-                  "hint": "New bee: a short lowercase id, e.g. tetragonula-x (it goes into the QR code). Existing bee: never change it (its printed QR sign would stop working; publishing is blocked)."
+                  "hint": "Lebah baru: id pendek huruf kecil, mis. tetragonula-x (masuk ke kode QR). Lebah yang sudah ada: jangan pernah diubah (papan QR-nya tidak akan berfungsi; publikasi diblokir)."
                 },
                 {
                   "name": "sign",
-                  "label": "Sign",
+                  "label": "Nomor sarang (Hive number)",
                   "widget": "string",
                   "required": true,
                   "pattern": [
                     "^[0-9]+$",
-                    "Numbers only, e.g. 8"
+                    "Hanya angka, mis. 8 (Numbers only)"
                   ],
-                  "hint": "Hive number shown on the map, passport and QR poster. New bee: the next free number (8, 9, ...). Existing bee: never change it."
+                  "hint": "Nomor sarang di peta, paspor dan poster QR. Lebah baru: nomor berikutnya yang kosong (8, 9, ...). Lebah yang sudah ada: jangan diubah."
                 },
                 {
                   "name": "product",
-                  "label": "Product",
+                  "label": "Produk (Product)",
                   "widget": "string",
                   "required": false,
-                  "hint": "Id of the shop product made from this bee's honey (e.g. itama), or empty."
+                  "hint": "Id produk toko dari madu lebah ini (mis. itama), atau kosong."
                 },
                 {
                   "name": "look",
@@ -375,68 +378,77 @@
                 },
                 {
                   "name": "name",
-                  "label": "Name",
+                  "label": "Nama (Name)",
                   "widget": "object",
                   "required": true,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
                   ],
-                  "hint": "Full name in 3 languages, e.g. Itama bee / Lebah Itama / Itama 蜂."
+                  "hint": "Nama lengkap dalam 3 bahasa, mis. Itama bee / Lebah Itama / Itama 蜂."
                 },
                 {
                   "name": "short",
-                  "label": "Short",
+                  "label": "Nama pendek (Short name)",
                   "widget": "string",
                   "required": true,
-                  "hint": "Short name shown everywhere, e.g. Itama."
+                  "hint": "Nama pendek yang tampil di mana-mana, mis. Itama."
                 },
                 {
                   "name": "scientific",
-                  "label": "Scientific",
+                  "label": "Nama ilmiah (Scientific name)",
                   "widget": "string",
                   "required": false,
-                  "hint": "Scientific name, e.g. Heterotrigona itama."
+                  "hint": "Nama ilmiah, mis. Heterotrigona itama."
                 },
                 {
                   "name": "temper",
-                  "label": "Temper",
+                  "label": "Label keamanan (Safety label)",
                   "widget": "select",
                   "required": true,
                   "options": [
-                    "gentle",
-                    "careful",
-                    "danger"
+                    {
+                      "label": "Rendah (gentle)",
+                      "value": "gentle"
+                    },
+                    {
+                      "label": "Sedang (careful)",
+                      "value": "careful"
+                    },
+                    {
+                      "label": "Tinggi (danger)",
+                      "value": "danger"
+                    }
                   ],
                   "default": "gentle",
-                  "hint": "Safety label: gentle = low, careful = medium, danger = high aggression (owner confirms)."
+                  "hint": "Tingkat agresi lebah terhadap orang: rendah, sedang atau tinggi (dikonfirmasi pemilik)."
                 },
                 {
                   "name": "photo",
-                  "label": "Photo",
+                  "label": "Foto (Photo)",
                   "widget": "object",
                   "collapsed": true,
                   "required": false,
                   "fields": [
                     {
                       "name": "src",
-                      "label": "Src",
+                      "label": "File (Source)",
                       "widget": "image",
                       "choose_url": true,
                       "media_folder": "assets/photos",
@@ -445,25 +457,25 @@
                     },
                     {
                       "name": "credit",
-                      "label": "Credit",
+                      "label": "Kredit foto (Credit)",
                       "widget": "string",
                       "required": true
                     },
                     {
                       "name": "license",
-                      "label": "License",
+                      "label": "Lisensi (License)",
                       "widget": "string",
                       "required": true
                     },
                     {
                       "name": "link",
-                      "label": "Link",
+                      "label": "Tautan (Link)",
                       "widget": "text",
                       "required": false
                     },
                     {
                       "name": "fit",
-                      "label": "Fit",
+                      "label": "Tampilan foto (Fit)",
                       "widget": "string",
                       "required": false
                     },
@@ -472,17 +484,17 @@
                       "widget": "hidden"
                     }
                   ],
-                  "hint": "Free-licence photo only (iNaturalist, Wikimedia Commons). Credit and licence are required."
+                  "hint": "Hanya foto berlisensi bebas (iNaturalist, Wikimedia Commons). Kredit dan lisensi wajib diisi."
                 },
                 {
                   "name": "gif",
-                  "label": "Gif",
+                  "label": "Animasi lebah (Animation)",
                   "widget": "image",
                   "choose_url": true,
                   "media_folder": "assets/gif",
                   "public_folder": "assets/gif",
                   "required": false,
-                  "hint": "Animated WebP made with  sh tools/optimize.sh  (about 30 KB). It is not converted here.",
+                  "hint": "WebP animasi dibuat dengan  sh tools/optimize.sh  (sekitar 30 KB). Di sini tidak diubah.",
                   "media_libraries": {
                     "default": {
                       "config": {
@@ -494,32 +506,33 @@
                 },
                 {
                   "name": "story",
-                  "label": "Story",
+                  "label": "Halaman cerita (Story pages)",
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Halaman",
                   "fields": [
                     {
                       "name": "title",
-                      "label": "Title",
+                      "label": "Judul (Title)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "string"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "string"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "string"
                         }
@@ -527,14 +540,14 @@
                     },
                     {
                       "name": "photo",
-                      "label": "Photo",
+                      "label": "Foto (Photo)",
                       "widget": "object",
                       "collapsed": true,
                       "required": false,
                       "fields": [
                         {
                           "name": "src",
-                          "label": "Src",
+                          "label": "File (Source)",
                           "widget": "image",
                           "choose_url": true,
                           "media_folder": "assets/photos",
@@ -543,52 +556,52 @@
                         },
                         {
                           "name": "credit",
-                          "label": "Credit",
+                          "label": "Kredit foto (Credit)",
                           "widget": "string",
                           "required": false
                         },
                         {
                           "name": "license",
-                          "label": "License",
+                          "label": "Lisensi (License)",
                           "widget": "string",
                           "required": false
                         },
                         {
                           "name": "link",
-                          "label": "Link",
+                          "label": "Tautan (Link)",
                           "widget": "string",
                           "required": false
                         },
                         {
                           "name": "fit",
-                          "label": "Fit",
+                          "label": "Tampilan foto (Fit)",
                           "widget": "string",
                           "required": false
                         }
                       ],
-                      "hint": "Write bee in \"src\" to show the bee's main photo. Your own photo needs credit and licence (publishing stops without them)."
+                      "hint": "Tulis bee di \"src\" untuk menampilkan foto utama lebah. Foto sendiri wajib ada kredit dan lisensi (tanpa itu publikasi berhenti)."
                     },
                     {
                       "name": "text",
-                      "label": "Text",
+                      "label": "Teks (Text)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "text"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "text"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "text"
                         }
@@ -596,13 +609,13 @@
                     },
                     {
                       "name": "voice",
-                      "label": "Voice",
+                      "label": "Suara (Voice)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": false,
                           "widget": "file",
                           "accept": "audio/mpeg,.mp3",
@@ -618,7 +631,7 @@
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "file",
                           "accept": "audio/mpeg,.mp3",
@@ -634,7 +647,7 @@
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "file",
                           "accept": "audio/mpeg,.mp3",
@@ -649,35 +662,35 @@
                           }
                         }
                       ],
-                      "hint": "Processed MP3 (mono, 20 kbps). Upload a replaced recording under a NEW file name so phones fetch it."
+                      "hint": "MP3 yang sudah diolah (mono, 20 kbps). Rekaman pengganti: unggah dengan nama file BARU agar ponsel mengambilnya."
                     },
                     {
                       "name": "suit",
-                      "label": "Suit",
+                      "label": "Kartu baju lebah (Bee suit card)",
                       "widget": "boolean",
                       "required": false
                     },
                     {
                       "name": "tag",
-                      "label": "Tag",
+                      "label": "Label kecil (Tag)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "string"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "string"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "string"
                         }
@@ -685,7 +698,7 @@
                     }
                   ],
                   "summary": "{{title.en}} {{text.en}}",
-                  "hint": "5-6 pages. The bee speaks: first person, 2-3 short sentences. Honey: taste and texture only, no health claims."
+                  "hint": "5-6 halaman. Lebah bercerita sendiri: orang pertama, 2-3 kalimat pendek. Madu: rasa dan tekstur saja, tanpa klaim kesehatan."
                 },
                 {
                   "name": "_storyTodo",
@@ -703,8 +716,7 @@
               "summary": "Hive {{sign}}: {{short}}",
               "allow_add": true,
               "allow_remove": true,
-              "allow_reorder": false,
-              "label_singular": "Bee"
+              "allow_reorder": false
             },
             {
               "name": "farm",
@@ -786,9 +798,9 @@
         },
         {
           "name": "welcome",
-          "label": "Welcome page",
+          "label": "Halaman Selamat datang (Welcome page)",
           "icon": "home",
-          "description": "Why Gudem is special, Our story, farm name and Mr Meldi.",
+          "description": "Keistimewaan Gudem, Kisah kami, nama kebun dan Pak Meldi.",
           "file": "content.json",
           "format": "json",
           "fields": [
@@ -802,33 +814,33 @@
             },
             {
               "name": "farm",
-              "label": "Farm",
-              "hint": "Farm name, place, Instagram and Mr Meldi's welcome.",
+              "label": "Kebun (Farm)",
+              "hint": "Nama kebun, tempat, Instagram dan sambutan Pak Meldi.",
               "widget": "object",
               "collapsed": true,
               "required": false,
               "fields": [
                 {
                   "name": "name",
-                  "label": "Name",
+                  "label": "Nama (Name)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -836,25 +848,25 @@
                 },
                 {
                   "name": "place",
-                  "label": "Place",
+                  "label": "Tempat (Place)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -876,14 +888,14 @@
                 },
                 {
                   "name": "guide",
-                  "label": "Guide",
+                  "label": "Pemandu: Pak Meldi (Guide)",
                   "widget": "object",
                   "collapsed": true,
                   "required": false,
                   "fields": [
                     {
                       "name": "name",
-                      "label": "Name",
+                      "label": "Nama (Name)",
                       "widget": "string",
                       "required": false
                     },
@@ -897,7 +909,7 @@
                     },
                     {
                       "name": "poster",
-                      "label": "Poster",
+                      "label": "Gambar awal video (Poster)",
                       "widget": "image",
                       "choose_url": true,
                       "media_folder": "assets/photos",
@@ -906,13 +918,13 @@
                     },
                     {
                       "name": "voice",
-                      "label": "Voice",
+                      "label": "Suara (Voice)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": false,
                           "widget": "file",
                           "accept": "audio/mpeg,.mp3",
@@ -928,7 +940,7 @@
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "file",
                           "accept": "audio/mpeg,.mp3",
@@ -944,7 +956,7 @@
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "file",
                           "accept": "audio/mpeg,.mp3",
@@ -982,8 +994,8 @@
             },
             {
               "name": "about",
-              "label": "Our story",
-              "hint": "The farm's history on the Welcome page.",
+              "label": "Kisah kami (Our story)",
+              "hint": "Sejarah kebun di halaman Selamat datang.",
               "widget": "object",
               "collapsed": true,
               "required": false,
@@ -994,25 +1006,25 @@
                 },
                 {
                   "name": "title",
-                  "label": "Title",
+                  "label": "Judul (Title)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1020,25 +1032,25 @@
                 },
                 {
                   "name": "quote",
-                  "label": "Quote",
+                  "label": "Kutipan (Quote)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -1046,10 +1058,11 @@
                 },
                 {
                   "name": "points",
-                  "label": "Points",
+                  "label": "Poin (Points)",
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Item",
                   "fields": [
                     {
                       "name": "icon",
@@ -1057,25 +1070,25 @@
                     },
                     {
                       "name": "text",
-                      "label": "Text",
+                      "label": "Teks (Text)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "text"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "text"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "text"
                         }
@@ -1135,7 +1148,7 @@
             },
             {
               "name": "highlights",
-              "label": "Highlights",
+              "label": "Keistimewaan Gudem (Why Gudem is special)",
               "widget": "object",
               "collapsed": false,
               "required": false,
@@ -1146,25 +1159,25 @@
                 },
                 {
                   "name": "title",
-                  "label": "Title",
+                  "label": "Judul (Title)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1172,10 +1185,11 @@
                 },
                 {
                   "name": "items",
-                  "label": "Items",
+                  "label": "Daftar (Items)",
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Item",
                   "fields": [
                     {
                       "name": "icon",
@@ -1183,25 +1197,25 @@
                     },
                     {
                       "name": "title",
-                      "label": "Title",
+                      "label": "Judul (Title)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "string"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "string"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "string"
                         }
@@ -1209,25 +1223,25 @@
                     },
                     {
                       "name": "text",
-                      "label": "Text",
+                      "label": "Teks (Text)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "text"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "text"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "text"
                         }
@@ -1235,7 +1249,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "hint": "Tiga keunggulan kebun di halaman Selamat datang, dengan kata-kata pemilik."
             },
             {
               "name": "_productsNote",
@@ -1245,9 +1260,9 @@
         },
         {
           "name": "help",
-          "label": "Help and map",
+          "label": "Bantuan dan peta (Help and map)",
           "icon": "help",
-          "description": "Questions (FAQ), phone number and the places on the map.",
+          "description": "Pertanyaan (FAQ), nomor telepon dan tempat di peta.",
           "file": "content.json",
           "format": "json",
           "fields": [
@@ -1265,8 +1280,8 @@
             },
             {
               "name": "contact",
-              "label": "Contact",
-              "hint": "The farm's phone number on the Help page.",
+              "label": "Kontak (Contact)",
+              "hint": "Nomor telepon kebun di halaman Bantuan.",
               "widget": "object",
               "collapsed": true,
               "required": false,
@@ -1279,19 +1294,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1299,7 +1314,7 @@
                 },
                 {
                   "name": "number",
-                  "label": "Number",
+                  "label": "Nomor (Number)",
                   "widget": "string",
                   "required": false
                 }
@@ -1307,33 +1322,34 @@
             },
             {
               "name": "faq",
-              "label": "Questions (FAQ)",
-              "hint": "Questions and answers on the Help page.",
+              "label": "Pertanyaan (FAQ)",
+              "hint": "Pertanyaan dan jawaban di halaman Bantuan.",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Pertanyaan",
               "fields": [
                 {
                   "name": "q",
-                  "label": "Q",
+                  "label": "Pertanyaan (Question)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1341,25 +1357,25 @@
                 },
                 {
                   "name": "a",
-                  "label": "A",
+                  "label": "Jawaban (Answer)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -1402,15 +1418,16 @@
             },
             {
               "name": "places",
-              "label": "Map places",
-              "hint": "Names and notes of the places on the farm map.",
+              "label": "Tempat di peta (Map places)",
+              "hint": "Nama dan catatan tempat di peta kebun.",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Tempat",
               "fields": [
                 {
                   "name": "num",
-                  "label": "Num",
+                  "label": "Nomor (Number)",
                   "widget": "number",
                   "value_type": "int",
                   "required": false
@@ -1429,25 +1446,25 @@
                 },
                 {
                   "name": "name",
-                  "label": "Name",
+                  "label": "Nama (Name)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1455,25 +1472,25 @@
                 },
                 {
                   "name": "note",
-                  "label": "Note",
+                  "label": "Catatan (Note)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -1522,9 +1539,9 @@
         },
         {
           "name": "passport",
-          "label": "Passport and finish",
+          "label": "Paspor dan selesai (Passport and finish)",
           "icon": "badge",
-          "description": "How it works, tips, safety card, ranks, tour, posters and finish questions.",
+          "description": "Cara kerja, tips, kartu keamanan, peringkat, tur, poster dan pertanyaan selesai.",
           "file": "content.json",
           "format": "json",
           "fields": [
@@ -1558,18 +1575,19 @@
             },
             {
               "name": "passport",
-              "label": "Passport",
-              "hint": "How it works, tips and the bee safety card.",
+              "label": "Paspor (Passport)",
+              "hint": "Cara kerja, tips dan kartu keamanan lebah.",
               "widget": "object",
               "collapsed": true,
               "required": false,
               "fields": [
                 {
                   "name": "steps",
-                  "label": "Steps",
+                  "label": "Langkah (Steps)",
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Item",
                   "fields": [
                     {
                       "name": "icon",
@@ -1577,25 +1595,25 @@
                     },
                     {
                       "name": "text",
-                      "label": "Text",
+                      "label": "Teks (Text)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "string"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "string"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "string"
                         }
@@ -1609,6 +1627,7 @@
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Item",
                   "fields": [
                     {
                       "name": "icon",
@@ -1616,25 +1635,25 @@
                     },
                     {
                       "name": "text",
-                      "label": "Text",
+                      "label": "Teks (Text)",
                       "widget": "object",
                       "required": false,
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "text"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "text"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "text"
                         }
@@ -1644,7 +1663,7 @@
                 },
                 {
                   "name": "safety",
-                  "label": "Safety",
+                  "label": "Keamanan lebah (Bee safety)",
                   "widget": "object",
                   "collapsed": true,
                   "required": false,
@@ -1663,41 +1682,42 @@
             },
             {
               "name": "ranks",
-              "label": "Ranks",
-              "hint": "Finish page ranks by number of bees found.",
+              "label": "Peringkat (Ranks)",
+              "hint": "Peringkat di halaman Selesai menurut jumlah lebah yang ditemukan.",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Peringkat",
               "fields": [
                 {
                   "name": "min",
-                  "label": "Min",
+                  "label": "Minimal lebah (Bees needed)",
                   "widget": "number",
                   "value_type": "int",
                   "required": false,
-                  "hint": "Bees needed for this rank."
+                  "hint": "Jumlah lebah yang diperlukan untuk peringkat ini. Angka negatif dihitung dari total: -1 = semua lebah kecuali satu (\"Tinggal satu lagi!\"). Peringkat terakhir = semua lebah."
                 },
                 {
                   "name": "title",
-                  "label": "Title",
+                  "label": "Judul (Title)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1705,25 +1725,25 @@
                 },
                 {
                   "name": "text",
-                  "label": "Text",
+                  "label": "Teks (Text)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -1734,11 +1754,12 @@
             },
             {
               "name": "tour",
-              "label": "First-visit tour",
-              "hint": "Steps of the short tour. Do not change \"target\" (it points at a button).",
+              "label": "Tur kunjungan pertama (First-visit tour)",
+              "hint": "Langkah-langkah tur singkat. Jangan ubah \"target\" (menunjuk ke sebuah tombol).",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Langkah",
               "fields": [
                 {
                   "name": "art",
@@ -1746,25 +1767,25 @@
                 },
                 {
                   "name": "text",
-                  "label": "Text",
+                  "label": "Teks (Text)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -1772,43 +1793,43 @@
                 },
                 {
                   "name": "target",
-                  "label": "Target",
+                  "label": "Target (teknis)",
                   "widget": "string",
                   "required": false,
-                  "hint": "Technical: which button the step points at. Leave as it is."
+                  "hint": "Teknis: tombol yang ditunjuk langkah ini. Biarkan apa adanya."
                 }
               ],
               "summary": "{{text.en}}"
             },
             {
               "name": "posters",
-              "label": "QR posters",
-              "hint": "Texts on the START and FINISH posters.",
+              "label": "Poster QR (QR posters)",
+              "hint": "Teks di poster START dan FINISH.",
               "widget": "object",
               "collapsed": true,
               "required": false,
               "fields": [
                 {
                   "name": "startBubble",
-                  "label": "Start Bubble",
+                  "label": "Teks START (Start text)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1816,25 +1837,25 @@
                 },
                 {
                   "name": "startTitle",
-                  "label": "Start Title",
+                  "label": "Judul START (Start title)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1842,25 +1863,25 @@
                 },
                 {
                   "name": "endBubble",
-                  "label": "End Bubble",
+                  "label": "Teks FINISH (Finish text)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1868,25 +1889,25 @@
                 },
                 {
                   "name": "endTitle",
-                  "label": "End Title",
+                  "label": "Judul FINISH (Finish title)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -1896,8 +1917,8 @@
             },
             {
               "name": "feedback",
-              "label": "Finish page questions",
-              "hint": "The two one-tap questions. Do not change the ids (they are the stored answers).",
+              "label": "Pertanyaan halaman Selesai (Finish page questions)",
+              "hint": "Dua pertanyaan sekali ketuk. Jangan ubah id-nya (itu jawaban yang disimpan).",
               "widget": "object",
               "collapsed": true,
               "required": false,
@@ -1908,10 +1929,11 @@
                 },
                 {
                   "name": "rate",
-                  "label": "Rate",
+                  "label": "Penilaian (Rating)",
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Item",
                   "fields": [
                     {
                       "name": "id",
@@ -1928,19 +1950,19 @@
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "string"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "string"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "string"
                         }
@@ -1950,10 +1972,11 @@
                 },
                 {
                   "name": "from",
-                  "label": "From",
+                  "label": "Asal pengunjung (Where from)",
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Item",
                   "fields": [
                     {
                       "name": "id",
@@ -1970,19 +1993,19 @@
                       "fields": [
                         {
                           "name": "en",
-                          "label": "English",
+                          "label": "Inggris (English)",
                           "required": true,
                           "widget": "string"
                         },
                         {
                           "name": "id",
-                          "label": "Indonesian",
+                          "label": "Indonesia (Indonesian)",
                           "required": false,
                           "widget": "string"
                         },
                         {
                           "name": "zh",
-                          "label": "Chinese",
+                          "label": "Mandarin (Chinese)",
                           "required": false,
                           "widget": "string"
                         }
@@ -2032,9 +2055,9 @@
         },
         {
           "name": "labels",
-          "label": "Buttons and labels",
+          "label": "Tombol dan label (Buttons and labels)",
           "icon": "translate",
-          "description": "Every button and label in the guide, in 3 languages.",
+          "description": "Semua tombol dan label di panduan, dalam 3 bahasa.",
           "file": "content.json",
           "format": "json",
           "fields": [
@@ -2092,8 +2115,8 @@
             },
             {
               "name": "ui",
-              "label": "Buttons and labels",
-              "hint": "Every button and label in the guide. Write {bees} instead of a number of bees; keep words in {curly brackets} as they are.",
+              "label": "Tombol dan label (Buttons and labels)",
+              "hint": "Semua tombol dan label di panduan. Nama kolom di sini teknis: kotak Inggris (English) menunjukkan teksnya. Tulis {bees}, bukan angka jumlah lebah; kata dalam {kurung kurawal} biarkan apa adanya.",
               "widget": "object",
               "collapsed": true,
               "required": false,
@@ -2106,19 +2129,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2132,19 +2155,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2158,19 +2181,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2184,19 +2207,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2210,19 +2233,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2236,19 +2259,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2262,19 +2285,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2288,19 +2311,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2314,19 +2337,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2340,19 +2363,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2366,19 +2389,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2392,19 +2415,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2418,19 +2441,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2444,19 +2467,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2470,19 +2493,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2496,19 +2519,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2522,19 +2545,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2548,19 +2571,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -2574,19 +2597,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2600,19 +2623,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2626,19 +2649,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2652,19 +2675,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2678,19 +2701,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2704,19 +2727,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2730,19 +2753,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2756,19 +2779,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2782,19 +2805,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2808,19 +2831,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2834,19 +2857,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2860,19 +2883,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2886,19 +2909,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2912,19 +2935,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2938,19 +2961,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2964,19 +2987,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -2990,19 +3013,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3016,19 +3039,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3042,19 +3065,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3068,19 +3091,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3094,19 +3117,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -3120,19 +3143,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3146,19 +3169,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3172,19 +3195,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3198,19 +3221,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3224,19 +3247,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3250,19 +3273,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3276,19 +3299,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3302,19 +3325,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3328,19 +3351,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3354,19 +3377,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3380,19 +3403,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3406,19 +3429,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3432,19 +3455,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3458,19 +3481,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3484,19 +3507,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3510,19 +3533,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3536,19 +3559,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3562,19 +3585,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3588,19 +3611,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3614,19 +3637,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3640,19 +3663,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3666,19 +3689,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3692,19 +3715,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3718,19 +3741,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3744,19 +3767,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3770,19 +3793,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3796,19 +3819,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3822,19 +3845,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3848,19 +3871,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3874,19 +3897,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3900,19 +3923,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3926,19 +3949,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3952,19 +3975,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -3978,19 +4001,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4004,19 +4027,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4030,19 +4053,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4056,19 +4079,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4082,19 +4105,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4108,19 +4131,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4134,19 +4157,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4160,19 +4183,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4186,19 +4209,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4212,19 +4235,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4238,19 +4261,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4264,19 +4287,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4290,19 +4313,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4316,19 +4339,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4342,19 +4365,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -4368,19 +4391,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4394,19 +4417,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4420,19 +4443,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4446,19 +4469,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4472,19 +4495,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -4498,19 +4521,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4524,19 +4547,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4550,19 +4573,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4576,19 +4599,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4602,19 +4625,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4628,19 +4651,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4654,19 +4677,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -4680,19 +4703,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4706,19 +4729,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4732,19 +4755,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4758,19 +4781,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4784,19 +4807,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4810,19 +4833,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4836,19 +4859,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4862,19 +4885,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4888,19 +4911,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4914,19 +4937,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4940,19 +4963,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4966,19 +4989,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -4992,19 +5015,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5018,19 +5041,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5044,19 +5067,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5070,19 +5093,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5096,19 +5119,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5122,19 +5145,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5148,19 +5171,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5174,19 +5197,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5200,19 +5223,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5226,19 +5249,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5252,19 +5275,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5278,19 +5301,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5304,19 +5327,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5330,19 +5353,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5356,19 +5379,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5382,19 +5405,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -5408,19 +5431,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5434,19 +5457,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5460,19 +5483,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -5486,19 +5509,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5512,19 +5535,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5538,19 +5561,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5564,19 +5587,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5590,19 +5613,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5616,19 +5639,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5642,19 +5665,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5668,19 +5691,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "text"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "text"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "text"
                     }
@@ -5694,19 +5717,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5720,19 +5743,19 @@
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5772,9 +5795,9 @@
         },
         {
           "name": "more",
-          "label": "Credits and other",
+          "label": "Kredit dan lainnya (Credits and other)",
           "icon": "info",
-          "description": "Credits, languages and anything else.",
+          "description": "Kredit, bahasa dan bagian lain.",
           "file": "content.json",
           "format": "json",
           "fields": [
@@ -5836,8 +5859,8 @@
             },
             {
               "name": "credits",
-              "label": "Credits",
-              "hint": "Who made the guide (Welcome and Help pages). Logos only from official files.",
+              "label": "Kredit (Credits)",
+              "hint": "Siapa yang membuat panduan (halaman Selamat datang dan Bantuan). Logo hanya dari file resmi.",
               "widget": "object",
               "collapsed": true,
               "required": false,
@@ -5848,25 +5871,25 @@
                 },
                 {
                   "name": "title",
-                  "label": "Title",
+                  "label": "Judul (Title)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5874,14 +5897,15 @@
                 },
                 {
                   "name": "orgs",
-                  "label": "Orgs",
+                  "label": "Organisasi (Organisations)",
                   "widget": "list",
                   "collapsed": true,
                   "required": false,
+                  "label_singular": "Item",
                   "fields": [
                     {
                       "name": "name",
-                      "label": "Name",
+                      "label": "Nama (Name)",
                       "widget": "string",
                       "required": false
                     },
@@ -5899,25 +5923,25 @@
                 },
                 {
                   "name": "with",
-                  "label": "With",
+                  "label": "Bersama (Together with)",
                   "widget": "object",
                   "required": false,
                   "fields": [
                     {
                       "name": "en",
-                      "label": "English",
+                      "label": "Inggris (English)",
                       "required": true,
                       "widget": "string"
                     },
                     {
                       "name": "id",
-                      "label": "Indonesian",
+                      "label": "Indonesia (Indonesian)",
                       "required": false,
                       "widget": "string"
                     },
                     {
                       "name": "zh",
-                      "label": "Chinese",
+                      "label": "Mandarin (Chinese)",
                       "required": false,
                       "widget": "string"
                     }
@@ -5925,14 +5949,14 @@
                 },
                 {
                   "name": "host",
-                  "label": "Host",
+                  "label": "Tuan rumah (Host)",
                   "widget": "object",
                   "collapsed": true,
                   "required": false,
                   "fields": [
                     {
                       "name": "name",
-                      "label": "Name",
+                      "label": "Nama (Name)",
                       "widget": "string",
                       "required": false
                     },
@@ -5951,15 +5975,16 @@
             },
             {
               "name": "languages",
-              "label": "Languages",
-              "hint": "The guide's languages. Do not change.",
+              "label": "Bahasa (Languages)",
+              "hint": "Bahasa panduan. Jangan diubah.",
               "widget": "list",
               "collapsed": true,
               "required": false,
+              "label_singular": "Item",
               "fields": [
                 {
                   "name": "code",
-                  "label": "Code",
+                  "label": "Kode (Code)",
                   "widget": "string",
                   "required": false
                 },

@@ -7,11 +7,12 @@
 
   // Rank for the number of bees found (content.json "ranks": [{ min, title, text }], highest min that fits).
   // Ranks by bees found (content.json "ranks", min = bees needed). The last rank (Honey Expert) = every bee on show,
-  // even when the owner switched a bee off (then there are fewer than 7 to find).
+  // even when the owner switched a bee off (then there are fewer than 7 to find). A negative min counts from the end:
+  // -1 = all bees but one ("Just one bee left!"), so the ranks stay right when the farm adds or hides a bee.
   function rankFor(n) {
-    var R = App.C.ranks || [], r = null;
+    var R = App.C.ranks || [], r = null, total = App.BEES.length;
     if (complete() && R.length) return R[R.length - 1];
-    R.slice(0, -1).forEach(function (x) { if (n >= x.min) r = x; });
+    R.slice(0, -1).forEach(function (x) { var m = x.min < 0 ? Math.max(1, total + x.min) : x.min; if (n >= m) r = x; });
     return r;
   }
   // A honey jar that fills up with each bee found (drawn here so it can show any level).
@@ -157,16 +158,18 @@
       dim(true);
       text(done ? t(App.C.ui.badgeTitle) : (rank ? t(rank.title) : ""), W / 2, 660, 92, "800", "#24190E");
       text(done ? t(App.C.ui.badgeText) : fmt(t(App.C.ui.endFound), { n: n, total: total }), W / 2, 722, 40, "600", "#4A3D2E");
-      // the 7 bees on honeycomb cells: 4 on the first row, 3 on the second
+      // The bees on honeycomb cells, in at most two rows (7 bees: 4 + 3, 8: 4 + 4, 9: 5 + 4 a little smaller...),
+      // so the picture stays right when the farm adds or switches off a bee.
+      var N = bees.length, per = Math.max(4, Math.ceil(N / 2)), rows = Math.ceil(N / per), first = Math.ceil(N / rows), sc = Math.min(1, 4 / per);
       bees.forEach(function (b, i) {
-        var rowN = i < 4 ? 0 : 1, inRow = rowN ? 3 : 4, k = rowN ? i - 4 : i;
-        var cx = W / 2 + (k - (inRow - 1) / 2) * 220, cy = 850 + rowN * 185;
+        var rowN = i < first ? 0 : 1, inRow = rowN ? N - first : first, k = rowN ? i - first : i;
+        var cx = W / 2 + (k - (inRow - 1) / 2) * 220 * sc, cy = rows === 1 ? 900 : 850 + rowN * 185;
         var on = s.indexOf(b.id) !== -1;
-        hexPath(cx, cy, 78); x.fillStyle = on ? "#FFE9A6" : "#EFEBE3"; x.fill(); x.lineWidth = 6; x.strokeStyle = on ? "#E9B21A" : "#CFC6B6"; x.stroke();
+        hexPath(cx, cy, 78 * sc); x.fillStyle = on ? "#FFE9A6" : "#EFEBE3"; x.fill(); x.lineWidth = 6; x.strokeStyle = on ? "#E9B21A" : "#CFC6B6"; x.stroke();
         dim(on);
-        if (pics[i]) x.drawImage(pics[i], cx - 66, cy - 70, 132, 132);
+        if (pics[i]) x.drawImage(pics[i], cx - 66 * sc, cy - 70 * sc, 132 * sc, 132 * sc);
         dim(true);
-        text(t(b.short || b.name), cx, cy + 106, 26, "700", on ? "#24190E" : "#9A8F80", 200);
+        text(t(b.short || b.name), cx, cy + 78 * sc + 28, Math.round(Math.max(20, 26 * sc)), "700", on ? "#24190E" : "#9A8F80", 210 * sc);
       });
       text(niceDate(badgeDate() || App.farmDate()), W / 2, 1222, 34, "600", "#6E6152");
       text(t(App.C.farm.name) + " · Bintan", W / 2, 1272, 38, "800", "#24190E");
