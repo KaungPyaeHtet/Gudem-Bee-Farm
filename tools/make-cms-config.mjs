@@ -180,7 +180,79 @@ function screens(fields) {
   }));
 }
 
-export function buildConfig(C) {
+// English view of the editor (cms/config-en.yml, the "English" button in cms/index.html). Labels "Bahasa (English)"
+// become the English part; every Indonesian hint below has its English here (tools/check.mjs reports a missing one).
+const EN_LABEL = { "Target (teknis)": "Target (technical)", "Pemandu: Pak Meldi (Guide)": "Guide: Mr Meldi",
+  "Rendah (gentle)": "Low (gentle)", "Sedang (careful)": "Medium (careful)", "Tinggi (danger)": "High (danger)",
+  "Halaman": "Page", "Pertanyaan": "Question", "Fakta": "Fact", "Tempat": "Place", "Peringkat": "Rank", "Langkah": "Step",
+  "Keistimewaan": "Highlight", "Produk": "Product" };
+const EN_TEXT = {
+  "Pilih bagian panduan. Setiap teks punya Inggris (wajib), Indonesia dan Mandarin. Save langsung tayang untuk pengunjung dalam sekitar 1 menit, jadi jangan menulis percobaan di sini. Setiap simpanan bisa dibatalkan (riwayat GitHub).": "Choose a part of the guide. Each text has English (required), Indonesian and Chinese. Save is live for visitors in about a minute, so never type test entries here. Every save can be undone (GitHub history).",
+  "Produk, harga dan fakta madu.": "Products, prices and honey facts.",
+  "Urutan di sini = urutan di toko. Menghapus: ✕ lalu OK. Produk habis hari ini? Pakai saklar di halaman staf, jangan dihapus.": "Order here = order in the shop. To delete: ✕, then OK. Sold out today? Use the switch on the staff page, don't delete it.",
+  "Id pendek, huruf kecil, tanpa spasi (mis. honey-jar). Jangan diubah nanti (dipakai saklar staf).": "Short id, lowercase, no spaces (e.g. honey-jar). Do not change it later (used by the staff switches).",
+  "Hanya huruf kecil, angka dan - (Lowercase letters, numbers and - only)": "Lowercase letters, numbers and - only",
+  "Seperti Rp250,000. Kosong = \"Tanya di resepsionis\" (Ask at reception).": "Like Rp250,000. Empty = \"Ask at reception\".",
+  "Foto produk (tegak, produk di tengah). Otomatis dibuat kecil.": "The product photo (upright, product in the middle). It is made small automatically.",
+  "Rasa, tekstur atau kegunaan saja. Jangan tulis bahwa madu mengobati atau mencegah penyakit.": "Taste, texture or use only. Never say it treats or prevents illness.",
+  "Fakta singkat di bawah toko. Hanya rasa dan fakta kebun, tanpa klaim kesehatan.": "Short facts under the shop. Taste and farm facts only, no health claims.",
+  "Lebah, halaman cerita, foto dan suara. Tambah spesies baru di sini.": "Bees, their story pages, photos and voices. Add a new species here.",
+  "Menghapus lebah (✕ di kanan atas lebah, lalu OK): hanya untuk lebah baru yang papan QR-nya belum dicetak. Lebah yang papannya sudah dicetak tidak bisa dihapus (publikasi diblokir); sembunyikan dengan saklar di halaman staf.": "Delete a bee (✕ at the top right of the bee, then OK): only a new bee whose QR sign is not printed yet. A printed bee cannot be deleted (publishing is blocked); hide it with the switch on the staff page.",
+  "Lebah baru: id pendek huruf kecil, mis. tetragonula-x (masuk ke kode QR). Lebah yang sudah ada: jangan pernah diubah (papan QR-nya tidak akan berfungsi; publikasi diblokir).": "New bee: a short lowercase id, e.g. tetragonula-x (it goes into the QR code). Existing bee: never change it (its printed QR sign would stop working; publishing is blocked).",
+  "Hanya angka, mis. 8 (Numbers only)": "Numbers only, e.g. 8",
+  "Nomor sarang di peta, paspor dan poster QR. Lebah baru: nomor berikutnya yang kosong (8, 9, ...). Lebah yang sudah ada: jangan diubah.": "Hive number shown on the map, passport and QR poster. New bee: the next free number (8, 9, ...). Existing bee: never change it.",
+  "Id produk toko dari madu lebah ini (mis. itama), atau kosong.": "Id of the shop product made from this bee's honey (e.g. itama), or empty.",
+  "Nama lengkap dalam 3 bahasa, mis. Itama bee / Lebah Itama / Itama 蜂.": "Full name in 3 languages, e.g. Itama bee / Lebah Itama / Itama 蜂.",
+  "Nama pendek yang tampil di mana-mana, mis. Itama.": "Short name shown everywhere, e.g. Itama.",
+  "Nama ilmiah, mis. Heterotrigona itama.": "Scientific name, e.g. Heterotrigona itama.",
+  "Tingkat agresi lebah terhadap orang: rendah, sedang atau tinggi (dikonfirmasi pemilik).": "How the bee behaves towards people: low, medium or high aggression (the owner confirms).",
+  "Hanya foto berlisensi bebas (iNaturalist, Wikimedia Commons). Kredit dan lisensi wajib diisi.": "Free-licence photo only (iNaturalist, Wikimedia Commons). Credit and licence are required.",
+  "WebP animasi dibuat dengan  sh tools/optimize.sh  (sekitar 30 KB). Di sini tidak diubah.": "Animated WebP made with  sh tools/optimize.sh  (about 30 KB). It is not converted here.",
+  "Tulis bee di \"src\" untuk menampilkan foto utama lebah. Foto sendiri wajib ada kredit dan lisensi (tanpa itu publikasi berhenti).": "Write bee in \"src\" to show the bee's main photo. Your own photo needs credit and licence (publishing stops without them).",
+  "MP3 yang sudah diolah (mono, 20 kbps). Rekaman pengganti: unggah dengan nama file BARU agar ponsel mengambilnya.": "Processed MP3 (mono, 20 kbps). Upload a replaced recording under a NEW file name so phones fetch it.",
+  "5-6 halaman. Lebah bercerita sendiri: orang pertama, 2-3 kalimat pendek. Madu: rasa dan tekstur saja, tanpa klaim kesehatan.": "5-6 pages. The bee speaks: first person, 2-3 short sentences. Honey: taste and texture only, no health claims.",
+  "Keistimewaan Gudem, Kisah kami, nama kebun dan Pak Meldi.": "Why Gudem is special, Our story, farm name and Mr Meldi.",
+  "Nama kebun, tempat, Instagram dan sambutan Pak Meldi.": "Farm name, place, Instagram and Mr Meldi's welcome.",
+  "Sejarah kebun di halaman Selamat datang.": "The farm's history on the Welcome page.",
+  "Tiga keunggulan kebun di halaman Selamat datang, dengan kata-kata pemilik.": "The farm's three highlights on the Welcome page, in the owner's words.",
+  "Pertanyaan (FAQ), nomor telepon dan tempat di peta.": "Questions (FAQ), phone number and the places on the map.",
+  "Nomor telepon kebun di halaman Bantuan.": "The farm's phone number on the Help page.",
+  "Pertanyaan dan jawaban di halaman Bantuan.": "Questions and answers on the Help page.",
+  "Nama dan catatan tempat di peta kebun.": "Names and notes of the places on the farm map.",
+  "Cara kerja, tips, kartu keamanan, peringkat, tur, poster dan pertanyaan selesai.": "How it works, tips, safety card, ranks, tour, posters and finish questions.",
+  "Cara kerja, tips dan kartu keamanan lebah.": "How it works, tips and the bee safety card.",
+  "Peringkat di halaman Selesai menurut jumlah lebah yang ditemukan.": "Finish page ranks by number of bees found.",
+  "Jumlah lebah yang diperlukan untuk peringkat ini. Angka negatif dihitung dari total: -1 = semua lebah kecuali satu (\"Tinggal satu lagi!\"). Peringkat terakhir = semua lebah.": "Bees needed for this rank. A negative number counts from the total: -1 = all bees but one (\"Just one bee left!\"). The last rank = every bee.",
+  "Langkah-langkah tur singkat. Jangan ubah \"target\" (menunjuk ke sebuah tombol).": "Steps of the short tour. Do not change \"target\" (it points at a button).",
+  "Teknis: tombol yang ditunjuk langkah ini. Biarkan apa adanya.": "Technical: which button the step points at. Leave as it is.",
+  "Teks di poster START dan FINISH.": "Texts on the START and FINISH posters.",
+  "Dua pertanyaan sekali ketuk. Jangan ubah id-nya (itu jawaban yang disimpan).": "The two one-tap questions. Do not change the ids (they are the stored answers).",
+  "Semua tombol dan label di panduan, dalam 3 bahasa.": "Every button and label in the guide, in 3 languages.",
+  "Semua tombol dan label di panduan. Nama kolom di sini teknis: kotak Inggris (English) menunjukkan teksnya. Tulis {bees}, bukan angka jumlah lebah; kata dalam {kurung kurawal} biarkan apa adanya.": "Every button and label in the guide. The field names here are technical: the English box shows the text. Write {bees} instead of a number of bees; keep words in {curly brackets} as they are.",
+  "Kredit, bahasa dan bagian lain.": "Credits, languages and anything else.",
+  "Siapa yang membuat panduan (halaman Selamat datang dan Bantuan). Logo hanya dari file resmi.": "Who made the guide (Welcome and Help pages). Logos only from official files.",
+  "Bahasa panduan. Jangan diubah.": "The guide's languages. Do not change.",
+};
+// Turns the Bahasa config into the English one. Returns the list of Indonesian texts that have no English yet.
+function toEnglish(cfg) {
+  const missing = new Set();
+  const lab = (v) => EN_LABEL[v] || (v.match(/^.+ \((.+)\)$/) || [])[1] || v;
+  const txt = (v) => { if (EN_TEXT[v]) return EN_TEXT[v]; missing.add(v); return v; };
+  (function walk(o) {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== "object") return;
+    Object.keys(o).forEach((k) => {
+      const v = o[k];
+      if ((k === "label" || k === "label_singular") && typeof v === "string") o[k] = lab(v);
+      else if ((k === "hint" || k === "description") && typeof v === "string") o[k] = txt(v);
+      else if (k === "pattern" && Array.isArray(v)) o[k] = [v[0], txt(v[1])];
+      else walk(v);
+    });
+  })(cfg);
+  return [...missing];
+}
+
+export function buildConfig(C, lang) {
   const problems = [];
   const keys = Object.keys(C);
   const order = Object.keys(SECTIONS).filter((k) => keys.includes(k)).concat(keys.filter((k) => !(k in SECTIONS)));
@@ -199,16 +271,23 @@ export function buildConfig(C) {
       editor: { preview: false },
       files: screens(fields) }],
   };
-  return { config, problems };
+  if (lang !== "en") return { config, problems };
+  const en = JSON.parse(JSON.stringify(config)); // a separate copy: OVERRIDES objects are shared with the Bahasa view
+  toEnglish(en).forEach((t) => problems.push(`English text missing in EN_TEXT (tools/make-cms-config.mjs): "${t}"`));
+  return { config: en, problems };
 }
 
-export function configText(C) { return JSON.stringify(buildConfig(C).config, null, 2) + "\n"; }
+// lang "en" = the English view (cms/config-en.yml); otherwise the Bahasa view (cms/config.yml).
+export function configText(C, lang) { return JSON.stringify(buildConfig(C, lang).config, null, 2) + "\n"; }
+export const CONFIG_FILES = { id: "cms/config.yml", en: "cms/config-en.yml" };
 
 // Run as a script: write cms/config.yml.
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const C = JSON.parse(readFileSync("content.json", "utf8"));
-  const { problems } = buildConfig(C);
+  const problems = buildConfig(C).problems.concat(buildConfig(C, "en").problems);
   if (problems.length) { problems.forEach((p) => console.log("PROBLEM: " + p)); process.exit(1); }
-  writeFileSync("cms/config.yml", configText(C));
-  console.log("cms/config.yml written (" + Math.round(configText(C).length / 1024) + " KB).");
+  Object.entries(CONFIG_FILES).forEach(([lang, file]) => {
+    writeFileSync(file, configText(C, lang));
+    console.log(file + " written (" + Math.round(configText(C, lang).length / 1024) + " KB).");
+  });
 }

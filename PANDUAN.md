@@ -196,7 +196,7 @@ Buka `<situs>/#/admin` (atau pindai kartu QR staf) lalu ketik PIN staf. Ada 3 ta
 Buka **`<situs>/cms/`** (misalnya https://gudem-bee-farm.vercel.app/cms/) lalu ketuk **Sign In with GitHub**.
 Staf juga bisa mengetuk **Edit konten** di menu staf. **Isi panduan** berisi satu layar per bagian (mudah di HP):
 Toko, Lebah dan cerita, Halaman Selamat datang, Bantuan dan peta, Paspor dan selesai, Tombol dan label, Kredit dan lainnya.
-Nama kolom dan petunjuknya dalam Bahasa Indonesia; tombol editor sendiri (Save = simpan, Add = tambah, Expand All = buka semua) tetap bahasa Inggris.
+Nama kolom dan petunjuknya dalam Bahasa Indonesia; tombol editor sendiri (Save = simpan, Add = tambah, Expand All = buka semua) tetap bahasa Inggris. Tombol **English** di atas menampilkan editor dalam bahasa Inggris (tombol **Bahasa** untuk kembali).
 - Setiap teks punya kotak **Inggris** (wajib), **Indonesia** dan **Mandarin**. Kotak kosong = teks bahasa Inggris yang tampil.
 - **Setiap Save langsung tayang untuk pengunjung.** Jangan pernah menulis percobaan (lebah atau produk "test") di editor.
 - **Menghapus:** tombol ✕ selalu bertanya "Hapus ini?" dulu. Tidak sengaja? Pilih Cancel, atau ketuk **Restore** sebelum Save.

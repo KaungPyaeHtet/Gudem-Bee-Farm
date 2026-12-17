@@ -5,7 +5,7 @@
 // No packages needed (plain Node.js 18+).
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import vm from "node:vm";
-import { buildConfig, configText } from "./make-cms-config.mjs";
+import { buildConfig, configText, CONFIG_FILES } from "./make-cms-config.mjs";
 
 const errors = [], warnings = [];
 const err = (m) => errors.push(m), warn = (m) => warnings.push(m);
@@ -152,10 +152,13 @@ if (emoji.test(JSON.stringify(C))) err("content.json contains an emoji. Use an i
 
 // 8. the content editor's forms (cms/config.yml) match content.json, so editors can reach every text and nothing is lost
 {
-  const { problems } = buildConfig(C);
+  // two views of the same forms: Bahasa (cms/config.yml) and English (cms/config-en.yml, the editor's English button)
+  const problems = buildConfig(C).problems.concat(buildConfig(C, "en").problems);
   problems.forEach((p) => err(`content editor: ${p}`));
-  const current = existsSync("cms/config.yml") ? readFileSync("cms/config.yml", "utf8") : "";
-  if (!problems.length && current !== configText(C)) err("cms/config.yml is out of date with content.json. Run:  node tools/make-cms-config.mjs");
+  Object.entries(CONFIG_FILES).forEach(([lang, file]) => {
+    const current = existsSync(file) ? readFileSync(file, "utf8") : "";
+    if (!problems.length && current !== configText(C, lang)) err(`${file} is out of date with content.json. Run:  node tools/make-cms-config.mjs`);
+  });
 }
 
 warnings.forEach((w) => console.log("warning: " + w));

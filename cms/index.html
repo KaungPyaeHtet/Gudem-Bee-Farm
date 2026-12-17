@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- Content editor for the farm team (not part of the visitor guide). Sign in with GitHub, edit, save.
      The program is Sveltia CMS, kept in cms/vendor/ (pinned version, see VERSION.txt) so it keeps working for years.
-     The forms come from cms/config.yml, made by  node tools/make-cms-config.mjs  from content.json. -->
+     The forms come from cms/config.yml (Bahasa Indonesia) or cms/config-en.yml (English), both made by
+     node tools/make-cms-config.mjs  from content.json. The button at the top (middle) switches between them. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -9,7 +10,17 @@
   <meta name="robots" content="noindex">
   <title>Gudem Bee Farm content editor</title>
   <link rel="icon" href="../assets/logo-192.png">
-  <link href="config.yml" type="application/yaml" rel="cms-config-url">
+  <script>
+    // Which view of the forms to load: Bahasa Indonesia (default) or English. Remembered on this device.
+    var CMS_EN = false;
+    try { CMS_EN = localStorage.getItem("gudem.cmsLang") === "en"; } catch (e) {}
+    document.write('<link href="' + (CMS_EN ? "config-en.yml" : "config.yml") + '" type="application/yaml" rel="cms-config-url">');
+  </script>
+  <style>
+    #cms-lang { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 2147483000; height: 36px; padding: 0 14px;
+      border: 1px solid #B9AD98; border-radius: 999px; background: #FFFDF7; color: #1B1510; font: 600 13px/1 system-ui, sans-serif;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .25); cursor: pointer; white-space: nowrap; }
+  </style>
 </head>
 <body>
   <noscript>Turn on JavaScript to use the content editor.</noscript>
@@ -26,6 +37,23 @@
         e.preventDefault(); e.stopImmediatePropagation();
       }
     }, true);
+  </script>
+  <button type="button" id="cms-lang"></button>
+  <script>
+    // Switch the editor between Bahasa Indonesia and English (only the names and help texts; the guide's content is the same).
+    (function () {
+      var btn = document.getElementById("cms-lang");
+      btn.textContent = CMS_EN ? "Bahasa" : "English";
+      btn.title = CMS_EN ? "Tampilkan editor dalam Bahasa Indonesia" : "Show the editor in English";
+      btn.addEventListener("click", function () {
+        var unsaved = [].some.call(document.querySelectorAll("button"), function (b) {
+          return b.textContent.trim() === "Save" && !b.disabled && b.getAttribute("aria-disabled") !== "true";
+        });
+        if (unsaved && !window.confirm("Ada perubahan yang belum disimpan. Ganti bahasa dan buang perubahan itu?\nYou have unsaved changes. Switch language and lose them?")) return;
+        try { localStorage.setItem("gudem.cmsLang", CMS_EN ? "id" : "en"); } catch (e) {}
+        location.reload();
+      });
+    })();
   </script>
   <script src="vendor/sveltia-cms.js"></script>
 </body>

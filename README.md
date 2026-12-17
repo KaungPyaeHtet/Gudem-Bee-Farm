@@ -70,7 +70,7 @@ Open **`<site>/cms/`** (for example https://gudem-bee-farm.vercel.app/cms/) on a
 **Sign In with GitHub** (staff can also tap **Edit content** in the staff menu). **Guide content** then lists the parts
 of the guide, one screen each (easy on a phone). The names and help texts are in Bahasa Indonesia with the English in brackets,
 e.g. "Lebah dan cerita (Bees and stories)", "Harga (Price)"; the editor's own buttons (Save, Add, Expand All) stay in
-English. Each screen saves on its own; the other parts stay as they are. Every ✕ (delete) asks "Hapus ini?" first; a
+English. Prefer English only? Tap **English** at the top of the editor (tap **Bahasa** to go back); it is remembered on that device. Each screen saves on its own; the other parts stay as they are. Every ✕ (delete) asks "Hapus ini?" first; a
 removed item shows **Restore** until you save. **Every Save goes live for visitors:** never type test entries.
 
 - Every text has **English** (required), **Indonesian** and **Chinese** boxes. An empty Indonesian or Chinese box shows English.
