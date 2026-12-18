@@ -340,6 +340,15 @@
             "id": "Tempat tinggalku",
             "zh": "我住在哪里"
           }
+        },
+        {
+          "title": {
+            "en": "Something"
+          },
+          "text": {
+            "en": "Something Ipsum"
+          },
+          "suit": false
         }
       ],
       "_storyTodo": "Story from the team's storytelling guide and bee notes (Dec 2026), rewritten in simple spoken words; ID/ZH translated with AI. Check with native speakers and the farm.",
