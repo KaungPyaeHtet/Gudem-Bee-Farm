@@ -163,7 +163,7 @@ Aturan saat memakai AI:
 
 ## 6. Menerbitkan (publish)
 
-Website terhubung ke GitHub (repo `KaungPyaeHtet/Gudem-Bee-Farm`, cabang `main`) dan Vercel.
+Website terhubung ke GitHub (repo `Setiawand25/Gudem-Bee-Farm`, cabang `main`) dan Vercel.
 Setiap kali perubahan dikirim (push) ke `main`, website langsung berubah dalam ±1 menit.
 Karena itu: periksa dulu (langkah 4), baru push. Jika ada yang rusak, kembalikan perubahan terakhir di GitHub.
 

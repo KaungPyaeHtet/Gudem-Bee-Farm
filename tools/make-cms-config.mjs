@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const REPO = "KaungPyaeHtet/Gudem-Bee-Farm"; // owner/name on GitHub: change it if the repository moves
+export const REPO = "Setiawand25/Gudem-Bee-Farm"; // owner/name on GitHub: change it if the repository moves
 export const SITE = "https://gudem-bee-farm.vercel.app";
 
 // Section order and names in the editor. Keys not listed here come after, with a generated label.
