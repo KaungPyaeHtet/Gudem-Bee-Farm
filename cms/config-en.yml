@@ -879,6 +879,13 @@
                   "required": false
                 },
                 {
+                  "name": "reviewUrl",
+                  "label": "Google review link",
+                  "widget": "text",
+                  "required": false,
+                  "hint": "Link to the farm's official Google Maps page for writing a review (button on the Finish page). Empty = no button."
+                },
+                {
                   "name": "siteUrl",
                   "widget": "hidden"
                 },
@@ -4256,6 +4263,58 @@
                 {
                   "name": "feedbackThanks",
                   "label": "Feedback Thanks",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "required": true,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesian",
+                      "required": false,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Chinese",
+                      "required": false,
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "reviewAsk",
+                  "label": "Review Ask",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "English",
+                      "required": true,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesian",
+                      "required": false,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Chinese",
+                      "required": false,
+                      "widget": "text"
+                    }
+                  ]
+                },
+                {
+                  "name": "reviewButton",
+                  "label": "Review Button",
                   "widget": "object",
                   "required": false,
                   "fields": [

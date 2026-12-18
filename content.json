@@ -1200,6 +1200,7 @@
       "zh": "印度尼西亚 民丹岛 Sri Bintan"
     },
     "instagram": "Taman_Gudem_Bee_Farm",
+    "reviewUrl": "https://search.google.com/local/writereview?placeid=ChIJH-sUdGt92TERPprYaUapbG0",
     "siteUrl": "https://gudem-bee-farm.vercel.app",
     "_mapNote": "The map page draws its own clean map (js/pages/map.js) traced from the farm sign. It shows the places only: no bees (the farm moves its hives often) and no photo of the sign. places[].mapX/mapY are % from left/top of the drawn map.",
     "guide": {
@@ -2186,6 +2187,16 @@
       "en": "Thank you!",
       "id": "Terima kasih!",
       "zh": "谢谢！"
+    },
+    "reviewAsk": {
+      "en": "Enjoyed your visit? A Google review helps other travellers find our farm.",
+      "id": "Suka dengan kunjunganmu? Ulasan di Google membantu wisatawan lain menemukan kebun kami.",
+      "zh": "喜欢这次参观吗？在 Google 上留下评价，帮助其他游客找到我们的农场。"
+    },
+    "reviewButton": {
+      "en": "Review us on Google",
+      "id": "Beri ulasan di Google",
+      "zh": "在 Google 上评价我们"
     },
     "adminRating": {
       "en": "Visit rating",

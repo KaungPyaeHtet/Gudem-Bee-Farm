@@ -677,6 +677,8 @@ body.has-tabs.has-actions main { padding-bottom: calc(var(--nav-h) + var(--act-h
 .fb-btn:disabled:not(.on) { opacity: .45; cursor: default; }
 .fb-thanks { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--leaf); font-weight: 700; }
 .fb-thanks .ic { width: 20px; height: 20px; }
+.fb-review-ask { margin: 18px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.fb-review { width: 100%; text-decoration: none; }
 .rank-card { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 16px; border-radius: 22px; background: var(--ink); color: #FBF3DC; box-shadow: var(--shadow); }
 .honey-jar { width: 112px; height: 130px; flex: none; }
 .honey-fill { animation: rise 1.4s cubic-bezier(.2,.8,.2,1) both; }

@@ -75,7 +75,16 @@
       '<h2>' + ui("rateQ") + '</h2><div class="fb-row">' + rates + "</div>" +
       (rate ? '<p class="fb-thanks">' + icon("check") + ui("feedbackThanks") + "</p>" : "") +
       '<h2 style="margin-top:18px">' + ui("fromQ") + '</h2><div class="fb-row wrap">' + froms + "</div>" +
-      (from ? '<p class="fb-thanks">' + icon("check") + ui("feedbackThanks") + "</p>" : "") + "</section>";
+      (from ? '<p class="fb-thanks">' + icon("check") + ui("feedbackThanks") + "</p>" : "") + review() + "</section>";
+  }
+
+  // A link to the farm's own Google Maps listing (content.json farm.reviewUrl), so happy visitors help others find it.
+  // Only a link: nothing is counted or sent. Empty reviewUrl = no button.
+  function review() {
+    var url = App.C.farm.reviewUrl;
+    if (!url) return "";
+    return '<p class="fb-review-ask">' + ui("reviewAsk") + "</p>" +
+      '<a class="btn fb-review" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon("pin") + ui("reviewButton") + "</a>";
   }
   function wireFeedback() {
     var box = document.getElementById("feedback");

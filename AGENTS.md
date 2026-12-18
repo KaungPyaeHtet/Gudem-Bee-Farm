@@ -87,6 +87,8 @@ Keep everything simple enough for them: plain words, small files, no new tools.
   (great / ok / bad) and "Where are you from?" with two buttons only: Indonesia / Foreign (`id` / `foreign`, the locals' choice;
   older answers sg / my / cn / other are counted as foreign). Counted like the other numbers (`track("rate"|"from",
   {value})`, once per phone per day, `api/hit.js` accepts only those ids). Never add free-text questions (personal data).
+  Below them, a "Review us on Google" button opens the farm's own Google Maps listing (`farm.reviewUrl`, place in Pasiran, Sri Bintan;
+  empty = no button). Only a link: nothing is counted.
 - **Group check-in** (Start page): scanning START shows the language screen first (main.js, until the question has been answered once on that phone), then a must-answer pop-up over the whole page (no close / skip; the first-visit tour waits for it): "Who is visiting? Just me / A group"; a group enters the number of people (2–200,
   e.g. a kindergarten teacher for the whole class). Asked ONCE per phone, ever (`gudem.party`). The answer is the only
   visitor count (owner's choice): `track("checkin", {value: n})` adds n (1 for "Just me"); opening pages or scanning

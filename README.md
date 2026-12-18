@@ -21,7 +21,7 @@ the logo and the language button. Bee story pages show only the story (no bars).
 camera app). It only follows Gudem Bee Farm signs.
 **For visitors who don't read much:** every step has a picture, and the Listen button reads the page aloud.
 **Owner statistics:** scan the staff QR card, or open `<site>/#/admin` and type the staff PIN (ask the owner; it is not written in the repo). The QR posters page (`#/signs`) asks for the same PIN. Daily counts are kept forever (no automatic deletion).
-The Finish page asks two one-tap questions (visit rating, Indonesia / Foreign). The dashboard filters by Day, Month, Year
+The Finish page asks two one-tap questions (visit rating, Indonesia / Foreign), then shows a "Review us on Google" button to the farm's Google Maps listing (`farm.reviewUrl` in content.json; empty = no button). The dashboard filters by Day, Month, Year
 or All; **Download this period (CSV)** saves it as a spreadsheet (choose All once a month as a backup and for reports).
 To change the staff PIN, see "Change the staff PIN" below.
 

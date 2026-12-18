@@ -48,7 +48,7 @@ const NAMES = {
   min: "Minimal lebah (Bees needed)", target: "Target (teknis)", items: "Daftar (Items)", label: "Label", steps: "Langkah (Steps)",
   tips: "Tips", quote: "Kutipan (Quote)", number: "Nomor (Number)", num: "Nomor (Number)", code: "Kode (Code)", host: "Tuan rumah (Host)",
   orgs: "Organisasi (Organisations)", logo: "Logo", with: "Bersama (Together with)", place: "Tempat (Place)", video: "Video",
-  poster: "Gambar awal video (Poster)", instagram: "Instagram", guide: "Pemandu: Pak Meldi (Guide)", points: "Poin (Points)",
+  poster: "Gambar awal video (Poster)", instagram: "Instagram", reviewUrl: "Link ulasan Google (Google review link)", guide: "Pemandu: Pak Meldi (Guide)", points: "Poin (Points)",
   rate: "Penilaian (Rating)", from: "Asal pengunjung (Where from)", safety: "Keamanan lebah (Bee safety)", startTitle: "Judul START (Start title)",
   startBubble: "Teks START (Start text)", endTitle: "Judul FINISH (Finish title)", endBubble: "Teks FINISH (Finish text)",
 };
@@ -74,6 +74,7 @@ const OVERRIDES = {
   "bees.*.story": { hint: "5-6 halaman. Lebah bercerita sendiri: orang pertama, 2-3 kalimat pendek. Madu: rasa dan tekstur saja, tanpa klaim kesehatan." },
   "bees.*.story.*.photo": { hint: "Tulis bee di \"src\" untuk menampilkan foto utama lebah. Foto sendiri wajib ada kredit dan lisensi (tanpa itu publikasi berhenti)." },
   "bees.*.story.*.voice": { hint: "MP3 yang sudah diolah (mono, 20 kbps). Rekaman pengganti: unggah dengan nama file BARU agar ponsel mengambilnya." },
+  "farm.reviewUrl": { hint: "Tautan ke halaman Google Maps resmi kebun untuk menulis ulasan (tombol di halaman Selesai). Kosong = tidak ada tombol." },
   highlights: { label: "Keistimewaan Gudem (Why Gudem is special)", hint: "Tiga keunggulan kebun di halaman Selamat datang, dengan kata-kata pemilik." },
   products: { hint: "Urutan di sini = urutan di toko. Menghapus: ✕ lalu OK. Produk habis hari ini? Pakai saklar di halaman staf, jangan dihapus." },
   "products.*.id": { hint: "Id pendek, huruf kecil, tanpa spasi (mis. honey-jar). Jangan diubah nanti (dipakai saklar staf)." , pattern: ["^[a-z0-9-]+$", "Hanya huruf kecil, angka dan - (Lowercase letters, numbers and - only)"] },
@@ -187,6 +188,7 @@ const EN_LABEL = { "Target (teknis)": "Target (technical)", "Pemandu: Pak Meldi 
   "Halaman": "Page", "Pertanyaan": "Question", "Fakta": "Fact", "Tempat": "Place", "Peringkat": "Rank", "Langkah": "Step",
   "Keistimewaan": "Highlight", "Produk": "Product" };
 const EN_TEXT = {
+  "Tautan ke halaman Google Maps resmi kebun untuk menulis ulasan (tombol di halaman Selesai). Kosong = tidak ada tombol.": "Link to the farm's official Google Maps page for writing a review (button on the Finish page). Empty = no button.",
   "Pilih bagian panduan. Setiap teks punya Inggris (wajib), Indonesia dan Mandarin. Save langsung tayang untuk pengunjung dalam sekitar 1 menit, jadi jangan menulis percobaan di sini. Setiap simpanan bisa dibatalkan (riwayat GitHub).": "Choose a part of the guide. Each text has English (required), Indonesian and Chinese. Save is live for visitors in about a minute, so never type test entries here. Every save can be undone (GitHub history).",
   "Produk, harga dan fakta madu.": "Products, prices and honey facts.",
   "Urutan di sini = urutan di toko. Menghapus: ✕ lalu OK. Produk habis hari ini? Pakai saklar di halaman staf, jangan dihapus.": "Order here = order in the shop. To delete: ✕, then OK. Sold out today? Use the switch on the staff page, don't delete it.",

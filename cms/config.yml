@@ -879,6 +879,13 @@
                   "required": false
                 },
                 {
+                  "name": "reviewUrl",
+                  "label": "Link ulasan Google (Google review link)",
+                  "widget": "text",
+                  "required": false,
+                  "hint": "Tautan ke halaman Google Maps resmi kebun untuk menulis ulasan (tombol di halaman Selesai). Kosong = tidak ada tombol."
+                },
+                {
                   "name": "siteUrl",
                   "widget": "hidden"
                 },
@@ -4256,6 +4263,58 @@
                 {
                   "name": "feedbackThanks",
                   "label": "Feedback Thanks",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "Inggris (English)",
+                      "required": true,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesia (Indonesian)",
+                      "required": false,
+                      "widget": "string"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Mandarin (Chinese)",
+                      "required": false,
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "reviewAsk",
+                  "label": "Review Ask",
+                  "widget": "object",
+                  "required": false,
+                  "fields": [
+                    {
+                      "name": "en",
+                      "label": "Inggris (English)",
+                      "required": true,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "id",
+                      "label": "Indonesia (Indonesian)",
+                      "required": false,
+                      "widget": "text"
+                    },
+                    {
+                      "name": "zh",
+                      "label": "Mandarin (Chinese)",
+                      "required": false,
+                      "widget": "text"
+                    }
+                  ]
+                },
+                {
+                  "name": "reviewButton",
+                  "label": "Review Button",
                   "widget": "object",
                   "required": false,
                   "fields": [

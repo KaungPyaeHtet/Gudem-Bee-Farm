@@ -182,7 +182,7 @@ Pindai kartu QR staf → Statistik pengunjung (`#/admin`, atau buka `gudem-bee-f
 (guru TK atau pemimpin rombongan bisa check-in untuk seluruh rombongan dengan memasukkan jumlah orang) dan bahasa.
 Papan sarang, selesai tur, dan lencana tidak dihitung. Tidak ada nama, IP atau data pribadi.
 Data harian disimpan selamanya (tidak dihapus otomatis), sebagai catatan jangka panjang untuk kebun dan pariwisata Bintan.
-Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung (Indonesia / Luar negeri).
+Halaman Selesai menanyakan dua hal dengan sekali ketuk: penilaian kunjungan dan asal pengunjung (Indonesia / Luar negeri). Di bawahnya ada tombol "Beri ulasan di Google" ke halaman Google Maps resmi kebun (`farm.reviewUrl`, bisa diubah di editor: Halaman Selamat datang → Kebun; kosong = tanpa tombol). Hanya tautan, tidak ada yang dihitung.
 Dasbor bisa difilter per Hari, Bulan (Jan sampai Des), Tahun, atau Semua. Tombol **Unduh periode ini (CSV)** menyimpan
 periode yang dipilih sebagai file spreadsheet (satu baris per hari, total di bawah). Pilih "Semua" sebulan sekali sebagai
 cadangan dan laporan. "Pengunjung" di dasbor = jumlah orang dari jawaban "Saya sendiri / Rombongan" (ditanya sekali saja per HP; membuka
