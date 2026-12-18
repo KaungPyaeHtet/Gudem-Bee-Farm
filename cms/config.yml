@@ -1,7 +1,7 @@
 {
   "backend": {
     "name": "github",
-    "repo": "Setiawand25/Gudem-Bee-Farm",
+    "repo": "KaungPyaeHtet/Gudem-Bee-Farm",
     "branch": "main",
     "base_url": "https://gudem-bee-farm.vercel.app",
     "auth_endpoint": "api/cms-auth",
